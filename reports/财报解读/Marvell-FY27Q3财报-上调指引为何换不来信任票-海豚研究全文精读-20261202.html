@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marvell FY27Q3 财报深度解读：上调指引，为何换不来“信任票”？</title>
+<style>
+  :root{
+    --ink:#122336;--ink-2:#33495e;--muted:#6c8093;--line:#e4eaf0;--line-2:#eef2f6;
+    --bg:#f4f6f9;--card:#fff;--navy:#123a5e;--navy-deep:#0a2036;--gold:#b8893f;
+    --gold-soft:#f6efe2;--up:#c0392b;--down:#1e7a4f;--soft:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+  a{color:var(--navy);text-decoration:none}
+  .hero{background:linear-gradient(150deg,#0a2036 0%,#123a5e 55%,#1a4b74 100%);color:#fff;
+    padding:56px 24px 44px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    border:1px solid rgba(255,255,255,.10);border-radius:50%}
+  .hero::before{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;
+    border:1px solid rgba(184,137,63,.35);border-radius:50%}
+  .hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:#e6c78f;border:1px solid rgba(230,199,143,.45);
+    padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:38px;line-height:1.32;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+  .hero h1 span{color:#e6c78f}
+  .hero .sub{font-size:16px;color:#c9d8e6;margin:0 0 26px;max-width:760px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;color:#a9c0d4;
+    border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+  .hero-meta b{color:#fff;font-weight:600}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;
+    margin:-26px auto 34px;position:relative;z-index:5;box-shadow:0 10px 30px rgba(16,38,60,.07);
+    display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+  .toc b{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-right:10px}
+  .toc a{font-size:13px;color:var(--ink-2);padding:4px 10px;border-radius:6px;
+    border:1px solid transparent;white-space:nowrap}
+  .toc a:hover{background:var(--soft);border-color:var(--line);color:var(--navy)}
+  section{margin-bottom:34px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .sec-no{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;
+    font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .sec-head h2{font-size:23px;margin:0;line-height:1.4;font-weight:700;letter-spacing:-.01em}
+  .sec-head .en{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.12em;
+    text-transform:uppercase;font-weight:500;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;
+    box-shadow:0 2px 10px rgba(16,38,60,.035)}
+  h3{font-size:16.5px;margin:26px 0 10px;font-weight:700;color:var(--navy-deep);
+    padding-left:11px;border-left:3px solid var(--gold);line-height:1.5}
+  h3:first-child{margin-top:0}
+  h4{font-size:14.5px;margin:20px 0 8px;color:var(--ink);font-weight:700}
+  p{margin:0 0 12px}
+  .lead{font-size:15.5px;color:var(--ink-2)}
+  strong{color:var(--navy-deep);font-weight:700}
+  .up{color:var(--up);font-weight:700}
+  .down{color:var(--down);font-weight:700}
+  .muted{color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 6px}
+  .kpi{background:var(--soft);border:1px solid var(--line-2);border-radius:11px;padding:15px 16px}
+  .kpi .k{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+  .kpi .v{font-size:25px;font-weight:700;color:var(--navy-deep);line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi .v small{font-size:13px;font-weight:600;color:var(--ink-2);margin-left:2px}
+  .kpi .d{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .tbl-wrap{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:#fff}
+  th{background:#f2f6f9;color:var(--ink-2);font-weight:600;text-align:left;padding:11px 13px;
+    border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.8px;letter-spacing:.02em}
+  td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fcfdfe}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  tr.hl td{background:var(--gold-soft);font-weight:600}
+  .view{background:#f7fafc;border-left:3px solid var(--navy);border-radius:0 9px 9px 0;
+    padding:15px 18px;margin:16px 0;font-size:14.8px;color:var(--ink-2)}
+  .view .tag{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--navy);font-weight:700;margin-bottom:6px}
+  .warn{background:#fdf5f3;border-left:3px solid var(--up);border-radius:0 9px 9px 0;
+    padding:15px 18px;margin:16px 0;font-size:14.8px;color:#5b2a24}
+  .warn .tag{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--up);font-weight:700;margin-bottom:6px}
+  .good{background:#f2f8f4;border-left:3px solid var(--down);border-radius:0 9px 9px 0;
+    padding:15px 18px;margin:16px 0;font-size:14.8px;color:#1d4a35}
+  .good .tag{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--down);font-weight:700;margin-bottom:6px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0 6px}
+  .flow .step{flex:1 1 0;min-width:132px;background:var(--soft);border:1px solid var(--line);
+    border-radius:10px;padding:12px 13px;font-size:13px;color:var(--ink-2)}
+  .flow .step b{display:block;font-size:12px;color:var(--gold);letter-spacing:.1em;margin-bottom:4px}
+  .flow .step.on{background:var(--navy);border-color:var(--navy);color:#dbe7f1}
+  .flow .step.on b{color:#e6c78f}
+  .flow .arrow{display:flex;align-items:center;color:#b9c6d3;font-size:15px}
+  .chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px;margin:18px 0}
+  .chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:2px}
+  .chart-h b{font-size:14px;color:var(--navy-deep)}
+  .chart-h span{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .chart svg{width:100%;height:auto;display:block;margin-top:4px}
+  .chart .note{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0 4px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .box{background:var(--soft);border:1px solid var(--line-2);border-radius:11px;padding:16px 18px}
+  .box h4{margin:0 0 8px;font-size:14px;color:var(--navy-deep)}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin-bottom:6px;font-size:13.8px;color:var(--ink-2)}
+  ul.clean{margin:10px 0 14px;padding-left:20px}
+  ul.clean li{margin-bottom:9px;color:var(--ink-2)}
+  ul.clean li::marker{color:var(--gold)}
+  .s4grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
+  .s4card{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:15px 16px}
+  .s4card .n{font-size:10.5px;color:var(--gold);letter-spacing:.14em;font-weight:700}
+  .s4card .big{font-size:20px;font-weight:700;color:var(--navy-deep);line-height:1.3;margin-top:4px}
+  .s4card .sub{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+  .s4card ul{margin:0;padding-left:16px}
+  .s4card li{font-size:12.6px;line-height:1.65;color:var(--ink-2);margin-bottom:5px}
+  .bn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+  .bnpanel{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .bnpanel.y26{background:linear-gradient(180deg,#fbfcfd,#f6f9fb)}
+  .bnpanel.y27{background:linear-gradient(180deg,#fdf8f6,#fbf3f0);border-color:#f0dcd6}
+  .bnyear{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:12px}
+  .bnchain{display:flex;flex-direction:column;gap:0}
+  .node{position:relative;border:1px solid var(--line);border-radius:9px;background:#fff;
+    padding:9px 12px;font-size:13px;color:var(--ink-2)}
+  .node b{display:block;font-size:13.5px;color:var(--navy-deep)}
+  .node span{font-size:11.5px;color:var(--muted)}
+  .node.hot{border-color:#e3bdb2;background:#fdf1ed;box-shadow:0 0 0 3px rgba(192,57,43,.06)}
+  .node.hot b{color:#8c2d20}
+  .badge{position:absolute;right:10px;top:10px;font-size:10px;font-weight:700;letter-spacing:.1em;
+    color:#fff;background:var(--up);border-radius:999px;padding:1px 7px}
+  .arw{text-align:center;color:#c3cfda;font-size:10px;line-height:1.5;margin:1px 0}
+  .bnfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;
+    margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.4px;color:var(--ink-2)}
+  .bnfoot em{font-style:normal;font-weight:700;font-size:12px}
+  .bnfoot em.good{color:var(--down)}
+  .bnfoot em.bad{color:var(--up)}
+  .custgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 6px}
+  .custcard{border:1px solid var(--line);border-radius:11px;padding:14px 15px;background:#fff}
+  .custcard.warn{border-left:3px solid var(--up)}
+  .custcard.mid{border-left:3px solid var(--gold)}
+  .custcard.good{border-left:3px solid var(--down)}
+  .custcard .ch{display:flex;flex-direction:column;gap:5px;margin-bottom:9px}
+  .custcard .ch b{font-size:14.5px;color:var(--navy-deep)}
+  .chip{display:inline-block;align-self:flex-start;font-size:11px;padding:1px 8px;border-radius:999px;
+    background:#f1f4f8;color:var(--ink-2);border:1px solid var(--line)}
+  .custcard ul{list-style:none;margin:0;padding:0}
+  .custcard li{display:flex;gap:7px;font-size:12.6px;line-height:1.6;margin-bottom:6px;color:var(--ink-2)}
+  .custcard i{font-style:normal;font-weight:700;flex:0 0 auto}
+  .m-ok{color:var(--down)}
+  .m-q{color:var(--gold)}
+  .m-no{color:var(--up)}
+  .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+  .stat{background:var(--soft);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .stat .v{font-size:18px;font-weight:700;color:var(--navy-deep);font-variant-numeric:tabular-nums}
+  .stat .v.dn{color:var(--up)}
+  .tl{position:relative;margin:20px 0 6px;padding-left:22px}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:16px}
+  .tl-item::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;
+    background:#fff;border:2px solid var(--navy)}
+  .tl-item.key::before{background:var(--up);border-color:var(--up)}
+  .tl-date{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+  .tl-text{font-size:14px;color:var(--ink-2)}
+  .bigquote{background:var(--navy-deep);color:#eaf2f8;border-radius:14px;padding:26px 28px;margin:18px 0;
+    font-size:16.5px;line-height:1.8}
+  .bigquote b{color:#e6c78f}
+  .disc{margin-top:36px;padding:18px 20px;border:1px dashed #cfd9e2;border-radius:10px;
+    font-size:12.8px;color:var(--muted);background:#fbfcfd;line-height:1.75}
+  .src{font-size:12.5px;color:var(--muted);margin-top:10px}
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .g2,.bn{grid-template-columns:1fr}
+    .s4grid,.custgrid{grid-template-columns:1fr 1fr}
+    .statrow{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:27px}
+    .card{padding:20px 18px}
+    .flow .arrow{display:none}
+    .flow .step{min-width:46%}
+  }
+  @media (max-width:620px){.s4grid,.custgrid{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">海豚投研 · 财报深度解读</div>
+    <h1>Marvell：上调指引，<br /><span>为何换不来“信任票”？</span></h1>
+    <p class="sub">2027 财年第三季度（截至 2026 年 10 月）财报全解 —— 业绩符合预期、指引全面超预期，股价盘后仍跌 6%。本文完整梳理原文全部数据、逻辑与结论。</p>
+    <div class="hero-meta">
+      <span>标的：<b>迈威尔科技 Marvell（MRVL.O / MRVL.US）</b></span>
+      <span>发布：<b>2026 年 12 月 2 日 11:01</b></span>
+      <span>作者：<b>海豚君 · 海豚投研</b></span>
+      <span>载体：<b>长桥证券（长桥社区）</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <b>快速跳转</b>
+    <a href="#s0">核心结论</a><a href="#s1">一、财报速览</a><a href="#s2">二、全年指引</a>
+    <a href="#s3">三、数据中心拆解</a><a href="#s4">四、经营质量</a><a href="#s5">五、下季指引</a>
+    <a href="#s6">六、核心观点</a><a href="#s7">七、四大关注点</a><a href="#s8">八、估值</a>
+    <a href="#s9">九、结论与操作</a><a href="#s10">十、股价复盘</a><a href="#s11">关键数字速查</a>
+  </nav>
+
+  <!-- ============ 核心结论 ============ -->
+  <section id="s0">
+    <div class="sec-head">
+      <div class="sec-no">00</div>
+      <div><h2>核心结论：一句话读完全文</h2><span class="en">Thesis in one line</span></div>
+    </div>
+    <div class="card">
+      <div class="bigquote">
+        <b>“按指引定价”的逻辑已被杀没。</b><br />
+        这份财报表面是“业绩符合预期、指引加码”，明年收入目标短期内再度上调，但通篇讲的多是<b>供给端保障</b>，市场最想看的<b>订单成色依旧缺席</b>。
+      </div>
+
+      <p class="lead">原文的问题意识很清晰：<strong>为什么一家连续上调指引的公司，股价却越走越低？</strong>答案不在需求，而在“需求的成色”——市场的定价锚已经从“指引够不够高”切换到“指引能兑现几成”。</p>
+
+      <div class="flow">
+        <div class="step"><b>STEP 1</b>财报超预期<br />收入 31.55 亿，符合预期</div>
+        <div class="arrow">→</div>
+        <div class="step"><b>STEP 2</b>指引再上调<br />FY28 由 200 亿 → 220 亿以上</div>
+        <div class="arrow">→</div>
+        <div class="step"><b>STEP 3</b>但只有供给保障<br />预付 10 亿、采购承诺 121 亿</div>
+        <div class="arrow">→</div>
+        <div class="step on"><b>STEP 4</b>市场要的是需求保障<br />客户预付、长约——全部缺席</div>
+        <div class="arrow">→</div>
+        <div class="step on"><b>RESULT</b>股价盘后跌 6%<br />杀的是信心与估值倍数</div>
+      </div>
+
+      <h3>五条主线</h3>
+      <ul class="clean">
+        <li><strong>业绩本身没有悬念。</strong>公司在宣布收购 Lumentum 时已预告了本季度收入，因此财报真正的看点不是数字，而是一张“信任票”：FY28 的目标能不能信。</li>
+        <li><strong>指引确实在往上走。</strong>FY27 收入约 122 亿（前值约 120 亿）、FY28 上调至 220 亿以上（投资者日约 200 亿）、FY28 non-GAAP 毛利率 58% → 59%–60%、FY28 non-GAAP EPS“接近 9 美元”。</li>
+        <li><strong>但订单质量没有升级。</strong>没有披露任何客户预付或长约，需求能见度仍来自“客户的预测”，而供给端的风险越来越多地由 Marvell 自己承担。</li>
+        <li><strong>估值已经杀到 22 倍 FY28 PE。</strong>从上季度 40 倍大幅回落，与博通的溢价明显收窄，回落主因是“光”的叙事溢价被下杀。</li>
+        <li><strong>结论是“等悲观位置”，不是“追指引”。</strong>市场对 FY28 目标大约打九折、对 FY29 以后近乎零定价；股价修复要靠订单留存、价格稳定这类硬数据。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 一、财报速览 ============ -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div><h2>财报速览：一份“符合预期”的成绩单</h2><span class="en">FQ3 FY27 results at a glance</span></div>
+    </div>
+    <div class="card">
+      <p>迈威尔科技 Marvell（MRVL.O）于北京时间 <strong>12 月 2 日凌晨</strong>美股盘后发布 <strong>2027 财年第三季度</strong>财报（截至 2026 年 10 月）。</p>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">营业收入</div><div class="v">31.55<small>亿美元</small></div>
+          <div class="d">环比 <span class="up">+15%</span>／同比 <span class="up">+52%</span>，与预期持平</div></div>
+        <div class="kpi"><div class="k">数据中心收入</div><div class="v">26.5<small>亿美元</small></div>
+          <div class="d">环比 <span class="up">+22%</span>，占比 <strong>84%</strong></div></div>
+        <div class="kpi"><div class="k">调整后毛利率</div><div class="v">57.6<small>%</small></div>
+          <div class="d">环比 <span class="down">-0.7pp</span>（GAAP 52.8%）</div></div>
+        <div class="kpi"><div class="k">调整后营业利润</div><div class="v">8.84<small>亿美元</small></div>
+          <div class="d">利润率 <strong>28.0%</strong>（海豚口径）</div></div>
+      </div>
+
+      <h3>1）全年展望：连续第二个季度上调</h3>
+      <ul class="clean">
+        <li><strong>FY2027 收入</strong>有望达到约 <strong>122 亿美元</strong>（此前口径约 120 亿美元）。</li>
+        <li><strong>FY2028 收入展望上调至 220 亿美元以上</strong>（投资者日给出的是约 200 亿美元，其中数据中心约 180 亿美元、同比增长约 80%）。</li>
+        <li>新的 FY28 展望对应<strong>同比增长约 80%</strong>，其中<strong>数据中心收入预计同比增长约 100%</strong>（此前约 80%），约 <strong>200 亿美元</strong>。</li>
+        <li>管理层同时把 <strong>FY28 non-GAAP 毛利率展望从约 58% 上调到 59%–60%</strong>，并预计 <strong>FY28 non-GAAP EPS“接近 9 美元”</strong>。</li>
+      </ul>
+
+      <div class="view">
+        <span class="tag">原文判断</span>
+        相比于短期业绩，市场最关注的依然是公司后续的成长性。由于公司此前宣布收购 Lumentum 时已预告了本季度收入，<strong>财报本身的悬念不大，市场真正要的是一张“信任票”：FY28 的目标能不能相信。</strong>
+      </div>
+
+      <h3>2）2028 自然年以后怎么办？管理层的回答</h3>
+      <p>对于市场担心的 <strong>2028 自然年以后</strong>，管理层表示：<strong>投资者日的长期框架已经假设届时云厂资本开支增速回落到约 15%–20%</strong>。靠<strong>定制 XPU 新项目、XPU attach、scale-up 光学和交换</strong>等公司自身的驱动，仍能完成长期目标。</p>
+
+      <h3>3）本季度市场关注点已经切换</h3>
+      <p>与上季度市场盯着“<strong>定制 ASIC 能否抢到谷歌 TPU 订单</strong>”不同，<strong>这个季度的关注点已经切换到收购 Lumentum 这笔全换股交易“值不值”</strong>。公司本次<strong>没有给出合并口径的展望</strong>（FY28 指引为 Marvell 独立口径），并<strong>把交割目标从 2028 年上半年提前到 2027 年底前</strong>。</p>
+
+      <h3>4）九个季度趋势一览</h3>
+      
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>季度</th><th class="r">总收入</th><th class="r">同比</th>
+            <th class="r">数据中心</th><th class="r">环比</th><th class="r">通信及其他</th>
+            <th class="r">GAAP 毛利率</th><th class="r">调整后毛利率</th><th class="r">调整后营业利润率</th>
+          </tr></thead>
+          <tbody><tr><td><strong>3QFY25</strong></td><td class="r">15.2</td><td class="r up">+6.9%</td><td class="r">11.0</td><td class="r up">+25.0%</td><td class="r">4.2</td><td class="r">23.0%</td><td class="r">59.4%</td><td class="r">19.2%</td></tr><tr><td><strong>4QFY25</strong></td><td class="r">18.2</td><td class="r up">+27.4%</td><td class="r">13.7</td><td class="r up">+24.0%</td><td class="r">4.5</td><td class="r">50.5%</td><td class="r">59.5%</td><td class="r">25.6%</td></tr><tr><td><strong>1QFY26</strong></td><td class="r">19.0</td><td class="r up">+63.3%</td><td class="r">14.4</td><td class="r up">+5.5%</td><td class="r">4.5</td><td class="r">50.3%</td><td class="r">59.2%</td><td class="r">26.7%</td></tr><tr><td><strong>2QFY26</strong></td><td class="r">20.1</td><td class="r up">+57.6%</td><td class="r">14.9</td><td class="r up">+3.5%</td><td class="r">5.2</td><td class="r">50.4%</td><td class="r">58.7%</td><td class="r">27.2%</td></tr><tr><td><strong>3QFY26</strong></td><td class="r">20.7</td><td class="r up">+36.8%</td><td class="r">15.2</td><td class="r up">+1.8%</td><td class="r">5.6</td><td class="r">51.6%</td><td class="r">59.0%</td><td class="r">29.0%</td></tr><tr><td><strong>4QFY26</strong></td><td class="r">22.2</td><td class="r up">+22.1%</td><td class="r">16.5</td><td class="r up">+8.8%</td><td class="r">5.7</td><td class="r">51.7%</td><td class="r">58.5%</td><td class="r">29.2%</td></tr><tr><td><strong>1QFY27</strong></td><td class="r">24.2</td><td class="r up">+27.6%</td><td class="r">18.3</td><td class="r up">+11.0%</td><td class="r">5.9</td><td class="r">52.1%</td><td class="r">58.3%</td><td class="r">26.4%</td></tr><tr><td><strong>2QFY27</strong></td><td class="r">27.4</td><td class="r up">+36.5%</td><td class="r">21.7</td><td class="r up">+18.5%</td><td class="r">5.7</td><td class="r">53.1%</td><td class="r">58.3%</td><td class="r">24.7%</td></tr><tr class="hl"><td><strong>3QFY27</strong></td><td class="r">31.6</td><td class="r up">+52.1%</td><td class="r">26.5</td><td class="r up">+22.1%</td><td class="r">5.0</td><td class="r">52.8%</td><td class="r">57.6%</td><td class="r">28.0%</td></tr></tbody>
+        </table>
+      </div>
+      <p class="src">单位：亿美元。3QFY25 GAAP 毛利率 23.0% 受重组费用影响，不具可比性。数据来源：公司财报、Bloomberg、Dolphin Research。</p>
+    
+    </div>
+  </section>
+
+  <!-- ============ 二、全年指引 ============ -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div><h2>全年指引：目标“上修三次”，估值却“腰斩一次”</h2><span class="en">Guidance keeps going up</span></div>
+    </div>
+    <div class="card">
+      <p>把公司过去一年的口径串起来看，会发现一个刺眼的背离：<strong>FY28 收入目标自 5 月以来上调约三成，股价却较 6 月高点腰斩</strong>。</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>时点</th><th>FY28 收入目标</th><th>变化</th><th>其他口径</th></tr></thead>
+          <tbody>
+            <tr><td>FQ1 财报（2026 年 5 月）</td><td>165 亿美元</td><td>起点</td><td>—</td></tr>
+            <tr><td>FQ2 财报</td><td>180 亿美元</td><td class="up">+9%</td><td>次日股价 -10%</td></tr>
+            <tr><td>投资者日（10 月）</td><td>约 200 亿美元</td><td class="up">+11%</td><td>数据中心约 180 亿（+80%）；FY31 EPS &gt; 30 美元</td></tr>
+            <tr class="hl"><td>FQ3 财报（本次）</td><td>220 亿美元以上</td><td class="up">+10%</td><td>数据中心约 200 亿（+100%）；毛利率 59%–60%；EPS 接近 9 美元</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>更远的目标：FY29 与 FY31</h3>
+      <ul class="clean">
+        <li><strong>FY29 定制业务目标</strong>：从 100 亿美元上调到 <strong>120 亿美元</strong>，是 FY28（约 40 亿美元）的 <strong>3 倍以上</strong>。</li>
+        <li><strong>FY31 定制业务</strong>：约 <strong>300 亿美元</strong>，其中 <strong>XPU 与 XPU attach 大致各半</strong>。</li>
+        <li><strong>FY31 合并口径（S-4，含 Lumentum）</strong>：收入约 1150 亿美元、non-GAAP 营业利润率超 50%、non-GAAP EPS 超 35 美元。</li>
+      </ul>
+
+      <div class="warn">
+        <span class="tag">关键矛盾</span>
+        目标接连上修，但公司<strong>仍未拿出客户预付、长约等成色证据</strong>。在资本开支增速见顶、数据中心建设延期的担忧下，<strong>市场要的是需求保障而非供给保障</strong>——这也是展望上调后股价盘后仍走低的原因。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三、数据中心 ============ -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div><h2>业务拆解：数据中心是唯一引擎</h2><span class="en">Data center: interconnect + custom silicon</span></div>
+    </div>
+    <div class="card">
+      <p><strong>数据中心业务本季度收入 26.5 亿美元，环比增长 22%</strong>，主要来自<strong>连接类产品与定制芯片的共同带动</strong>，本季度数据中心业务占比达到 <strong>84%</strong>。</p>
+
+      <h3>1）连接类产品：仍是主推动力</h3>
+      <ul class="clean">
+        <li><strong>800G 光 DSP</strong> 仍是“主力”产品；</li>
+        <li><strong>1.6T</strong> 进入<strong>最快的爬坡期</strong>；</li>
+        <li><strong>Teralynx 交换</strong>今年<strong>翻倍</strong>；</li>
+        <li><strong>宽带模拟（TIA/driver）</strong>已是约 <strong>10 亿美元</strong>的业务。</li>
+      </ul>
+
+      <h3>2）定制 ASIC：下半年如期“显著加速”</h3>
+      <p>公司此前表示下半年需求“显著加速”。本季度公司<strong>未单独披露定制收入</strong>，但电话会上确认：</p>
+      <ul class="clean">
+        <li><strong>下半年如期显著加速</strong>；</li>
+        <li><strong>FY27 全年增长超过 20%</strong>；</li>
+        <li><strong>FY28 预计翻倍以上</strong>（与此前口径一致）。</li>
+      </ul>
+      <p><strong>海豚君预估本季度定制 ASIC 收入约 5 亿美元。</strong>目前定制业务仍以<strong>亚马逊 Trainium 系列</strong>为主：<strong>Trainium 3 由世芯（Alchip）主导，Marvell 主要供应 Trainium 2.5</strong>。</p>
+      <p>新的 <strong>Tier-1 XPU 项目</strong>（公司未点名客户，海豚君预估为<strong>微软</strong>）明年开始贡献收入：客户已给出<strong>确定的需求</strong>，计划<strong>明年下半年开始爬坡、FY29 大幅放量</strong>，客户公开表示将基于这款 XPU <strong>部署数吉瓦的算力</strong>。</p>
+
+      <div class="chart">
+        <div class="chart-h"><b>数据中心收入与环比增速</b><span>单位：亿美元</span></div>
+        <svg viewBox="0 0 1040 394" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><text x="58.0" y="24.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">数据中心收入（亿美元）</text><line x1="58" y1="226.0" x2="1014" y2="226.0" stroke="#e7edf3"/><text x="49.0" y="229.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0</text><line x1="58" y1="164.0" x2="1014" y2="164.0" stroke="#e7edf3"/><text x="49.0" y="167.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10</text><line x1="58" y1="102.0" x2="1014" y2="102.0" stroke="#e7edf3"/><text x="49.0" y="105.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">20</text><line x1="58" y1="40.0" x2="1014" y2="40.0" stroke="#e7edf3"/><text x="49.0" y="43.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">30</text><rect x="87.7" y="157.8" width="46.7" height="68.2" fill="#123a5e"/><text x="111.1" y="149.8" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">11.0</text><rect x="194.0" y="141.1" width="46.7" height="84.9" fill="#123a5e"/><text x="217.3" y="133.1" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">13.7</text><rect x="300.2" y="136.7" width="46.7" height="89.3" fill="#123a5e"/><text x="323.6" y="128.7" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">14.4</text><rect x="406.4" y="133.6" width="46.7" height="92.4" fill="#123a5e"/><text x="429.8" y="125.6" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">14.9</text><rect x="512.6" y="131.8" width="46.7" height="94.2" fill="#123a5e"/><text x="536.0" y="123.8" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">15.2</text><rect x="618.9" y="123.7" width="46.7" height="102.3" fill="#123a5e"/><text x="642.2" y="115.7" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">16.5</text><rect x="725.1" y="112.5" width="46.7" height="113.5" fill="#123a5e"/><text x="748.4" y="104.5" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">18.3</text><rect x="831.3" y="91.5" width="46.7" height="134.5" fill="#123a5e"/><text x="854.7" y="83.5" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">21.7</text><rect x="937.5" y="61.7" width="46.7" height="164.3" fill="#123a5e"/><text x="960.9" y="53.7" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">26.5</text><text x="58.0" y="256.0" font-size="10.5" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">环比增速</text><line x1="58" y1="348.0" x2="1014" y2="348.0" stroke="#e7edf3"/><text x="49.0" y="351.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0%</text><line x1="58" y1="320.7" x2="1014" y2="320.7" stroke="#e7edf3"/><text x="49.0" y="324.2" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10%</text><line x1="58" y1="293.3" x2="1014" y2="293.3" stroke="#e7edf3"/><text x="49.0" y="296.8" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">20%</text><line x1="58" y1="266.0" x2="1014" y2="266.0" stroke="#e7edf3"/><text x="49.0" y="269.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">30%</text><path d="M 111.1,348.0 L 111.1,279.7 L 217.3,282.4 L 323.6,333.0 L 429.8,338.4 L 536.0,343.1 L 642.2,323.9 L 748.4,317.9 L 854.7,297.4 L 960.9,287.6 L 960.9,348.0 Z" fill="#b8893f" opacity="0.10"/><path d="M 111.1,279.7 L 217.3,282.4 L 323.6,333.0 L 429.8,338.4 L 536.0,343.1 L 642.2,323.9 L 748.4,317.9 L 854.7,297.4 L 960.9,287.6" fill="none" stroke="#b8893f" stroke-width="2.2"/><circle cx="111.1" cy="279.7" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="111.1" y="271.7" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">25.0%</text><text x="111.1" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY25</text><circle cx="217.3" cy="282.4" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="217.3" y="274.4" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">24.0%</text><text x="217.3" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY25</text><circle cx="323.6" cy="333.0" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="323.6" y="325.0" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">5.5%</text><text x="323.6" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY26</text><circle cx="429.8" cy="338.4" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="429.8" y="330.4" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">3.5%</text><text x="429.8" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY26</text><circle cx="536.0" cy="343.1" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="536.0" y="335.1" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">1.8%</text><text x="536.0" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY26</text><circle cx="642.2" cy="323.9" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="642.2" y="315.9" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">8.8%</text><text x="642.2" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY26</text><circle cx="748.4" cy="317.9" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="748.4" y="309.9" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">11.0%</text><text x="748.4" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY27</text><circle cx="854.7" cy="297.4" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="854.7" y="289.4" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">18.5%</text><text x="854.7" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY27</text><circle cx="960.9" cy="287.6" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="960.9" y="279.6" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">22.1%</text><text x="960.9" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY27</text></svg>
+        <p class="note">3QFY27 数据中心收入 26.5 亿美元，同比 +74.6%、环比 +22.1%，为连续第四个季度环比加速（8.8% → 11.0% → 18.5% → 22.1%）。</p>
+      </div>
+
+      <div class="chart">
+        <div class="chart-h"><b>分业务收入结构与总收入同比</b><span>单位：亿美元</span></div>
+        <svg viewBox="0 0 1040 394" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><text x="58.0" y="24.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">总收入（亿美元，堆叠）</text><line x1="58" y1="226.0" x2="1014" y2="226.0" stroke="#e7edf3"/><text x="49.0" y="229.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0</text><line x1="58" y1="174.3" x2="1014" y2="174.3" stroke="#e7edf3"/><text x="49.0" y="177.8" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10</text><line x1="58" y1="122.7" x2="1014" y2="122.7" stroke="#e7edf3"/><text x="49.0" y="126.2" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">20</text><line x1="58" y1="71.0" x2="1014" y2="71.0" stroke="#e7edf3"/><text x="49.0" y="74.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">30</text><rect x="87.7" y="169.2" width="46.7" height="56.8" fill="#123a5e"/><rect x="87.7" y="147.5" width="46.7" height="21.7" fill="#9db3c6"/><text x="111.1" y="139.5" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">15.2</text><rect x="194.0" y="155.2" width="46.7" height="70.8" fill="#123a5e"/><rect x="194.0" y="132.0" width="46.7" height="23.2" fill="#9db3c6"/><text x="217.3" y="124.0" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">18.2</text><rect x="300.2" y="151.6" width="46.7" height="74.4" fill="#123a5e"/><rect x="300.2" y="128.3" width="46.7" height="23.2" fill="#9db3c6"/><text x="323.6" y="120.4" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">19.0</text><rect x="406.4" y="149.0" width="46.7" height="77.0" fill="#123a5e"/><rect x="406.4" y="122.1" width="46.7" height="26.9" fill="#9db3c6"/><text x="429.8" y="114.1" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">20.1</text><rect x="512.6" y="147.5" width="46.7" height="78.5" fill="#123a5e"/><rect x="512.6" y="118.5" width="46.7" height="28.9" fill="#9db3c6"/><text x="536.0" y="110.5" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">20.7</text><rect x="618.9" y="140.8" width="46.7" height="85.2" fill="#123a5e"/><rect x="618.9" y="111.3" width="46.7" height="29.5" fill="#9db3c6"/><text x="642.2" y="103.3" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">22.2</text><rect x="725.1" y="131.4" width="46.7" height="94.6" fill="#123a5e"/><rect x="725.1" y="101.0" width="46.7" height="30.5" fill="#9db3c6"/><text x="748.4" y="93.0" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">24.2</text><rect x="831.3" y="113.9" width="46.7" height="112.1" fill="#123a5e"/><rect x="831.3" y="84.4" width="46.7" height="29.5" fill="#9db3c6"/><text x="854.7" y="76.4" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">27.4</text><rect x="937.5" y="89.1" width="46.7" height="136.9" fill="#123a5e"/><rect x="937.5" y="63.2" width="46.7" height="25.8" fill="#9db3c6"/><text x="960.9" y="55.2" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">31.6</text><text x="58.0" y="256.0" font-size="10.5" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">总收入同比</text><line x1="58" y1="348.0" x2="1014" y2="348.0" stroke="#e7edf3"/><text x="49.0" y="351.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0%</text><line x1="58" y1="327.5" x2="1014" y2="327.5" stroke="#e7edf3"/><text x="49.0" y="331.0" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">20%</text><line x1="58" y1="307.0" x2="1014" y2="307.0" stroke="#e7edf3"/><text x="49.0" y="310.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">40%</text><line x1="58" y1="286.5" x2="1014" y2="286.5" stroke="#e7edf3"/><text x="49.0" y="290.0" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">60%</text><line x1="58" y1="266.0" x2="1014" y2="266.0" stroke="#e7edf3"/><text x="49.0" y="269.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">80%</text><path d="M 111.1,348.0 L 111.1,340.9 L 217.3,319.9 L 323.6,283.1 L 429.8,289.0 L 536.0,310.3 L 642.2,325.3 L 748.4,319.7 L 854.7,310.6 L 960.9,294.6 L 960.9,348.0 Z" fill="#b8893f" opacity="0.10"/><path d="M 111.1,340.9 L 217.3,319.9 L 323.6,283.1 L 429.8,289.0 L 536.0,310.3 L 642.2,325.3 L 748.4,319.7 L 854.7,310.6 L 960.9,294.6" fill="none" stroke="#b8893f" stroke-width="2.2"/><circle cx="111.1" cy="340.9" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="111.1" y="332.9" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.9%</text><text x="111.1" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY25</text><circle cx="217.3" cy="319.9" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="217.3" y="311.9" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">27.4%</text><text x="217.3" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY25</text><circle cx="323.6" cy="283.1" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="323.6" y="275.1" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">63.3%</text><text x="323.6" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY26</text><circle cx="429.8" cy="289.0" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="429.8" y="281.0" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">57.6%</text><text x="429.8" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY26</text><circle cx="536.0" cy="310.3" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="536.0" y="302.3" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">36.8%</text><text x="536.0" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY26</text><circle cx="642.2" cy="325.3" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="642.2" y="317.3" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">22.1%</text><text x="642.2" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY26</text><circle cx="748.4" cy="319.7" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="748.4" y="311.7" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">27.6%</text><text x="748.4" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY27</text><circle cx="854.7" cy="310.6" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="854.7" y="302.6" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">36.5%</text><text x="854.7" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY27</text><circle cx="960.9" cy="294.6" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="960.9" y="286.6" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">52.1%</text><text x="960.9" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY27</text><rect x="782" y="27" width="9" height="9" fill="#123a5e"/><text x="796" y="35" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">数据中心</text><rect x="856" y="27" width="9" height="9" fill="#9db3c6"/><text x="870" y="35" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">通信及其他</text></svg>
+        <p class="note">数据中心从 3QFY25 的 11.0 亿美元升至 3QFY27 的 26.5 亿美元，占比由 72.6% 提升到 84.0%；通信及其他长期横盘在 5 亿美元附近，本季回落至 5.0 亿美元（占比 16.0%）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 四、经营质量 ============ -->
+  <section id="s4">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div><h2>经营质量：毛利率小幅下滑，营业利润率跳升</h2><span class="en">Margins &amp; profitability</span></div>
+    </div>
+    <div class="card">
+      <p><strong>本季度收入 31.55 亿美元，环比增长 15%，与市场预期（31.55 亿美元）持平。</strong>本季度环比增量的 <strong>4.16 亿美元，全部来自数据中心业务的增长带动</strong>（数据中心环比增加 4.79 亿美元）；<strong>通信及其他业务收入 5.05 亿美元，环比下降 11%</strong>。</p>
+
+      <h3>1）毛利率：结构变化拖累，光通信对冲</h3>
+      <ul class="clean">
+        <li>本季度毛利率 <strong>52.8%（GAAP）</strong>，环比下降 <strong>0.3 个百分点</strong>，低于市场预期的 53.3%（-0.44pp）。</li>
+        <li>由于毛利率受<strong>收购资产摊销</strong>等影响，海豚君参考调整后口径：本季度<strong>调整后毛利率 57.6%</strong>，环比下降约 <strong>0.7 个百分点</strong>。</li>
+        <li>下滑主因：<strong>定制芯片下半年加速放量带来的结构变化</strong>；<strong>光学等高毛利产品的强劲出货部分对冲</strong>。</li>
+      </ul>
+
+      <div class="chart">
+        <div class="chart-h"><b>毛利率：调整后 vs GAAP</b><span>九季度趋势</span></div>
+        <svg viewBox="0 0 1040 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><text x="58.0" y="24.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">毛利率（%）</text><line x1="58" y1="286.0" x2="1014" y2="286.0" stroke="#e7edf3"/><text x="49.0" y="289.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">20%</text><line x1="58" y1="230.1" x2="1014" y2="230.1" stroke="#e7edf3"/><text x="49.0" y="233.6" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">30%</text><line x1="58" y1="174.2" x2="1014" y2="174.2" stroke="#e7edf3"/><text x="49.0" y="177.7" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">40%</text><line x1="58" y1="118.3" x2="1014" y2="118.3" stroke="#e7edf3"/><text x="49.0" y="121.8" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">50%</text><line x1="58" y1="62.4" x2="1014" y2="62.4" stroke="#e7edf3"/><text x="49.0" y="65.9" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">60%</text><path d="M 111.1,269.2 L 217.3,115.5 L 323.6,116.6 L 429.8,116.0 L 536.0,109.3 L 642.2,108.8 L 748.4,106.5 L 854.7,100.9 L 960.9,102.6" fill="none" stroke="#8a9bab" stroke-width="1.9" stroke-dasharray="5 4"/><path d="M 111.1,65.7 L 217.3,65.2 L 323.6,66.8 L 429.8,69.6 L 536.0,68.0 L 642.2,70.8 L 748.4,71.9 L 854.7,71.9 L 960.9,75.8" fill="none" stroke="#b8893f" stroke-width="2.6"/><circle cx="111.1" cy="269.2" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="111.1" y="285.2" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">23.0%</text><circle cx="217.3" cy="115.5" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="217.3" y="131.5" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">50.5%</text><circle cx="323.6" cy="116.6" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="323.6" y="132.6" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">50.3%</text><circle cx="429.8" cy="116.0" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="429.8" y="132.0" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">50.4%</text><circle cx="536.0" cy="109.3" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="536.0" y="125.3" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">51.6%</text><circle cx="642.2" cy="108.8" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="642.2" y="124.8" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">51.7%</text><circle cx="748.4" cy="106.5" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="748.4" y="122.5" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">52.1%</text><circle cx="854.7" cy="100.9" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="854.7" y="116.9" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">53.1%</text><circle cx="960.9" cy="102.6" r="2.7" fill="#fff" stroke="#8a9bab" stroke-width="1.7"/><text x="960.9" y="118.6" font-size="9.8" fill="#8a9bab" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">52.8%</text><circle cx="111.1" cy="65.7" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="111.1" y="55.7" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">59.4%</text><circle cx="217.3" cy="65.2" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="217.3" y="55.2" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">59.5%</text><circle cx="323.6" cy="66.8" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="323.6" y="56.8" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">59.2%</text><circle cx="429.8" cy="69.6" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="429.8" y="59.6" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">58.7%</text><circle cx="536.0" cy="68.0" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="536.0" y="58.0" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">59.0%</text><circle cx="642.2" cy="70.8" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="642.2" y="60.8" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">58.5%</text><circle cx="748.4" cy="71.9" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="748.4" y="61.9" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">58.3%</text><circle cx="854.7" cy="71.9" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="854.7" y="61.9" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">58.3%</text><circle cx="960.9" cy="75.8" r="3.3" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="960.9" y="65.8" font-size="9.8" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">57.6%</text><text x="111.1" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY25</text><text x="217.3" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY25</text><text x="323.6" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY26</text><text x="429.8" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY26</text><text x="536.0" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY26</text><text x="642.2" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY26</text><text x="748.4" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY27</text><text x="854.7" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY27</text><text x="960.9" y="314.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY27</text><line x1="58" y1="20" x2="74" y2="20" stroke="#b8893f" stroke-width="2.6"/><text x="80" y="24" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">调整后毛利率</text><line x1="170" y1="20" x2="186" y2="20" stroke="#8a9bab" stroke-width="1.9" stroke-dasharray="5 4"/><text x="192" y="24" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">GAAP 毛利率</text></svg>
+        <p class="note">调整后毛利率自 4QFY25 的 59.5% 逐季回落至 57.6%；GAAP 毛利率自 1QFY26 起稳定在 50% 上方，3QFY25 的 23.0% 受重组费用影响不具可比性。</p>
+      </div>
+
+      <h3>2）营业利润：海豚口径 28.0%</h3>
+      <p>按海豚口径（<strong>剔除折旧摊销，保留股权激励</strong>），本季度<strong>调整后营业利润 8.84 亿美元，利润率 28.0%</strong>——在毛利率下滑的背景下，营业利润率反而环比大幅跳升（24.7% → 28.0%），反映费用端的杠杆与产品结构的一次性影响。</p>
+
+      <div class="chart">
+        <div class="chart-h"><b>调整后营业利润与利润率</b><span>单位：亿美元</span></div>
+        <svg viewBox="0 0 1040 394" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><text x="58.0" y="24.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">调整后营业利润（亿美元）</text><line x1="58" y1="226.0" x2="1014" y2="226.0" stroke="#e7edf3"/><text x="49.0" y="229.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0</text><line x1="58" y1="188.8" x2="1014" y2="188.8" stroke="#e7edf3"/><text x="49.0" y="192.3" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2</text><line x1="58" y1="151.6" x2="1014" y2="151.6" stroke="#e7edf3"/><text x="49.0" y="155.1" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4</text><line x1="58" y1="114.4" x2="1014" y2="114.4" stroke="#e7edf3"/><text x="49.0" y="117.9" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">6</text><line x1="58" y1="77.2" x2="1014" y2="77.2" stroke="#e7edf3"/><text x="49.0" y="80.7" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">8</text><line x1="58" y1="40.0" x2="1014" y2="40.0" stroke="#e7edf3"/><text x="49.0" y="43.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10</text><rect x="87.7" y="172.1" width="46.7" height="53.9" fill="#123a5e"/><text x="111.1" y="164.1" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">2.9</text><rect x="194.0" y="138.6" width="46.7" height="87.4" fill="#123a5e"/><text x="217.3" y="130.6" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">4.7</text><rect x="300.2" y="131.1" width="46.7" height="94.9" fill="#123a5e"/><text x="323.6" y="123.1" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">5.1</text><rect x="406.4" y="123.7" width="46.7" height="102.3" fill="#123a5e"/><text x="429.8" y="115.7" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">5.5</text><rect x="512.6" y="114.4" width="46.7" height="111.6" fill="#123a5e"/><text x="536.0" y="106.4" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.0</text><rect x="618.9" y="105.1" width="46.7" height="120.9" fill="#123a5e"/><text x="642.2" y="97.1" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.5</text><rect x="725.1" y="107.0" width="46.7" height="119.0" fill="#123a5e"/><text x="748.4" y="99.0" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.4</text><rect x="831.3" y="99.5" width="46.7" height="126.5" fill="#123a5e"/><text x="854.7" y="91.5" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">6.8</text><rect x="937.5" y="62.3" width="46.7" height="163.7" fill="#123a5e"/><text x="960.9" y="54.3" font-size="11" fill="#33495e" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">8.8</text><text x="58.0" y="256.0" font-size="10.5" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">营业利润率</text><line x1="58" y1="348.0" x2="1014" y2="348.0" stroke="#e7edf3"/><text x="49.0" y="351.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">18%</text><line x1="58" y1="320.7" x2="1014" y2="320.7" stroke="#e7edf3"/><text x="49.0" y="324.2" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">22%</text><line x1="58" y1="293.3" x2="1014" y2="293.3" stroke="#e7edf3"/><text x="49.0" y="296.8" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">26%</text><line x1="58" y1="266.0" x2="1014" y2="266.0" stroke="#e7edf3"/><text x="49.0" y="269.5" font-size="10" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">30%</text><path d="M 111.1,348.0 L 111.1,339.8 L 217.3,296.1 L 323.6,288.6 L 429.8,285.1 L 536.0,272.8 L 642.2,271.5 L 748.4,290.6 L 854.7,302.2 L 960.9,279.7 L 960.9,348.0 Z" fill="#b8893f" opacity="0.10"/><path d="M 111.1,339.8 L 217.3,296.1 L 323.6,288.6 L 429.8,285.1 L 536.0,272.8 L 642.2,271.5 L 748.4,290.6 L 854.7,302.2 L 960.9,279.7" fill="none" stroke="#b8893f" stroke-width="2.2"/><circle cx="111.1" cy="339.8" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="111.1" y="331.8" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">19.2%</text><text x="111.1" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY25</text><circle cx="217.3" cy="296.1" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="217.3" y="288.1" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">25.6%</text><text x="217.3" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY25</text><circle cx="323.6" cy="288.6" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="323.6" y="280.6" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">26.7%</text><text x="323.6" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY26</text><circle cx="429.8" cy="285.1" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="429.8" y="277.1" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">27.2%</text><text x="429.8" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY26</text><circle cx="536.0" cy="272.8" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="536.0" y="286.8" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">29.0%</text><text x="536.0" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY26</text><circle cx="642.2" cy="271.5" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="642.2" y="285.5" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">29.2%</text><text x="642.2" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">4QFY26</text><circle cx="748.4" cy="290.6" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="748.4" y="282.6" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">26.4%</text><text x="748.4" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">1QFY27</text><circle cx="854.7" cy="302.2" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="854.7" y="294.2" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">24.7%</text><text x="854.7" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">2QFY27</text><circle cx="960.9" cy="279.7" r="3.2" fill="#fff" stroke="#b8893f" stroke-width="1.9"/><text x="960.9" y="271.7" font-size="10" fill="#b8893f" text-anchor="middle" font-weight="600" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">28.0%</text><text x="960.9" y="366.0" font-size="10.5" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3QFY27</text></svg>
+        <p class="note">营业利润率 2QFY27 触底 24.7% 后回升至 28.0%；同期 GAAP 营业利润 6.4 亿美元（20.4%），低于市场预期的 7.2 亿美元（22.8%），差异 -10.01%。</p>
+      </div>
+
+      <div class="g2">
+        <div class="box"><h4>拖累项</h4><ul>
+          <li>定制芯片（ASIC）加速放量，产品结构向低毛利倾斜</li>
+          <li>产品索赔费用（原文提及）</li>
+          <li>收购资产摊销影响 GAAP 毛利率</li>
+        </ul></div>
+        <div class="box"><h4>对冲项</h4><ul>
+          <li>光学等高毛利产品出货强劲</li>
+          <li>下一季度指引明显回升，主要靠高毛利光通信放量</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 五、下季指引 ============ -->
+  <section id="s5">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div><h2>下季度指引：全面高于预期</h2><span class="en">FQ4 FY27 outlook</span></div>
+    </div>
+    <div class="card">
+      <ul class="clean">
+        <li><strong>收入 39 亿美元（±5%）</strong>，高于市场预期（37.5 亿美元），差异 +4.03%。</li>
+        <li><strong>毛利率（GAAP）55.3%–56.3%</strong>，市场预期约 <strong>53.6%</strong>——指引中值高出 2 个百分点以上（+2.24pp）。</li>
+        <li><strong>四季度的增量全部来自数据中心</strong>：公司预计数据中心收入<strong>环比增长近 30%、同比翻倍以上</strong>；<strong>通信及其他环比持平</strong>。</li>
+      </ul>
+
+      <div class="good">
+        <span class="tag">数字层面</span>
+        这是一份<strong>“收入、毛利率双超预期”</strong>的指引：39 亿美元对应同比增速继续抬升，毛利率指引的跳升则直接指向<strong>高毛利光通信产品的放量</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 六、核心观点 ============ -->
+  <section id="s6">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div><h2>核心观点：“按指引定价”的逻辑已被杀没</h2><span class="en">Why guidance no longer works</span></div>
+    </div>
+    <div class="card">
+      <p class="lead">这是全文最重要的一节，也是标题“为何换不来信任票”的正面回答。</p>
+
+      <p>这份财报表面是“<strong>业绩符合预期、指引加码</strong>”，明年收入目标短期内再度上调，但<strong>通篇讲的多是供给端保障，市场最想看的订单成色依旧缺席</strong>。</p>
+
+      <h3>1）业务层面的三个“如期”</h3>
+      <ul class="clean">
+        <li><strong>数据中心延续高增，光互连仍是主引擎</strong>：上一代速率产品<strong>生命周期长于预期</strong>，新一代已<strong>大规模量产</strong>，<strong>交换业务翻倍</strong>，<strong>定制业务下半年如期加速</strong>。</li>
+        <li><strong>毛利率受产品索赔费用拖累小幅下滑</strong>，但<strong>下季度指引明显回升</strong>，主要靠<strong>高毛利的光通信放量</strong>。</li>
+        <li>整体看，公司把“该交付的都交付了”——但交付的是<strong>产能与节奏</strong>，不是<strong>订单的确定性</strong>。</li>
+      </ul>
+
+      <h3>2）市场关注点已经位移</h3>
+      <p>海豚君认为，市场关注点已从“<strong>指引够不够高</strong>”转向“<strong>能兑现几成</strong>”。<strong>目标接连上修，公司却仍未拿出客户预付、长约等成色证据。</strong></p>
+
+      <div class="warn">
+        <span class="tag">定价逻辑的切换</span>
+        在<strong>资本开支增速见顶、数据中心建设延期</strong>的担忧下，<strong>市场要的是需求保障而非供给保障</strong>，这也是展望上调后股价盘后仍走低的原因。
+      </div>
+
+      <p>换句话说：过去两年，“给指引”本身就是利好，因为市场相信“能见度”；现在，“给指引”只证明公司<strong>准备好了产能</strong>，却无法证明<strong>下游会买单</strong>。估值倍数的收缩，正是这种信任折价的体现。</p>
+    </div>
+  </section>
+
+  <!-- ============ 七、四大关注点 ============ -->
+  <section id="s7">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div><h2>财报之外的四大关注点</h2><span class="en">Four issues beyond the print</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin-top:0;">1）收购 Lumentum：战略“说得过去”，市场怕“买在顶点”</h3>
+
+      <p><strong>交易结构</strong>：11 月 2 日，Marvell 宣布以<strong>全换股方式</strong>收购 Lumentum，<strong>每股 Lumentum 换 4.5 股 Marvell</strong>。交易完成后<strong>Marvell 原股东持有约 67%、Lumentum 股东约 33%</strong>，<strong>不涉及现金和新增债务</strong>。公司宣布交易时预计 <strong>2028 年上半年完成交割</strong>，本次财报中表示<strong>力争在 2027 年底前完成</strong>（仍取决于监管审批等因素）。</p>
+
+      <h4>战略逻辑：补上最后一块拼图</h4>
+      <ul class="clean">
+        <li>Marvell 通过 <strong>Inphi</strong> 拿到了 <strong>DSP、TIA/driver</strong>；</li>
+        <li>通过 <strong>Celestial AI</strong> 补上了<strong>硅光 PIC</strong>；</li>
+        <li><strong>唯独缺少 CW 激光器</strong>——而 Lumentum 的<strong>激光器（EML/CW）、OCS 与 Cloud Light 光模块</strong>与之<strong>高度互补</strong>。</li>
+      </ul>
+      <p>因此，Marvell 收购 Lumentum 从战略上“<strong>说得过去</strong>”。</p>
+
+      <h4>市场担心什么：买在了顶点</h4>
+      <ul class="clean">
+        <li>当时的<strong>溢价收购</strong>，超额定价是基于“<strong>InP 紧缺能持续到 2028 年及以后</strong>”；</li>
+        <li>而后 Marvell 的股价变化，反映了市场<strong>将其当成负资产来定价</strong>；</li>
+        <li>如今市场对“<strong>AI 见顶</strong>”的担忧也在增加，<strong>如果 Lumentum 的激光器在 2028 年前出现提前降价，更会坐实 Marvell 这个“冤大头”买在了周期顶点</strong>。</li>
+      </ul>
+
+      <h4>S-4 披露的六组交易数字</h4>
+      <p>本次财报<strong>同步提交了 S-4</strong>，管理层给出了更多交易数字。原文以一张图完整呈现，以下按原文结构逐项还原：</p>
+      <div class="s4grid"><div class="s4card"><div class="n">01 / 收入</div><div class="big">约 1150 亿美元</div><div class="sub">FY2031 合并口径</div><ul><li>协同前约 <strong>1040 亿美元</strong>（推算）</li><li>收入协同约 <strong>110 亿美元</strong>，约占 10%</li><li>合并 TAM 约 <strong>5500 亿美元</strong>：Marvell 约 4000 亿、Lumentum 约 900 亿、<strong>新增约 600 亿</strong>（约 11%）</li></ul></div><div class="s4card"><div class="n">02 / 成本协同</div><div class="big">营业利润率 &gt; 50%</div><div class="sub">独立长期目标 44%–46%</div><ul><li>交割后约一年 <strong>&gt;10 亿美元/年</strong></li><li>到 FY2031 <strong>&gt;30 亿美元</strong></li><li>首年主要来自 COGS；FY2031 由 COGS 降低 + 费用节省合计</li></ul></div><div class="s4card"><div class="n">03 / EPS</div><div class="big">&gt; 35 美元</div><div class="sub">FY2031 合并口径（独立 &gt;30）</div><ul><li>交割后<strong>首个完整财年</strong>即在四个层面增厚：收入、毛利率、营业利润率、EPS</li><li>独立口径 FY2031 EPS <strong>&gt;30 美元</strong></li></ul></div><div class="s4card"><div class="n">04 / Lumentum 收入计划</div><div class="big">&gt; 105 亿美元</div><div class="sub">CY2027，较交易前预期 +28%</div><ul><li>交易宣布前市场预期 <strong>82 亿美元</strong></li><li>S-4 管理层计划 <strong>&gt;105 亿美元</strong></li><li><strong>高出约三成</strong>——恰说明交易谈在激光器景气高位</li></ul></div><div class="s4card"><div class="n">05 / 销售模式</div><div class="big">维持不变</div><div class="sub">元器件 → 模块厂 → 客户</div><ul><li>链条：Marvell + Lumentum（元器件）→ 模块厂（<strong>含中国</strong>）→ 云与 AI 客户</li><li>两家公司<strong>继续向模块生态供应元器件</strong></li><li>管理层称<strong>客户与中国模块厂伙伴都支持</strong>这笔交易</li></ul></div><div class="s4card"><div class="n">06 / 终止费</div><div class="big">58 亿美元</div><div class="sub">Marvell 最高，为 Lumentum 两倍</div><ul><li>Marvell 支付：特定情形 <strong>58 亿</strong>；监管相关 <strong>32 亿</strong></li><li>Lumentum 支付：<strong>29 亿</strong></li></ul></div></div>
+      <p class="src">原文图注：Marvell + Lumentum 的 S-4 目标——FY2031 收入约 1150 亿美元、营业利润率超 50%、EPS 超 35 美元。来源：Marvell &amp; Lumentum Form S-4、FQ3 FY27 电话会、Marvell Form 425、Dolphin Research。协同前收入与占比为海豚研究测算；TAM 拆分来自 Marvell 425 文件（2026 年 11 月 10 日）；Marvell 的 FY2031 约对应 2030 年 2 月至 2031 年 1 月。</p>
+
+      <div class="view">
+        <span class="tag">海豚君点评 S-4</span>
+        这些数字<strong>回应了“渠道冲突”的担忧</strong>，但<strong>大部分增量都落在 FY2029 以后，很难改变当下的定价</strong>；而 <strong>Lumentum 的 2027 年收入计划比交易前的预期高出三成，恰恰说明交易是在激光器景气的高位谈定的</strong>，这正是市场担心“买在顶点”的原因。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin-top:0;">2）光互连：逻辑已经被“杀”</h3>
+
+      <p class="lead"><strong>光的需求还在，但“按指引定价”的逻辑已经被杀没了</strong>：市场现在不问“需求在不在”，而是问“<strong>指引能兑现几成、景气还能持续几年</strong>”。</p>
+
+      <h4>证据一：同业都在给好指引，股价却越走越低</h4>
+      <ul class="clean">
+        <li>Marvell 投资者日把 FY28 收入目标给到约 200 亿美元，<strong>本次再度上调至 220 亿</strong>；</li>
+        <li><strong>英伟达</strong> FY28 增速展望上调到约 <strong>75%</strong>；</li>
+        <li><strong>Coherent</strong> 称 <strong>CY27 订单基本排满</strong>。</li>
+      </ul>
+      <p><strong>指引还在“向上走”，股价下跌主要杀的是信心（能否兑现），是估值倍数。</strong></p>
+
+      <h4>证据二：光处在 AI 资本开支链条的最末端</h4>
+      <ul class="clean">
+        <li>短缺期<strong>最紧</strong>、<strong>重复下单最多</strong>、<strong>扩产幅度也最大</strong>（InP、DSP、模块产能 2027 年都在成倍扩张）；</li>
+        <li>历史上的光通信周期（<strong>2000–2001 年、2017–2019 年</strong>）都出现过“<strong>订单排满 → 客户消化 → 降价</strong>”的急转。</li>
+      </ul>
+
+      <div class="chart">
+        <div class="chart-h"><b>光通信周期：同一剧本，股价先跌、且跌得最狠</b><span>峰值 = 100，示意图</span></div>
+        <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><rect x="62.0" y="44" width="238.0" height="198" fill="#f8fafc"/><line x1="62.0" y1="44" x2="62.0" y2="242" stroke="#e7edf3"/><text x="181.0" y="264.0" font-size="11" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">① 订单排满</text><line x1="300.0" y1="44" x2="300.0" y2="242" stroke="#e7edf3"/><text x="419.0" y="264.0" font-size="11" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">② 客户消化</text><rect x="538.0" y="44" width="238.0" height="198" fill="#f8fafc"/><line x1="538.0" y1="44" x2="538.0" y2="242" stroke="#e7edf3"/><text x="657.0" y="264.0" font-size="11" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">③ 降价出清</text><line x1="776.0" y1="44" x2="776.0" y2="242" stroke="#e7edf3"/><text x="895.0" y="264.0" font-size="11" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">④ 出清见底</text><line x1="1014.0" y1="44" x2="1014.0" y2="242" stroke="#e7edf3"/><line x1="62" y1="242.0" x2="1014" y2="242.0" stroke="#e7edf3"/><text x="53.0" y="245.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0</text><line x1="62" y1="176.0" x2="1014" y2="176.0" stroke="#e7edf3"/><text x="53.0" y="179.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">40</text><line x1="62" y1="110.0" x2="1014" y2="110.0" stroke="#e7edf3"/><text x="53.0" y="113.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">80</text><line x1="62" y1="44.0" x2="1014" y2="44.0" stroke="#e7edf3"/><text x="53.0" y="47.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">120</text><text x="62.0" y="28.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">价格指数（峰值 = 100）</text><path d="M 62.0,77.0 L 300.0,57.2 L 538.0,136.4 L 776.0,222.2 L 1014.0,238.7" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/><circle cx="62.0" cy="77.0" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.9"/><circle cx="300.0" cy="57.2" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.9"/><circle cx="538.0" cy="136.4" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.9"/><circle cx="776.0" cy="222.2" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.9"/><circle cx="1014.0" cy="238.7" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.9"/><path d="M 62.0,77.0 L 300.0,67.1 L 538.0,119.9 L 776.0,169.4 L 1014.0,177.7" fill="none" stroke="#123a5e" stroke-width="2.6" stroke-linejoin="round"/><circle cx="62.0" cy="77.0" r="3" fill="#fff" stroke="#123a5e" stroke-width="1.9"/><circle cx="300.0" cy="67.1" r="3" fill="#fff" stroke="#123a5e" stroke-width="1.9"/><circle cx="538.0" cy="119.9" r="3" fill="#fff" stroke="#123a5e" stroke-width="1.9"/><circle cx="776.0" cy="169.4" r="3" fill="#fff" stroke="#123a5e" stroke-width="1.9"/><circle cx="1014.0" cy="177.7" r="3" fill="#fff" stroke="#123a5e" stroke-width="1.9"/><text x="1008.0" y="228.7" font-size="10.5" fill="#c0392b" text-anchor="end" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">-98%</text><text x="1008.0" y="167.7" font-size="10.5" fill="#123a5e" text-anchor="end" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">-61%</text><line x1="824" y1="56" x2="840" y2="56" stroke="#c0392b" stroke-width="2.6"/><text x="846" y="60" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">JDSU（2000–02）</text><line x1="824" y1="76" x2="840" y2="76" stroke="#123a5e" stroke-width="2.6"/><text x="846" y="80" font-size="10.5" fill="#7b8fa2" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">Finisar（2016–18）</text></svg>
+        <p class="note">按原文对两轮周期的描述还原的路径示意（非逐日价格）。左轴为价格指数（峰值 = 100），横轴为周期四阶段。</p>
+      </div>
+
+      <div class="statrow">
+        <div class="stat"><div class="k">JDSU 峰谷：股价</div><div class="v dn">-98%</div></div>
+        <div class="stat"><div class="k">JDSU 峰谷：收入</div><div class="v dn">-83%</div></div>
+        <div class="stat"><div class="k">JDSU：股价领先收入</div><div class="v">约 3 个季度</div></div>
+        <div class="stat"><div class="k">JDSU：创纪录季度公布时</div><div class="v dn">已较高点 -64%</div></div>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="k">Finisar 峰谷：股价</div><div class="v dn">-61%</div></div>
+        <div class="stat"><div class="k">Finisar 峰谷：收入</div><div class="v dn">-19%</div></div>
+        <div class="stat"><div class="k">Finisar：市场杀的是</div><div class="v">利润率，不是收入</div></div>
+        <div class="stat"><div class="k">Finisar 周期</div><div class="v">2016–18 · 100G</div></div>
+      </div>
+
+      <div class="view">
+        <span class="tag">周期的转折点在哪</span>
+        <strong>股价高点出现在“产能打满”阶段的尾声</strong>：订单、收入和毛利率都在创纪录，管理层还在说“售罄、扩产”。<strong>真正的转折点，是第一个“客户消化”信号出现的时候</strong>，通常是一次<strong>库存预警</strong>或一次<strong>弱指引</strong>，而这时<strong>收入往往还在高位</strong>。
+      </div>
+
+      <h4>证据三：瓶颈已经“下移”（原文框架图）</h4>
+      <p>原文用一张图解释了“为什么需求的成色在变”：<strong>2026 年瓶颈在光模块厂商自身（物料、产能），指引＝产能声明，可信度高；2027 年瓶颈下移到“客户的客户”（数据中心机房、电力、资金），指引＝对别人进度的预测，可信度下降。</strong></p>
+      <div class="bn"><div class="bnpanel y26"><div class="bnyear">2026</div><div class="bnchain"><div class="node hot"><b>光模块厂商</b><span>物料、产能</span><span class="badge">瓶颈</span></div><div class="arw">▼</div><div class="node"><b>客户</b><span>云厂商 / OpenAI / 新云</span></div><div class="arw">▼</div><div class="node"><b>客户的客户</b><span>机房、电力、资金</span></div></div><div class="bnfoot"><span>指引＝产能声明</span><em class="good">可信度 高</em></div></div><div class="bnpanel y27"><div class="bnyear">2027</div><div class="bnchain"><div class="node"><b>光模块厂商</b><span>物料、产能</span></div><div class="arw">▼</div><div class="node"><b>客户</b><span>云厂商 / OpenAI / 新云</span></div><div class="arw">▼</div><div class="node hot"><b>客户的客户</b><span>机房、电力、资金</span><span class="badge">瓶颈</span></div></div><div class="bnfoot"><span>指引＝对别人进度的预测</span><em class="bad">可信度 下降</em></div></div></div>
+      <p class="src">原文图注：The Market Doubts Not Demand Itself, but Its Quality——市场不信，不是因为需求消失了，而是需求的“成色”在变。</p>
+
+      <h4>瓶颈下移的三个信号</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>信号来源</th><th>类别</th><th>具体内容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cerebras</strong></td><td>机房</td><td>为 OpenAI 与云巨头建设的数据中心正出现<strong>全球范围延期</strong>——“OpenAI 与云巨头在建机房全球普遍延期”。</td></tr>
+            <tr><td><strong>IREN</strong></td><td>资金</td><td>因<strong>融资收紧</strong>，下调约 <strong>75 亿美元</strong>资本开支。</td></tr>
+            <tr><td><strong>NVIDIA</strong></td><td>资金</td><td>对新云的承诺由 <strong>360 亿美元降至 320 亿美元</strong>，并改为“<strong>可能被削减或取消</strong>”。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>证据四：本次给的是“更高的数字”，不是“更硬的订单”</h4>
+      <p>虽然 Marvell 给出了指引，但市场已经无形中给这份指引“<strong>打了折扣</strong>”。本季度光互连的看点，<strong>不在于收入超预期多少，而在于能不能拿出“减小折扣预期”的证据</strong>。</p>
+      <p><strong>本次财报给的是更高的数字，而不是更硬的订单质量（没有披露任何来自客户的预付或长约）</strong>：需求的能见度仍来自<strong>客户的预测</strong>，而<strong>供给侧的风险则越来越多地由 Marvell 自己承担</strong>——<strong>预付 10 亿美元产能款，季末不可撤销采购承诺 121 亿美元</strong>。</p>
+
+      <div class="warn">
+        <span class="tag">海豚君判断</span>
+        光的“<strong>叙事溢价</strong>”已经被杀了，剩下的是 <strong>2027 年由四大云现金流支撑的“量”</strong>。光真正的看点，是<strong>2027 年上半年短缺退潮时订单能否留住、价格能否守住</strong>。<strong>在那之前，靠指引撑起来的反弹大概率走不远。</strong>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin-top:0;">3）ASIC 领域：仍是“竞争者”角色，但增量明确</h3>
+
+      <ul class="clean">
+        <li><strong>占比仍小</strong>：定制业务在 FY28 约 220 亿美元的目标里<strong>只占约 40 亿美元</strong>。</li>
+        <li><strong>FY29 定制目标</strong>：从 100 亿美元上调到 <strong>120 亿美元</strong>（是 FY28 的 <strong>3 倍以上</strong>）。</li>
+        <li><strong>FY31</strong>：约 <strong>300 亿美元</strong>，其中 <strong>XPU 与 XPU attach 大致各半</strong>。</li>
+      </ul>
+
+      <h4>XPU：新 Tier-1 项目是 FY28 的增量关键</h4>
+      <p>新的 Tier-1 XPU 项目（海豚君推测为<strong>微软</strong>）计划<strong>明年下半年开始爬坡、FY29 大幅放量</strong>。</p>
+
+      <h4>XPU attach：半定制，毛利率更高</h4>
+      <p>半定制的<strong>内存扩展（CXL）、存储控制器和网卡</strong>需求，正在扩展到<strong>管理协处理器、推理卸载</strong>等新品类；公司<strong>在美国四大云都拿到了 XPU attach 的设计订单</strong>。</p>
+
+      <h4>逐个客户看：谁在供、谁存疑、谁是新增量</h4>
+      <div class="custgrid"><div class="custcard warn"><div class="ch"><b>亚马逊</b><span class="chip">当代在供，下一代存疑</span></div><ul><li><i class="m-ok">✔</i><span><strong>Trainium 2 / 2.5 在供</strong></span></li><li><i class="m-q">？</i><span><strong>Trainium 3</strong>：以世芯（Alchip）为主导的判断<strong>仍未被证伪</strong></span></li></ul></div><div class="custcard mid"><div class="ch"><b>谷歌</b><span class="chip">以 XPU attach 为主</span></div><ul><li><i class="m-ok">✔</i><span>参与<strong>推理加速、存储 / 网卡 / 内存接口控制器、近存计算</strong></span></li><li><i class="m-no">✘</i><span><strong>权证已经价外</strong>（warrants out of the money）</span></li></ul></div><div class="custcard good"><div class="ch"><b>新 Tier-1 XPU</b><span class="chip">需求已锁定，FY28 增量关键</span></div><ul><li><i class="m-ok">✔</i><span><strong>下一财年需求已经锁定</strong></span></li><li><i class="m-ok">✔</i><span>约占 <strong>FY28 定制业务增量的 1/3</strong></span></li></ul></div></div>
+      <p class="src">原文图注：Marvell 定制芯片——逐个客户看。亚马逊当代在供、下一代存疑；谷歌转向 XPU attach；新 Tier-1 XPU 项目撑起 FY28 增量。来源：Dolphin Research。</p>
+
+      <p><strong>XPU attach 的组合：</strong>超过 <strong>10 个项目</strong>在推进，<strong>毛利率高于 XPU 本体</strong>，覆盖<strong>定制网卡、CXL 内存扩展（Structera）、存储控制器、AI 管理芯片、推理加速器</strong>五类产品。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">4）AI 回调、英伟达与二级新云：冲击来自“边际买家”</h3>
+
+      <p><strong>新云在 Marvell 需求里的直接占比并不大</strong>（定制客户是美国四大云，光 DSP 经模块厂卖给所有买家），<strong>但它是把光学供需推到“紧缺”的边际买家</strong>。</p>
+
+      <ul class="clean">
+        <li><strong>新云融资一收紧，最先松动的是交期和价格，紧缺溢价随之消退。</strong></li>
+        <li>再叠加<strong>英伟达这个“信用锚”的动摇</strong>，市场对<strong>整条产业链的预测都在打折</strong>。</li>
+        <li>这轮冲击<strong>不只是估值层面的“一刀切”，而是对远期预期的系统性下修</strong>，<strong>单靠上调指引很难扭转</strong>。</li>
+      </ul>
+
+      <h4>管理层的回应：敞口有限</h4>
+      <p>电话会上，管理层表示公司对<strong>二级新云（美国及海外）的敞口只来自光学业务</strong>，且是<strong>经模块厂间接出货</strong>。据公司统计，<strong>光模块出货中约 85%–90% 流向美国四大云或美国境内</strong>，因此<strong>出口管制新规的影响有限</strong>。</p>
+
+      <div class="view">
+        <span class="tag">这一节的定价含义</span>
+        直接敞口小，<strong>但定价权在边际买家手里</strong>。新云融资是这轮“紧缺溢价”的最后一根支柱，它一松，交期和价格先动，而股价永远比收入先动。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 八、估值 ============ -->
+  <section id="s8">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div><h2>估值：22 倍 FY28 PE，比上季度的 40 倍砍半</h2><span class="en">Valuation</span></div>
+    </div>
+    <div class="card">
+      <p>考虑到<strong>数据中心建设延期</strong>等风险，即便公司给了 220 亿美元收入指引，<strong>海豚君依然用相对保守的情况来假定</strong>。</p>
+      <p>结合 Marvell 当前市值 <strong>1348 亿美元</strong>，对应公司 <strong>2028 财年调整后净利润约 22 倍 PE</strong>（假定<strong>两年复合增速约 55%、调整后毛利率 59%、调整后税率 13.5%</strong>）。</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>公司</th><th class="r">估值倍数（原文口径）</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Marvell</strong></td><td class="r">约 22x FY28 PE</td><td>上季度为 <strong>40x</strong>，本季大幅回落</td></tr>
+            <tr><td>英伟达</td><td class="r">约 9x</td><td>同口径对比</td></tr>
+            <tr><td>博通</td><td class="r">约 15x</td><td>Marvell 与博通的<strong>估值溢价明显收窄</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">注：倍数为原文给出的对比口径，用于观察相对位置而非绝对水平。</p>
+
+      <p><strong>估值回落，主要是对光“叙事溢价”的下杀。</strong></p>
+
+      <h3>全换股收购带来的第二层不确定性</h3>
+      <ul class="clean">
+        <li><strong>顺利情形</strong>：Lumentum 用 <strong>33% 的股权贡献约 36%–38% 的盈利</strong>，<strong>首年增厚</strong>。</li>
+        <li><strong>但时间与流程压制估值</strong>：即便按公司提前后的目标，交割也要等到 <strong>2027 年底</strong>；期间还有<strong>监管审批、两次股东投票、套利资金的沽空</strong>，以及<strong>激光器周期能否持续到 2028 年以后</strong>——这些都会在这段时间里压制估值。</li>
+      </ul>
+
+      <div class="warn">
+        <span class="tag">定价状态</span>
+        <strong>市场对 FY28 目标大约打九折，对 FY29 以后近乎零定价。</strong>股价修复要靠<strong>订单留存、价格稳定</strong>这类硬数据，而不是“一次又一次”的上调指引。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 九、结论 ============ -->
+  <section id="s9">
+    <div class="sec-head">
+      <div class="sec-no">09</div>
+      <div><h2>结论与操作含义：等“悲观位置”，不追“上调指引”</h2><span class="en">Conclusion &amp; positioning</span></div>
+    </div>
+    <div class="card">
+      <div class="bigquote">
+        在“光周期见顶”的担忧之下，<b>寻求悲观位置是相对更有安全垫的选择</b>。
+      </div>
+
+      <h3>1）综合判断</h3>
+      <ul class="clean">
+        <li>虽然公司上调了 FY28 展望，但<strong>并未给出客户订单保障方面的信息，这很难让市场信服</strong>。</li>
+        <li>从业务拆分看，公司在<strong>定制 ASIC 方向仍是竞争者的角色</strong>，<strong>指引达成度相对较高</strong>；</li>
+        <li>但<strong>光连接面临着预期大幅下杀的较高风险</strong>，而这部分<strong>也贡献公司较大的市值</strong>。</li>
+      </ul>
+
+      <h3>2）股价已经先行演绎“光周期见顶”</h3>
+      <p>此前公司股价的大幅下跌，<strong>已经在往“光周期见顶”的方向演绎</strong>；<strong>对于周期高点阶段，只能给予相对较低的估值</strong>。</p>
+
+      <h3>3）操作思路</h3>
+      <p>在市场顾虑完全消除之前，<strong>更合适的选择是在相对悲观的价格时点进入，去博弈后续的反弹机会</strong>。原文明确点出了三个可能的反弹催化剂：</p>
+      <ul class="clean">
+        <li><strong>定制 ASIC 超预期</strong>（新 Tier-1 XPU 放量节奏、Trainium 份额）；</li>
+        <li><strong>披露订单保障</strong>（客户预付、长约等“硬证据”）；</li>
+        <li><strong>新客户突破</strong>。</li>
+      </ul>
+
+      <div class="g2">
+        <div class="box"><h4>原文的多头线索</h4><ul>
+          <li>FY28 指引 220 亿、DC +100%，仍在加速</li>
+          <li>1.6T 最快爬坡、交换翻倍、TIA/driver 已 10 亿美元</li>
+          <li>XPU attach 10+ 项目，毛利率高于 XPU 本体</li>
+          <li>新 Tier-1 需求已锁定，占 FY28 定制增量约 1/3</li>
+          <li>22x FY28 PE，较上季 40x 腰斩</li>
+        </ul></div>
+        <div class="box"><h4>原文的空头线索</h4><ul>
+          <li>无客户预付/长约，需求能见度靠“客户预测”</li>
+          <li>自己承担供给风险：预付 10 亿、采购承诺 121 亿</li>
+          <li>瓶颈下移到机房/电力/资金，指引可信度下降</li>
+          <li>Lumentum 或“买在顶点”，2027 年底才交割</li>
+          <li>FY29 以后近乎零定价</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 十、股价复盘 ============ -->
+  <section id="s10">
+    <div class="sec-head">
+      <div class="sec-no">10</div>
+      <div><h2>股价复盘：目标涨三成，股价腰斩</h2><span class="en">Price path, Mar–Dec 2026</span></div>
+    </div>
+    <div class="card">
+      <div class="chart" style="margin-top:0;">
+        <div class="chart-h"><b>关键节点价格路径</b><span>2026/3/31 – 12/1（收盘价）</span></div>
+        <svg viewBox="0 0 1040 372" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><text x="62.0" y="24.0" font-size="11" fill="#7b8fa2" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">股价（美元）</text><line x1="62" y1="306.0" x2="924" y2="306.0" stroke="#e7edf3"/><text x="53.0" y="309.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">0</text><line x1="62" y1="230.0" x2="924" y2="230.0" stroke="#e7edf3"/><text x="53.0" y="233.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">100</text><line x1="62" y1="154.0" x2="924" y2="154.0" stroke="#e7edf3"/><text x="53.0" y="157.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">200</text><line x1="62" y1="78.0" x2="924" y2="78.0" stroke="#e7edf3"/><text x="53.0" y="81.5" font-size="10.5" fill="#7b8fa2" text-anchor="end" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">300</text><rect x="62" y="40" width="862" height="266" fill="none" stroke="#e7edf3"/><line x1="62.0" y1="230.0" x2="185.1" y2="65.5" stroke="#123a5e" stroke-width="2.2"/><line x1="185.1" y1="65.5" x2="308.3" y2="154.8" stroke="#123a5e" stroke-width="2.2"/><line x1="308.3" y1="154.8" x2="431.4" y2="87.9" stroke="#123a5e" stroke-width="2.2"/><line x1="431.4" y1="87.9" x2="554.6" y2="114.7" stroke="#123a5e" stroke-width="2.2"/><line x1="554.6" y1="114.7" x2="677.7" y2="139.0" stroke="#123a5e" stroke-width="2.2"/><line x1="677.7" y1="139.0" x2="800.9" y2="213.1" stroke="#123a5e" stroke-width="2.2"/><line x1="800.9" y1="213.1" x2="924.0" y2="189.2" stroke="#c0392b" stroke-width="2.2"/><circle cx="62.0" cy="230.0" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="70.0" y="248.0" font-size="10.8" fill="#123a5e" text-anchor="start" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">≈100</text><text x="62.0" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">3/31</text><text x="62.0" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">起点</text><circle cx="185.1" cy="65.5" r="5" fill="#fff" stroke="#b8893f" stroke-width="2.3"/><text x="185.1" y="49.5" font-size="10.8" fill="#b8893f" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">316.43</text><text x="185.1" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">6/4</text><text x="185.1" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">峰值收盘</text><circle cx="308.3" cy="154.8" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="308.3" y="174.8" font-size="10.8" fill="#123a5e" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">≈199</text><text x="308.3" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">7 月末</text><text x="308.3" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">月内 -37%</text><circle cx="431.4" cy="87.9" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="431.4" y="73.9" font-size="10.8" fill="#123a5e" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">287</text><text x="431.4" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10 月</text><text x="431.4" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">投资者日</text><circle cx="554.6" cy="114.7" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="554.6" y="100.7" font-size="10.8" fill="#123a5e" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">251.65</text><text x="554.6" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">10/28</text><text x="554.6" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">LITE 曝光</text><circle cx="677.7" cy="139.0" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="667.7" y="157.0" font-size="10.8" fill="#123a5e" text-anchor="end" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">≈220</text><text x="677.7" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">11/2</text><text x="677.7" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">签约 -12.7%</text><circle cx="800.9" cy="213.1" r="5" fill="#fff" stroke="#c0392b" stroke-width="2.3"/><text x="800.9" y="234.1" font-size="10.8" fill="#c0392b" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">122.28</text><text x="800.9" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">11/20</text><text x="800.9" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">阶段低点</text><circle cx="924.0" cy="189.2" r="3.8" fill="#fff" stroke="#123a5e" stroke-width="2.3"/><text x="920.0" y="175.2" font-size="10.8" fill="#123a5e" text-anchor="middle" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">153.67</text><text x="924.0" y="336.0" font-size="10.3" fill="#7b8fa2" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">12/1</text><text x="924.0" y="352.0" font-size="9.4" fill="#93a6b6" text-anchor="middle" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">财报日收盘</text><line x1="924.0" y1="189.2" x2="954.0" y2="196.2" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 3"/><circle cx="954.0" cy="196.2" r="3.2" fill="#c0392b"/><text x="962.0" y="200.2" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="700" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif" stroke="#ffffff" stroke-width="3" paint-order="stroke">144.45</text><text x="962.0" y="212.2" font-size="9.4" fill="#c0392b" text-anchor="start" font-weight="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif">盘后 -6.0%</text></svg>
+        <p class="note">按原文标注的关键节点还原（非逐日收盘）。标“≈”者为按文中涨跌幅推算的节点：7 月末 ≈199 美元（月内 -37%）、11/2 ≈220 美元（当日 -12.7%）。</p>
+      </div>
+
+      <div class="tl">
+        <div class="tl-item"><div class="tl-date">3 月末</div><div class="tl-text">股价约 <strong>100 美元</strong>起步；英伟达投资 20 亿美元、NVLink Fusion 合作，成为行情起点。</div></div>
+        <div class="tl-item key"><div class="tl-date">6 月 2 日 — 6 月 4 日</div><div class="tl-text">黄仁勋称其为“<strong>下一家万亿美元公司</strong>”，6/2 单日 <span class="up">+32.5%</span>；<strong>6/4 收盘高点 316.43 美元</strong>（52 周高点 329.88 美元）。</div></div>
+        <div class="tl-item"><div class="tl-date">FQ1 财报</div><div class="tl-text">首次给出 <strong>FY28 目标 165 亿美元</strong>。</div></div>
+        <div class="tl-item key"><div class="tl-date">7 月</div><div class="tl-text">月内累计 <span class="down">-37%</span>：市场开始<strong>质疑 AI 资本开支回报</strong>。</div></div>
+        <div class="tl-item"><div class="tl-date">FQ2 财报</div><div class="tl-text">FY28 目标上调至 <strong>180 亿美元</strong>，<strong>次日仍 -10%</strong>——“上调指引换不来上涨”的第一次预演。</div></div>
+        <div class="tl-item"><div class="tl-date">投资者日（10 月）</div><div class="tl-text">FY28 <strong>200 亿美元</strong>、FY31 EPS &gt; 30 美元，股价反弹至 <strong>287 美元</strong>；随后公布<strong>谷歌权证协议（最高 1200 亿美元）</strong>。</div></div>
+        <div class="tl-item key"><div class="tl-date">中期选举后</div><div class="tl-text">AI 股集体大跌，<strong>一周 -28%</strong>。</div></div>
+        <div class="tl-item key"><div class="tl-date">10/28 — 11/2</div><div class="tl-text">Lumentum 谈判曝光（LITE 251.65 美元）；<strong>11/2 签约收购，当日 -12.7%</strong>。</div></div>
+        <div class="tl-item"><div class="tl-date">11/20</div><div class="tl-text">盘中低点 <strong>122.28 美元</strong>，较 6/4 高点 <span class="down">-61%</span>。</div></div>
+        <div class="tl-item key"><div class="tl-date">12/1（财报日）</div><div class="tl-text">收盘 <strong>153.67 美元</strong>；财报后<strong>盘后 144.45 美元（-6.0%）</strong>——数字超预期、指引上调，股价仍跌。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 速查 ============ -->
+  <section id="s11">
+    <div class="sec-head">
+      <div class="sec-no">11</div>
+      <div><h2>关键数字速查表</h2><span class="en">Numbers cheat sheet</span></div>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:34%;">项目</th><th>数值</th></tr></thead>
+          <tbody>
+            <tr><td>本季收入</td><td>31.55 亿美元（环比 +15%，同比 +52%，符合预期）</td></tr>
+            <tr><td>本季数据中心收入</td><td>26.5 亿美元（环比 +22%，占比 84%）</td></tr>
+            <tr><td>本季通信及其他收入</td><td>5.05 亿美元（环比约 -11%）</td></tr>
+            <tr><td>本季毛利率（GAAP / 调整后）</td><td>52.8% / 57.6%</td></tr>
+            <tr><td>本季调整后营业利润 / 利润率</td><td>8.84 亿美元 / 28.0%（海豚口径）</td></tr>
+            <tr><td>本季定制 ASIC 收入（海豚预估）</td><td>约 5 亿美元</td></tr>
+            <tr><td>下季收入指引</td><td>39 亿美元 ±5%（预期 37.5 亿）</td></tr>
+            <tr><td>下季毛利率指引（GAAP）</td><td>55.3%–56.3%（预期 53.6%）</td></tr>
+            <tr><td>下季数据中心</td><td>环比近 +30%，同比翻倍以上</td></tr>
+            <tr class="hl"><td>FY27 收入</td><td>约 122 亿美元（前值约 120 亿）</td></tr>
+            <tr class="hl"><td>FY28 收入</td><td>220 亿美元以上（前值约 200 亿），同比约 +80%</td></tr>
+            <tr><td>FY28 数据中心收入</td><td>约 200 亿美元，同比约 +100%（前值约 +80%）</td></tr>
+            <tr><td>FY28 non-GAAP 毛利率</td><td>59%–60%（前值约 58%）</td></tr>
+            <tr><td>FY28 non-GAAP EPS</td><td>“接近 9 美元”</td></tr>
+            <tr><td>FY28 定制业务</td><td>约 40 亿美元（占 FY28 目标约 18%）</td></tr>
+            <tr><td>FY29 定制业务目标</td><td>120 亿美元（前值 100 亿，为 FY28 的 3 倍以上）</td></tr>
+            <tr><td>FY31 定制业务</td><td>约 300 亿美元（XPU 与 XPU attach 各半）</td></tr>
+            <tr><td>FY31 合并收入（S-4）</td><td>约 1150 亿美元（协同前约 1040 亿 + 协同约 110 亿）</td></tr>
+            <tr><td>FY31 合并营业利润率 / EPS（S-4）</td><td>&gt;50% / &gt;35 美元（独立口径 &gt;30 美元）</td></tr>
+            <tr><td>成本协同</td><td>交割后约 1 年 &gt;10 亿美元/年；FY31 &gt;30 亿美元</td></tr>
+            <tr><td>合并 TAM（S-4）</td><td>约 5500 亿美元（Marvell 4000 + Lumentum 900 + 新增 600）</td></tr>
+            <tr><td>Lumentum CY2027 收入计划</td><td>&gt;105 亿美元（交易前预期 82 亿，高出约三成）</td></tr>
+            <tr><td>收购对价结构</td><td>1 股 LITE 换 4.5 股 MRVL；完成后 67% / 33%；无现金、无新增债务</td></tr>
+            <tr><td>终止费</td><td>Marvell 最高 58 亿（监管相关 32 亿）；Lumentum 29 亿</td></tr>
+            <tr><td>供给端自担风险</td><td>预付 10 亿美元产能款；季末不可撤销采购承诺 121 亿美元</td></tr>
+            <tr><td>光模块流向</td><td>约 85%–90% 流向美国四大云或美国境内</td></tr>
+            <tr class="hl"><td>估值</td><td>市值 1348 亿美元，约 22x FY28 PE（上季 40x；英伟达约 9x、博通约 15x）</td></tr>
+            <tr><td>股价</td><td>12/1 收盘 153.67 美元，盘后 144.45 美元（-6.0%）；11/20 低点 122.28（较 6/4 高点 -61%）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>一句话总结</h3>
+      <p>Marvell 交出了一份“<strong>数字无可挑剔、逻辑无法自证</strong>”的财报：指引在涨、产能在扩、订单在“客户的预测”里，但市场要的是<strong>别人替它承担风险</strong>的证据。在光周期见顶的疑虑消除之前，<strong>22 倍的 FY28 PE 不是便宜的证明，而是市场给出的折价</strong>——原文的选择是：<strong>等悲观位置，不追上调指引</strong>。</p>
+
+      <p class="src">原文出处：海豚投研（微信公众号）《Marvell：上调指引，为何换不来“信任票”？》，作者海豚君，2026 年 12 月 2 日发布于长桥证券。本页为原文内容的完整结构化整理，所有数据、观点与判断均出自原文及其配图；图表按原文数据以矢量方式重新绘制。</p>
+    </div>
+  </section>
+
+  <div class="disc">
+    ⚠️ 本页为对第三方公开文章的阅读整理，所有观点归属原作者（海豚投研 / 海豚君），不代表本助手立场。文中涉及的个股、估值与操作思路均为原文作者基于公开信息的分析，<strong>不构成任何投资建议或个股推荐</strong>。投资有风险，决策需谨慎。
+  </div>
+
+</div>
+</body>
+</html>
