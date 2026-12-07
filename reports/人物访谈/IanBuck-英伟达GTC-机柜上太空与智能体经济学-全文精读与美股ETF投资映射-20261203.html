@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英伟达 GTC 2026 华盛顿大会深度解读与美股投资地图</title>
+<style>
+  :root{
+    --bg:#F7F6F2;
+    --surface:#FFFFFF;
+    --surface-2:#FBFAF6;
+    --ink:#14181F;
+    --ink-2:#454E5C;
+    --ink-3:#7A8492;
+    --line:#E3DFD4;
+    --line-2:#EFECE3;
+    --green:#5E8F00;
+    --green-b:#8CC63F;
+    --green-soft:#F0F7E1;
+    --navy:#16324F;
+    --navy-soft:#EAF0F6;
+    --red:#B93A2B;
+    --red-soft:#FBEEEB;
+    --amber:#B4761A;
+    --amber-soft:#FBF2E2;
+    --teal:#1D6E6B;
+    --teal-soft:#E7F3F2;
+    --serif:Georgia,"Times New Roman","Songti SC","Source Han Serif SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+  a{color:var(--navy);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(165deg,#10243A 0%,#16324F 55%,#1C3D5C 100%);
+    color:#F2F5F8;
+    padding:64px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;right:-160px;top:-160px;width:520px;height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(140,198,63,0.22),rgba(140,198,63,0) 68%);
+  }
+  .hero-inner{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:#9DC46B;border:1px solid rgba(157,196,107,.45);
+    padding:5px 12px;border-radius:2px;margin-bottom:26px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(30px,4.3vw,50px);
+    line-height:1.24;
+    margin:0 0 20px;
+    font-weight:700;
+    letter-spacing:-.015em;
+  }
+  .hero h1 em{font-style:normal;color:#B4DC7A;}
+  .hero .dek{
+    font-size:17px;line-height:1.75;color:#C6D2DE;max-width:800px;margin:0 0 32px;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:10px 34px;
+    font-size:13px;color:#9FB0C1;border-top:1px solid rgba(255,255,255,.13);
+    padding-top:22px;
+  }
+  .hero-meta b{color:#E8EEF4;font-weight:600;}
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--surface);border:1px solid var(--line);
+    margin-top:-34px;position:relative;z-index:5;
+    border-radius:4px;overflow:hidden;
+    box-shadow:0 18px 40px -28px rgba(16,36,58,.35);
+  }
+  .stat{padding:24px 22px;border-right:1px solid var(--line-2);}
+  .stat:last-child{border-right:none;}
+  .stat .v{
+    font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.1;
+    color:var(--navy);letter-spacing:-.02em;
+  }
+  .stat .v span{font-size:16px;font-weight:600;margin-left:2px;}
+  .stat .k{font-size:12.5px;color:var(--ink-3);margin-top:7px;letter-spacing:.02em;}
+
+  /* ---------- LAYOUT ---------- */
+  .layout{
+    display:grid;grid-template-columns:196px minmax(0,1fr);
+    gap:52px;padding:56px 0 40px;align-items:start;
+  }
+  .toc{position:sticky;top:28px;font-size:13px;}
+  .toc .t{font-size:11px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:14px;font-weight:700;}
+  .toc a{
+    display:block;color:var(--ink-2);text-decoration:none;
+    padding:6px 0 6px 12px;border-left:2px solid var(--line);
+    line-height:1.5;transition:.15s;
+  }
+  .toc a:hover{color:var(--green);border-left-color:var(--green-b);}
+  .toc a.sub{padding-left:24px;font-size:12.5px;color:var(--ink-3);}
+
+  /* ---------- CONTENT ---------- */
+  main{min-width:0;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  h2{
+    font-family:var(--serif);font-size:27px;line-height:1.35;margin:0 0 6px;
+    font-weight:700;letter-spacing:-.01em;
+    display:flex;align-items:baseline;gap:14px;
+  }
+  h2 .num{
+    font-family:var(--sans);font-size:12px;font-weight:700;color:var(--green);
+    letter-spacing:.1em;flex:none;padding-top:4px;
+  }
+  .h2-rule{height:1px;background:var(--line);margin:14px 0 26px;}
+  h3{
+    font-size:17px;margin:34px 0 12px;font-weight:700;color:var(--ink);
+    letter-spacing:-.005em;
+  }
+  h3::before{
+    content:"";display:inline-block;width:7px;height:7px;background:var(--green-b);
+    margin-right:10px;vertical-align:middle;transform:translateY(-1px);
+  }
+  p{margin:0 0 16px;color:var(--ink-2);}
+  p strong,li strong{color:var(--ink);font-weight:700;}
+  ul,ol{margin:0 0 18px;padding-left:22px;color:var(--ink-2);}
+  li{margin-bottom:9px;}
+  li::marker{color:var(--green);}
+
+  /* ---------- CALLOUTS ---------- */
+  .quote{
+    border-left:3px solid var(--green-b);
+    background:var(--green-soft);
+    padding:18px 22px;margin:22px 0;border-radius:0 3px 3px 0;
+  }
+  .quote p{margin:0;font-family:var(--serif);font-size:16.5px;color:#2B3A18;font-style:italic;line-height:1.75;}
+  .quote .who{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:#6C7F4A;margin-top:8px;letter-spacing:.04em;}
+
+  .note{
+    background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:18px 22px;margin:22px 0;
+  }
+  .note .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:8px;}
+  .note p:last-child{margin-bottom:0;}
+
+  .warn{border-left:3px solid var(--red);background:var(--red-soft);padding:18px 22px;margin:22px 0;border-radius:0 3px 3px 0;}
+  .warn .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px;}
+  .warn p:last-child{margin-bottom:0;}
+
+  /* ---------- FIGURE ---------- */
+  figure{margin:30px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:24px 24px 16px;}
+  figure svg{display:block;width:100%;height:auto;}
+  figcaption{font-size:12.5px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6;}
+  figcaption b{color:var(--ink-2);}
+
+  /* ---------- TABLE ---------- */
+  .tbl-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px;}
+  thead th{
+    background:var(--navy);color:#EAF0F6;text-align:left;padding:11px 14px;
+    font-weight:600;font-size:12px;letter-spacing:.05em;white-space:nowrap;
+  }
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.6;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--surface-2);}
+  td .tk{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--navy);font-size:12.5px;}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:2px;font-weight:700;letter-spacing:.03em;white-space:nowrap;}
+  .tag.bull{background:var(--red-soft);color:var(--red);}
+  .tag.neu{background:var(--amber-soft);color:var(--amber);}
+  .tag.caut{background:var(--green-soft);color:var(--green);}
+  .tag.core{background:var(--navy-soft);color:var(--navy);}
+
+  /* ---------- CHIPS ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px;}
+  .chip{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;padding:4px 9px;border:1px solid var(--line);
+    background:var(--surface);border-radius:2px;color:var(--ink-2);
+  }
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  /* ---------- CARD GRID ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:20px 22px;}
+  .card .ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:8px;}
+  .card h4{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink);}
+  .card p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);}
+  .card .big{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:6px;}
+
+  /* ---------- TIER ---------- */
+  .tier{display:flex;gap:0;margin:16px 0;border:1px solid var(--line);background:var(--surface);border-radius:3px;overflow:hidden;}
+  .tier .tl{
+    flex:none;width:132px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;
+    border-right:1px solid var(--line-2);
+  }
+  .tier .tl .n{font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;}
+  .tier .tl .nm{font-size:14.5px;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.4;}
+  .tier .tb{flex:1;padding:16px 20px;min-width:0;}
+  .tier .tb p{font-size:13.5px;margin:0 0 8px;}
+  .tier .tb p:last-child{margin-bottom:0;}
+
+  /* ---------- DISCLAIMER ---------- */
+  .disclaimer{
+    border-top:2px solid var(--ink);padding-top:22px;margin-top:60px;
+    font-size:12.5px;color:var(--ink-3);line-height:1.8;
+  }
+  .disclaimer b{color:var(--ink-2);}
+
+  @media(max-width:960px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:36px;}
+    .toc{position:static;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:22px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-2);}
+    .grid2,.grid3{grid-template-columns:1fr;}
+    .tier{flex-direction:column;}
+    .tier .tl{width:100%;border-right:none;border-bottom:1px solid var(--line-2);flex-direction:row;gap:10px;align-items:baseline;padding:12px 18px;}
+  }
+  @media(max-width:560px){
+    .wrap,.hero-inner{padding:0 18px;}
+    .stats{grid-template-columns:1fr;}
+    .stat{border-right:none;border-bottom:1px solid var(--line-2);}
+    h2{font-size:22px;}
+    .hero h1{font-size:27px;}
+    .hero .dek{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">GTC Washington D.C. · 2026.12.01</div>
+    <h1>英伟达把 AI 工厂送上太空：<br><em>一场关于算力、能源与主权的总动员</em></h1>
+    <p class="dek">
+      伊恩·巴克代黄仁勋发表 GTC 主题演讲。6000 亿美元基建投资、占美国 GDP 增量四分之一、
+      智能体让 token 用量暴涨两百倍、四类机柜重构数据中心、集装箱化交付把六个月压缩到十四天、
+      2027 年把 4000 磅机柜送上轨道——本文完整拆解这场演讲的每一个论点，并落到美股与 ETF 的投资映射。
+    </p>
+    <div class="hero-meta">
+      <div><b>原文标题</b>　英伟达副总裁巴克代替黄仁勋发表 GTC 大会演讲</div>
+      <div><b>来源</b>　前排 InFront · 2026 年 12 月 2 日</div>
+      <div><b>演讲人</b>　伊恩·巴克（Ian Buck），英伟达超大规模与高性能计算副总裁兼总经理</div>
+      <div><b>分析日期</b>　2026 年 12 月 3 日</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v">6000<span>亿美元</span></div><div class="k">2026 年美国超级智能基础设施投资</div></div>
+    <div class="stat"><div class="v">25<span>%</span></div><div class="k">美国 GDP 增量中归因于超级智能的份额</div></div>
+    <div class="stat"><div class="v">600<span>万亿</span></div><div class="k">OpenRouter 单月 token 用量（此前为几万亿）</div></div>
+    <div class="stat"><div class="v">2027</div><div class="k">Kyber Galaxy 轨道计算平台计划发射年份</div></div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc">
+      <div class="t">目录</div>
+      <a href="#s0">摘要：十个判断</a>
+      <a href="#s1">一、开场影片</a>
+      <a href="#s2">二、6000 亿的算术</a>
+      <a href="#s3">三、智能体经济学</a>
+      <a href="#s4">四、四机柜架构</a>
+      <a href="#s5">五、工具调用与新服务器</a>
+      <a href="#s6">六、开放与拆墙</a>
+      <a href="#s7">七、DSX 集装箱工厂</a>
+      <a href="#s8">八、聚变与创世使命</a>
+      <a href="#s9">九、在轨计算</a>
+      <a href="#s10">十、收尾叙事逻辑</a>
+      <a href="#s11">十一、投资地图</a>
+      <a href="#s12">十二、个股与 ETF 观点</a>
+      <a href="#s13">十三、组合构建</a>
+      <a href="#s14">十四、风险清单</a>
+      <a href="#s15">十五、催化剂日历</a>
+      <a href="#s16">数据与免责声明</a>
+    </nav>
+
+    <main>
+
+      <!-- ============ 摘要 ============ -->
+      <section id="s0">
+        <h2><span class="num">00</span>摘要：这场演讲真正说了什么</h2>
+        <div class="h2-rule"></div>
+
+        <p>这不是一场产品发布会，而是一次<strong>把公司战略包装成国家战略</strong>的叙事工程。全篇有九次"这件事一家公司做不成"的暗示，落点始终是：AI 基础设施是国家级资本开支，英伟达是这套基础设施的操作系统。以下十个判断，是全文的骨架。</p>
+
+        <ol>
+          <li><strong>把 AI 定义为宏观变量。</strong>巴克称 2026 年美国超级智能基础设施投资约 <strong>6000 亿美元</strong>，贡献美国 GDP 增量的 <strong>25%</strong>，并关联约 <strong>550 万个就业岗位</strong>。这是全文所有估值逻辑的地基。</li>
+          <li><strong>技术栈被表述为"五层蛋糕"。</strong>应用、模型、基础设施、计算部件、能源——五层必须合在一起才成立，暗示任何单层玩家都无法独立交付。</li>
+          <li><strong>需求结构从"聊天"切换到"智能体"。</strong>一次聊天是几千 token，一次智能体任务派生几十个子智能体、几百到几千次推理、<strong>几千万 token</strong>。这是需求量的数量级跃迁。</li>
+          <li><strong>Token 用量已给出实证。</strong>OpenRouter 月度 token 从几万亿跳升到 <strong>600 万亿</strong>，转折点被归因于首个开放智能体平台 OpenClaw 的出现。</li>
+          <li><strong>数据中心被拆成四类机柜。</strong>Vera CPU（调度）、LPX（安全与低延迟决策）、Vera Rubin NVL72（模型推理）、新增数据/知识机柜。机柜级分工，是"卖系统"而非"卖芯片"的进一步深化。</li>
+          <li><strong>Vera Rubin 已进入量产交付。</strong>首批量产机柜下线到 1.0 版本仅一个月，月产超 <strong>1000 架</strong>；token 产出为 Grace Blackwell 的 <strong>10 倍</strong>，单用户生成速度为 <strong>5 倍</strong>。</li>
+          <li><strong>工具调用成为新的算力黑洞。</strong>发布 Vera RTX PRO 服务器：2 颗 Vera CPU + 8 块 Blackwell RTX GPU，单台支持数千智能体，<strong>替代 50 台 CPU 服务器</strong>，能耗仅约 CPU 方案的 <strong>10%</strong>。</li>
+          <li><strong>交付被工业化。</strong>DSX POD 把 7 架液冷机柜、10 英里线缆在工厂集成完毕，装进 6 万磅集装箱，现场部署从 <strong>6 个月压缩到 14 天</strong>；富士康休斯敦工厂月产约 70 个 POD。</li>
+          <li><strong>两条长期期权：聚变与太空。</strong>cuPlasma 把数天的等离子体模拟压到数秒；Kyber Galaxy 与 SpaceX 合作重新设计机柜，<strong>2027 年发射</strong>，已锁定 Planet Labs 野火防控场景。</li>
+          <li><strong>开放是被主动选择的护城河。</strong>NVLink Fusion 接纳第三方 XPU（亚马逊、d-Matrix、富士通），与 Cerebras 做分离式推理。开放的不是核心，而是接口——目的是让整个生态的资本开支都流向自己的机柜标准。</li>
+        </ol>
+
+        <div class="note">
+          <div class="lbl">阅读提示</div>
+          <p>本文分两部分：<strong>第一至十章</strong>为原文逐段提炼，力求不遗漏任何论点与数据；<strong>第十一至十五章</strong>为投资映射，所有标的均为产业链角色推导，非原文内容，请区分阅读。原文中"CUDA-X 下载量"存在口播 900 万次与幻灯片 9 亿次的矛盾，正文已如实标注。</p>
+        </div>
+      </section>
+
+      <!-- ============ PART 1 ============ -->
+      <section id="s1">
+        <h2><span class="num">01</span>开场影片：把"技术"翻译成"人的处境"</h2>
+        <div class="h2-rule"></div>
+
+        <p>大会以一段约三分钟的影片开场，结构是"国家叙事—个人叙事—国家叙事"的交替。这段影片不是装饰，它预先设定了整场演讲的道德框架：<strong>衡量技术的标准不是造出了什么工具，而是改变了哪些人的生活</strong>。这句话是后文"550 万就业""野火 30 分钟"等论据的情感铺垫。</p>
+
+        <h3>影片的四层递进</h3>
+        <ul>
+          <li><strong>国家层：</strong>引用肯尼迪——"美国这个国家，不是由那些只会等待、歇息、想要回头看的人建起来的"；旁白定调"我们一直是一个有远见者的国度，一个乐观者、建设者的国度，一代又一代，我们把技术当作工具"。</li>
+          <li><strong>创造层：</strong>引用乔布斯——"生活可以宽广得多。你可以亲手做出别人用得上的东西。"紧接着旁白完成关键转折："现在，有了智能，这些工具可以<strong>和我们并肩工作</strong>。"</li>
+          <li><strong>应用层：</strong>四个具体场景依次出现——AI 分析乳腺磁共振影像估计癌症复发风险，<strong>甚至能看到十年以后</strong>；几分钟内分析人类基因组、设计新疗法的基本构件（"做化学研究的方式将永远改变"）；强降雨预警与疏散通知（"智能把数据变成预见"）；视障使用者与设备的对话（"带我找到键盘"—"我看到墙上有一个银色的门禁键盘"—"描述一下我面前的情景"—"我们在一座露天火车站的站台上"）。</li>
+          <li><strong>回归层：</strong>一段找回声音的对话——"扎卡里，我把自己的声音找回来了，孩子"；随后切入"蓝色幽灵"登月任务控制室的"点火"指令，把话题从个体命运拉升到国家能力。</li>
+        </ul>
+
+        <div class="quote">
+          <p>"作为一个国家，我们在做的，不只是想象什么有可能实现。我们正在把它建成现实。这一切就从这里开始。"</p>
+          <span class="who">—— 开场影片旁白，随后报幕请出伊恩·巴克</span>
+        </div>
+
+        <p>这段影片的修辞目的很明确：<strong>先把 AI 从"技术话题"转成"国家能力与人的尊严"话题</strong>，后面再谈 6000 亿美元资本开支时，听众接受的就不是一家公司的营收指引，而是一项公共事业。</p>
+      </section>
+
+      <!-- ============ PART 2 ============ -->
+      <section id="s2">
+        <h2><span class="num">02</span>6000 亿美元的算术：把财报放进 GDP 里</h2>
+        <div class="h2-rule"></div>
+
+        <p>巴克开场即给出三个宏观数字，这是他整场演讲的"合法性来源"：</p>
+
+        <ul>
+          <li>仅在美国，<strong>2026 年超级智能基础设施投资预计 6000 亿美元</strong>。这笔钱覆盖计算、建设、各类软件，以及"所有正在投入资金建设 AI 和计算能力的行业"。</li>
+          <li><strong>2026 年美国 GDP 增长的 25% 可归因于超级智能。</strong></li>
+          <li>带来约 <strong>550 万个就业岗位</strong>：其中超过 <strong>100 万名</strong>工程师、技术人员与建筑工人，支撑另外 <strong>450 万名</strong>劳动者与企业——后者"在超级智能之上应用和构建下一代生产力工具、服务和解决方案"。</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 880 286" role="img" aria-label="6000亿美元投资与GDP贡献结构图">
+            <rect x="0" y="0" width="880" height="286" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <!-- left block -->
+              <text x="0" y="16" font-size="12" fill="#7A8492" letter-spacing="1.4">资本开支</text>
+              <text x="0" y="66" font-family="Georgia,serif" font-size="42" font-weight="700" fill="#16324F">6000</text>
+              <text x="118" y="66" font-size="16" fill="#454E5C">亿美元</text>
+              <text x="0" y="92" font-size="12.5" fill="#7A8492">2026 年美国超级智能基础设施投资</text>
+              <rect x="0" y="110" width="392" height="1" fill="#E3DFD4"/>
+              <text x="0" y="136" font-size="12.5" fill="#454E5C">构成：计算 · 建设 · 软件 · 各行业自建算力</text>
+              <text x="0" y="172" font-size="12.5" fill="#454E5C">口径：仅美国境内，覆盖全产业链资本开支</text>
+              <text x="0" y="208" font-size="11.5" fill="#9AA3AF">演讲未披露该数字的统计来源与计算方法</text>
+            </g>
+
+            <!-- divider -->
+            <line x1="440" y1="8" x2="440" y2="270" stroke="#E3DFD4" stroke-width="1"/>
+
+            <!-- right: GDP share donut -->
+            <g font-family="-apple-system,sans-serif">
+              <text x="480" y="16" font-size="12" fill="#7A8492" letter-spacing="1.4">GDP 增量贡献</text>
+              <g transform="translate(480,34)">
+                <circle cx="58" cy="58" r="46" fill="none" stroke="#EFECE3" stroke-width="14"/>
+                <circle cx="58" cy="58" r="46" fill="none" stroke="#8CC63F" stroke-width="14"
+                        stroke-dasharray="72.3 289" stroke-linecap="butt"
+                        transform="rotate(-90 58 58)"/>
+                <text x="58" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#16324F">25%</text>
+                <text x="58" y="74" text-anchor="middle" font-size="10" fill="#7A8492">归因超级智能</text>
+              </g>
+
+              <!-- jobs stacked bar -->
+              <text x="480" y="180" font-size="12.5" font-weight="700" fill="#454E5C">就业：约 550 万个岗位</text>
+              <rect x="480" y="194" width="380" height="13" fill="#EFECE3"/>
+              <rect x="480" y="194" width="69" height="13" fill="#16324F"/>
+              <rect x="549" y="194" width="311" height="13" fill="#B9C6D3"/>
+              <text x="480" y="230" font-size="11.5" fill="#16324F" font-weight="700">100 万</text>
+              <text x="480" y="248" font-size="11" fill="#7A8492">工程师 / 技术 / 建筑工人</text>
+              <text x="860" y="230" text-anchor="end" font-size="11.5" fill="#5C7590" font-weight="700">450 万</text>
+              <text x="860" y="248" text-anchor="end" font-size="11" fill="#7A8492">被带动的应用与服务岗位</text>
+            </g>
+          </svg>
+          <figcaption><b>图 1</b>　演讲给出的宏观三数字。巴克的原话是"这件事，一家公司独自做不成。真的要靠一个国家、靠全世界，才能让这一切发生"——把资本开支归因为国家意志，是整场演讲的修辞主轴。</figcaption>
+        </figure>
+
+        <h3>"五层蛋糕"：为什么必须全栈</h3>
+
+        <p>巴克用"一块五层蛋糕"来描述技术栈，并强调"五层得合在一起"。这个比喻的作用是<strong>把所有竞争者都变成必须依附于某一层的角色</strong>，而英伟达声称自己横跨全部五层。</p>
+
+        <figure>
+          <svg viewBox="0 0 880 400" role="img" aria-label="五层蛋糕技术栈图">
+            <rect x="0" y="0" width="880" height="400" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <!-- layer 1 应用 -->
+              <rect x="0" y="8" width="860" height="66" rx="3" fill="#F0F7E1"/>
+              <rect x="0" y="8" width="5" height="66" fill="#8CC63F"/>
+              <text x="24" y="34" font-size="15" font-weight="700" fill="#2B3A18">应用层</text>
+              <text x="24" y="56" font-size="12" fill="#6C7F4A">聊天机器人 · 数字生物学 · Robotaxi · 企业智能体 · 科学发现 · 机器人制造 · 智能体编程</text>
+
+              <!-- layer 2 模型 -->
+              <rect x="0" y="86" width="860" height="66" rx="3" fill="#E7F3F2"/>
+              <rect x="0" y="86" width="5" height="66" fill="#1D6E6B"/>
+              <text x="24" y="112" font-size="15" font-weight="700" fill="#12403E">模型层</text>
+              <text x="24" y="134" font-size="12" fill="#3E6E6C">LLM · 视觉语言模型 · 混合专家 MoE · 状态空间模型 · GPT 模型 · 决策模型</text>
+
+              <!-- layer 3 基础设施 -->
+              <rect x="0" y="164" width="860" height="66" rx="3" fill="#EAF0F6"/>
+              <rect x="0" y="164" width="5" height="66" fill="#16324F"/>
+              <text x="24" y="190" font-size="15" font-weight="700" fill="#16324F">基础设施层</text>
+              <text x="24" y="212" font-size="12" fill="#4E657C">机柜 · 服务器 · 交换机 · 液冷 · 数据中心 · DSX 参考设计</text>
+
+              <!-- layer 4 计算部件 -->
+              <rect x="0" y="242" width="860" height="66" rx="3" fill="#FBF2E2"/>
+              <rect x="0" y="242" width="5" height="66" fill="#B4761A"/>
+              <text x="24" y="268" font-size="15" font-weight="700" fill="#6B4710">计算部件层</text>
+              <text x="24" y="290" font-size="12" fill="#8A6428">GPU · CPU · LPX · BlueField · NVLink / NVLink Fusion · PCB 中板</text>
+
+              <!-- layer 5 能源 -->
+              <rect x="0" y="320" width="860" height="66" rx="3" fill="#FBEEEB"/>
+              <rect x="0" y="320" width="5" height="66" fill="#B93A2B"/>
+              <text x="24" y="346" font-size="15" font-weight="700" fill="#7C2A1E">能源层</text>
+              <text x="24" y="368" font-size="12" fill="#96574C">电网 · 干冷器 · 800V 直流 · 动态配电 · 聚变（长期）</text>
+
+              <!-- 层级自下而上：能源 → 计算部件 → 基础设施 → 模型 → 应用 -->
+            </g>
+          </svg>
+          <figcaption><b>图 2</b>　"五层蛋糕"（原文表述）。巴克的论证是：一个简单聊天问题可能派生几十个子智能体、运行不同模型、调用几百到几千次推理，因此没有任何单一模型或单一芯片能覆盖全部负载。</figcaption>
+        </figure>
+
+        <h3>负载与模型的谱系</h3>
+        <p>巴克刻意强调负载的<strong>多样性</strong>，以反驳"专用芯片替代通用 GPU"的叙事：从日常聊天机器人，到数字生物学、无人驾驶出租车，到企业效率智能体，再到科学发现、机器人制造与智能体编程。模型侧同样如此——大语言模型、视觉语言模型、混合专家模型、状态空间模型、GPT 模型、决策模型并存，"有的已经做出来，有的正在部署，还有的正在发明"；规模上<strong>小的只有几百万参数，大的则是数十万亿参数</strong>的前沿训练模型。</p>
+
+        <h3>英伟达的自我定位：全栈 + 开放</h3>
+        <p>他给出了"为什么必须做系统"的技术理由：<strong>"今天的 AI 并不跑在一块芯片上，也不跑在一台服务器上，它横跨一整架机柜，甚至一整个数据中心。"</strong>因此必须把服务器、机柜集成起来一起创新。具体组件分工是：</p>
+        <ul>
+          <li><strong>交换机</strong>——把所有 GPU 连起来让它们通信；</li>
+          <li><strong>LPX</strong>——运行高速、极低延迟的决策模型；</li>
+          <li><strong>BlueField</strong>——维护环境、安全运行，把智能体关在合适的沙箱里；</li>
+          <li><strong>自研 CPU</strong>——"世界上最快的 CPU 之一"，既跑工具也加速计算；</li>
+          <li><strong>软件层</strong>——数以千计的库与模型，加上数字生物学平台、卫星影像平台、OpenShell 智能体安全平台，以及开放模型。</li>
+        </ul>
+        <p>最后这句自我描述值得记住：<strong>"我们热爱工程，我们是一家工程公司。我们想做出尽可能好的平台，既纵向整合，又完全开放。"</strong>——纵向整合保证利润率，完全开放保证生态规模，这是后文 NVLink Fusion 与 Cerebras 合作的思想基础。</p>
+      </section>
+
+      <!-- ============ PART 3 ============ -->
+      <section id="s3">
+        <h2><span class="num">03</span>智能体经济学：从几千 token 到几千万 token</h2>
+        <div class="h2-rule"></div>
+
+        <p>这是全场对<strong>需求侧</strong>最重要的一段论证。巴克先做了一个对比：过去人们以为 AI 就是聊天——"你问个问题，它在一块 GPU 上做一次推理，把文字发回来"。但智能体不同，"现在可以用 AI 交给智能体一个层次高得多的任务"。</p>
+
+        <div class="quote">
+          <p>"比如，'把我所有销售和运营数据放在一起来看，帮我优化物流。我哪里还能做得更好？'这么一个简单的聊天问题，实际上能派生出几十个子智能体，分别探索不同的业务环节、不同的假设，运行不同的模型。它们实际会调用几百次，甚至几千次推理。"</p>
+          <span class="who">—— 伊恩·巴克，GTC 华盛顿</span>
+        </div>
+
+        <p>量化结论是：<strong>"为了给你一个正确的答案，计算、推理和思考产生的就不是聊天时的几千个 token，而是几千万个 token。"</strong>——单次任务的计算量提升约<strong>四个数量级</strong>。</p>
+
+        <h3>实证：OpenRouter 的 token 曲线</h3>
+        <p>巴克展示了一张来自 OpenRouter 的图表，用来证明这不是推演而是已经发生的事实。转折点被明确归因于<strong>"那个叫 OpenClaw 的东西出现之后，也就是第一个开放的智能体平台出现之后"</strong>。</p>
+
+        <figure>
+          <svg viewBox="0 0 880 300" role="img" aria-label="OpenRouter 月度 token 用量跃升图">
+            <rect x="0" y="0" width="880" height="300" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <text x="0" y="14" font-size="12" fill="#7A8492" letter-spacing="1">OPENROUTER 月度 TOKEN 用量</text>
+
+              <!-- baseline label -->
+              <text x="0" y="76" font-size="12.5" fill="#454E5C">智能体平台出现前</text>
+              <rect x="0" y="86" width="9" height="34" fill="#B9C6D3"/>
+              <text x="18" y="109" font-size="13" font-weight="700" fill="#454E5C">几万亿 / 月</text>
+
+              <!-- after -->
+              <text x="0" y="170" font-size="12.5" fill="#454E5C">OpenClaw 出现之后</text>
+              <rect x="0" y="180" width="700" height="34" fill="#8CC63F"/>
+              <text x="712" y="203" font-size="19" font-weight="700" fill="#16324F">600 万亿 / 月</text>
+
+              <!-- multiplier bracket -->
+              <path d="M700 226 L700 246 L9 246 L9 226" fill="none" stroke="#B4761A" stroke-width="1.2"/>
+              <text x="354" y="266" text-anchor="middle" font-size="12" fill="#B4761A">约 200 倍跃升（数量级变化，非线性增长）</text>
+
+              <!-- axis note -->
+              <line x1="0" y1="150" x2="860" y2="150" stroke="#EFECE3" stroke-width="1"/>
+              <text x="860" y="292" text-anchor="end" font-size="11" fill="#9AA3AF">数据来源：演讲现场投影片（OpenRouter）</text>
+            </g>
+          </svg>
+          <figcaption><b>图 3</b>　巴克的原话："通过 OpenRouter 生成和使用的 token 数量猛增，一个月有 600 万亿个，以前只有几万亿个。"他随即总结："这把计算、token 和 AI 的格局都改变了。"</figcaption>
+        </figure>
+
+        <h3>三个落地案例：智能体已经在赚钱</h3>
+
+        <p><strong>案例一 · Palantir：把供应链误差降 70%。</strong>Palantir 基于其人工智能平台做了"供给分配规划智能体"，<strong>英伟达自己就在用</strong>，做物流与供应链规划。巴克给了一个极具说服力的细节：一架 Vera Rubin NVL72 机柜，零部件来自<strong>20 多个国家的 300 多家工厂，共 130 多万个零部件</strong>。传统预测方法把供应链数据汇总后做预测，"但预测不完美"。Palantir 的智能体会去看数据、笔记、邮件，<strong>甚至看天气预报</strong>，判断整条供应链的预测是否会落空。<strong>结果是供应链预测误差降低了 70%。</strong></p>
+
+        <p><strong>案例二 · 薛定谔（Schrödinger）：从几十亿候选药物里筛。 </strong>其计算平台通过 FEP+ 等应用做计算与模拟，从<strong>几十亿个候选药物</strong>中逐步筛选，找到能对付淋巴瘤等癌症的具体分子。这类交互式计算科学工具"很复杂，用起来要花很多功夫"。新的智能体 <strong>Bunsen</strong> 允许研究者直接用自然语言问科学问题，它会在薛定谔平台上发起<strong>几十次到几百次模拟</strong>，跑不同实验，不仅给结果，还会<strong>生成图表、写出说明</strong>——"就像身边有科学家在帮你开发新药"。</p>
+
+        <p><strong>案例三 · ServiceNow：90% 工单不必到人。</strong>一家典型企业每天产生约 <strong>1000 张 IT 工单</strong>，其中约 <strong>90%</strong> 可以交给智能体，在工单到达 IT 人员之前就解决——因为"问题以前解决过，可以直接用上之前的办法"。修复时间<strong>从几小时降到几分钟</strong>。</p>
+
+        <div class="note">
+          <div class="lbl">推论</div>
+          <p>这三个案例分别对应<strong>供应链、研发、IT 运维</strong>三类知识密集流程，共同点是：智能体的价值不来自模型能力，而来自<strong>对企业私有信息的读取权限</strong>（笔记、邮件、历史工单）。这解释了英伟达为什么在 Part 04 里专门增加了一类"数据与知识机柜"。</p>
+        </div>
+
+        <p>巴克的收尾是一个规模假设：<strong>"想象一下，如果每家公司、每位工程师、每件产品都有这样的智能体界面，它会改变这个国家、也改变全世界的生产力。"</strong></p>
+      </section>
+
+      <!-- ============ PART 4 ============ -->
+      <section id="s4">
+        <h2><span class="num">04</span>四机柜架构：把数据中心拆成四种专用机器</h2>
+        <div class="h2-rule"></div>
+
+        <p>这是全场信息密度最高的技术段落。巴克先拆解智能体的工作流，再据此推导出机柜分工。</p>
+
+        <h3>智能体的六个动作</h3>
+        <ol>
+          <li>智能体在<strong>沙箱</strong>里运行，跑在 <strong>CPU</strong> 上；</li>
+          <li>请求进来后做<strong>规划</strong>，决定该采取哪些行动；</li>
+          <li><strong>观察</strong>行动结果，一轮一轮迭代，直到找到答案——"这个调度智能体的运行框架必须在 CPU 上跑，我们希望它尽可能快，不能让它慢下来成了瓶颈"；</li>
+          <li>作决定、去执行，且<strong>这些决定首先得安全</strong>：确保智能体在职责范围内活动、不做不该做的事，同时要监控它；</li>
+          <li><strong>运行模型做推理</strong>；</li>
+          <li><strong>调用工具</strong>执行，或从<strong>知识库</strong>收集数据，然后回来迭代。</li>
+        </ol>
+
+        <figure>
+          <svg viewBox="0 0 880 360" role="img" aria-label="四类机柜分工图">
+            <rect x="0" y="0" width="880" height="360" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <!-- grid 2x2 -->
+              <!-- Q1 -->
+              <rect x="0" y="0" width="424" height="166" rx="3" fill="#EAF0F6" stroke="#D3DEE9"/>
+              <text x="20" y="28" font-size="11" fill="#5C7590" letter-spacing="1.5">机柜一</text>
+              <text x="20" y="56" font-size="18" font-weight="700" fill="#16324F">Vera CPU 机柜</text>
+              <text x="20" y="80" font-size="12.5" fill="#41586E">跑调度框架与工具 · 256 颗 CPU / 架</text>
+              <text x="20" y="102" font-size="12.5" fill="#41586E">"世界上最快的 CPU"</text>
+              <text x="20" y="136" font-size="11.5" fill="#7A8492">解决：规划、迭代、工具执行的延迟</text>
+
+              <!-- Q2 -->
+              <rect x="452" y="0" width="408" height="166" rx="3" fill="#FBEEEB" stroke="#F0D6D0"/>
+              <text x="472" y="28" font-size="11" fill="#A06255" letter-spacing="1.5">机柜二</text>
+              <text x="472" y="56" font-size="18" font-weight="700" fill="#7C2A1E">LPX 机柜</text>
+              <text x="472" y="80" font-size="12.5" fill="#7C4A40">网络安全 · 沙箱防护 · 极低延迟推理</text>
+              <text x="472" y="102" font-size="12.5" fill="#7C4A40">CrowdStrike 哨兵模型：1 秒 → &lt; 50 毫秒</text>
+              <text x="472" y="136" font-size="11.5" fill="#A06255">解决：每个决策前的安全校验不能拖慢智能体</text>
+
+              <!-- Q3 -->
+              <rect x="0" y="184" width="424" height="166" rx="3" fill="#F0F7E1" stroke="#DCEBC3"/>
+              <text x="20" y="212" font-size="11" fill="#6C8A38" letter-spacing="1.5">机柜三</text>
+              <text x="20" y="240" font-size="18" font-weight="700" fill="#2B3A18">Vera Rubin NVL72</text>
+              <text x="20" y="264" font-size="12.5" fill="#4C6127">跑模型 · token 产出 10× Grace Blackwell</text>
+              <text x="20" y="286" font-size="12.5" fill="#4C6127">单用户生成速度 5× · 月产 1000+ 架</text>
+              <text x="20" y="320" font-size="11.5" fill="#6C8A38">解决：企业运行模型的最佳平台</text>
+
+              <!-- Q4 -->
+              <rect x="452" y="184" width="408" height="166" rx="3" fill="#FBF2E2" stroke="#EDDFC4"/>
+              <text x="472" y="212" font-size="11" fill="#9A7A3A" letter-spacing="1.5">机柜四</text>
+              <text x="472" y="240" font-size="18" font-weight="700" fill="#6B4710">数据 / 知识机柜</text>
+              <text x="472" y="264" font-size="12.5" fill="#7A5A22">RTX PRO 服务器 + 存储层，同功耗 10× 性能</text>
+              <text x="472" y="286" font-size="12.5" fill="#7A5A22">GPUDirect Storage：存储直达 GPU</text>
+              <text x="472" y="320" font-size="11.5" fill="#9A7A3A">解决：智能体读取企业私有知识库</text>
+            </g>
+          </svg>
+          <figcaption><b>图 4</b>　巴克原话："我今天会说到，我们怎样用四种机柜来优化这套流程。"前三类是明确点名的，第四类表述为"还有一种新机柜，专门处理数据和知识"。</figcaption>
+        </figure>
+
+        <h3>Vera Rubin：一个月从量产到 1.0</h3>
+        <p>巴克的语气在这里明显亢奋："这段过程看得我非常惊喜。从首批量产机柜下线，才一个月，我们就到了 1.0 版本，我们的客户就已经把 Vera Rubin 交到他们的客户手里，今天已经投入生产使用了。"具体进展：</p>
+        <ul>
+          <li><strong>亚马逊当天宣布 Vera Rubin 投入生产；</strong></li>
+          <li><strong>谷歌云也在投产；</strong></li>
+          <li><strong>Ineffable Intelligence 当天已在生产环境使用；</strong></li>
+          <li>月产能已超 <strong>1000 架机柜</strong>且仍在增长；</li>
+          <li>与 <strong>50 多家伙伴</strong>共同面向各超大规模云服务商开发；</li>
+          <li>关键指标：token 产出达 <strong>Grace Blackwell 的 10 倍</strong>，每位用户生成 token 的速度达 <strong>5 倍</strong>；</li>
+          <li>定位："从聊天带到智能体"，能编程、做深度研究、运行所有聊天机器人与现有模型，"一套用途可以互换、面向未来的基础设施"。</li>
+        </ul>
+
+        <h3>LPX：为什么"一秒钟像一辈子"</h3>
+        <p>这是全篇最好的一个论证。CrowdStrike 的"哨兵模型"用来保护智能体——它监视沙箱，确认智能体的操作安全、正确，避免它跑出沙箱泄露公司信息。原本跑在现有 GPU 系统上，<strong>耗时约一秒</strong>。巴克的反驳是：</p>
+
+        <div class="quote">
+          <p>"可花一秒钟做这件事，太慢了……可在网络安全里，一秒钟长得像一辈子。你可能已经丢了好几个 GB 的数据。要是每次决定之前都得过一道这样的关，智能体又会越来越慢，最后几乎停住，那就谈不上生产力了。"</p>
+          <span class="who">—— 伊恩·巴克，解释 LPX 的存在理由</span>
+        </div>
+
+        <p>迁移到 LPX 后，哨兵模型的运行时间<strong>降到 50 毫秒以内</strong>，于是"每项决定都可以经过检查和确认"。LPX 今年早些时候发布，<strong>首批量产机柜已发货</strong>。这构成了一个重要的架构含义：<strong>安全不再是事后附加的软件层，而是被硬件化为一个独立机柜</strong>。</p>
+      </section>
+
+      <!-- ============ PART 5 ============ -->
+      <section id="s5">
+        <h2><span class="num">05</span>工具调用：被低估的第二个算力黑洞</h2>
+        <div class="h2-rule"></div>
+
+        <p>如果说 Part 03 讲的是"推理需求爆炸"，这一段讲的是<strong>"工具执行需求爆炸"</strong>——而且后者主要吃 CPU，不是 GPU。巴克的原话是："智能体能提高生产力，也会大大增加工具的使用。<strong>工具调用量正在猛增，CPU 用量已经在猛增了。</strong>"</p>
+
+        <h3>三个被点名的工具市场</h3>
+        <div class="grid3">
+          <div class="card">
+            <div class="ct">工程仿真</div>
+            <h4>Ansys</h4>
+            <div class="big">800 万+</div>
+            <p>工程师、设计师与研究人员。从水瓶、自行车头盔到汽车空气动力学，在做出实物原型前先用仿真验证。巴克称"这是一个规模很大、十分重要的市场"。</p>
+          </div>
+          <div class="card">
+            <div class="ct">内容创作</div>
+            <h4>Blender</h4>
+            <div class="big">1.2 亿+</div>
+            <p>全球内容创作者，从社交媒体创作者到电影人。三维动画与渲染，"今天你们看到的很多渲染图就是用 Blender 做的"。</p>
+          </div>
+          <div class="card">
+            <div class="ct">数据分析</div>
+            <h4>Starburst</h4>
+            <div class="big">1 亿+</div>
+            <p>分析师在发起查询。覆盖欺诈检测、客户关系管理、销售运营的实时分析，"让今天的企业运转起来"。</p>
+          </div>
+        </div>
+
+        <p>巴克的论证链条是：过去这些工具靠人点击操作，现在"可以用一条提示、一句提问来操作这些工具。不止是问一次、得到一个答案，你可以让它<strong>跑数十万次模拟</strong>"。于是工具调用量随智能体数量呈乘数放大。</p>
+
+        <h3>Vera RTX PRO 服务器：一台抵五十台</h3>
+        <p>当天上午发布的新品，定位是"承担智能体 AI 的工具处理"。规格与卖点：</p>
+        <ul>
+          <li><strong>2 颗 Vera CPU</strong>（"运行智能体最快的 CPU"）+ <strong>8 块最新 Blackwell RTX GPU</strong>；</li>
+          <li>单台可支持<strong>数千个智能体</strong>同时运行；</li>
+          <li>可运行英伟达全部 <strong>CUDA 加速应用</strong>；</li>
+          <li><strong>一台替代 50 台 CPU 服务器</strong>；</li>
+          <li>跑同一套工具，<strong>能耗约为 CPU 方案的 10%</strong>；</li>
+          <li>系统伙伴：<strong>思科、戴尔、惠普、联想</strong>。</li>
+        </ul>
+
+        <h3>数据处理参考架构：一半算力，一半存储</h3>
+        <p>把 RTX PRO 服务器与数据处理架构、参考设计结合：<strong>一半是 RTX 服务器，一半是存储层，同放进一架机柜</strong>。相对传统 CPU 基础设施，<strong>相同功耗下可达 10 倍性能</strong>。关键技术是 <strong>GPUDirect Storage</strong>——"数据从存储层出来就能直达 GPU，一气呵成，不必先在 CPU 里中转"。存储伙伴点名 <strong>Cloudera 与 WEKA</strong>。</p>
+
+        <div class="note">
+          <div class="lbl">架构含义</div>
+          <p>这一段实际上在重新定义"服务器"：从"通用计算单元"变成"<strong>智能体外设</strong>"。CPU 负责调度、GPU 负责工具加速、存储直连绕过 CPU——三者被压进一个机柜。这也是为什么后文的 DSX 必须以机柜（而非机房）为最小交付单位。</p>
+        </div>
+      </section>
+
+      <!-- ============ PART 6 ============ -->
+      <section id="s6">
+        <h2><span class="num">06</span>开放与拆墙：把对手变成插座</h2>
+        <div class="h2-rule"></div>
+
+        <p>这一段的政治意味最浓。巴克先说"我们是一家开放的公司。客户可以任选其中一层来部署，跟其他厂商合作，选用别的芯片"，然后给出一个几乎不加掩饰的比喻：</p>
+
+        <div class="quote">
+          <p>"别的伙伴也许有定制方案，也许看到一些机会，有一些创新，我们也想让他们做成。AI 是一道正在涨起来的潮水，每个人都有可以贡献一份力的地方。"</p>
+          <span class="who">—— 伊恩·巴克，论开放生态</span>
+        </div>
+
+        <h3>NVLink Fusion：让第三方 XPU 接入自己的互连</h3>
+        <ul>
+          <li>已与 <strong>亚马逊、d-Matrix、富士通</strong>联合发布，把它们的芯片接入 NVLink，带入 <strong>MGX 生态</strong>；</li>
+          <li>逻辑是"这样我们一直在发展的整条制造链都能用上"；</li>
+          <li>亚马逊当天进一步披露<strong>下一代 Trainium</strong> 与 NVLink Fusion 的合作。</li>
+        </ul>
+        <p>这里的战略含义很清晰：<strong>客户可以用别家芯片，但必须走英伟达的互连标准</strong>。芯片层的份额可以让，机柜层与互连层的标准不能让。</p>
+
+        <h3>Cerebras：把预填充留在自己手里</h3>
+        <p>当天宣布与 Cerebras 合作，做<strong>分离式推理（disaggregated inference）</strong>：</p>
+        <ul>
+          <li>Cerebras 的 <strong>CS-3</strong> 与英伟达 <strong>GB300 NVL72</strong> 结合；</li>
+          <li><strong>预填充（prefill）在英伟达 GPU 上处理</strong>，推理的后续部分由 CS-3 芯片与配套软件完成；</li>
+          <li>底层软件是开源的 <strong>NVIDIA Dynamo</strong>，"为整个数据中心里的推理做软件优化，支持把推理拆开运行"；</li>
+          <li>典型场景：零售广告的<strong>实时决策</strong>。</li>
+        </ul>
+        <p>这是一个精巧的安排：<strong>把计算密集的预填充留在 GPU，把延迟敏感的 decode 让给专用芯片</strong>。既承认了专用架构在低延迟上的优势，又确保自己仍占据推理链路的第一段。</p>
+      </section>
+
+      <!-- ============ PART 7 ============ -->
+      <section id="s7">
+        <h2><span class="num">07</span>DSX：把 AI 工厂装进一个集装箱</h2>
+        <div class="h2-rule"></div>
+
+        <p>巴克在这里的表述是："有了这些基础设施，事情还没完。得把设备放进数据中心，还得放得聪明些。<strong>要把传统 IT 基础设施变成一座能运转的 AI 工厂，很多地方得重建、重新设计。</strong>"DSX 就是这套参考平台/蓝图，免费分享给伙伴与自建企业，目标是"用尽量少的资源，一瓦电、一滴水都不浪费"。</p>
+
+        <h3>四个工程支点</h3>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="ct">散热</div>
+            <h4>45℃ 温水冷却，干冷零耗水</h4>
+            <p>Vera Rubin 已优化为可用 <strong>45 摄氏度</strong>温水冷却（进水最高 45℃ ≈ 华氏 103 度，出水约 55℃ ≈ 华氏 130 度）。这意味着<strong>美国大部分地区可以采用干冷，不需要蒸发水</strong>。巴克称他合作的多家大型 AI 实验室数据中心"百分之百用干冷器，一点水也不浪费"；极端高温日则主动降性能以让电给电网。</p>
+          </div>
+          <div class="card">
+            <div class="ct">配电</div>
+            <h4>MaxLPS 动态配电</h4>
+            <p>不是"插上电就让它们跑"，而是<strong>主动、动态地为每一架、每一排机柜分配电力</strong>，从暂时用不着那么多电的机柜调出来。效果：<strong>最多节约 40% 能源</strong>，或"在同样的能源预算里多产出 40% 的 token"，调度在<strong>几毫秒</strong>内完成。</p>
+          </div>
+          <div class="card">
+            <div class="ct">电网</div>
+            <h4>让数据中心成为电网资产</h4>
+            <p>2022 年加州极端高温，太平洋燃气电力公司（PG&amp;E）发短信请用户关空调或调高设定温度，<strong>仅此一条短信就给电网腾出 2 吉瓦</strong>。巴克主张数据中心应通过一个 <strong>API</strong> 做同样的响应——需要时把电让回去，甚至自发电反送电网。</p>
+          </div>
+          <div class="card">
+            <div class="ct">交付</div>
+            <h4>DSX POD 集装箱化</h4>
+            <p>7 架液冷机柜 + <strong>超过 10 英里的 Spectrum-X 线缆</strong>，工厂内完成集成、接线、测试，装进可运输集装箱；<strong>800V 直流</strong>入柜；场地公用设施就绪后，现场部署从<strong>几个月缩短到几天</strong>。</p>
+          </div>
+        </div>
+
+        <p>DSX 短片中给出了两个可量化的环保指标：<strong>MaxLPS 在同产出下少用 30% 电</strong>；在 <strong>4 吉瓦规模</strong>上，DSX <strong>每天节省超过 2800 万加仑水，相当于 10 万户家庭一天的用水量</strong>。</p>
+
+        <h3>POD 的物理规格与时间压缩</h3>
+        <p>巴克亲自补充了集装箱的细节：所有管道接好、所有线布好、所有东西在工厂验证过，与七架 Vera Rubin 机柜及全部横向扩展基础设施一起装进集装箱，<strong>放上一辆十八轮卡车</strong>，符合公路运输要求，<strong>重约 6 万磅</strong>，可沿美国州际高速公路运到现场。</p>
+
+        <figure>
+          <svg viewBox="0 0 880 236" role="img" aria-label="传统交付与DSX POD交付时间对比">
+            <rect x="0" y="0" width="880" height="236" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <!-- row 1 traditional -->
+              <text x="0" y="30" font-size="12.5" font-weight="700" fill="#454E5C">传统方式</text>
+              <text x="0" y="56" font-size="10.5" fill="#9AA3AF">施工 / 搬入 / 接管 / 布线 / 验证</text>
+              <rect x="150" y="14" width="700" height="28" rx="2" fill="#DCD8CE"/>
+              <text x="500" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#6B6455">约 6 个月才能产出第一个 token</text>
+
+              <!-- row 2 POD -->
+              <text x="0" y="98" font-size="12.5" font-weight="700" fill="#2B3A18">DSX POD</text>
+              <text x="0" y="124" font-size="10.5" fill="#6C8A38">工厂集成完毕，落地即验证</text>
+              <rect x="150" y="82" width="54" height="28" rx="2" fill="#8CC63F"/>
+              <text x="216" y="101" font-size="12" font-weight="700" fill="#2B3A18">14 天</text>
+              <text x="270" y="101" font-size="11.5" fill="#6C8A38">← 现场仅需就位、通电、产出 token</text>
+
+              <!-- axis -->
+              <line x1="150" y1="142" x2="850" y2="142" stroke="#D8D3C6" stroke-width="1"/>
+              <g font-size="10" fill="#9AA3AF">
+                <line x1="150" y1="142" x2="150" y2="148" stroke="#D8D3C6"/>
+                <text x="150" y="162" text-anchor="middle">0</text>
+                <line x1="383" y1="142" x2="383" y2="148" stroke="#D8D3C6"/>
+                <text x="383" y="162" text-anchor="middle">60 天</text>
+                <line x1="617" y1="142" x2="617" y2="148" stroke="#D8D3C6"/>
+                <text x="617" y="162" text-anchor="middle">120 天</text>
+                <line x1="850" y1="142" x2="850" y2="148" stroke="#D8D3C6"/>
+                <text x="850" y="162" text-anchor="middle">180 天</text>
+              </g>
+
+              <!-- savings callout -->
+              <rect x="150" y="184" width="700" height="34" rx="2" fill="#FBF2E2"/>
+              <text x="166" y="206" font-size="11.5" fill="#B4761A">时间压缩约 92%　·　以 180 天 vs 14 天计　·　对资本开支的直接影响：机柜从"资产"变成"可周转的产出单元"</text>
+            </g>
+          </svg>
+          <figcaption><b>图 5</b>　巴克原话："过去要等施工，搬入一架机柜，接管、布线、验证。现在，它落地时就验证好了，已经就绪。<strong>从六个月缩短到只需 14 天</strong>，你就在生产 token 了。"</figcaption>
+        </figure>
+
+        <h3>富士康休斯敦：第一座 POD 工厂</h3>
+        <ul>
+          <li><strong>富士康</strong>正在休斯敦建设第一座 DSX POD 工厂；</li>
+          <li>月产<strong>约 70 个 POD</strong>，相当于<strong>约 500 架 Vera Rubin NVL72 机柜</strong>；</li>
+          <li>即<strong>每月交付约 100 兆瓦</strong>产能；</li>
+          <li>在工厂建好、验证好，随时可运往美国各地。</li>
+        </ul>
+        <p>这一段是全场最"制造业回归"的叙事，也解释了为什么选址华盛顿：把供应链的物理环节搬回美国本土，是这个故事的政治兑价。</p>
+      </section>
+
+      <!-- ============ PART 8 ============ -->
+      <section id="s8">
+        <h2><span class="num">08</span>聚变与"创世使命"：为十年后的电力下注</h2>
+        <div class="h2-rule"></div>
+
+        <p>巴克的过渡句是："我们的平台不光是硬件，还得给它编程序。"随后给出 CUDA 生态的规模：<strong>CUDA-X 平台下载量超过 900 万次</strong>，约 <strong>1100 万名开发者</strong>，由 <strong>1000 多种不同的软件开发套件和模型</strong>组成，覆盖从聚变能源、半导体到科学研究。</p>
+
+        <div class="warn">
+          <div class="lbl">原文数据不一致（如实标注）</div>
+          <p>演讲口播为"下载量超过 <strong>900 万次</strong>"，但原文紧接着注明"图为现场投影片，CUDA 下载量标作 <strong>9 亿次</strong>"。两者相差三个数量级，本文保留原文矛盾，不做取舍。</p>
+        </div>
+
+        <h3>创世使命（Genesis Mission）</h3>
+        <ul>
+          <li>由<strong>美国能源部</strong>牵头，<strong>达里奥</strong>负责；</li>
+          <li>目标：<strong>十年之内让美国科学与工程的生产力与影响力翻一番</strong>；</li>
+          <li>邀请学术界、政府研究实验室与产业界共同参与；</li>
+          <li>六大方向：<strong>地热、生物技术、半导体、量子计算、电网研究、更广泛的科学计算</strong>；</li>
+          <li>进展：<strong>289 个一期项目</strong>获资助（为期一年，含资金与其他支持）；<strong>14 个已升入二期</strong>，变为三年期项目，可使用美国超级计算机；</li>
+          <li>英伟达<strong>参与了全部 14 个二期项目</strong>，投入算力、工程师、软件库团队与平台团队。</li>
+        </ul>
+
+        <h3>cuPlasma：把几天的模拟压到几秒</h3>
+        <p>巴克称"其中最让我兴奋的一项，是聚变"。cuPlasma 是一个 CUDA-X 软件库，可集成进等离子体模拟器以加速计算。技术难点在于<strong>捕捉等离子体中微小的特征，以及它们如何在大得多的系统中相互作用</strong>。解决方案是<strong>相互重叠的多尺度网格</strong>求解器。</p>
+        <ul>
+          <li>原本：一个时间步要算几天，一次完整模拟可能要<strong>几周</strong>；</li>
+          <li>在 <strong>Vera Rubin</strong> 上，cuPlasma 用 <strong>16.5 万个时间步</strong>计算磁扩散、能量交换、热传递等过程；</li>
+          <li>结果：<strong>把几天的模拟压缩到几秒内</strong>；</li>
+          <li>意义："科学家有史以来第一次能以这样的速度，捕捉湍流等离子体的多尺度复杂性"。</li>
+        </ul>
+        <p>这一段的功能不是卖产品，而是<strong>为 Part 02 的"能源层"补上长期解法</strong>——如果 AI 的终极瓶颈是电力，那么英伟达必须证明自己在电力供给侧也有位置。</p>
+      </section>
+
+      <!-- ============ PART 9 ============ -->
+      <section id="s9">
+        <h2><span class="num">09</span>在轨计算：把 4000 磅机柜送上轨道</h2>
+        <div class="h2-rule"></div>
+
+        <p>这是全场最具想象力的部分，但论证相当扎实——它从<strong>物理约束</strong>出发，而不是从愿景出发。</p>
+
+        <h3>太空的三个物理优势</h3>
+        <ul>
+          <li><strong>空间无限：</strong>"可供扩展的空间是无限的。太空很大。"</li>
+          <li><strong>能源充足：</strong>"那里还有取之不尽的太阳光子……我们在地球上利用这些光子，地球上绝大部分能源都由此而来。"给一架 Vera Rubin 机柜供电，<strong>太阳能电池板展开约相当于三个网球场</strong>。</li>
+          <li><strong>散热可行：</strong>地球上水冷靠热传导、风冷靠对流，太空两者皆无，但有第三种方式——<strong>辐射冷却</strong>。"每个温热的物体都会发出红外光子……你围着篝火坐时，脸上感到的那股热，就是同样的道理。"太空中效果特别好，"因为外面是暗的，没有其他光子"。要排出 <strong>200 千瓦</strong>热量，<strong>散热器面积比一个网球场还略小一点</strong>。</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 880 300" role="img" aria-label="轨道计算的热与电平衡示意图">
+            <rect x="0" y="0" width="880" height="300" fill="#FFFFFF"/>
+            <g font-family="-apple-system,sans-serif">
+              <!-- left: solar -->
+              <text x="0" y="16" font-size="12" fill="#7A8492" letter-spacing="1">电 · 输入</text>
+              <text x="0" y="42" font-size="14" font-weight="700" fill="#16324F">太阳能电池板 ≈ 3 个网球场</text>
+              <!-- three courts -->
+              <g stroke="#B4761A" fill="#FBF2E2" stroke-width="1.2">
+                <rect x="0" y="58" width="112" height="76" rx="1"/>
+                <rect x="122" y="58" width="112" height="76" rx="1"/>
+                <rect x="244" y="58" width="112" height="76" rx="1"/>
+              </g>
+              <g stroke="#D8C79E" stroke-width=".8">
+                <line x1="56" y1="58" x2="56" y2="134"/>
+                <line x1="178" y1="58" x2="178" y2="134"/>
+                <line x1="300" y1="58" x2="300" y2="134"/>
+              </g>
+              <text x="0" y="152" font-size="11" fill="#9A7A3A">每个矩形示意一块标准网球场（23.77m × 10.97m）</text>
+
+              <!-- center: rack -->
+              <rect x="404" y="34" width="72" height="112" rx="3" fill="#16324F"/>
+              <rect x="416" y="48" width="48" height="6" fill="#8CC63F"/>
+              <rect x="416" y="60" width="48" height="6" fill="#8CC63F"/>
+              <rect x="416" y="72" width="48" height="6" fill="#8CC63F"/>
+              <rect x="416" y="84" width="48" height="6" fill="#8CC63F"/>
+              <rect x="416" y="96" width="48" height="6" fill="#8CC63F"/>
+              <text x="440" y="126" text-anchor="middle" font-size="9.5" fill="#C6D2DE">Vera Rubin</text>
+              <text x="440" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#16324F">200 kW</text>
+              <text x="440" y="180" text-anchor="middle" font-size="10.5" fill="#7A8492">热负荷</text>
+
+              <!-- arrows -->
+              <path d="M368 96 L398 96" stroke="#B4761A" stroke-width="1.4" marker-end="url(#a1)"/>
+              <path d="M482 96 L512 96" stroke="#B93A2B" stroke-width="1.4" marker-end="url(#a2)"/>
+              <defs>
+                <marker id="a1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#B4761A"/></marker>
+                <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#B93A2B"/></marker>
+              </defs>
+
+              <!-- right: radiator -->
+              <text x="524" y="16" font-size="12" fill="#7A8492" letter-spacing="1">热 · 输出</text>
+              <text x="524" y="42" font-size="14" font-weight="700" fill="#7C2A1E">散热器 &lt; 1 个网球场</text>
+              <g stroke="#B93A2B" fill="#FBEEEB" stroke-width="1.2">
+                <rect x="524" y="58" width="112" height="76" rx="1"/>
+              </g>
+              <rect x="540" y="70" width="80" height="52" fill="#F3D3CC" stroke="#D9A79C" stroke-width=".8"/>
+              <text x="580" y="100" text-anchor="middle" font-size="10" fill="#7C2A1E">辐射面</text>
+              <text x="524" y="152" font-size="11" fill="#A06255">向外发射红外光子，无需水与空气</text>
+
+              <!-- bottom note -->
+              <line x1="0" y1="196" x2="860" y2="196" stroke="#EFECE3"/>
+              <text x="0" y="222" font-size="12.5" fill="#454E5C">机柜本体：重 4000 磅（约 1.6 公吨）· 高 8 英尺 · 深 4 英尺</text>
+              <text x="0" y="246" font-size="12.5" fill="#454E5C">循环：太阳能板接收光子 → 计算 → 散热器发出光子，在轨全程零排放、零耗水</text>
+              <text x="0" y="274" font-size="11.5" fill="#9AA3AF">巴克原话："一台轨道计算机，实际上是通过太阳能电池板接收光子，再通过散热器把光子发出去。"</text>
+            </g>
+          </svg>
+          <figcaption><b>图 6</b>　轨道计算的能量守恒图景。这张图是演讲中最有工程说服力的部分：它没有谈愿景，而是直接算了面积账。</figcaption>
+        </figure>
+
+        <h3>英伟达在太空并非新手</h3>
+        <ul>
+          <li><strong>2018 年</strong>：国际空间站上已有一台英伟达 <strong>Jetson</strong>；</li>
+          <li><strong>2025 年</strong>：一块 <strong>Hopper H100 GPU</strong> 在轨道上实际做了 AI 训练与推理；</li>
+          <li><strong>现在</strong>：把全部能力带上太空，"是我们正在攻克的下一个挑战"。</li>
+        </ul>
+
+        <h3>Kyber Galaxy：为火箭重新设计机柜</h3>
+        <p>巴克坦承原设计的问题："当初设计它的时候，可没考虑过火箭发射时的冲击和振动。"于是与 <strong>SpaceX</strong> 合作重新做工程设计，成果是 <strong>NVIDIA Kyber Galaxy</strong>——一整套 Vera Rubin NVL72，"专门为轨道计算从头做了工程设计"，且"一丁点也没有妥协"。</p>
+
+        <p>关键改动有三处：</p>
+        <ul>
+          <li><strong>计算托盘重设计：</strong>"每一块芯片都紧密地装在一起，供电也从头设计了"，共 <strong>18 个托盘</strong>；</li>
+          <li><strong>取消线缆盒：</strong>原机柜有<strong>四个线缆盒</strong>，内含 <strong>5200 根线</strong>，每个都要两个人一起抬。Kyber 改用一块<strong>新的 PCB 中板</strong>，把完全相同的 NVLink 连接放在同一块电路板上，"现在你能把这块板夹在胳膊底下带走"；</li>
+          <li><strong>太空级材料：</strong>耐受辐射、软件加入新的韧性设计、<strong>保形涂层</strong>、<strong>低放气材料</strong>（确保在真空环境工作）。</li>
+        </ul>
+
+        <div class="quote">
+          <p>"最棒的是，它明年就要发射，也就是 2027 年。"</p>
+          <span class="who">—— 伊恩·巴克，宣布 Kyber Galaxy 发射时间</span>
+        </div>
+
+        <p>商业模式上，Kyber Galaxy 是<strong>参考平台</strong>——"供整个航天产业打造适用的计算系统"，并作为参考设计分享给整个太空生态，"事情就发生在美国这里"。</p>
+
+        <h3>软件与场景：Planet Labs 的野火窗口</h3>
+        <ul>
+          <li>新软件库：<strong>GeoNeMo、cuGeo、cuRF</strong>，可直接在太空做处理，"有些事情在那里处理才更合理"；</li>
+          <li>首个场景伙伴：<strong>Planet Labs</strong>，做野火防控；</li>
+          <li>核心逻辑是时间窗：<strong>30 分钟内识别，立即扑灭的机会有 98%；等一个小时，机会急剧下降到 10%</strong>；</li>
+          <li>"我们想找到的是第一棵烧起来的树，而不是等到连片都烧起来了才识别"；</li>
+          <li>技术必要性：常规成像做法完成不了这种计算，必须<strong>在数据产生的地方——轨道上——就把数据处理掉</strong>，等传下来再离线处理"就已经太晚了"。</li>
+        </ul>
+        <p>巴克把这条产品线总结为："它提供的不光是计算容量，还是一种做得到这些事的计算能力。有了它，美国的安全和生产力都会提高。"</p>
+      </section>
+
+      <!-- ============ PART 10 ============ -->
+      <section id="s10">
+        <h2><span class="num">10</span>收尾：一条从瓦特到 GDP 的因果链</h2>
+        <div class="h2-rule"></div>
+
+        <p>巴克用一句话把全场九个部分串成一条链，这是整场演讲唯一需要记住的句子：</p>
+
+        <div class="quote">
+          <p>"经济靠能源运转，能源产生 token，token 创造生产力，带来 GDP 增长。AI、超级智能计算将给这个国家和全世界带来的机会，和它相比，我们迄今看到的投资只是沧海一粟。"</p>
+          <span class="who">—— 伊恩·巴克，GTC 华盛顿闭幕语</span>
+        </div>
+
+        <p>这句话的修辞结构值得拆解：<strong>能源 → token → 生产力 → GDP</strong>。它把英伟达的产品（token 生产能力）放在了宏观增长链的中间环节，从而完成了一次概念替换——<strong>买英伟达不再是买一只半导体股，而是买一张美国 GDP 增长的凭证</strong>。这也是本文投资部分必须警惕的地方：叙事越宏大，估值越容易脱离可验证的现金流。</p>
+
+        <p>产品清单的收尾也很清晰，四件东西对应四个场景：</p>
+        <div class="chips">
+          <span class="chip on">DSX POD → 工厂交付</span>
+          <span class="chip on">Vera RTX PRO → 工具调用</span>
+          <span class="chip on">LPX → 网络安全</span>
+          <span class="chip on">Kyber Galaxy → 轨道计算</span>
+        </div>
+      </section>
+
+      <!-- ============ 投资地图 ============ -->
+      <section id="s11">
+        <h2><span class="num">11</span>投资地图：从演讲段落推导标的</h2>
+        <div class="h2-rule"></div>
+
+        <p>下面这张映射表是本文的分析，不是原文内容。推导原则是：<strong>演讲中被点名的公司优先，其次是演讲所描述的架构必然需要的环节</strong>。每一层都标注了它在演讲中的出处，便于回溯验证。</p>
+
+        <div class="tier">
+          <div class="tl"><div class="n">TIER 1</div><div class="nm">核心资产<br>叙事主体</div></div>
+          <div class="tb">
+            <p><strong>NVDA</strong>　整场演讲的唯一主角。四类机柜、DSX、Kyber Galaxy、cuPlasma 全部由它定义标准。</p>
+            <p><strong>观点：看多（结构性）</strong>。理由不在叙事，在数字：FY27Q3 营收 1158 亿美元、同比 +103%，数据中心 1076 亿、同比 +110%，毛利率 74.9%，下季指引 1300 亿（高于一致预期约 1250 亿）。而 12 月 2 日收盘 151.72 美元对应市值约 3.78 万亿美元、市盈率（TTM）约 16.8 倍——<strong>这是一次"业绩翻倍 + 估值腰斩"的组合</strong>。</p>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tl"><div class="n">TIER 2</div><div class="nm">物理供应链<br>机柜的组成部分</div></div>
+          <div class="tb">
+            <p><strong>代工与存储：</strong>TSM（Vera Rubin 全部先进制程）、MU（HBM）、SK 海力士 / 三星（HBM，韩股）。</p>
+            <p><strong>网络与互连：</strong>AVGO（交换芯片与定制 ASIC，既是 NVLink 生态伙伴也是以太网阵营主力）、ANET（以太网交换）、MRVL（光 DSP / 定制芯片）、CRDO（有源电缆 AEC）、ALAB（PCIe / CXL 互连）。演讲中"交换机把所有 GPU 连起来"与"10 英里 Spectrum-X 线缆"直接对应这一层。</p>
+            <p><strong>电源与散热：</strong>VRT（液冷与配电，DSX 生态核心）、ETN、PWR、GEV、NVT、MOD。演讲给出的"45℃ 温水冷却""干冷零耗水""800V 直流"是这一层的需求说明书。</p>
+            <p><strong>整机与 ODM：</strong>DELL、HPE、SMCI、CLS（Celestica）、FN（Fabrinet）。演讲明确点名"思科、戴尔、惠普、联想"为 Vera RTX PRO 系统伙伴，富士康（2317.TW）为 DSX POD 代工。</p>
+            <p><strong>设备：</strong>AMAT、LRCX、KLAC、ASML。产能从"月产 1000 架机柜"到"月产 70 个 POD"的爬坡，最终都落在这一层。</p>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tl"><div class="n">TIER 3</div><div class="nm">智能体应用<br>token 的需求方</div></div>
+          <div class="tb">
+            <p><strong>被点名的三家：</strong>PLTR（供给分配规划智能体，误差降 70%）、NOW（ServiceNow，90% 工单自动化）、SDGR（薛定谔，Bunsen 智能体）。</p>
+            <p><strong>架构必然需要：</strong>CRWD（LPX 上的哨兵模型合作方，演讲中唯一被点名的安全公司）、SNPS（已收购 Ansys，仿真工具层）、CDNS（EDA 与仿真）。</p>
+            <p><strong>云侧：</strong>AMZN（Trainium + NVLink Fusion + Vera Rubin 投产）、GOOGL（谷歌云投产 + 自研 TPU）、MSFT、ORCL。</p>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tl"><div class="n">TIER 4</div><div class="nm">能源与电网<br>五层蛋糕的底座</div></div>
+          <div class="tb">
+            <p><strong>核电与独立发电：</strong>CEG、VST、TLN、NRG。AI 数据中心的基荷电力是本轮最硬的约束。</p>
+            <p><strong>小型模块化堆与燃料：</strong>OKLO、SMR、NNE、BWXT、LEU。</p>
+            <p><strong>电网设备：</strong>GEV、ETN、PWR、HUBB。</p>
+            <p><strong>公用事业（需求响应主题）：</strong>PCG——演讲中被点名的太平洋燃气电力公司，2022 年一条短信腾出 2 吉瓦的案例主角。</p>
+            <p><strong>聚变（超长期期权）：</strong>目前无纯正上市标的，主要通过 CEG、GEV 等间接暴露；cuPlasma 的价值在于缩短聚变研发周期，而非直接变现。</p>
+          </div>
+        </div>
+
+        <div class="tier">
+          <div class="tl"><div class="n">TIER 5</div><div class="nm">太空与在轨<br>2027 年的期权</div></div>
+          <div class="tb">
+            <p><strong>被点名的：</strong>PL（Planet Labs，野火防控首发场景）、SpaceX（未上市，仅能通过二级市场或部分基金间接持有）。</p>
+            <p><strong>发射与卫星：</strong>RKLB、ASTS、IRDM、LMT、NOC、BA。</p>
+            <p><strong>提示：</strong>这条线在 2027 年发射前不产生任何英伟达相关收入，属于<strong>纯期权</strong>，不应计入当期估值。</p>
+          </div>
+        </div>
+
+        <h3>ETF 层：把叙事打包</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>代码</th><th>名称</th><th>对应演讲段落</th><th>特征</th><th>观点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="tk">SMH</span></td><td>VanEck 半导体 ETF</td><td>全篇（NVDA 权重最高）</td><td>头部集中，NVDA + TSM + AVGO 合计占比高，弹性最大</td><td><span class="tag neu">中性偏多</span></td></tr>
+              <tr><td><span class="tk">SOXX</span></td><td>iShares 半导体 ETF</td><td>全篇</td><td>前两大为 AMD 与 AVGO，NVDA 权重低于 SMH，更均衡</td><td><span class="tag neu">中性</span></td></tr>
+              <tr><td><span class="tk">XSD</span></td><td>SPDR 半导体（等权）</td><td>TIER 2 中小盘</td><td>等权，覆盖二线芯片与设备，规避单一权重风险</td><td><span class="tag bull">看多</span></td></tr>
+              <tr><td><span class="tk">AIQ</span></td><td>Global X AI &amp; 科技</td><td>Part 03 智能体</td><td>偏软件与平台，AI 应用层暴露</td><td><span class="tag neu">中性</span></td></tr>
+              <tr><td><span class="tk">BOTZ</span></td><td>Global X 机器人与 AI</td><td>Part 02 机器人制造</td><td>工业自动化 + 机器人，与"制造业回归"叙事契合</td><td><span class="tag bull">看多</span></td></tr>
+              <tr><td><span class="tk">GRID</span></td><td>First Trust 智能电网</td><td>Part 07 电网灵活性</td><td>电网设备与配电，直接对应 DSX 的电力叙事</td><td><span class="tag bull">看多</span></td></tr>
+              <tr><td><span class="tk">NLR</span></td><td>VanEck 铀与核能</td><td>TIER 4 能源底座</td><td>核电与铀矿，AI 基荷电力的高 beta 表达</td><td><span class="tag bull">看多</span></td></tr>
+              <tr><td><span class="tk">URA</span></td><td>Global X 铀矿</td><td>TIER 4 能源底座</td><td>更偏上游矿企，波动大于 NLR</td><td><span class="tag neu">中性偏多</span></td></tr>
+              <tr><td><span class="tk">ARKX</span></td><td>ARK 太空探索</td><td>Part 09 在轨计算</td><td>太空主题，含发射、卫星、在轨服务</td><td><span class="tag caut">谨慎</span></td></tr>
+              <tr><td><span class="tk">QQQ</span></td><td>纳指 100</td><td>全篇</td><td>大型科技一篮子，NVDA 权重高，波动小于 SMH</td><td><span class="tag bull">看多</span></td></tr>
+              <tr><td><span class="tk">XLK</span></td><td>科技板块 SPDR</td><td>全篇</td><td>比 QQQ 更分散，含软件与硬件</td><td><span class="tag neu">中性偏多</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 个股观点 ============ -->
+      <section id="s12">
+        <h2><span class="num">12</span>个股与 ETF 观点：分层给出</h2>
+        <div class="h2-rule"></div>
+
+        <div class="note">
+          <div class="lbl">数据说明</div>
+          <p>本节价格与估值数据来自 2026 年 12 月 1—2 日公开市场报道（含富途、新浪财经、同花顺等），<strong>实时行情请以交易终端为准</strong>。文中未逐一标注价格的标的，仅给出方向性观点与验证指标，不构成价位承诺。</p>
+        </div>
+
+        <h3>核心：NVDA 的多空对照</h3>
+
+        <div class="grid2">
+          <div class="card" style="border-left:3px solid #B93A2B;">
+            <div class="ct" style="color:#B93A2B;">看多逻辑</div>
+            <h4>业绩与估值的极端错配</h4>
+            <p>FY27Q3 营收 1158 亿美元、同比 +103%；数据中心 1076 亿、同比 +110%，占比超九成；毛利率 74.9%；Q4 指引 1300 亿（±3%），高于一致预期。而股价 151.72 美元对应 PE（TTM）约 16.8 倍，较 52 周高点 243.37 美元回撤约 38%。韦德布什 11 月 19 日将目标价从 275 上调至 <strong>293 美元</strong>，维持"跑赢大盘"。</p>
+          </div>
+          <div class="card" style="border-left:3px solid #5E8F00;">
+            <div class="ct" style="color:#5E8F00;">看空逻辑</div>
+            <h4>三重折价的来源</h4>
+            <p>一是<strong>对华归零</strong>：11 月 17 日电话会确认停止向中国出货 H200 及所有获许可 Hopper 数据中心产品，Q4 中国相关收入指引为零。二是<strong>治理折价</strong>：黄仁勋离任 CEO 引发不确定性，董事会已关闭创始人回归之门。三是<strong>拥挤度</strong>：SMH 一个月期 25-delta 看跌期权隐含波动率报 62.3，是 2011 年以来均值 29.5 的两倍有余，偏离超三个标准差。</p>
+          </div>
+        </div>
+
+        <p>把两侧放在一起看，<strong>16.8 倍 PE 对应 103% 增速</strong>这个组合本身就说明市场已经在为上述三重风险定价。真正的问题不是"贵不贵"，而是<strong>"这个增速还能持续几个季度"</strong>——这正是财报后市场讨论的焦点转移："核心问题已从'需求还强不强'转向'高增长还能撑多久'"。</p>
+
+        <h3>分标的观点表</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>标的</th><th>代码</th><th>演讲中的角色</th><th>观点</th><th>核心逻辑</th><th>关键验证指标 / 风险</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>英伟达</td><td><span class="tk">NVDA</span></td>
+                <td>四机柜 / DSX / Kyber 的定义者</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>业绩翻倍而估值压缩至 16.8 倍 TTM，风险已被定价；DSX POD 与 Vera Rubin 月产 1000 架提供 2027 年能见度</td>
+                <td>Q4 实际营收能否达到 1300 亿；毛利率能否守住 74%；中国收入是否永久归零</td>
+              </tr>
+              <tr>
+                <td>台积电</td><td><span class="tk">TSM</span></td>
+                <td>全部先进制程的唯一来源</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>Vera Rubin、Blackwell RTX、LPX 全部依赖其产能；AI 加速器收入占比持续抬升，是"卖铲子的铲子"</td>
+                <td>CoWoS 产能扩张节奏；先进制程报价；地缘政治</td>
+              </tr>
+              <tr>
+                <td>博通</td><td><span class="tk">AVGO</span></td>
+                <td>交换芯片 + 定制 ASIC</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>既受益于网络层扩容（10 英里 Spectrum-X 的对立面是以太网），又是超大规模自研 ASIC 的主要承接方，双向受益</td>
+                <td>定制 ASIC 订单可见度；VMware 整合进度；与 NVLink 生态的竞合</td>
+              </tr>
+              <tr>
+                <td>美光</td><td><span class="tk">MU</span></td>
+                <td>HBM 供给</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>每架机柜的 HBM 用量随 token 吞吐线性上升，10 倍 token 产出意味着存储带宽需求同比例抬升</td>
+                <td>HBM4 量产良率；合约价走势；资本开支周期</td>
+              </tr>
+              <tr>
+                <td>Vertiv</td><td><span class="tk">VRT</span></td>
+                <td>液冷与配电（DSX 生态）</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>演讲中"45℃ 温水冷却""干冷零耗水""800V 直流""动态配电"每一条都是它的订单说明书；POD 集装箱化提高单项目价值量</td>
+                <td>订单 backlog 与 book-to-bill；液冷渗透率；产能扩张</td>
+              </tr>
+              <tr>
+                <td>Arista</td><td><span class="tk">ANET</span></td>
+                <td>以太网交换</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>横向扩展网络的直接受益者；但 Spectrum-X 是英伟达自有方案，存在标准之争</td>
+                <td>超大规模客户订单集中度；与 InfiniBand / Spectrum-X 的份额变化</td>
+              </tr>
+              <tr>
+                <td>Palantir</td><td><span class="tk">PLTR</span></td>
+                <td>供给分配规划智能体（误差降 70%）</td>
+                <td><span class="tag neu">中性</span></td>
+                <td>演讲中唯一给出量化 ROI 的软件公司，且是英伟达自用案例，标杆效应强；但估值已充分反映</td>
+                <td>商业客户数增速；单客户扩张率；政府合同占比</td>
+              </tr>
+              <tr>
+                <td>ServiceNow</td><td><span class="tk">NOW</span></td>
+                <td>IT 工单 90% 自动化</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>"90% 工单不必到人"是最可直接折算为人力成本的 ROI 叙事，企业侧付费意愿明确</td>
+                <td>AI 产品（Pro Plus）附加率；续费率；大单节奏</td>
+              </tr>
+              <tr>
+                <td>CrowdStrike</td><td><span class="tk">CRWD</span></td>
+                <td>LPX 上的哨兵模型</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>演讲中唯一被点名的安全公司，且是"硬件化安全"这一新架构的首发受益者；安全预算刚性</td>
+                <td>模块采用率；ARR 增速；平台化整合进展</td>
+              </tr>
+              <tr>
+                <td>薛定谔</td><td><span class="tk">SDGR</span></td>
+                <td>Bunsen 智能体（药物发现）</td>
+                <td><span class="tag caut">谨慎</span></td>
+                <td>技术叙事漂亮，但商业模式仍是"软件 + 自有管线"双轮，后者烧钱；AI 制药整体估值波动极大</td>
+                <td>软件收入增速；管线里程碑；现金储备</td>
+              </tr>
+              <tr>
+                <td>新思科技</td><td><span class="tk">SNPS</span></td>
+                <td>Ansys（已并入）仿真工具</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>"800 万工程师用 Ansys"的仿真负载增长，直接对应 Vera RTX PRO 的工具调用场景</td>
+                <td>整合协同兑现；中国区收入；EDA 周期</td>
+              </tr>
+              <tr>
+                <td>亚马逊</td><td><span class="tk">AMZN</span></td>
+                <td>Vera Rubin 投产 + Trainium + NVLink Fusion</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>同时是英伟达最大客户与最大自研替代者，双向下注；AWS 的 AI 收入增速是关键</td>
+                <td>AWS 增速与利润率；Trainium 出货；资本开支指引</td>
+              </tr>
+              <tr>
+                <td>谷歌</td><td><span class="tk">GOOGL</span></td>
+                <td>谷歌云投产 Vera Rubin + 自研 TPU</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>TPU 是唯一已验证的大规模非英伟达训练路径，同时又在采购 Vera Rubin，路径对冲最完整</td>
+                <td>云业务利润率；Gemini 商业化；TPU 外供进展</td>
+              </tr>
+              <tr>
+                <td>Constellation</td><td><span class="tk">CEG</span></td>
+                <td>能源层（核电基荷）</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>"经济靠能源运转"的直接映射；AI 数据中心对 7×24 基荷电力的需求是刚性且长周期的</td>
+                <td>PPA 签约价格；机组利用率；监管审批</td>
+              </tr>
+              <tr>
+                <td>GE Vernova</td><td><span class="tk">GEV</span></td>
+                <td>电网设备 + 燃机</td>
+                <td><span class="tag bull">看多</span></td>
+                <td>并网设备与调峰机组的双重受益；DSX 的"电网资产化"叙事需要大量电力电子设备</td>
+                <td>订单与在手合同；燃机交付排期；风电业务拖累</td>
+              </tr>
+              <tr>
+                <td>太平洋燃气电力</td><td><span class="tk">PCG</span></td>
+                <td>需求响应案例（2 吉瓦）</td>
+                <td><span class="tag neu">中性</span></td>
+                <td>演讲中唯一被点名的公用事业，但需求响应对其是成本项而非收入项，受益路径间接</td>
+                <td>费率案件；野火负债；数据中心接入申请</td>
+              </tr>
+              <tr>
+                <td>Planet Labs</td><td><span class="tk">PL</span></td>
+                <td>Kyber Galaxy 首发场景</td>
+                <td><span class="tag caut">谨慎</span></td>
+                <td>野火 30 分钟窗口的叙事极强，但公司体量小、盈利尚未验证，属于主题期权</td>
+                <td>政府合同续约；卫星星座更新；现金流</td>
+              </tr>
+              <tr>
+                <td>Rocket Lab</td><td><span class="tk">RKLB</span></td>
+                <td>在轨计算的运力前提</td>
+                <td><span class="tag neu">中性偏多</span></td>
+                <td>轨道数据中心的前提是发射成本继续下降，发射服务商是间接受益方</td>
+                <td>Neutron 首飞进度；发射频次；订单 backlog</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>三个必须自己回答的问题</h3>
+        <ol>
+          <li><strong>6000 亿美元是谁的钱？</strong>如果主要来自超大规模云厂商的经营现金流，那么它可持续；如果依赖债务与 SPV 融资，那么它对利率极其敏感。演讲没有回答这一点，而这是整条链的<strong>单一最大变量</strong>。</li>
+          <li><strong>"10 倍 token"是性能还是需求？</strong>Vera Rubin 的 10 倍 token 产出，如果需求不同步增长，结果就是单位 token 价格下跌、客户资本开支效率提升——<strong>对英伟达是量增价减，对下游是成本下降</strong>。这两者的受益方完全不同。</li>
+          <li><strong>开放会不会反噬？</strong>NVLink Fusion 接纳第三方 XPU、与 Cerebras 做分离式推理，短期扩大生态，长期可能训练客户接受"非英伟达计算单元"。这是<strong>用标准换份额</strong>的经典权衡。</li>
+        </ol>
+      </section>
+
+      <!-- ============ 组合 ============ -->
+      <section id="s13">
+        <h2><span class="num">13</span>组合构建：三档风险预算</h2>
+        <div class="h2-rule"></div>
+
+        <p>以下为按演讲叙事分层后的示意性配置，用于说明<strong>风险预算的分配逻辑</strong>，不是推荐组合。所有比例均为该主题仓位的内部结构，而非总资产比例。</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>层级</th><th>稳健型</th><th>均衡型</th><th>进取型</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>核心算力</strong>（NVDA / TSM）</td><td>45%</td><td>35%</td><td>25%</td><td>叙事主体，波动最大，稳健型靠 ETF 间接持有</td></tr>
+              <tr><td><strong>半导体 ETF</strong>（SMH / SOXX / XSD）</td><td>35%</td><td>25%</td><td>15%</td><td>分散单一公司风险，保留板块 beta</td></tr>
+              <tr><td><strong>电力与散热</strong>（VRT / GEV / CEG / GRID）</td><td>15%</td><td>20%</td><td>25%</td><td>与算力相关性较低，是组合的稳定器</td></tr>
+              <tr><td><strong>智能体软件</strong>（PLTR / NOW / CRWD）</td><td>5%</td><td>12%</td><td>20%</td><td>估值高、弹性大，需控制单票权重</td></tr>
+              <tr><td><strong>太空与前沿</strong>（PL / RKLB / ARKX）</td><td>0%</td><td>8%</td><td>15%</td><td>纯期权，2027 年前无相关收入，进取型才配</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <div class="lbl">操作节奏建议</div>
+          <p>演讲本身是<strong>情绪催化剂而非基本面变化</strong>。GTC 类事件后常见"利好兑现式回调"，尤其在期权隐含波动率处于三年高位时。更合理的做法是<strong>把事件当作观察窗口，而不是建仓理由</strong>——等 Q4 财报（2 月）验证 1300 亿指引与毛利率，再决定是否加仓。分批建仓、单次不超过目标仓位的三分之一，是应对当前高波动环境的常规做法。</p>
+        </div>
+      </section>
+
+      <!-- ============ 风险 ============ -->
+      <section id="s14">
+        <h2><span class="num">14</span>风险清单：叙事最亮的地方最危险</h2>
+        <div class="h2-rule"></div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="ct" style="color:#B93A2B;">风险 01 · 拥挤度</div>
+            <h4>期权市场已在为崩盘定价</h4>
+            <p>SMH 一个月期 25-delta 看跌期权隐含波动率报 <strong>62.3</strong>，是 2011 年以来均值 <strong>29.5</strong> 的两倍有余，偏离均值超三个标准差；黄仁勋任职风波期间一度升至 70 中段，历史上仅 2025 年 4 月关税冲击可比。这意味着<strong>对冲成本极高，且市场共识已偏向防守</strong>。</p>
+          </div>
+          <div class="card">
+            <div class="ct" style="color:#B93A2B;">风险 02 · 空头共识</div>
+            <h4>Burry 的 30% 调整判断</h4>
+            <p>迈克尔·伯里 6 月 30 日披露针对英伟达、应用材料与 SOXX 的空头仓位，判断 AI 芯片板块可能迎来约 <strong>30% 的调整</strong>；11 月 13 日进一步加码做空 <strong>SMH</strong>，理由是"估值仍存在下探空间，盈利未来数年料将走弱"。他选择 SMH 而非 SOXX，因为 SOXX 前两大是 AMD 与博通。</p>
+          </div>
+          <div class="card">
+            <div class="ct" style="color:#B4761A;">风险 03 · 地缘</div>
+            <h4>对华收入归零</h4>
+            <p>11 月 17 日电话会确认停止向中国出货 <strong>H200 及所有获许可的 Hopper 架构数据中心产品</strong>，Q4 中国相关营收指引归零。这不只是收入缺口，更意味着<strong>中国市场的长期竞争格局被重置</strong>，国产替代将获得不可逆的窗口期。</p>
+          </div>
+          <div class="card">
+            <div class="ct" style="color:#B4761A;">风险 04 · 治理</div>
+            <h4>创始人离任的估值折价</h4>
+            <p>黄仁勋已离任 CEO，董事会关闭了创始人回归之门。韦德布什在目标价报告中明确写到"尽管联合创始人兼前首席执行官黄仁勋离任引发不确定性"。历史经验是，<strong>创始人溢价在离任后通常需要 4—6 个季度才能重新定价</strong>。</p>
+          </div>
+          <div class="card">
+            <div class="ct" style="color:#5E8F00;">风险 05 · 架构</div>
+            <h4>分离式推理的自我颠覆</h4>
+            <p>与 Cerebras 合作做分离式推理，把 decode 让给专用芯片。这在短期扩大可服务场景，长期却在<strong>教育客户"GPU 不必包办全部推理"</strong>。若专用架构在低延迟场景持续胜出，GPU 的可寻址市场会被切走一块。</p>
+          </div>
+          <div class="card">
+            <div class="ct" style="color:#5E8F00;">风险 06 · 物理</div>
+            <h4>电力与并网的硬约束</h4>
+            <p>演讲把能源放在五层蛋糕的最底层，恰恰说明它是瓶颈。DSX 的干冷、动态配电、电网响应都在缓解，但<strong>并网排队周期以年计</strong>，这是任何软件优化都无法绕过的物理限制。</p>
+          </div>
+        </div>
+
+        <div class="warn">
+          <div class="lbl">最需要警惕的一点</div>
+          <p>整场演讲没有一个负面数字，没有一次提及竞争，没有一句谈到客户的投资回报率。这是一场<strong>完全由供给方叙述的需求故事</strong>。当一家公司需要用"占 GDP 增量 25%"来论证自己的估值时，通常意味着<strong>传统估值锚已经失效</strong>——这既是机会，也是风险的信号。</p>
+        </div>
+      </section>
+
+      <!-- ============ 催化剂 ============ -->
+      <section id="s15">
+        <h2><span class="num">15</span>催化剂日历</h2>
+        <div class="h2-rule"></div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>时点</th><th>事件</th><th>影响标的</th><th>观察重点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026 年 12 月</td><td>GTC 后续议程（卡里、贾斯廷、雷夫演讲）</td><td>NVDA、VRT、ANET</td><td>是否有网络层与软件栈的新披露</td></tr>
+              <tr><td>2027 年 2 月</td><td>FY27Q4 财报</td><td>NVDA 及全链</td><td>1300 亿指引兑现度；毛利率能否守 74%；中国归零后的结构</td></tr>
+              <tr><td>2027 年上半年</td><td>富士康休斯敦 DSX POD 工厂投产</td><td>NVDA、2317.TW、VRT</td><td>月产 70 个 POD 的爬坡速度</td></tr>
+              <tr><td>2027 年</td><td>Kyber Galaxy 发射</td><td>NVDA、PL、RKLB</td><td>在轨实际算力与野火场景验证</td></tr>
+              <tr><td>持续</td><td>超大规模云厂商资本开支指引</td><td>全链</td><td>6000 亿美元口径的可持续性，是否转向债务融资</td></tr>
+              <tr><td>持续</td><td>电力并网审批与 PPA 签约</td><td>CEG、VST、GEV、GRID</td><td>数据中心接入排队时长</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 免责 ============ -->
+      <section id="s16">
+        <h2><span class="num">16</span>数据来源与免责声明</h2>
+        <div class="h2-rule"></div>
+
+        <p><strong>原文：</strong>《英伟达副总裁巴克代替黄仁勋发表 GTC 大会演讲：27 年把机柜送上太空，26 年全美 AI 基建投资超 6000 亿美元，GDP 增量的四分之一来自 AI》，前排 InFront，2026 年 12 月 2 日。第一至十章为该文的逐段提炼，保留全部数据与论点。</p>
+
+        <p><strong>市场数据：</strong>NVDA 收盘价、市值、市盈率、52 周区间来自 2026 年 12 月 1—2 日公开市场报道（富途、新浪财经、同花顺）；FY27Q3 财报数据（营收 1158 亿美元、数据中心 1076 亿、毛利率 74.9%、EPS 2.70、Q4 指引 1300 亿）来自 11 月 17 日财报及多家媒体报道；目标价与评级来自韦德布什 11 月 19 日报告报道；期权隐含波动率与伯里仓位来自公开报道。所有价格均为<strong>历史收盘数据</strong>，不构成实时报价。</p>
+
+        <p><strong>说明：</strong>本次分析中，指定的金融数据服务接口未能返回有效数据，故市场数据改由公开财经报道获取，已在上文逐项标注时点。第十一至十五章的投资映射、观点与组合建议均为本文分析推导，不属于原文内容。</p>
+
+        <div class="disclaimer">
+          <b>免责声明</b><br>
+          本文对公开演讲内容进行整理与解读，所有投资相关章节均为基于公开信息的分析框架展示，<strong>不构成任何投资建议、要约或个股推荐</strong>。文中提及的公司、代码与 ETF 仅用于说明产业链结构，不代表对其未来表现的判断。所引用的价格、估值与评级数据具有时效性，可能已发生变化。任何依据本文作出的投资决策，其风险与后果由决策者自行承担。<br><br>
+          ⚠️ 以上内容由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。投资有风险，决策需谨慎。
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

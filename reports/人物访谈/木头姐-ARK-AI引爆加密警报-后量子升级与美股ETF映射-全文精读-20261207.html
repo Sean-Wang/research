@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木头姐专访：AI 引爆的加密警报 — 全文精读与美股 ETF 映射</title>
+<style>
+  :root{
+    --paper:#f7f5f1;
+    --card:#ffffff;
+    --ink:#1a1c1e;
+    --ink-2:#3b4148;
+    --ink-3:#6a727b;
+    --ink-4:#9aa2ab;
+    --line:#e1ddd5;
+    --line-2:#efece6;
+    --accent:#123a5e;
+    --accent-soft:#e6edf4;
+    --gold:#8a6d1f;
+    --gold-soft:#f8f1dc;
+    --up:#b3261e;
+    --up-soft:#fbeae8;
+    --down:#1f6b4a;
+    --down-soft:#e7f1eb;
+    --serif:Georgia,"Songti SC","SimSun","Noto Serif SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:15.5px;line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .shell{
+    max-width:1240px;margin:0 auto;padding:0 32px 100px;
+    display:grid;grid-template-columns:206px minmax(0,1fr);gap:54px;
+  }
+  .main{min-width:0;}
+
+  .toc{position:sticky;top:0;align-self:start;padding:44px 0 40px;max-height:100vh;overflow-y:auto;}
+  .toc-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);font-weight:700;margin-bottom:14px;}
+  .toc ol{list-style:none;margin:0;padding:0;}
+  .toc a{display:block;padding:4.5px 10px 4.5px 12px;font-size:12px;line-height:1.5;color:var(--ink-3);border-left:2px solid transparent;transition:all .15s;}
+  .toc a:hover{color:var(--ink);text-decoration:none;background:#efece6;}
+  .toc a.active{color:var(--accent);border-left-color:var(--accent);background:#f0eee7;font-weight:600;}
+
+  .hero{padding:62px 0 40px;border-bottom:1px solid var(--line);}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:22px;}
+  .kicker::before{content:"";width:26px;height:1.5px;background:var(--accent);display:inline-block;}
+  h1{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.01em;margin:0 0 18px;}
+  h1 .q{color:var(--accent);}
+  .deck{font-size:16px;color:var(--ink-2);line-height:1.85;max-width:800px;margin:0 0 28px;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12px;color:var(--ink-3);padding-top:22px;border-top:1px dashed var(--line);}
+  .meta b{color:var(--ink-2);font-weight:600;}
+
+  .verdict{
+    margin:34px 0 0;background:var(--card);border:1px solid var(--line);
+    border-top:3px solid var(--accent);border-radius:3px;padding:26px 30px;
+    box-shadow:0 1px 2px rgba(26,28,30,.04),0 10px 30px -18px rgba(26,28,30,.18);
+  }
+  .verdict h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-family:var(--sans);font-weight:700;}
+  .verdict p{margin:0 0 12px;font-size:14.8px;color:var(--ink-2);line-height:1.85;}
+  .verdict p:last-child{margin-bottom:0;}
+  .verdict strong{color:var(--ink);font-weight:700;}
+
+  section{padding:52px 0 8px;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:8px;}
+  .sec-num{font-family:var(--serif);font-size:33px;line-height:1;color:#cfc8bc;font-weight:700;flex:none;letter-spacing:-.02em;}
+  h2.sec-title{font-family:var(--serif);font-size:25px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.01em;}
+  .sec-sub{color:var(--ink-3);font-size:13.5px;margin:0 0 26px;padding-left:51px;line-height:1.7;}
+
+  h3{font-family:var(--sans);font-size:15.5px;font-weight:700;margin:32px 0 12px;color:var(--ink);}
+  h3 .h3n{color:var(--ink-4);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums;}
+  h4{font-size:14px;font-weight:700;margin:22px 0 8px;color:var(--ink-2);}
+  p{margin:0 0 15px;}
+  ul,ol{margin:0 0 16px;padding-left:22px;}
+  li{margin-bottom:7px;}
+  li::marker{color:var(--ink-4);}
+
+  .tw{margin:18px 0 24px;border:1px solid var(--line);border-radius:3px;overflow-x:auto;background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;min-width:620px;}
+  thead th{background:#efece5;text-align:left;padding:11px 14px;font-weight:700;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);border-bottom:1px solid var(--line);white-space:nowrap;}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fbfaf7;}
+  td strong{color:var(--ink);font-weight:700;}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:2px;white-space:nowrap;line-height:1.6;}
+  .b-up{background:var(--up-soft);color:var(--up);}
+  .b-down{background:var(--down-soft);color:var(--down);}
+  .b-mid{background:var(--gold-soft);color:var(--gold);}
+  .b-neutral{background:#eceae4;color:var(--ink-3);}
+
+  .callout{background:var(--accent-soft);border-left:3px solid var(--accent);padding:16px 20px;margin:20px 0 24px;font-size:13.5px;color:var(--ink-2);line-height:1.8;border-radius:0 3px 3px 0;}
+  .callout.warn{background:var(--up-soft);border-left-color:var(--up);}
+  .callout.gold{background:var(--gold-soft);border-left-color:var(--gold);}
+  .callout b{color:var(--ink);}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:24px 0 30px;}
+  .stat{background:var(--card);padding:20px 18px;}
+  .stat .v{font-family:var(--serif);font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--accent);}
+  .stat .v small{font-size:13.5px;font-weight:600;}
+  .stat .k{font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.5;}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0 26px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px 22px;}
+  .panel.a{border-top:3px solid var(--accent);}
+  .panel.b{border-top:3px solid var(--gold);}
+  .panel h4{margin:0 0 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent);}
+  .panel.b h4{color:var(--gold);}
+  .panel ol,.panel ul{margin:0;padding-left:20px;font-size:13px;line-height:1.75;}
+  .panel li{margin-bottom:9px;color:var(--ink-2);}
+  .panel li b{color:var(--ink);}
+
+  blockquote{margin:22px 0;padding:4px 0 4px 20px;border-left:2px solid var(--line);color:var(--ink-2);font-family:var(--serif);font-size:15px;line-height:1.85;}
+  blockquote cite{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-4);font-style:normal;margin-top:8px;letter-spacing:.04em;}
+
+  .check{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 24px;margin:20px 0 10px;}
+  .check ol{list-style:none;padding:0;margin:0;counter-reset:c;}
+  .check li{counter-increment:c;position:relative;padding:11px 0 11px 34px;border-bottom:1px solid var(--line-2);font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.75;}
+  .check li:last-child{border-bottom:none;}
+  .check li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:11px;font-size:11px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+  .check li b{color:var(--ink);}
+
+  /* 时间线 */
+  .tl{position:relative;margin:26px 0 30px;padding-left:30px;}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--accent),var(--line) 85%);}
+  .tl-item{position:relative;padding:0 0 22px 0;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);}
+  .tl-item.hot::before{background:var(--up);border-color:var(--up);box-shadow:0 0 0 4px var(--up-soft);}
+  .tl-date{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:3px;}
+  .tl-item.hot .tl-date{color:var(--up);}
+  .tl-body{font-size:13.8px;color:var(--ink-2);line-height:1.75;}
+  .tl-body b{color:var(--ink);}
+
+  /* 通用图示 */
+  .fig{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px 24px 18px;margin:24px 0 28px;}
+  .fig-t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:4px;}
+  .fig-d{font-size:12.5px;color:var(--ink-3);margin-bottom:18px;line-height:1.65;}
+  .fig-f{font-size:11px;color:var(--ink-4);margin-top:14px;line-height:1.6;border-top:1px dashed var(--line-2);padding-top:10px;}
+
+  .bar-row{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:12px;margin-bottom:11px;font-size:12.5px;}
+  .bar-row .lb{color:var(--ink-2);line-height:1.4;}
+  .bar-track{background:#f0ede7;height:20px;border-radius:2px;overflow:hidden;position:relative;}
+  .bar-fill{height:100%;background:var(--accent);border-radius:2px;}
+  .bar-fill.g{background:var(--gold);}
+  .bar-fill.r{background:var(--up);}
+  .bar-row .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:12.5px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 26px;}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px 20px;}
+  .mini .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:700;margin-bottom:8px;}
+  .mini .v{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--accent);line-height:1.15;}
+  .mini .d{font-size:12.5px;color:var(--ink-3);margin-top:6px;line-height:1.6;}
+
+  .pill-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px;}
+  .pill{font-size:12px;padding:4px 11px;background:var(--card);border:1px solid var(--line);border-radius:100px;color:var(--ink-2);}
+  .pill b{color:var(--ink);font-weight:700;}
+
+  footer{padding:40px 0 0;font-size:12px;color:var(--ink-4);line-height:1.85;border-top:1px solid var(--line);margin-top:50px;}
+  footer b{color:var(--ink-3);}
+  .disclaimer{background:#f0eee7;border:1px solid var(--line);border-radius:3px;padding:18px 22px;font-size:12px;color:var(--ink-3);line-height:1.8;margin:28px 0 0;}
+
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr;gap:0;padding:0 20px 60px;}
+    .toc{display:none;}
+    .hero{padding:40px 0 30px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .duo,.grid2{grid-template-columns:1fr;}
+    .sec-sub{padding-left:0;}
+    .sec-head{gap:12px;}
+    .sec-num{font-size:26px;}
+    h2.sec-title{font-size:21px;}
+    body{font-size:15px;}
+    .bar-row{grid-template-columns:100px 1fr 80px;gap:8px;font-size:11.5px;}
+  }
+  @media print{
+    body{background:#fff;font-size:10.5pt;}
+    .toc{display:none;}
+    .shell{display:block;padding:0;}
+    .verdict,.panel,.tw,.fig{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="toc" aria-label="目录">
+    <div class="toc-label">目录</div>
+    <ol>
+      <li><a href="#s0">核心结论</a></li>
+      <li><a href="#s1">01 事件全景：从数学突破到红色警报</a></li>
+      <li><a href="#s2">02 警报的真实分量：三层信息</a></li>
+      <li><a href="#s3">03 Y2K 类比：相似与关键差异</a></li>
+      <li><a href="#s4">04 机会量化：4.8 万到 7 万个漏洞</a></li>
+      <li><a href="#s5">05 加密生态动员：一季度顶数年</a></li>
+      <li><a href="#s6">06 黄金 vs 比特币：消失的避险买盘</a></li>
+      <li><a href="#s7">07 机构的两面：退缩与加速并存</a></li>
+      <li><a href="#s8">08 Cloudflare 的 73%</a></li>
+      <li><a href="#s9">09 宏观地基：流动性、相关性失效与 1994</a></li>
+      <li><a href="#s10">10 美国复兴：地图、数据中心与社区争议</a></li>
+      <li><a href="#s11">11 支出占 GDP：硬件突破 50 年区间</a></li>
+      <li><a href="#s12">12 增长归因：4.3% 里的 1.3 个百分点</a></li>
+      <li><a href="#s13">13 通胀被高估：四个来源</a></li>
+      <li><a href="#s14">14 AI 支出分层：1 万美元与 16 美元</a></li>
+      <li><a href="#s15">15 就业悖论：坏消息即好消息</a></li>
+      <li><a href="#s16">16 生产率起飞：3%→7%→9%</a></li>
+      <li><a href="#s17">17 利率与收益率曲线</a></li>
+      <li><a href="#s18">18 美元：被误读的例外论</a></li>
+      <li><a href="#s19">19 黄金、油价与赤字</a></li>
+      <li><a href="#s20">20 货币、流通速度与扩散指数</a></li>
+      <li><a href="#s21">21 劳动力与人口结构</a></li>
+      <li><a href="#s22">22 住房：被锁死的市场</a></li>
+      <li><a href="#s23">23 制造业复兴、资本品与利润率</a></li>
+      <li><a href="#s24">24 市场指标：标普/黄金、CDS 与高收益</a></li>
+      <li><a href="#s25">25 结论：去芜存菁与主动管理回归</a></li>
+      <li><a href="#s26">26 美股与 ETF 映射</a></li>
+      <li><a href="#s27">27 观点全集清单</a></li>
+      <li><a href="#s28">28 风险与反面</a></li>
+    </ol>
+  </nav>
+
+  <main class="main">
+
+    <header class="hero">
+      <div class="kicker">深度研究 · 全文精读 · 观点全集</div>
+      <h1>AI 引爆的<span class="q">加密警报</span><br>安全升级，会不会是下一轮支出周期的起点？</h1>
+      <p class="deck">
+        这是 ARK Invest 旗下播客《In The Know》的一期"就业数据星期五"特别节目。主持人为 ARK 创始人兼 CIO <strong>凯茜·伍德（Cathie Wood）</strong>，嘉宾为 ARK 企业 AI 与云业务研究总监 <strong>弗兰克·唐宁（Frank Downing）</strong>——他做过顾问与工程师，也长期跟踪加密领域。节目以"本周 NSA 与 Cloudflare CEO 双双发出红色警报"为切口，梳理了 AI 在数学领域的突破如何被市场误读成"当今加密体系已被攻破"，进而讨论后量子 / 后 AI 密码升级带来的支出周期、比特币与黄金的相对强弱、以及一整套"技术革命驱动 7% 实际增长"的宏观框架。原文由微信公众号「404K」于 2026 年 12 月 6 日整理发布。
+      </p>
+      <div class="meta">
+        <span><b>原文来源</b> 微信公众号「404K」· 2026-12-06 00:00</span>
+        <span><b>节目</b> ARK Invest《In The Know》</span>
+        <span><b>对话</b> Cathie Wood × Frank Downing</span>
+        <span><b>精读整理</b> 2026-12-07</span>
+      </div>
+
+      <div class="verdict" id="s0">
+        <h2>一句话结论</h2>
+        <p>
+          这场对话真正的主线不是"加密资产要不要买"，而是<strong>一次关于"技术风险如何变成资本开支"的定价重估</strong>。事实层面：AI 在数学上的突破（OpenAI 解出纳维－斯托克斯、Anthropic 给出黎曼猜想解答）被市场外推为"密码学也被攻破"，恐惧在周末发酵；12 月 2 日 NSA 与 CISA 的联合声明给出了<strong>关键限定</strong>——风险<strong>确实升高了</strong>，但<strong>没有迫在眉睫或广泛的威胁</strong>，并要求提前升级到后量子与"后 AI"密码。ARK 的判断是：这不是一次性的 Y2K，而是<strong>一个持续数十年的升级周期开端</strong>，因为 AI 会不断发现新缺陷，<strong>升级从"一次性构建部署"变成"随时间持续演进"</strong>。
+        </p>
+        <p>
+          由此派生出三条可交易的主线：<strong>其一，网络安全支出从"合规成本"变成"生存成本"</strong>——2025 年披露漏洞 4.8 万个，今年至今已超 7 万个，全球网安支出约 2440 亿美元，SemiAnalysis 估计仅网安一项到 2027 年就可能给前沿实验室带来 500 亿美元收入机会（相当于"再造一个 OpenAI 的 ARR"）；<strong>其二，加密生态被这次警报强行"拧成一股绳"</strong>——以太坊把后量子时间表从 2029 提前到 2027 再提前到明年一季度末，比特币核心开发者承诺 1 月底前拿出改进提案，ARK 认为这"很可能是净利好"；<strong>其三，比特币相对黄金似乎已经见底</strong>——黄金这次没有获得避险买盘、反而继续下跌，比特币触及"已实现价格"（市场成本基础），这是 ARK 一直在等、且"惊讶于它迟迟没有出现"的筑底信号。
+        </p>
+        <p>
+          宏观层面，伍德重申了 ARK 的招牌框架：<strong>通胀被高估</strong>（硬件涨价会退潮、软件通缩远比统计剧烈、住房通缩计量滞后、油价终将跌到 30–35 美元），<strong>长端利率上行源于实际收益率而非通胀预期</strong>（债券市场在这一点上"是对的"），<strong>名义 GDP 增速有望站上 6%–7%</strong>，而<strong>收益率曲线会继续趋平甚至倒挂</strong>（工业革命时期倒挂时间超过 60%，平均 100 个基点）。她同时给出几个明确的空头指向：<strong>黄金继续跌、油价 30–35、住宅建筑商被迫降价、只会在补丁上打补丁的公司会失败</strong>。
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="v">7<small>万+</small></div><div class="k">2026 年至今披露的软件漏洞数（2025 年全年为 4.8 万）</div></div>
+        <div class="stat"><div class="v">2440<small>亿美元</small></div><div class="k">2026 年全球网络安全支出估计</div></div>
+        <div class="stat"><div class="v">500<small>亿美元</small></div><div class="k">SemiAnalysis：2027 年仅网安给前沿实验室的收入机会</div></div>
+        <div class="stat"><div class="v">73<small>%</small></div><div class="k">Cloudflare 观测到的人类互联网流量中已用后量子加密的比例</div></div>
+      </div>
+    </header>
+
+    <!-- 01 -->
+    <section id="s1">
+      <div class="sec-head"><div class="sec-num">01</div><h2 class="sec-title">事件全景：从数学突破到密码学红色警报</h2></div>
+      <p class="sec-sub">唐宁开场就强调"要理清时间线"，因为"我们看到一些错误报道，把这些事件混在一起"。这条时间线本身，就是理解全部争议的钥匙。</p>
+
+      <p>节目录制的时点是"就业数据星期五"。伍德说过去几周"实在太有戏剧性了"——加密、网络安全、AI，还有"最大的那个问号：英伟达"。而真正让她"立即行动起来"的，是两条红色警报：一条来自 <strong>NSA</strong>，一条来自 <strong>Cloudflare CEO 马修·普林斯（Matthew Prince）</strong>。她说团队在警报发出的第二天一早就在追问："等一下，我们是不是有麻烦了？加密领域是不是有麻烦了？"</p>
+
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-date">2026 年 9 月</div>
+          <div class="tl-body"><b>OpenAI 解出纳维－斯托克斯方程</b>——数学界"千禧年大奖难题"七大难题之一。唐宁强调，把时间倒推 12 个月，"这是很难预料的"进展。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2026 年 11 月 20 日</div>
+          <div class="tl-body"><b>Anthropic 给出黎曼猜想的一个解答</b>。两项合起来，构成了"AI 在纯数学领域取得惊人进展"的叙事基础。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11 月下旬 — 周末</div>
+          <div class="tl-body"><b>传言升温并达到顶峰</b>。逻辑链是：这些公司在数学上进步如此之大，"很难相信它们没有在密码学领域也取得进展"——而密码学本就是数学的重要分支。市场开始担心当今广泛使用的加密协议"不如我们原先想的那么安全"。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">随后的周一</div>
+          <div class="tl-body"><b>Anthropic 公开发布后量子密码研究</b>。市场一度"松了一口气"。但唐宁特意点明：这项结果<strong>目前基本还停留在理论层面，与当今的密码学无关</strong>。也就是说，它并不是"今天的加密被破了"的证据。</div>
+        </div>
+        <div class="tl-item hot">
+          <div class="tl-date">12 月 2 日 · 转折点</div>
+          <div class="tl-body"><b>NSA、CISA 等美国安全机构发布联合声明</b>：领先的 AI 公司向它们披露了<strong>另一项由 AI 推动的发现</strong>，该发现确实表明<strong>当今的密码技术可能面临风险</strong>。声明同时明确限定：<strong>目前并没有迫在眉睫或广泛的威胁</strong>，但敦促<strong>迅速或提前升级</strong>到后量子密码，以及现在被称为<strong>"后 AI"密码</strong>的技术。唐宁的评价是："这口气松早了。"</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">同期</div>
+          <div class="tl-body"><b>一批大型科技公司公开表态支持</b>这一升级推动。唐宁的判断是：它们"似乎已获知具体进展的内情，但这些内容没有在此范围之外广泛分享"。</div>
+        </div>
+        <div class="tl-item hot">
+          <div class="tl-date">本周 · 恐惧放大器</div>
+          <div class="tl-body"><b>Cloudflare CEO 马修·普林斯在 X 上发出"红色警报"</b>，暗示新发现可能涉及 <strong>RSA 或椭圆曲线密码学（ECC）</strong>——后者与公有区块链尤其相关。他同时表示"我认为他清楚那是什么，清楚他们发现了什么，但他不能告诉我们"，并称"<strong>这比你想的糟糕得多</strong>"。伍德的反应是："当我看到 RSA 时，我心想，<strong>那可是一切啊</strong>。"</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">本周 · 市场</div>
+          <div class="tl-body"><b>比特币相对黄金下跌</b>，正在"测试"关键位置但没有跌破新低；<b>黄金没有获得避险买盘，继续下跌</b>。这是全场最反直觉的一组价格信号，见第 06 节。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">本周 · 生态反应</div>
+          <div class="tl-body"><b>以太坊、Solana、比特币核心开发者集体加速时间表</b>。改变的不是"要不要升级"，而是"多快完成升级"。见第 05 节。</div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <b>为什么这条时间线必须拆开看？</b>因为市场上流传的版本把三件性质完全不同的事揉成了一件：（1）<b>AI 在纯数学上的突破</b>（已发生，但属学术）；（2）<b>后量子密码的理论研究</b>（已发表，但与当今密码学无关）；（3）<b>AI 辅助发现使当今密码技术风险升高</b>（官方确认，但无迫在眉睫威胁）。把（1）（2）的震撼感嫁接到（3）上，就产生了"今天的一切加密都已失效"的恐慌——而这正是 ARK 认为需要纠正的误读。
+      </div>
+
+      <p>值得注意的是，伍德反复强调自己讲这件事的动机有两个：<strong>一是"普及知识"，这是 ARK 的使命与价值观之一；二是它涉及 AI，而 AI 对宏观经济非常重要</strong>——后者才是她把一个技术安全话题放进宏观播客的真正理由。换句话说，在她眼里，<strong>网络安全升级是一个宏观变量（资本开支周期），而不只是一个科技子行业的新闻</strong>。</p>
+    </section>
+
+    <!-- 02 -->
+    <section id="s2">
+      <div class="sec-head"><div class="sec-num">02</div><h2 class="sec-title">警报的真实分量：三层信息必须拆开</h2></div>
+      <p class="sec-sub">唐宁说得很直白："我认为有必要说明，它们表示当今密码技术面临的风险升高了，但同时也限定或明确指出，目前并没有迫在眉睫或广泛的威胁。"</p>
+
+      <h3><span class="h3n">2.1</span>官方口径的三个要件</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:22%">要件</th><th>原文表述</th><th style="width:26%">对投资的含义</th></tr></thead>
+          <tbody>
+            <tr><td><strong>风险已升高</strong></td><td>"这项发现确实表明当今的密码技术可能面临风险"；"由于 AI 的进步，以及进步的速度，这一风险会更早而不是更晚到来"</td><td>升级支出<b>不是可选项目</b>，时间表被前置</td></tr>
+            <tr><td><strong>但无迫在眉睫威胁</strong></td><td>"目前并没有迫在眉睫或广泛的威胁"；"他们在为风险到来之时做规划"</td><td>不构成"明天就断网"的尾部事件，恐慌性抛售属误读</td></tr>
+            <tr><td><strong>敦促提前升级</strong></td><td>"敦促迅速或提前升级到后量子密码技术，以及我们现在所说的'后 AI'密码技术"</td><td>直接对应未来 2–5 年的<b>确定性资本开支</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这三条必须同时成立才构成 ARK 的完整判断。只取第一条，会得出"世界要完了"的结论；只取第二条，会得出"虚惊一场、什么都不会发生"的结论。ARK 取的组合是：<strong>短期没有灾难，但中期的支出被锁定了</strong>——这恰恰是最有利于"卖铲子的人"（网络安全厂商、芯片、算力）的情形。</p>
+
+      <h3><span class="h3n">2.2</span>为什么"不透明"本身成了定价因子</h3>
+      <p>唐宁给出了一个非常专业的解释，用来中和普林斯那句"比你想的糟糕得多"：</p>
+      <blockquote>
+        "先向小范围披露、再逐步扩大的做法，在网络安全界很普遍，被采用也有充分理由：这样黑客就不会在我们或使用这项技术进行开发的公司实际完成升级之前掌握漏洞。这就是延迟披露的原因。"
+        <cite>—— Frank Downing</cite>
+      </blockquote>
+      <p>他同时直言："某种程度上，正是缺乏透明度导致了恐惧和传言"，并认为普林斯的说法"可能比应有的程度更不祥"。这是一个重要的校准——<strong>恐慌的来源是信息不对称，而不是威胁本身已经兑现</strong>。</p>
+
+      <h3><span class="h3n">2.3</span>为什么 RSA 三个字母让伍德"心里一沉"</h3>
+      <p>伍德的反应值得单独拆解，因为它是理解"为什么这次不一样"的关键：</p>
+      <ul>
+        <li><strong>"很多人没有接触加密资产，很多公司也没有加密敞口。但 RSA 就不一样了。"</strong>——RSA 是互联网信任体系的地基（HTTPS、证书、银行、企业 VPN、代码签名）。它若动摇，影响面不是"币圈"，而是"整个数字经济的结算层"。</li>
+        <li><strong>"如果 RSA 那套密码被攻破，我认为会影响一切，包括银行。"</strong>——她进一步指出，在发现这些漏洞时，<strong>银行正在从 Mythos、Anthropic 和 OpenAI 那里得到特殊待遇，政府也是</strong>。这句话的信息量很大：它暗示<b>一线机构已被"点名通报"，而公众没有</b>，这正是市场焦虑的深层来源。</li>
+        <li><strong>椭圆曲线（ECC）与公有区块链的绑定更深</strong>——唐宁特意指出 ECC"与公有区块链尤其相关"，这解释了为什么消息一出，加密资产先跌。</li>
+      </ul>
+
+      <div class="callout">
+        <b>一个容易被忽略的细节：</b>唐宁说"这些新发现可能涉及 RSA 或椭圆曲线密码学（<b>当然我们并不确定</b>）"。也就是说，连 ARK 自己也没有确切信息，"RSA 被破"目前是<b>基于普林斯暗示的推测</b>，不是官方结论。这个不确定性必须被诚实标注——它同时意味着：如果后续证实只是"特定参数/特定实现"的弱点而非算法本身被破，市场的反向修复会非常剧烈。
+      </div>
+
+      <h3><span class="h3n">2.4</span>把"密码学风险"翻译成商业语言</h3>
+      <p>整段讨论里，ARK 实际上完成了一次概念转换，这一步比结论更重要：</p>
+      <div class="grid2">
+        <div class="mini">
+          <div class="t">旧框架</div>
+          <div class="v">合规成本</div>
+          <div class="d">网络安全是 IT 预算里的一个科目，按法规最低要求配置，能省则省；升级是"项目"，有起点有终点。</div>
+        </div>
+        <div class="mini">
+          <div class="t">新框架</div>
+          <div class="v">生存成本</div>
+          <div class="d">安全是业务连续性的前提，是"必须持续投入的运营支出"；升级没有终点，因为 AI 会持续发现新缺陷。</div>
+        </div>
+      </div>
+      <p>这个转换的直接后果是<strong>可寻址市场（TAM）的重新定义</strong>：从"每年按合规预算增长几个点"，变成"一次跨越全社会的强制性技术换代"。伍德用 Y2K 来锚定这个量级——下一节。</p>
+    </section>
+
+    <!-- 03 -->
+    <section id="s3">
+      <div class="sec-head"><div class="sec-num">03</div><h2 class="sec-title">Y2K 类比：相似之处与一个关键差异</h2></div>
+      <p class="sec-sub">这个类比是 ARK 头脑风暴会上由 Brian Rommel 或 Larry Goldberg 提出的，伍德当场认可，但她随即指出了不能类比的地方——而那个"不能类比的地方"，才是投资逻辑的核心。</p>
+
+      <h3><span class="h3n">3.1</span>Y2K 到底发生了什么</h3>
+      <p>伍德用一个很朴素的讲述复盘了那段历史：千禧之交，计算机系统里的年份只用两位数字表示，"我猜是因为大家以为 1900 年代会永远持续下去"。系统默认前两位是 19，必须改成 20。<strong>很多人以为全球经济会在 2000 年新年那天停摆</strong>。为此，业界<strong>筹划了五年</strong>——而那正好是科技与电信泡沫的时期。</p>
+      <p>她的结论很精炼：<strong>"它以泡沫收场，但起点是这轮升级周期。"</strong>这句话是全场对当下最有价值的隐喻：<strong>泡沫的终点，往往是某次强制性技术换代的起点</strong>。</p>
+
+      <h3><span class="h3n">3.2</span>相似与不同：一张对照表</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:18%">维度</th><th style="width:38%">Y2K（1995–2000）</th><th>本轮密码升级（2026– ）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>触发源</strong></td><td>日期编码缺陷，静态、已知、可枚举</td><td>AI 持续发现的新数学弱点，<b>动态、未知、不可枚举</b></td></tr>
+            <tr><td><strong>时间结构</strong></td><td>单一时点（2000-01-01），过完就结束</td><td>无明确终点，<b>AI 会不断带来新发现</b></td></tr>
+            <tr><td><strong>支出性质</strong></td><td>一次性紧急支出，五年集中投入</td><td>持续性支出，<b>从"构建部署"转为"持续演进"</b></td></tr>
+            <tr><td><strong>结果</strong></td><td>升级成功、奏效，随后泡沫破裂</td><td>未知；ARK 判断是<b>新一轮支出周期的开端</b></td></tr>
+            <tr><td><strong>受益者</strong></td><td>IT 服务、企业软件、电信设备</td><td><b>前沿 AI 实验室、网络安全、算力与硬件</b></td></tr>
+            <tr><td><strong>投资节奏</strong></td><td>先炒预期，兑现后杀估值</td><td>ARK 认为"才刚开始"，处在早期</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>唐宁对"为什么这次不会到点结束"给了一个很漂亮的论证：</p>
+      <blockquote>
+        "AI 会不断带来新发现。如果我们在未来几年就发现了关于宇宙的一切可知之事，我会非常惊讶。所以新发现会带来新的升级需求。我认为这会改变我们看待技术的方式：从一次性构建和部署，转向随时间持续演进。"
+        <cite>—— Frank Downing</cite>
+      </blockquote>
+      <p>他还有一句补充，把 AI 的双重身份点透了：<strong>"AI 也将是应对当今企业所面临挑战的解决方案的一部分。"</strong>也就是说，AI 既是"纵火者"（发现漏洞的能力），也是"消防队"（修补漏洞的能力）——<strong>两头都收费</strong>。</p>
+
+      <h3><span class="h3n">3.3</span>"持续性智能体"：一个刚刚起步的应用场景</h3>
+      <p>伍德主动引入了一个概念，并确认它"其实现在才刚刚起步"：<strong>持续性智能体（persistent agents）</strong>。她的表述是：</p>
+      <ul>
+        <li>这将是一个<b>需要持续性智能体来不断更新</b>的应用场景；</li>
+        <li>唐宁确认"对，是的"；</li>
+        <li>在结尾处伍德进一步展开：持久智能体<b>是网络安全的一部分，但应用范围会广泛得多</b>——例如"为消费者寻找最划算交易的持久智能体"，"所以它将非常非常普及"。</li>
+      </ul>
+      <p>这一层含义常被忽略：<strong>如果安全升级的终局是"每个企业都跑着一批常驻智能体"，那么受益的不只是防火墙厂商，还包括推理算力、身份认证、可观测性与编排层。</strong>这是 ARK 把"网安"和"AI 算力"两条主线缝在一起的地方。</p>
+    </section>
+
+    <!-- 04 -->
+    <section id="s4">
+      <div class="sec-head"><div class="sec-num">04</div><h2 class="sec-title">机会量化：从 4.8 万到 7 万个漏洞</h2></div>
+      <p class="sec-sub">唐宁说"我们想量化一下，展示一些历史数据"——这一节是全场最"硬"的部分，也是最容易被引用错的部分。</p>
+
+      <h3><span class="h3n">4.1</span>漏洞披露数量：一条陡峭的曲线</h3>
+      <p>他用的指标是"历年披露的软件包漏洞数量"。上升的原因有两个，他讲得很清楚：</p>
+      <ul>
+        <li><strong>供给侧</strong>："随着 AI 普及，数量开始上升，因为我们能够用这些工具识别新的缺陷"——AI 让"找漏洞"的边际成本暴跌；</li>
+        <li><strong>增量侧</strong>："我们同时也在编写新软件，过程中可能也在制造新缺陷"——软件总量在爆炸，缺陷基数同步膨胀。</li>
+      </ul>
+
+      <div class="fig">
+        <div class="fig-t">图 1 · 通用漏洞数据库披露数量</div>
+        <div class="fig-d">2025 年全年 4.8 万个；2026 年至今已超 7 万个。按此节奏，全年将大幅超过去年。</div>
+        <div class="bar-row">
+          <div class="lb">2025 全年</div>
+          <div class="bar-track"><div class="bar-fill" style="width:68.6%"></div></div>
+          <div class="vl">4.8 万</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">2026 至今</div>
+          <div class="bar-track"><div class="bar-fill r" style="width:100%"></div></div>
+          <div class="vl">7 万+</div>
+        </div>
+        <div class="fig-f">数据来源：唐宁在节目中引用的通用数据库统计。2026 年为年内累计值，非全年预测；同比增速已超过 45%。</div>
+      </div>
+
+      <p>这个数字的投资含义不在于"漏洞多可怕"，而在于<strong>它把安全支出从"预算博弈"变成了"物理约束"</strong>。唐宁的原话是："想想作为一个社会，以及作为拥有这些待升级软件的技术组织，我们需要做什么：就是逐一修补所有这些漏洞，并确保新软件不引入新漏洞。"</p>
+
+      <h3><span class="h3n">4.2</span>三个必须记住的规模数字</h3>
+      <div class="stats">
+        <div class="stat"><div class="v">2440<small>亿美元</small></div><div class="k">2026 年全球网络安全支出估计</div></div>
+        <div class="stat"><div class="v">500<small>亿美元</small></div><div class="k">SemiAnalysis：2027 年仅网安给前沿实验室的收入机会</div></div>
+        <div class="stat"><div class="v">500<small>亿美元</small></div><div class="k">OpenAI 年化收入运行率（作为量级参照）</div></div>
+        <div class="stat"><div class="v">40<small>万亿美元</small></div><div class="k">ARK 估算的"全部知识工作"总机会</div></div>
+      </div>
+
+      <p>伍德对这个 500 亿的反应很直接：<strong>"这很惊人，500 亿美元。而 OpenAI 自身的 ARR 大约就是 500 亿美元。这能让大家感受到机会有多大。"</strong>换句话说，<strong>仅网络安全这一个细分，到 2027 年就可能再造一个 OpenAI 体量的收入池</strong>——而且是分给"前沿实验室"的。</p>
+
+      <div class="callout gold">
+        <b>请注意这里的口径差异，很多解读会搞错：</b>2440 亿美元是<b>全球网安总支出</b>（含传统厂商、服务、人力）；500 亿美元是 SemiAnalysis 估算的<b>流向前沿 AI 实验室的收入机会</b>，两者不是同一个池子的子集关系，而是"存量市场"与"新增的模型层收入"两个概念。ARK 用它们来说明"蛋糕在变大，而且新的一层被切给了模型公司"。
+      </div>
+
+      <h3><span class="h3n">4.3</span>"给补丁打补丁"：一个被低估的替换需求</h3>
+      <p>伍德在晨会（她称之为"头脑风暴会"）上讨论的一个话题，被她在节目里特意复述：</p>
+      <blockquote>
+        "很多公司这样做了太久，以至于在某种意义上，它们确实需要比以往做多得多的推倒替换。这将使这些 AI 公司受益。"
+      </blockquote>
+      <p>这个论点在第 25 节被 John Lilly 强化为一条选股标准：<strong>"那些只会给补丁打补丁、在补丁的补丁上继续打补丁的公司，不会是表现最好的。其中一些会失败，会因为所遭受的那类攻击而失败。"</strong></p>
+      <p>它隐含了一个残酷的推论：<strong>这轮升级不是"所有软件公司都受益"，而是"架构先进者吃掉架构落后者的预算"</strong>。对投资而言，这意味着不能简单地买"软件 ETF"（如 IGV）一篮子，而必须区分"原生云 / 原生 AI 架构"与"技术债缠身"两类公司。</p>
+
+      <h3><span class="h3n">4.4</span>前沿实验室的收入底盘</h3>
+      <p>唐宁给出了两家公司的收入数据，用来论证"AI 的普及率还很低，但商业化已经很猛"：</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:20%">公司</th><th style="width:26%">年化收入运行率</th><th>口径与说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Anthropic</strong></td><td class="num"><b>810 亿美元</b></td><td>根据其最新申报文件；唐宁称其为"目前纯 AI 领域收入最高的公司"</td></tr>
+            <tr><td><strong>OpenAI</strong></td><td class="num"><b>500 亿美元</b></td><td>"据报道"的年化收入运行率</td></tr>
+            <tr><td colspan="3" style="color:var(--ink-3)">唐宁的评语："这已经让它们跻身全球最大的两家软件公司之列。"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>但紧接着，他做了一个非常重要的"降温"动作——<strong>把视角拉远</strong>：</p>
+      <blockquote>
+        "如果我们的研究正确，我们认为这个机会远大于传统软件。它本质上是全部知识工作的机会，因为我们会用 AI 让日常工作和组织更高效，规模达 40 万亿美元。所以看起来我们还处于非常早期。对于普及速度有多快，各方争论很多，但我确实认为我们还处在早期。"
+        <cite>—— Frank Downing</cite>
+      </blockquote>
+      <p>注意他的措辞纪律：他承认"对于普及速度有多快，各方争论很多"，但坚持"还处在早期"。这是一个<strong>方向确定、节奏存疑</strong>的判断——恰好也是后文所有"看多但别追高"建议的逻辑基础。</p>
+    </section>
+
+    <!-- 05 -->
+    <section id="s5">
+      <div class="sec-head"><div class="sec-num">05</div><h2 class="sec-title">加密生态的动员：一个季度顶数年</h2></div>
+      <p class="sec-sub">这是全场情绪最正面的一段。伍德的原话是："这是一个起到宣泄和凝聚作用的时刻。它让所有人站到了同一立场上。"</p>
+
+      <h3><span class="h3n">5.1</span>三条链的时间表，同时被压缩</h3>
+      <p>唐宁先给了一个背景判断：<strong>在本周之前，开发者社区就已经在讨论密码学风险上升</strong>，尤其是比特币、以太坊和 Solana 这类 Layer 1 的开发者社区，已经在讨论"需要尽早而非推迟转向后量子和后 AI 加密方法"。然后他逐条给出了时间表的变化：</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:17%">生态</th><th style="width:30%">原计划</th><th style="width:28%">最新时间表</th><th>关键人物 / 说明</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>以太坊</strong></td>
+              <td>2029 年</td>
+              <td><b>2027 年 → 明年一季度末</b></td>
+              <td>以太坊基金会今年早些时候把时间表从 2029 提前到 2027（唐宁说"实际上那可能就在两周前"），随后又宣布新目标是<b>第一季度末之前</b>，"他们已经准备好行动了"</td>
+            </tr>
+            <tr>
+              <td><strong>Solana</strong></td>
+              <td>—</td>
+              <td><b>类似幅度的加速</b></td>
+              <td>唐宁："Solana 团队也做了类似的事"</td>
+            </tr>
+            <tr>
+              <td><strong>比特币</strong></td>
+              <td>以量子风险为框架，节奏"深思熟虑"</td>
+              <td><b>1 月底前拿出改进提案</b></td>
+              <td>核心开发者 <b>Matt Corallo</b> 表示，计划在 1 月底之前（"从现在起仅两个月"）准备好比特币改进提案（BIP），以便逐步升级到后量子、后 AI 加密</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">5.2</span>"外界以为它僵化，事实相反"</h3>
+      <p>唐宁特意为比特币做了一段辩护，这段值得完整保留，因为它纠正了一个流行偏见：</p>
+      <blockquote>
+        "外界普遍认为比特币已经僵化、行动缓慢，但事实相反，比特币的行动是深思熟虑的，同时会对照外界对它的要求来把握节奏。我认为他们此前主要是从量子角度考虑这个问题。"
+      </blockquote>
+      <p>伍德补充了一个关键区分，也是本节最重要的一句判断：<strong>"AI 是最近才被纳入他们保护生态系统免受量子风险的工作中的。所以对他们来说，这并不是什么恍然大悟的时刻。这本来就是他们在做的事。"</strong> 唐宁接得更明确：</p>
+      <blockquote>
+        "所以改变的不是所需的升级本身，而是完成升级的时间表。"
+        <cite>—— Frank Downing</cite>
+      </blockquote>
+
+      <div class="callout">
+        <b>为什么"只是时间表变了"反而是利好？</b>因为市场此前的定价假设是"比特币社区协调困难，升级要拖很多年，风险敞口会长期悬着"。如果升级所需的技术路径早已在推进，只是被外部压力<b>提前</b>了，那么<b>不确定性折价应当收窄</b>——这正是 ARK 说"很可能是净利好"的算术。反之，如果市场认为"连升级方案都还没有"，那才是真正的利空。
+      </div>
+
+      <h3><span class="h3n">5.3</span>2018 年的先例：24 小时修好一个通胀漏洞</h3>
+      <p>伍德主动提起一段历史（她提到是 David Puell 说过的）：<strong>2018 年比特币代码库里有一个通胀漏洞</strong>，是一位"实际在做 Bitcoin Cash 开发的开源开发者"发现的。结果是：</p>
+      <ul>
+        <li>社区展开协作；</li>
+        <li><strong>在 24 小时内就发布了升级 / 漏洞修复</strong>。</li>
+      </ul>
+      <p>她用一个"是的，谢谢你，Frank"收尾。这个先例的功能很明确：<strong>证伪"去中心化系统无法应急响应"的偏见</strong>。它也解释了为什么伍德把这次动员称为"好消息"——她原本以为"在这个去中心化、靠共识推进的生态系统里，要花很大力气、耗时数年"。</p>
+
+      <h3><span class="h3n">5.4</span>ARK 内部其实有分歧</h3>
+      <p>一个容易被忽略的诚实细节：唐宁承认 ARK 内部"一直像往常一样，就不同生态系统相对于技术格局变化的需要、能以多快速度适应，进行着健康的辩论"。他给出的差异是：</p>
+      <ul>
+        <li><strong>以太坊和 Solana 随时间推移发布的升级比比特币多，"这不是秘密"</strong>；</li>
+        <li>因此<b>惯性程度不同</b>——升级频率高的链，转身更快；</li>
+        <li>但"看到开发者聚在一起、最快 1 月就拿出计划，无疑极其积极，<b>这肯定比我预期的快</b>"。</li>
+      </ul>
+      <p>这段话对投资的含义是：<strong>如果"抗量子迁移能力"成为机构选择公链的一条标准，那么升级频率高、治理更灵活的链（ETH、SOL）会相对受益，而比特币的优势在于"共识强度"而非"迭代速度"</strong>。这是一个 ARK 没有明说、但逻辑上必然的推论。</p>
+    </section>
+
+    <!-- 06 -->
+    <section id="s6">
+      <div class="sec-head"><div class="sec-num">06</div><h2 class="sec-title">黄金 vs 比特币：一次"消失的避险买盘"</h2></div>
+      <p class="sec-sub">这是全场最反直觉、也最值得单独拎出来讲的一段。伍德说："黄金并没有获得避险买盘，而 RSA 那套密码如果被攻破，我认为会影响一切，包括银行。"</p>
+
+      <h3><span class="h3n">6.1</span>一个来自前同事的观察</h3>
+      <p>伍德把这条洞察明确归功于 ARK 前同事 <strong>克里斯·伯尼斯克（Chris Burniske）</strong>——"上周末我和他交谈，聊到当前的各种风险"。伯尼斯克的观察是：<strong>黄金跌得比比特币多，这很有意思</strong>。伍德补充了时间口径的区分：</p>
+      <ul>
+        <li>这是<b>比本周更长的时间跨度</b>而言的；</li>
+        <li>而<b>本周</b>，比特币相对黄金是下跌的，"我们稍后会展示那张图"。</li>
+      </ul>
+
+      <h3><span class="h3n">6.2</span>为什么"黄金没涨"是个重要信号</h3>
+      <p>伍德的推理链条非常清晰，值得完整复述：</p>
+      <div class="check">
+        <ol>
+          <li><b>前提：</b>如果 RSA 那套密码被攻破，"我认为会影响一切，包括银行"。这是典型的<b>系统性风险事件</b>。</li>
+          <li><b>常识预期：</b>系统性风险事件应当触发<b>避险买盘</b>，黄金是首选受益资产。</li>
+          <li><b>实际观察：</b>"很有意思的是，避险买盘并没有出现，黄金继续下跌。"</li>
+          <li><b>推论：</b>市场并不认为这是一次"货币体系信用受损"的事件；它更像一次<b>技术性、可修复的工程问题</b>——所以资金没有流向黄金，而是在重新评估风险资产的<b>时间表</b>。</li>
+        </ol>
+      </div>
+      <p>这个推论如果成立，其含义相当大：<strong>它说明债券和外汇市场对"AI 导致密码体系崩塌"这个叙事给的权重很低</strong>。这与第 17 节"长端利率上行源于实际收益率而非通胀预期"是同一套逻辑的两个侧面——<strong>市场在为"更强的真实增长"定价，而不是为"货币危机"定价</strong>。</p>
+
+      <div class="fig">
+        <div class="fig-t">图 2 · 两条价格路径的示意</div>
+        <div class="fig-d">左：黄金在特朗普宣布沃什任命当天见顶于 5,600 上方，随后回落至 3,600 附近。右：比特币/黄金比价在更长周期内下行，本周测试后未创新低。</div>
+        <svg viewBox="0 0 680 210" width="100%" height="auto" role="img" aria-label="黄金价格与比特币黄金比价示意">
+          <g font-family="-apple-system,PingFang SC,sans-serif">
+            <!-- Panel A -->
+            <text x="0" y="14" font-size="10.5" font-weight="700" fill="#6a727b" letter-spacing="1">黄金 · 美元/盎司 · 示意</text>
+            <line x1="0" y1="170" x2="300" y2="170" stroke="#e1ddd5" stroke-width="1"/>
+            <line x1="0" y1="30" x2="0" y2="170" stroke="#e1ddd5" stroke-width="1"/>
+            <polyline points="0,150 50,132 100,100 140,58 168,30 200,48 240,80 300,100"
+                      fill="none" stroke="#8a6d1f" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="168" cy="30" r="3.6" fill="#8a6d1f"/>
+            <circle cx="300" cy="100" r="3.6" fill="#b3261e"/>
+            <text x="176" y="24" font-size="10" fill="#8a6d1f" font-weight="700">5,600 顶</text>
+            <text x="232" y="122" font-size="10" fill="#b3261e" font-weight="700">≈3,600</text>
+            <text x="0" y="188" font-size="9.5" fill="#9aa2ab">任命日见顶</text>
+            <text x="252" y="188" font-size="9.5" fill="#9aa2ab">本周</text>
+
+            <!-- Panel B -->
+            <text x="360" y="14" font-size="10.5" font-weight="700" fill="#6a727b" letter-spacing="1">比特币 / 黄金 比价 · 示意</text>
+            <line x1="360" y1="170" x2="660" y2="170" stroke="#e1ddd5" stroke-width="1"/>
+            <line x1="360" y1="30" x2="360" y2="170" stroke="#e1ddd5" stroke-width="1"/>
+            <polyline points="360,55 400,80 440,112 480,138 520,150 560,148 600,142 640,140"
+                      fill="none" stroke="#123a5e" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="640" cy="140" r="3.6" fill="#123a5e"/>
+            <line x1="520" y1="150" x2="660" y2="150" stroke="#1f6b4a" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="545" y="166" font-size="9.5" fill="#1f6b4a" font-weight="700">筑底区 / 未创新低</text>
+            <text x="360" y="188" font-size="9.5" fill="#9aa2ab">更长周期</text>
+            <text x="618" y="188" font-size="9.5" fill="#9aa2ab">本周</text>
+          </g>
+        </svg>
+        <div class="fig-f">本图为<b>形状示意</b>，非精确行情数据。黄金点位来自原文表述（"从 5600 多回落……现在仍在 3600 左右"）；比特币/黄金比价仅反映原文"更长周期下跌、本周测试未创新低"的方向描述。</div>
+      </div>
+
+      <h3><span class="h3n">6.3</span>"已实现价格"：ARK 等了两年的信号</h3>
+      <p>唐宁抛出了全场对加密多头最有价值的一个技术信号：</p>
+      <blockquote>
+        "饼子价格触及了所谓的'已实现价格'，它类似于市场的成本基础，这通常发生在筑底阶段。这是一段时间以来首次出现这种情况，上一次是上轮熊市。我们一直在等这个信号，还惊讶于它迟迟没有出现。所以我认为这对我们是另一个指标。"
+        <cite>—— Frank Downing</cite>
+      </blockquote>
+      <p>这里有几个必须讲清楚的技术点：</p>
+      <ul>
+        <li><strong>已实现价格（Realized Price）</strong>≈ 全市场持仓的平均成本基础。价格跌到这条线，意味着<b>整体市场处于盈亏平衡附近</b>，历史上多对应"抛压衰竭"的阶段。</li>
+        <li><strong>这是"一段时间以来首次"出现</strong>，且<b>上一次是上轮熊市</b>——即这个信号的稀缺性很高。</li>
+        <li><strong>ARK 一直在等，并且"惊讶于它迟迟没有出现"</strong>——这句话很关键，它说明 ARK 认为本轮周期的回调"不够深"，原因是<b>机构资金的承接</b>。</li>
+      </ul>
+
+      <h3><span class="h3n">6.4</span>为什么这个信号"迟迟不来"——以及它现在为什么来了</h3>
+      <p>唐宁自己回答了这个问题，答案直接指向机构行为：</p>
+      <blockquote>
+        "我认为此前没有出现，是因为机构一直在非常认真地对待这个新资产类别，或者说这个新金融生态系统。而过去一周发生的情况是，机构现在在退缩，说：等一下，也许代币化……如果没有这一系列公告，我们本来可能推进得很快，现在也许不会那么快了。"
+      </blockquote>
+      <p>这段话需要精读，因为它包含了一个<strong>因果上的微妙反转</strong>：</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:26%">阶段</th><th style="width:34%">机构行为</th><th>价格含义</th></tr></thead>
+          <tbody>
+            <tr><td><strong>此前（信号缺席）</strong></td><td>机构"非常认真地对待"这一新资产类别，持续买入/配置</td><td>回调被承接，价格跌不到"已实现价格"，<b>筑底信号因此迟迟不出现</b></td></tr>
+            <tr><td><strong>本周（信号出现）</strong></td><td>机构"在退缩"，重新评估代币化推进节奏</td><td>边际买盘撤出，价格终于触及成本基础，<b>技术上完成一次"洗盘"</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这里存在一个<strong>逻辑上的张力，也是本篇最需要读者自己判断的地方</strong>：如果"已实现价格"的出现，是因为机构退缩造成的，那么它究竟应该被读作"筑底"，还是"机构叙事受损的开始"？ARK 选择前者——因为他们的前提是"协议层升级是净利好，机构最终会回来"。但如果代币化进程真的系统性放缓，那么"成本基础"也可能被向下的新成本重新定义。<strong>这个分歧点，应当被明确写进任何基于本文的多头论证里。</strong></p>
+
+      <h3><span class="h3n">6.5</span>伍德的相对强弱判断</h3>
+      <p>她的原话是谨慎的，用了一连串限定词：</p>
+      <blockquote>
+        "至少到目前为止，饼子相对黄金似乎确实已经见底。本周显然经历了一次重大考验。它没有跌破至新低，但正在测试，你知道，在测试。所以，如果正如我们所相信的，投资界开始理解现在发生的事对饼子生态系统非常有利，我确实认为它会扭转并恢复上升。"
+      </blockquote>
+      <p>注意她用了三次"测试"（testing），并且把"扭转上升"明确挂在<strong>一个条件句</strong>上——"如果投资界开始理解"。这是 ARK 一贯的表述方式：<strong>结论前置，但条件透明</strong>。</p>
+    </section>
+
+    <!-- 07 -->
+    <section id="s7">
+      <div class="sec-head"><div class="sec-num">07</div><h2 class="sec-title">机构的两面：退缩与加速，同时发生</h2></div>
+      <p class="sec-sub">伍德把"公告"分成两类，这个二分法是理解本轮冲击传导路径的关键。</p>
+
+      <h3><span class="h3n">7.1</span>两类公告，两条传导链</h3>
+      <div class="duo">
+        <div class="panel a">
+          <h4>第一类：协议层</h4>
+          <ul>
+            <li>核心协议<b>如何应对与升级</b>；</li>
+            <li>以太坊、Solana、比特币的时间表集体前置；</li>
+            <li>性质：<b>技术路径清晰、可执行</b>；</li>
+            <li>ARK 判断：<b>净利好</b>，因为它消除了"长期悬而未决"的折价。</li>
+          </ul>
+        </div>
+        <div class="panel b">
+          <h4>第二类：机构与用户层</h4>
+          <ul>
+            <li>这些协议的<b>所有机构和用户</b>如何改变计划；</li>
+            <li>会有一些公司<b>成为解决方案的一部分</b>；</li>
+            <li>另一些，<b>尤其是较保守的机构，可能会松一松油门</b>；</li>
+            <li>性质：<b>节奏不确定、可逆</b>；</li>
+            <li>ARK 判断：短期逆风，代币化推进可能放缓。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3><span class="h3n">7.2</span>伍德对机构的"喊话"</h3>
+      <p>这一段是全场最像"投资建议"的段落，值得逐句拆：</p>
+      <blockquote>
+        "但是量子风险——今年大部分时间机构担心的就是它，他们没想到在对生态系统的风险方面，AI 竟会抢在量子之前。如果我们知道需要做什么，对吧？而且现在有了时间表，确定性就高得多了。如果我是机构，我肯定会保持开放心态。但解决方案的一半在于理解问题，我认为本周发生的正是这一点，这也是反应如此迅速的原因。"
+      </blockquote>
+      <p>拆解其中的四层意思：</p>
+      <div class="check">
+        <ol>
+          <li><b>预期错位：</b>机构今年主要在为<b>量子风险</b>做准备，结果<b>AI 抢在了量子前面</b>——风险来源变了，但防御方向（后量子密码）恰好一致。</li>
+          <li><b>确定性提升：</b>"如果我们知道需要做什么" + "现在有了时间表" = <b>不确定性从"会不会发生、什么时候"变成"什么时候完成"</b>。对长期资金而言，这是改善，不是恶化。</li>
+          <li><b>立场表态：</b>"如果我是机构，我肯定会保持开放心态"——这是一句明确的多头喊话，针对的是正在"松油门"的保守机构。</li>
+          <li><b>核心方法论：</b>"解决方案的一半在于理解问题"——她把本周定义为<b>一次集体认知的完成</b>，而不是一次危机。</li>
+        </ol>
+      </div>
+
+      <div class="callout warn">
+        <b>必须指出的反面：</b>伍德的"确定性提升"论证有一个隐含假设——<b>机构会把"风险已明确"读作"可以定价"，而不是"应当减配"</b>。现实中，很多机构的合规框架对"已知但未修复的密码学风险"的反应恰恰是<b>限制新增敞口</b>，而不是"因为知道了所以放心"。唐宁自己已经承认了这一点（"机构现在在退缩"）。所以这条论证是<b>ARK 的立场，不是市场的共识</b>。
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section id="s8">
+      <div class="sec-head"><div class="sec-num">08</div><h2 class="sec-title">Cloudflare 的 73%：我们其实已经走了很远</h2></div>
+      <p class="sec-sub">唐宁用这个数字收尾，说"我既惊讶又高兴"——它是全场唯一一个"进度条"式的正面数据。</p>
+
+      <p>他的表述是：</p>
+      <blockquote>
+        "绕回到最开始谈的 Cloudflare。全球 20% 以上的互联网流量前端是 Cloudflare。他们追踪已经使用后量子加密、相对于传统加密的流量占比。就 Cloudflare 看到的互联网人类流量而言，已经采用后量子加密的比例是 73%。我预计本周之后这一比例会飙升。但看到我们实际上已经走了相当一段路，我既惊讶又高兴。"
+      </blockquote>
+
+      <div class="fig">
+        <div class="fig-t">图 3 · 后量子加密在人类互联网流量中的渗透率</div>
+        <div class="fig-d">Cloudflare 观测口径；唐宁预计本周事件后将快速抬升。</div>
+        <div class="bar-row">
+          <div class="lb">已采用后量子加密</div>
+          <div class="bar-track"><div class="bar-fill" style="width:73%"></div></div>
+          <div class="vl">73%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">仍为传统加密</div>
+          <div class="bar-track"><div class="bar-fill g" style="width:27%"></div></div>
+          <div class="vl">27%</div>
+        </div>
+        <div class="fig-f">注：该比例是 Cloudflare 视角下的<b>人类流量</b>，不等于"全互联网"或"企业内网"的渗透率；机器流量、遗留系统、物联网设备通常显著落后。</div>
+      </div>
+
+      <p>这个数字有三层解读，缺一不可：</p>
+      <ul>
+        <li><strong>乐观读法（ARK 的读法）：</strong>基础设施层已经完成了大半迁移，剩下的主要是"最后一公里"——企业应用、遗留系统、以及区块链协议本身。这意味着升级是<b>可完成的</b>，不是天方夜谭。</li>
+        <li><strong>谨慎读法：</strong>73% 是<b>流量加权</b>的结果，由少数超大流量方（浏览器、CDN、大厂）拉高；按<b>系统数量</b>或<b>企业数量</b>加权，渗透率会低得多。真正难迁移的长尾，恰恰是攻击面最大的部分。</li>
+        <li><strong>交易读法：</strong>如果 73% 已经完成，那么"后量子"作为一个<b>主题</b>的增量空间，可能更多在<b>长尾替换</b>与<b>合规认证</b>，而不是"从 0 到 1"的爆发。这会影响主题型 ETF 的弹性预期。</li>
+      </ul>
+
+      <p>伍德用一句话把这个数字接回了她的主线：<strong>"解决方案的一半在于理解问题，而风险，量子风险，我们已经谈了很长时间。"</strong> 这句话的潜台词是：<strong>市场谈了几年量子风险，基础设施已经动起来了；现在 AI 把时间表提前，反而让这条早已存在的产业链获得了加速。</strong></p>
+    </section>
+
+    <!-- 09 -->
+    <section id="s9">
+      <div class="sec-head"><div class="sec-num">09</div><h2 class="sec-title">宏观地基：流动性、相关性失效与 1994 的幽灵</h2></div>
+      <p class="sec-sub">伍德说，有一个问题"或许叠加在当前所有风波之上，在市场反应方面起了一点加剧作用"——那就是流动性。</p>
+
+      <h3><span class="h3n">9.1</span>一个困扰 ARK 两三年的图表</h3>
+      <p>她坦率承认了一个"未解之谜"：</p>
+      <blockquote>
+        "我认为过去一两年、两三年里，让我们一直困惑的图表之一就是这张。长期利率与金属价格对黄金价格比率之间的相关性，为什么失效了？我们一直在对此做假设。我们也一直困惑：如果问题在这里，为什么两者没有重新靠拢、利率下行？"
+      </blockquote>
+      <p>她给出的答案是：<strong>"我确实认为原因是我们正身处的技术革命，它正在为实际增长强力提速。"</strong></p>
+      <p>这段的方法论意义大于结论意义：<strong>当两个长期稳定的变量（利率与大宗商品/黄金比价）突然失去相关性时，通常意味着有一个"第三方变量"进入了系统</strong>。ARK 认定这个第三方变量就是 AI 驱动的实际增长率跃升。这个判断如果成立，那么"利率高 = 商品贵 = 经济过热"的旧框架就必须整体替换。</p>
+
+      <h3><span class="h3n">9.2</span>1994 年：她为什么反复回到这一年</h3>
+      <p>伍德提了一段很少被引用的历史：</p>
+      <blockquote>
+        "我尤其记得 1994 年的大宗商品热潮，当时美联储在与之角力，实际上给那段时期的许多股票造成了非常艰难的处境，尤其是长久期的创新类股票。"
+      </blockquote>
+      <p>这段话的功能是<b>预期管理</b>：她在提示，<strong>即使技术叙事是对的，中途也可能出现"美联储对抗大宗商品/通胀 → 长久期成长股被杀估值"的阶段</strong>。1994 年正是格林斯潘连续加息、债券市场血洗（"债券大屠杀"）的一年，而长久期资产（当时是新兴科技股）受伤最重。</p>
+      <p>对当下投资的映射非常直接：<strong>如果出现"通胀数据短期反弹 + 美联储鹰派"的组合，最先被杀的仍然是高估值、长久期的创新类资产</strong>——包括 AI 软件、未盈利的算力新贵、以及加密资产。这与她对 2027 年的乐观并不矛盾，而是<b>路径上的波动</b>。</p>
+
+      <h3><span class="h3n">9.3</span>供应链重构的受益者</h3>
+      <p>她只用了一句话带过，但信息完整：<strong>"随着公司尝试回流或分散供应链，可以看到越南、墨西哥和其他国家从中受益。"</strong></p>
+      <p>这是"美国复兴"叙事的另一面：<strong>回流（reshoring）与友岸外包（friendshoring）同时发生</strong>。对投资的含义是，受益者不只是美国本土制造商，还包括<b>承接转移的产能所在地</b>——这解释了为什么她后文会把"制造业复兴"与"税收政策、放松监管"并列。</p>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="sec-head"><div class="sec-num">10</div><h2 class="sec-title">"美国复兴"：一张地图、一场争议与一个汽车业寓言</h2></div>
+      <p class="sec-sub">这是全场情绪最饱满的一段。伍德甚至主动划清界限："这不是政治话题，这是美国复兴。"</p>
+
+      <h3><span class="h3n">10.1</span>贸易逆差：一个被忽略的"好消息"</h3>
+      <p>她的表述带一点反讽：</p>
+      <blockquote>
+        "这里可以看到贸易逆差急剧扩大。我最近没怎么听到特朗普总统谈这个，这是好事。我想我们一直说，我们认为贸易逆差会下降——我是说会相当大幅地恶化，因为美国现在的增长快于世界其他地区。而且 AI 或者说 SAI 的建设有很大一部分正在美国进行。"
+      </blockquote>
+      <p>注意她当场自我修正了一次（"会下降——我是说会相当大幅地恶化"）。这个口误其实暴露了核心逻辑：<strong>在 ARK 的框架里，贸易逆差扩大不是"竞争力下降"，而是"内需与投资太强"的结果</strong>。这是一个典型的"增长型逆差"解读，与主流"逆差=失衡"的叙事相反。</p>
+      <p>对投资的含义：<strong>不要用贸易逆差数据去做空美元或看空美国资产</strong>；在 ARK 的框架里，逆差扩大恰恰是"美国增速领先"的伴生现象。</p>
+
+      <h3><span class="h3n">10.2</span>Larry 用一个周末做的地图</h3>
+      <p>她说 ARK 的 Larry "用一个周末制作了这张地图，它基本上叫做'美国复兴'"。地图上标注了四类设施：</p>
+      <div class="pill-list">
+        <span class="pill"><b>数据中心</b> 分布位置</span>
+        <span class="pill"><b>半导体工厂</b> 新建产能</span>
+        <span class="pill"><b>航天及航天相关公司</b></span>
+        <span class="pill"><b>政府关联机构</b></span>
+      </div>
+      <p>她给出的地理描述很具体，值得完整保留：</p>
+      <ul>
+        <li><strong>主轴：</strong>"很大程度上是从亚利桑那一直延伸到路易斯安那"；</li>
+        <li><strong>航天：</strong>"Elon Musk 及其团队将在路易斯安那为航天投入 1000 亿美元"；</li>
+        <li><strong>东翼：</strong>"它还向上延伸到研究三角区"（Research Triangle，北卡罗来纳）；</li>
+        <li><strong>数据中心最密集：</strong>"从数据中心角度看，弗吉尼亚是分布最密集的州"。</li>
+      </ul>
+
+      <div class="fig">
+        <div class="fig-t">图 4 · "美国复兴"地理分布（文字信息可视化，非真实地图）</div>
+        <div class="fig-d">按原文描述归纳的四类设施与三条地理带。</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;">
+          <div style="border:1px solid var(--line);border-radius:3px;padding:12px 14px;background:#fbfaf7;">
+            <div style="font-size:10.5px;letter-spacing:.08em;color:var(--ink-4);font-weight:700;margin-bottom:5px;">西—南主轴</div>
+            <div style="font-size:13px;color:var(--ink-2);line-height:1.6;"><b>亚利桑那 → 路易斯安那</b><br>半导体厂、数据中心、航天</div>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:3px;padding:12px 14px;background:#fbfaf7;">
+            <div style="font-size:10.5px;letter-spacing:.08em;color:var(--ink-4);font-weight:700;margin-bottom:5px;">东翼</div>
+            <div style="font-size:13px;color:var(--ink-2);line-height:1.6;"><b>研究三角区</b><br>研发与政府关联机构</div>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:3px;padding:12px 14px;background:#fbfaf7;">
+            <div style="font-size:10.5px;letter-spacing:.08em;color:var(--ink-4);font-weight:700;margin-bottom:5px;">密度之最</div>
+            <div style="font-size:13px;color:var(--ink-2);line-height:1.6;"><b>弗吉尼亚</b><br>数据中心分布最密集</div>
+          </div>
+        </div>
+        <div style="border-left:3px solid var(--gold);background:var(--gold-soft);padding:11px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.65;">
+          <b>单点最大投资：</b>路易斯安那 · 航天 · <b>1,000 亿美元</b>（Elon Musk 及其团队）
+        </div>
+        <div class="fig-f">本图仅将原文的地理与设施描述结构化，<b>不构成精确选址信息</b>。</div>
+      </div>
+
+      <h3><span class="h3n">10.3</span>数据中心争议：她主动替行业"灭火"</h3>
+      <p>这段很少有人注意，但对判断政策风险很有价值。伍德说：</p>
+      <blockquote>
+        "我很高兴看到很多公司开始争取社区支持，补贴电价，并随着其税款流入降低房产税，还承诺兴建新学校或文化设施。希望这一争议开始减弱，因为我们谈的确实是美国复兴。这不是政治话题，这是美国复兴。"
+      </blockquote>
+      <p>她实际上承认了三点：<strong>（1）数据中心确实面临社区阻力；（2）阻力主要来自电价与房产税；（3）行业正在用"补贴电价 + 税收抵免 + 公共设施承诺"来换取社会许可。</strong></p>
+      <p>对投资的含义：<strong>数据中心的"社会许可"正在成为一项真实的成本项和审批风险</strong>。这会拉长项目周期、提高单位造价，并利好那些<b>具备电力资源、社区关系与并网能力</b>的运营商，而不利于"纯租机柜"的轻资产模式。</p>
+
+      <h3><span class="h3n">10.4</span>底特律寓言：一个关于"拒绝"的思想实验</h3>
+      <p>这是全场最有修辞力量的一段，值得原文保留：</p>
+      <blockquote>
+        "我回想起汽车业的早期。如果当年底特律基本上说，我们不允许这些庞大的装配线破坏我们州的面貌，那密歇根会是一个很不一样的州，相比现在会被边缘化。我只是想把这个想法提出来。"
+      </blockquote>
+      <p>这个寓言的逻辑是：<strong>面对一次生产力跃迁，地方经济体只有两个选择——接纳并承担外部性，或者拒绝并被边缘化。</strong>她把它用在数据中心争议上，实际上是在向政策制定者喊话。</p>
+
+      <h3><span class="h3n">10.5</span>15 项技术的融合，与两个成本曲线</h3>
+      <p>她给出了"为什么发生在美国"的解释：</p>
+      <blockquote>
+        "这场 AI 和 SI 复兴，当然涉及半导体，最终也涉及搭载轨道数据中心的太空领域。它之所以发生，是因为这里 15 项技术之间的融合，很多创新正在美国进行。这是我们最擅长的。"
+      </blockquote>
+      <p>紧接着是两个关键的成本数字，也是 ARK 全部乐观推论的物理基础：</p>
+      <div class="grid2">
+        <div class="mini">
+          <div class="t">推理成本</div>
+          <div class="v">−99% / 年</div>
+          <div class="d">"我们确实谈到推理成本每年下降 99%"</div>
+        </div>
+        <div class="mini">
+          <div class="t">训练成本</div>
+          <div class="v">−75% / 年</div>
+          <div class="d">"训练成本每年下降 75%"</div>
+        </div>
+      </div>
+      <p>她的结论是：<strong>"随着创新成本急剧下降……我们认为它会在全球更广泛地扩散。"</strong> 注意这里的因果：<strong>成本下降 → 全球扩散 → 美国以外也开始建设 → 但美国仍是创新源头</strong>。这解释了她后文为什么同时看多"美国资产"和"全球算力需求"。</p>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <div class="sec-head"><div class="sec-num">11</div><h2 class="sec-title">支出占 GDP：硬件刚刚突破 50 年的区间</h2></div>
+      <p class="sec-sub">这张图她"上次讨论通胀时展示过，这次想再展示一次"，因为它是"硬件重新夺回份额"的核心证据。</p>
+
+      <h3><span class="h3n">11.1</span>现状：5%，目标是两位数</h3>
+      <p>她的表述：</p>
+      <blockquote>
+        "硬件与软件支出占 GDP 的百分比。放在大背景中看，两者各自在 2.5% 至 3% 区间，相当小，合计是 GDP 的 5%。实际上在我们的创新时间线图表中，我们显示认为这一比例正迈向两位数。"
+      </blockquote>
+
+      <div class="fig">
+        <div class="fig-t">图 5 · 硬件与软件支出占 GDP 比重</div>
+        <div class="fig-d">当前各约 2.5%–3%，合计约 5%；ARK 创新时间线模型指向"两位数"。</div>
+        <div class="bar-row">
+          <div class="lb">硬件（当前）</div>
+          <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+          <div class="vl">2.5–3%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">软件（当前）</div>
+          <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+          <div class="vl">2.5–3%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">合计（当前）</div>
+          <div class="bar-track"><div class="bar-fill g" style="width:50%"></div></div>
+          <div class="vl">≈5%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">ARK 目标（合计）</div>
+          <div class="bar-track" style="background:#f6f2e8;"><div class="bar-fill r" style="width:100%"></div></div>
+          <div class="vl">两位数</div>
+        </div>
+        <div class="fig-f">条形长度按"占 GDP 百分比"等比缩放（以 10% 为满格）。"两位数"为 ARK 模型的长期指向，未给出具体年份。</div>
+      </div>
+
+      <h3><span class="h3n">11.2</span>为什么这次是"硬件"突破</h3>
+      <p>她给了一个跨越 40–50 年的观察，这段是本节的核心：</p>
+      <blockquote>
+        "尤其是硬件方面，如果看过去 50 年、40 到 50 年，你会说它一直在一个区间内。我们现在刚刚突破。曾有一段时期，软件确实在从硬件手中抢份额，技术变得更加以软件为中心。而现在，由于数据中心，由于实体与数字的融合，包括 Robotaxi、无人机等所有这些，我们认为这一比例会高得多。"
+      </blockquote>
+      <p>她还用了一个非常"交易员"的比喻：<strong>"如果把紫线当作股价图来看，我会问：它会像以前那样在这个水平见顶，还是会突破？我们确实认为它会突破，硬件将弥补过去 20 年左右、20 到 25 年左右失去的时间。"</strong></p>
+      <p>这段话的投资含义极其具体：</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:24%">论点</th><th>含义</th><th style="width:30%">对应方向</th></tr></thead>
+          <tbody>
+            <tr><td><strong>硬件突破 50 年区间</strong></td><td>硬件支出占 GDP 比重结束长期横盘，进入结构性上行</td><td>半导体设备、算力硬件、电力设备</td></tr>
+            <tr><td><strong>软件曾抢份额，现在反转</strong></td><td>过去 20–25 年"轻资产化"的趋势被逆转</td><td>相对看多硬件、相对看空纯软件（尤其低壁垒 SaaS）</td></tr>
+            <tr><td><strong>实体与数字融合</strong></td><td>Robotaxi、无人机、数据中心把比特变成瓦特和钢材</td><td>电力、工业、材料、建筑、制冷</td></tr>
+            <tr><td><strong>"弥补失去的 20–25 年"</strong></td><td>不是周期性补库存，是长期份额回补</td><td>资本品长周期（非一轮库存周期）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>这是全场对"美股结构"最直接的一句话：</b>如果硬件要"弥补失去的 20–25 年"，那么过去十年"买软件、买轻资产、买高毛利"的配置逻辑会被系统性挑战。这也解释了她后文对"利润率受冲击"的坦率承认——<b>硬件占比上升，天然意味着整体企业部门的利润率结构会下移</b>，但总量和收入会大幅扩张。
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <div class="sec-head"><div class="sec-num">12</div><h2 class="sec-title">增长归因：4.3% 里的 1.3 个百分点</h2></div>
+      <p class="sec-sub">这一段她自己也承认口径存疑，并当场表示"如果这是对同比增长的贡献，我们会更正"。这种自我校准值得记录。</p>
+
+      <p>她的原话：</p>
+      <blockquote>
+        "这里可以看到对 GDP 增长的贡献，4.3 个百分点的增长中约占 1.3 个百分点。我相信我这一点没说错，它基于 GDP 环比年化增长率，即 4.3%。其中 1.3 个百分点来自 AI。我会更正——如果这是对同比增长的贡献，我们会更正，但我认为是环比口径。"
+      </blockquote>
+
+      <div class="fig">
+        <div class="fig-t">图 6 · 4.3% 实际 GDP 增长的归因（ARK 口径）</div>
+        <div class="fig-d">AI 贡献约 1.3 个百分点，其余约 3.0 个百分点来自其他部门。</div>
+        <div style="display:flex;height:44px;border-radius:3px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px;">
+          <div style="width:30.2%;background:var(--up);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;">AI 1.3</div>
+          <div style="width:69.8%;background:#dfe5eb;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:12px;font-weight:700;">其他部门 3.0</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);">
+          <span>AI 贡献占比约 <b>30%</b></span>
+          <span>合计 4.3%</span>
+        </div>
+        <div class="fig-f">口径为<b>环比年化</b>（伍德本人对此保留更正可能）。1.3 / 4.3 ≈ 30%，即约三成的增长由 AI 直接贡献——这是 ARK"AI 已成为宏观变量"论断的量化支点。</div>
+      </div>
+
+      <p>为什么这个数字重要？因为它是 ARK 整个宏观叙事的"证据链起点"：</p>
+      <ul>
+        <li>如果 AI 已经贡献了 <strong>30% 的增长</strong>，那么它就不再是"主题投资"，而是<b>宏观变量</b>；</li>
+        <li>如果它是宏观变量，那么<b>用行业配置的框架（买多少科技股）去应对它就是错的</b>，应该用<b>宏观框架（增长、通胀、利率、美元）</b>去应对；</li>
+        <li>这正是她后面花大量篇幅讲通胀、利率、美元、赤字的原因——<strong>她认为这场辩论的战场在宏观，不在选股</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13">
+      <div class="sec-head"><div class="sec-num">13</div><h2 class="sec-title">通胀被高估：四个来源的逐一拆解</h2></div>
+      <p class="sec-sub">伍德说得很明确："我们认为高估很大的领域是软件。"这一节是她全部利率判断的前提，必须完整记录。</p>
+
+      <h3><span class="h3n">13.1</span>硬件：确实在涨，但会退潮</h3>
+      <p>她没有回避反面证据，反而主动承认：</p>
+      <blockquote>
+        "硬件价格通胀确实上升了，存储价格就是很好的例子，这一点毫无疑问。但我们认为这一通胀率会下降。不知道什么时候开始。通常都会如此，最后出现供给过剩，这是我的预期，只是不知道何时发生。"
+      </blockquote>
+      <p>三个要点：<strong>（1）承认存储涨价是事实；（2）判断会回落，但时间不确定；（3）机制是"供给过剩"。</strong> 这是一段罕见地承认"我看不准时点"的表态，也直接构成后文对存储板块的相对谨慎（见第 26 节）。</p>
+
+      <h3><span class="h3n">13.2</span>软件：统计与实际之间的巨大裂口</h3>
+      <p>这是本节最关键的论证：</p>
+      <blockquote>
+        "我们认为高估很大的领域是软件。可以看到软件价格通缩看起来大致处在多年来一直所处的区间。仅根据我刚才引用的训练和推理成本数字，我们就认为实际情况要剧烈得多。这些是软件成本，属于软件这一类别的一部分。这些类别正在指数级、超指数级增长。所以我们认为，最终通胀数据会因此出现巨大的重述。"
+      </blockquote>
+      <p>逻辑链条可以这样还原：</p>
+      <div class="check">
+        <ol>
+          <li><b>观察：</b>官方统计里的软件价格通缩，"大致处在多年来一直所处的区间"——即<b>没有反映近年 AI 成本的断崖式下跌</b>。</li>
+          <li><b>事实：</b>训练成本年降 75%、推理成本年降 99%（第 10 节）。</li>
+          <li><b>判断：</b>"这些是软件成本，属于软件这一类别的一部分"，但统计方法没有捕捉到"指数级、超指数级"的变化。</li>
+          <li><b>结论：</b>"最终通胀数据会因此出现<b>巨大的重述</b>"（huge restatement）。</li>
+        </ol>
+      </div>
+      <p>"重述"这个词用得很重——它不是在说"通胀会低一点"，而是在说<strong>历史数据本身会被改写</strong>。这是一个非常强的判断，也解释了为什么她认为"债券市场还没意识到"。</p>
+
+      <h3><span class="h3n">13.3</span>住房：计量滞后，且方向被低估</h3>
+      <p>她只用一句话，但信息完整：</p>
+      <blockquote>
+        "技术也不是唯一原因。我们认为住房价格通缩没有得到正确衡量，或者说要经过非常非常长的滞后才会被衡量出来。"
+      </blockquote>
+      <p>这与第 22 节的住房数据形成呼应：<strong>成屋销售跌到几十年低位、建筑商被迫降价、新房价格加速下跌</strong>——但官方 CPI 里的住房分项（业主等价租金）滞后太久，导致<b>统计上的通胀高于实际感受</b>。这是一个"数据滞后造成的假通胀"。</p>
+
+      <h3><span class="h3n">13.4</span>油价：正在酝酿一轮大幅下跌</h3>
+      <p>她的表述非常具体，且给出了目标价：</p>
+      <blockquote>
+        "我们也确实认为油价会非常非常低，正在酝酿一轮大幅下跌。我们常说，随着交通运输转向电网，最终看到 30 至 35 美元，我们不会感到意外。"
+      </blockquote>
+      <p>这是全场少数给出<b>明确价格目标</b>的判断之一（另一个是黄金）。逻辑是结构性的：<strong>交通运输电动化 → 石油需求见顶 → 价格中枢下移</strong>。这与第 09 节"阿布扎比认为自身石油储备价值已见顶"的判断互相印证（虽然本文未重复该论点，但属同一框架）。</p>
+
+      <h3><span class="h3n">13.5</span>Truflation：整体与核心的背离</h3>
+      <p>她用 Truflation（一个基于实时数据的独立通胀指标）做了一个关键的区分：</p>
+      <blockquote>
+        "这是 Truflation。它基本上是说，好吧，整体通胀随着伊朗等因素带来的能源价格飙升，是的，又回升了。但看看核心通胀发生了什么。按 Truflation 衡量的核心通胀——政府指标并非如此——一直在下滑，尽管整体通胀率在减速，抱歉，是加速。"
+      </blockquote>
+      <p>她当场口误了一次（"减速，抱歉，是加速"），但意思清楚：</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:22%">指标</th><th style="width:26%">方向</th><th>驱动</th></tr></thead>
+          <tbody>
+            <tr><td><strong>整体通胀（Truflation）</strong></td><td><span class="badge b-up">回升</span></td><td>伊朗等地缘因素带来的<b>能源价格飙升</b></td></tr>
+            <tr><td><strong>核心通胀（Truflation）</strong></td><td><span class="badge b-down">持续下滑</span></td><td>技术驱动的通缩暗流；<b>政府指标未反映这一点</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这个背离是她整段论证的"证据核心"：<strong>整体通胀被能源扰动，核心通胀在趋势性下行</strong>。如果只看整体，会得出"通胀顽固、美联储不能降息"的结论；如果看核心，会得出"通缩才是主趋势"的结论。ARK 站在后者。</p>
+
+      <div class="callout warn">
+        <b>需要标注的风险：</b>"核心通胀下滑 + 整体通胀回升"的组合，在政策上恰恰是最难处理的——美联储通常不会因为"核心好、整体差"就转向宽松。<b>ARK 的判断在 12–24 个月维度上可能是对的，但在 3–6 个月维度上，能源冲击足以让降息预期反复落空</b>，而这正是 1994 年式估值杀（第 09 节）的触发条件。
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section id="s14">
+      <div class="sec-head"><div class="sec-num">14</div><h2 class="sec-title">AI 支出分层：1 万美元与 16 美元的鸿沟</h2></div>
+      <p class="sec-sub">伍德用这组数据直接回答"我们是不是处在炒作周期、即将像 Y2K 一样破裂"——她的回答是"我们完全不这么认为"。</p>
+
+      <h3><span class="h3n">14.1</span>Ramp 数据：一条极端陡峭的采用曲线</h3>
+      <p>数据来源是 <strong>Ramp</strong>，一家金融科技数据公司，"在监测在 AI 上花钱的公司的 AI 支出"。口径是<b>每名员工每月的 AI 支出</b>，样本是"有 AI 支出的公司"。</p>
+
+      <div class="fig">
+        <div class="fig-t">图 7 · 企业 AI 支出的极度分化（每员工每月）</div>
+        <div class="fig-d">条形长度为<b>对数刻度</b>，否则中位数几乎不可见。</div>
+        <div class="bar-row">
+          <div class="lb">前 1% 公司</div>
+          <div class="bar-track"><div class="bar-fill r" style="width:100%"></div></div>
+          <div class="vl">$10,000</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">前 10% 公司</div>
+          <div class="bar-track"><div class="bar-fill" style="width:71.9%"></div></div>
+          <div class="vl">$700–800</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">中位数公司</div>
+          <div class="bar-track"><div class="bar-fill g" style="width:30.1%"></div></div>
+          <div class="vl">$16</div>
+        </div>
+        <div class="fig-f">前 1% 与中位数之间相差 <b>625 倍</b>；前 10% 与中位数相差约 <b>47 倍</b>。数据口径为"有 AI 支出的公司"，不含零支出企业，因此真实的采用差距<b>更大</b>。</div>
+      </div>
+
+      <p>伍德对这些公司的描述是："这些可能是大大小小的科技公司，它们理解并看到了工程师通过启用这些前沿模型所享受到的生产率爆发，所以是 1 万美元。" 而那条"近乎走平的线"，是"他们监测的、有 AI 支出的公司中，平均值——或者我想应该说中位数公司——每名员工每月仅支出 16 美元"。</p>
+      <p>她的结论只有一句：<strong>"所以我们认为还有很长的路要走。"</strong></p>
+
+      <h3><span class="h3n">14.2</span>杰文斯悖论：为什么"更便宜"反而"用得更多"</h3>
+      <p>她点出了这个经常被误用的概念：</p>
+      <blockquote>
+        "有人在谈杰文斯悖论，意思是成本下降得越快，用量爆发得越多。有些人说这里出现了脱节。"
+      </blockquote>
+      <p>这个逻辑是 ARK 反驳"AI 泡沫论"的核心武器：<strong>如果单位成本每年降 75%–99%，但总支出仍在上升，说明需求的价格弹性远大于 1</strong>——即"便宜到一定程度，用量会爆炸式增长"。反过来，如果有人看到"单位价格下跌"就推断"AI 收入要崩"，那是把<b>价格</b>误当成了<b>支出总额</b>。</p>
+
+      <h3><span class="h3n">14.3</span>竞争格局：一次罕见的"替 OpenAI 说话"</h3>
+      <p>这一段信息密度很高，且包含了对近期 AI 股票疲软的直接归因：</p>
+      <blockquote>
+        "过去几周、尤其是今天，AI 股票表现不佳的原因之一是，据传 OpenAI 的收入或 ARR 过去两个月持平，而 Google 的份额上升，甚至相对 Anthropic 也是如此。我想他们最新的模型叫 Nemo，这一点我可能说错了。"
+      </blockquote>
+      <p>拆开看，包含四个独立信息：</p>
+      <ul>
+        <li><strong>传闻：</strong>OpenAI 的 ARR 在过去两个月<b>持平</b>；</li>
+        <li><strong>份额变化：</strong>Google 的份额上升，"甚至相对 Anthropic 也是如此"——注意这个"甚至"，说明 Anthropic 此前被认为是份额赢家；</li>
+        <li><strong>产品：</strong>Google 最新模型"叫 Nemo"（她本人标注"这一点我可能说错了"）；</li>
+        <li><strong>传导：</strong>"总体而言，这会影响芯片销售和数据中心收入。"</li>
+      </ul>
+      <p>但紧接着，她做了一个平衡动作，这段常被忽略：</p>
+      <blockquote>
+        "我们看到这些模型提供商在前沿层面竞争激烈、交替领先。但总体而言，这会影响芯片销售和数据中心收入。只要这种健康的竞争推动整个领域前进，它们就会继续相互超越。现在发生的正是这样。不过我要替 OpenAI 说句好话：纵观 AI 的性价比曲线，OpenAI 在这条前沿上更多的层级处于领先位置。所以这也是我们在关注的竞争动态。"
+      </blockquote>
+      <p>她的立场可以概括为：<strong>单一模型公司的份额会波动，但"模型层总需求"在上升；因此芯片与数据中心收入的决定变量是"总 tokens"，不是"谁排第一"</strong>。这是一个对算力链更友好的框架，也是 ARK 长期持有算力而非单一模型公司的逻辑。</p>
+
+      <div class="callout gold">
+        <b>这条传闻的投资含义被低估了：</b>如果"ARR 两个月持平"为真，它意味着<b>前沿模型的收入曲线可能正在从"垂直"转向"平台期"</b>——而这会直接冲击以"ARR 增速"为估值锚的整条链（模型公司、算力租赁、甚至部分电力股）。ARK 用"交替领先 + 总需求上升"来化解，但<b>这两者并不完全等价</b>：份额轮动可以解释"谁受伤"，却解释不了"总盘子是否失速"。这是本篇最需要独立验证的数据点。
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section id="s15">
+      <div class="sec-head"><div class="sec-num">15</div><h2 class="sec-title">就业悖论：坏消息为什么是好消息</h2></div>
+      <p class="sec-sub">这一天是"就业数据星期五"。伍德对这份报告的处理方式，堪称"如何用一份弱数据支撑强结论"的示范。</p>
+
+      <h3><span class="h3n">15.1</span>报告本身：全面弱于预期</h3>
+      <p>她的描述：</p>
+      <blockquote>
+        "我要说今天的就业报告印证了这一点。数据大幅低于预期，令人很意外，与 ADP 报告、首次申领失业金人数相矛盾。这份报告并没有让各方都能找到想要的东西。有意思的是，非农就业和涵盖更多小企业的家庭调查都非常疲弱。家庭调查是净减少，降幅可观，非农就业变动则微乎其微。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:24%">指标</th><th style="width:26%">表现</th><th>伍德的解读</th></tr></thead>
+          <tbody>
+            <tr><td><strong>非农就业</strong></td><td>变动"微乎其微"</td><td>与 ADP、初请失业金"相矛盾"，说明数据本身有噪音</td></tr>
+            <tr><td><strong>家庭调查</strong></td><td><b>净减少，降幅可观</b></td><td>涵盖更多小企业，更能反映真实就业</td></tr>
+            <tr><td><strong>临时帮工</strong></td><td><b>增加</b></td><td>企业开始把劳动力视为<b>可变成本</b>，因为 AI 承担了更多日常工作</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">15.2</span>一个被读出来的"新趋势"</h3>
+      <p>这是本节最原创的观察，值得完整引用：</p>
+      <blockquote>
+        "但细看报告，我发现临时帮工增加了。在我看来，这说明一些公司开始更多地把劳动力视为可变成本，因为它们让 AI 承担更多日常工作、琐碎工作等等。所以这可能是我们在此发现的一个新趋势。"
+      </blockquote>
+      <p>这个推论的含义是：<strong>企业没有直接裁员，而是先"临时工化"</strong>——用更灵活的用工结构对冲 AI 带来的流程重构。如果这个模式扩散，它的宏观后果是：<strong>失业率不会立刻飙升，但工资增长会放缓、就业质量会下降、生产率会先上升</strong>。这恰好是"生产率起飞 + 通胀下行"组合的微观基础。</p>
+
+      <h3><span class="h3n">15.3</span>为什么"就业弱"反而是"经济强"的证据</h3>
+      <p>她的推理是这样闭合的：</p>
+      <div class="check">
+        <ol>
+          <li><b>需求端不弱：</b>"我们知道第三季度实际 GDP 增长为 4.3%，市场预期还会进一步增长，而且增幅不错。当然要看圣诞季。黑色星期五的早期销售看起来不错，看不出任何消费者罢买的迹象。所以经济可能相当强劲。"</li>
+          <li><b>所以就业弱不是需求问题：</b>如果消费和 GDP 都强，就业却弱，那么唯一的解释是<b>同样的产出用了更少的人</b>。</li>
+          <li><b>结论：</b>"因此，如果就业疲弱，那只意味着生产率增长在继续起飞。我认为这是四年移动平均线，所以是很长期的指标。我们确实认为本轮周期将类似 1990 年代的周期。"</li>
+        </ol>
+      </div>
+      <p>这个逻辑在会计上是自洽的（产出/就业 = 生产率），但它有一个<b>隐含假设</b>：<strong>就业弱是"效率提升"而非"需求即将转弱"的先行信号</strong>。历史上，就业走弱往往领先于消费走弱 2–4 个季度。ARK 选择把它读作生产率，而不是周期见顶——<strong>这是本篇最需要警惕的"单一解释"</strong>。</p>
+
+      <h3><span class="h3n">15.4</span>采用者与未采用者：11% 与 −2%</h3>
+      <p>这是她用来证明"生产率提升是真实的"最硬的证据：</p>
+      <blockquote>
+        "这里是每个在册就业岗位的实际产出。左边可以看到积极采用 AI 的公司——不管这是如何定义的——其员工人均实际产出上升了，或者说现在高出趋势水平 11%。没有积极采用 AI 的公司——或者不管如何定义——其员工人均实际产出低于趋势水平 2%，并且自新冠危机以来一直乏力。所以这在一定程度上确凿证明，这些生产率提升是真实的，正在对公司产生影响。"
+      </blockquote>
+
+      <div class="fig">
+        <div class="fig-t">图 8 · 每在册岗位实际产出：相对趋势水平的偏离</div>
+        <div class="fig-d">以趋势水平为 0 基准，左右延伸。</div>
+        <div style="margin:10px 0 4px;">
+          <div style="display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;margin-bottom:10px;">
+            <div style="font-size:12.5px;color:var(--ink-2);">积极采用 AI</div>
+            <div style="position:relative;height:24px;background:#f0ede7;border-radius:2px;overflow:hidden;">
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink-4);"></div>
+              <div style="position:absolute;left:50%;top:0;height:100%;width:27.5%;background:var(--up);"></div>
+            </div>
+            <div style="text-align:right;font-size:13px;font-weight:700;color:var(--up);font-variant-numeric:tabular-nums;">+11%</div>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;">
+            <div style="font-size:12.5px;color:var(--ink-2);">未积极采用 AI</div>
+            <div style="position:relative;height:24px;background:#f0ede7;border-radius:2px;overflow:hidden;">
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink-4);"></div>
+              <div style="position:absolute;right:50%;top:0;height:100%;width:5%;background:var(--down);"></div>
+            </div>
+            <div style="text-align:right;font-size:13px;font-weight:700;color:var(--down);font-variant-numeric:tabular-nums;">−2%</div>
+          </div>
+          <div style="text-align:center;font-size:10.5px;color:var(--ink-4);margin-top:8px;">↑ 中线 = 趋势水平 0　·　向右为高于趋势，向左为低于趋势</div>
+        </div>
+        <div class="fig-f">条形长度按百分点等比缩放（满格约 ±20%）。未采用组"自新冠危机以来一直乏力"，说明这不是短期波动，而是<b>结构性分化</b>。</div>
+      </div>
+
+      <p>她的结论毫不含糊：</p>
+      <blockquote>
+        "我确实认为，本轮周期中会出现分化：那些拥抱或驾驭这些工具、真正大幅改造工作流程的公司将脱颖而出。我认为两类公司的生产率将有天壤之别。"
+      </blockquote>
+      <p>这句话对选股的含义比任何行业判断都重要：<strong>它不是"买科技股"，而是"买已经把 AI 嵌入工作流并体现在人均产出上的公司"</strong>。这也解释了为什么 ARK 反复强调"改造工作流程"，而不只是"采购 AI 工具"——<strong>采购不等于改造，改造才产生 11%</strong>。</p>
+    </section>
+
+    <!-- 16 -->
+    <section id="s16">
+      <div class="sec-head"><div class="sec-num">16</div><h2 class="sec-title">生产率起飞：3% → 7% → 9%</h2></div>
+      <p class="sec-sub">这是 ARK 最著名、也最具争议的长期预测。伍德在这里给出了完整的三段式路径。</p>
+
+      <p>她的表述：</p>
+      <blockquote>
+        "大家以前见过这张图，都是同一主题：生产率增长推动全球实际 GDP 增速达到全新水平，从工业革命以来一直保持的 3%，升至到 2030 年或 2031 年的 7%。这里可以看到，到这一阶段末，我们认为还会更高，进入下一个五年期时为 9%。"
+      </blockquote>
+
+      <div class="fig">
+        <div class="fig-t">图 9 · 全球实际 GDP 增速路径（ARK 模型）</div>
+        <div class="fig-d">工业革命以来长期中枢 3% → 2030/31 年 7% → 下一个五年期 9%。</div>
+        <svg viewBox="0 0 680 230" width="100%" height="auto" role="img" aria-label="全球实际GDP增速路径示意">
+          <g font-family="-apple-system,PingFang SC,sans-serif">
+            <line x1="52" y1="188" x2="650" y2="188" stroke="#e1ddd5" stroke-width="1"/>
+            <line x1="52" y1="20" x2="52" y2="188" stroke="#e1ddd5" stroke-width="1"/>
+            <!-- gridlines -->
+            <line x1="52" y1="140" x2="650" y2="140" stroke="#f2efe9" stroke-width="1"/>
+            <line x1="52" y1="92" x2="650" y2="92" stroke="#f2efe9" stroke-width="1"/>
+            <line x1="52" y1="44" x2="650" y2="44" stroke="#f2efe9" stroke-width="1"/>
+            <text x="24" y="192" font-size="9.5" fill="#9aa2ab">0</text>
+            <text x="24" y="144" font-size="9.5" fill="#9aa2ab">3%</text>
+            <text x="24" y="96" font-size="9.5" fill="#9aa2ab">7%</text>
+            <text x="24" y="48" font-size="9.5" fill="#9aa2ab">9%</text>
+            <!-- path -->
+            <polyline points="52,140 180,140 300,140 380,112 460,92 560,60 640,44"
+                      fill="none" stroke="#123a5e" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="300" cy="140" r="3.4" fill="#123a5e"/>
+            <circle cx="460" cy="92" r="3.4" fill="#b3261e"/>
+            <circle cx="640" cy="44" r="3.4" fill="#b3261e"/>
+            <text x="150" y="132" font-size="10" fill="#6a727b">工业革命以来 ~3%</text>
+            <text x="404" y="84" font-size="10" fill="#b3261e" font-weight="700">2030/31 · 7%</text>
+            <text x="646" y="34" text-anchor="end" font-size="10" fill="#b3261e" font-weight="700">下一五年期 · 9%</text>
+            <text x="52" y="208" font-size="9.5" fill="#9aa2ab">历史</text>
+            <text x="300" y="208" font-size="9.5" fill="#9aa2ab">现在</text>
+            <text x="620" y="208" font-size="9.5" fill="#9aa2ab">远期</text>
+          </g>
+        </svg>
+        <div class="fig-f">曲线为 ARK 模型路径的<b>示意</b>；纵轴为百分点刻度（0 / 3 / 7 / 9）。原文未给出中间年份的具体数值。</div>
+      </div>
+
+      <p>她紧接着补了一句，把"为什么市场不信"讲清楚了：</p>
+      <blockquote>
+        "我得说，至少在美国，GDP 增速超出了预期。我认为这是这一主题开始见效的一部分，但很多人并没有真正把增速加快定义为结构性的，仍在用某种周期性的方式看待它。"
+      </blockquote>
+      <p>这句话是理解 ARK 与市场分歧的钥匙：<strong>分歧不在"AI 有没有用"，而在"这是周期还是结构"</strong>。</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:22%">视角</th><th style="width:34%">如何看当前的增长</th><th>对应的投资动作</th></tr></thead>
+          <tbody>
+            <tr><td><strong>周期性视角（多数人）</strong></td><td>AI 资本开支是一轮 3–5 年的投资周期，会均值回归</td><td>在周期高位减仓算力，转向防御/价值</td></tr>
+            <tr><td><strong>结构性视角（ARK）</strong></td><td>这是生产力范式的切换，增速中枢被永久抬高</td><td>长期持有算力与创新资产，容忍波动</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这个分歧无法用数据"证明"，只能等时间裁决。但它的实践含义很明确：<strong>如果你接受结构性视角，那么每一次"周期性回调"都是加仓机会；如果你接受周期性视角，那么每一次新高都是减仓机会。</strong> 两种做法在同一份数据下都自洽——这就是为什么 ARK 的观点永远伴随巨大争议。</p>
+    </section>
+
+    <!-- 17 -->
+    <section id="s17">
+      <div class="sec-head"><div class="sec-num">17</div><h2 class="sec-title">利率与收益率曲线：倒挂 60% 的历史</h2></div>
+      <p class="sec-sub">这是全场技术含量最高的一段，也是她"通胀不是问题"论断的最终落点。</p>
+
+      <h3><span class="h3n">17.1</span>名义 GDP 与长期利率：一条紧密的线</h3>
+      <p>她的表述：</p>
+      <blockquote>
+        "这里是名义 GDP 增长与长期利率的对比，可以看到相关性非常紧密。如果我们是对的，实际 GDP 增长继续加速，那么这条线应该继续加速上行，但我们还必须考虑通胀，因为这是名义 GDP。我们确实认为，一旦通胀数据得到重述，一旦政府理解了 AI 或 SI 正在造成的这种通缩暗流，通胀数字将会下修。所以我们可能看到实际增长加速伴随通缩，也许使我们达到 6% 至 7% 的区间，我们预计长期来看利率将落在这一区间。"
+      </blockquote>
+      <p>这段话包含一个<strong>反直觉的组合</strong>，必须精确理解：</p>
+      <ul>
+        <li><strong>实际增长加速</strong>（+）</li>
+        <li><strong>通胀下修</strong>（−）</li>
+        <li><strong>净效果：名义 GDP 增速仍可能达到 6%–7%</strong>（因为实际增长的贡献大于通胀的下修）</li>
+        <li><strong>长期利率将落在这个区间</strong>——注意，这是"长期利率"，不是"实际利率"</li>
+      </ul>
+      <div class="callout warn">
+        <b>这里有一个必须指出的内部张力：</b>如果长期利率真的要落到 6%–7%，那是<b>大幅上行</b>（当前 10 年期美债在 4% 附近量级），对估值是巨大利空；但她同时又说收益率曲线会"趋平并最终倒挂"。这两件事要同时成立，只能是<b>短端利率上行得比长端更快</b>（即美联储被迫维持高政策利率，而长端因通胀预期下修而受压）。<b>结论：短端高、长端相对低、曲线倒挂。</b> 这是一个"紧缩政策 + 通缩预期"的组合，而不是"宽松 + 再通胀"。读者不应把"6%–7%"简单读成"长端利率要到 6%–7%"。
+      </div>
+
+      <h3><span class="h3n">17.2</span>曲线倒挂：一个跨越两百年的统计</h3>
+      <p>她给出了一组很少被引用的历史数据：</p>
+      <blockquote>
+        "短端利率当然如此，但就长端利率而言，如果我们在这一点上是对的，这条收益率曲线继续趋平并最终倒挂——我们这里没有这张图，但在工业革命时期，收益率曲线有超过 60% 的时间处于倒挂状态，平均倒挂 100 个基点，有时多达 500 个基点。当然，那时的世界比今天波动大得多。但这似乎支持我刚才所说的。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:34%">指标</th><th style="width:26%">工业革命时期</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td><strong>倒挂时间占比</strong></td><td><b>超过 60%</b></td><td>倒挂是"常态"而非"异常"</td></tr>
+            <tr><td><strong>平均倒挂幅度</strong></td><td><b>约 100 个基点</b></td><td>不是短暂触碰，而是持续深度倒挂</td></tr>
+            <tr><td><strong>极端倒挂幅度</strong></td><td><b>最高约 500 个基点</b></td><td>历史上出现过极端形态</td></tr>
+            <tr><td><strong>背景差异</strong></td><td>波动性远高于今天</td><td>她主动加了限定，避免过度外推</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这个统计的功能是<b>解除"倒挂=衰退"的心理解除</b>：如果在一个高增长、高波动的时代，倒挂可以是常态，那么当下出现倒挂就不必然意味着衰退，而可能是<b>"实际增长强 + 通胀预期弱"</b>的自然结果。</p>
+
+      <h3><span class="h3n">17.3</span>真正的驱动力：实际收益率，而非通胀</h3>
+      <p>这是全场最重要的单句判断之一：</p>
+      <blockquote>
+        "我认为这张图对于把这一切串起来非常重要，那就是实际收益率。长端利率上行不是因为通胀，而是因为实际收益率。债券市场在这一点上是对的。实体经济、潜在的实际经济增长正在加速，这是好事。同时，这一点也非常重要，债券市场中的通胀正开始向下突破。这是 10 年期通胀率，正开始向下突破。我想现在是 2.2。我认为债券市场不会注意到这一点，或者说不会真正闪现恍然大悟的时刻，除非像 1990 年代那样，进入'1 字头'区间。我们确实认为这将会发生。"
+      </blockquote>
+      <div class="check">
+        <ol>
+          <li><b>拆解：</b>名义利率 = 实际收益率 + 通胀预期。长端上行，<b>贡献来自实际收益率</b>。</li>
+          <li><b>含义：</b>这不是"通胀失控"的定价，而是"真实增长变强"的定价。</li>
+          <li><b>评价：</b>"债券市场在这一点上是对的"——她罕见地给债券市场打了满分。</li>
+          <li><b>前瞻：</b>10 年期通胀预期目前在 <b>2.2%</b> 附近，需要跌破 <b>2.0%（"1 字头"）</b>才会触发"恍然大悟"的重定价。</li>
+          <li><b>预期：</b>"我们确实认为这将会发生。"</li>
+        </ol>
+      </div>
+      <p>这条判断如果兑现，其资产含义非常明确：<strong>名义利率的下行空间，主要来自通胀预期的下破，而不是实际增长转弱</strong>。换言之，<strong>债券的资本利得会来自"通胀预期崩塌"，而不是"衰退"</strong>——这是一个非常独特的做多债券的理由，与传统的"衰退买债"完全不同。</p>
+    </section>
+
+    <!-- 18 -->
+    <section id="s18">
+      <div class="sec-head"><div class="sec-num">18</div><h2 class="sec-title">美元：被误读的"例外论终结"</h2></div>
+      <p class="sec-sub">这一段她讲得很快，但结论很硬："我们预计它还会大幅上涨。"</p>
+
+      <h3><span class="h3n">18.1</span>三条支撑</h3>
+      <p>她把美元的强势建立在三个"美国相对优势"上：</p>
+      <div class="pill-list">
+        <span class="pill"><b>创新集中度</b> 大量创新发生在美国</span>
+        <span class="pill"><b>增速差</b> 美国增速开始快于世界其他地区</span>
+        <span class="pill"><b>回报率差</b> 投入资本回报率（ROIC）相对上升</span>
+      </div>
+      <blockquote>
+        "大家知道，我们一直在预判美元会走强。这是贸易加权美元指数，只对照六个国家衡量，并不是衡量美元的最佳指标。美联储的指标才是，它也在上行，不过那个指标更接近历史高点。而这个指标因为只包含少数几个国家而失真。"
+      </blockquote>
+
+      <h3><span class="h3n">18.2</span>为什么她说"美国例外论终结"是错的</h3>
+      <p>她的原话很尖锐：</p>
+      <blockquote>
+        "很多人说美国例外论终结了，他们这么说有很多含义。但如果指的是创新，那根本不对。美元正在作出反应。我们预计它还会大幅上涨。"
+      </blockquote>
+      <p>这句话的方法论价值在于：<strong>她承认"美国例外论"这个词有多种含义</strong>（财政、政治、社会、外交），但只对"创新"这一维度做判断。这是一种精确的"部分否定"——<strong>她没有说美国一切都好，只说"就创新而言，例外论没有终结"</strong>。</p>
+
+      <h3><span class="h3n">18.3</span>美元走强的抗通胀效应</h3>
+      <p>她补了一个宏观闭环：</p>
+      <blockquote>
+        "这也是一股强大的抗通胀力量。大多数大宗商品以美元计价。美元上涨时，在其他条件相同的情况下，这些价格就会下跌。"
+      </blockquote>
+      <p>这条逻辑把她所有的判断串成了一个自洽的整体：</p>
+      <div class="fig">
+        <div class="fig-t">图 10 · ARK 宏观逻辑闭环</div>
+        <div class="fig-d">六个环节互相强化，构成"强增长 + 弱通胀 + 强美元"的组合。</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;">
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>AI 资本开支</b><br><span style="color:var(--ink-3)">硬件占 GDP 突破</span></div>
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>生产率上升</b><br><span style="color:var(--ink-3)">+11% vs −2%</span></div>
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>实际增长加速</b><br><span style="color:var(--ink-3)">实际收益率上行</span></div>
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>单位成本下降</b><br><span style="color:var(--ink-3)">推理 −99%/年</span></div>
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>通胀预期下破</b><br><span style="color:var(--ink-3)">10Y 通胀 2.2%</span></div>
+          <div style="background:#fbfaf7;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:12.5px;line-height:1.6;"><b>美元走强</b><br><span style="color:var(--ink-3)">大宗商品承压</span></div>
+        </div>
+        <div class="fig-f">箭头关系为单向强化：资本开支 → 生产率 → 实际增长 → 实际利率；成本下降 → 通胀预期；美元走强 → 进口商品与大宗价格下行 → 进一步压低通胀。</div>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section id="s19">
+      <div class="sec-head"><div class="sec-num">19</div><h2 class="sec-title">黄金、油价与赤字：三个明确的价格判断</h2></div>
+      <p class="sec-sub">这一节是全文最"可交易"的部分，因为伍德给了具体方向和具体点位。</p>
+
+      <h3><span class="h3n">19.1</span>黄金：她认为还会继续跌</h3>
+      <blockquote>
+        "这里再次看到金价，历史非常长。我会像上次一样稍微聚焦一下。沃什主席在关注黄金。金价在特朗普总统宣布对他的任命当天见顶，从 5600 多回落。它一度跌破 35（原文如此）。现在随着近期的动荡略有回升，但我想仍在 3600 左右。我们确实预计它会继续下跌。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:24%">节点</th><th style="width:24%">价格</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>顶部</strong></td><td class="num"><b>5,600+</b></td><td>特朗普宣布<b>沃什</b>（美联储主席）任命当天见顶</td></tr>
+            <tr><td><strong>低点</strong></td><td class="num"><b>跌破 3,500</b></td><td>原文写作"跌破 35"，据上下文应为 3,500 的笔误</td></tr>
+            <tr><td><strong>当前</strong></td><td class="num"><b>约 3,600</b></td><td>近期动荡后略有回升</td></tr>
+            <tr><td><strong>ARK 判断</strong></td><td class="num"><span class="badge b-down">继续下跌</span></td><td>"我们确实预计它会继续下跌"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>三个细节值得注意：<strong>（1）</strong>她把金价顶部与"沃什被提名"这个<strong>政策事件</strong>绑定，暗示黄金的定价核心是货币政策信誉，而非避险需求；<strong>（2）</strong>"沃什主席在关注黄金"——这是一个很有趣的观察，说明新任美联储主席把金价当作通胀预期的晴雨表；<strong>（3）</strong>在"RSA 可能被破"这种系统性事件中，黄金<strong>不涨反跌</strong>，这本身就是对"避险资产"叙事的一次否定（见第 06 节）。</p>
+
+      <h3><span class="h3n">19.2</span>油价：30–35 美元</h3>
+      <blockquote>
+        "这是油价。我提到过我们的预期：最终回落到你看到的那条线的位置，30 至 35。"
+      </blockquote>
+      <p>这是她第二次提到这个目标价（第一次在第 13 节）。逻辑是交通运输转向电网带来的结构性需求下移。<strong>注意这是一个"最终"（eventually）的判断，没有给时间表</strong>——它更像一个长期中枢判断，而非 12 个月目标价。</p>
+
+      <h3><span class="h3n">19.3</span>赤字：2028 年底回到 3%</h3>
+      <blockquote>
+        "这里是预算赤字。尽管我们增长更快，赤字却恶化了。我认为国防开支是其中很大一部分原因。我们确实认为，如果增速像我们预期的那样继续加快，这一局面会扭转，我们很有机会在 2028 年底达到那个 3%。"
+      </blockquote>
+      <div class="grid2">
+        <div class="mini">
+          <div class="t">现状</div>
+          <div class="v">赤字恶化</div>
+          <div class="d">"尽管我们增长更快，赤字却恶化了"——增长没有自动修复财政</div>
+        </div>
+        <div class="mini">
+          <div class="t">主因与目标</div>
+          <div class="v">2028 年底 3%</div>
+          <div class="d">主因是<b>国防开支</b>；若增速持续加快，赤字率有望回到 3%</div>
+        </div>
+      </div>
+      <p>这条判断的脆弱性很明显：<strong>它依赖"增长快于利率"（r &lt; g）的假设</strong>。如果长期利率真的如第 17 节所说上行到 6%–7%，而名义增长只有 6%–7%，那么 r ≈ g，债务动态就会非常脆弱。<strong>这是 ARK 宏观框架内部最大的一处不一致，值得单独标记。</strong></p>
+    </section>
+
+    <!-- 20 -->
+    <section id="s20">
+      <div class="sec-head"><div class="sec-num">20</div><h2 class="sec-title">货币、流通速度与扩散指数：三个"降温"证据</h2></div>
+      <p class="sec-sub">这一段是她为"通胀不会失控"提供的货币主义侧证据，技术性很强。</p>
+
+      <h3><span class="h3n">20.1</span>联邦支出与货币增长：四年移动平均</h3>
+      <blockquote>
+        "这里是联邦数据的四年移动平均，这涉及刺激力度。紫色是联邦支出，绿色是货币增长。直到最近，从刺激的角度看，货币增长和联邦支出似乎一直在相互强化。这是非常长期的口径，四年。新冠时期联邦支出的部分增量开始从中移出。所以按这个口径，它现在实际上在下降，这很有意思。"
+      </blockquote>
+      <p>要点：<strong>用四年移动平均滤掉噪音后，财政与货币的"双重刺激"正在同步退潮</strong>，因为新冠时期的支出增量正在移出滚动窗口。这意味着<strong>存量的刺激效应在数学上必然衰减</strong>——与"通胀顽固"的叙事相反。</p>
+
+      <h3><span class="h3n">20.2</span>PCE 与货币供应：流通速度是关键变量</h3>
+      <blockquote>
+        "这里可以看到 PCE 通胀与货币供应量的对照。货币主义者非常关注这一点。我们以前谈过货币流通速度。劳动参与率上个月出现逆转，下降了，我们认为——我们看到劳动参与率与货币流通速度高度相关。所以我们认为货币流通速度正在走平，实际上可能掉头向下，这会抵消这一货币增速对名义 GDP 的影响。"
+      </blockquote>
+      <p>这段的逻辑链是：</p>
+      <div class="check">
+        <ol>
+          <li><b>货币主义视角：</b>M2 增速高 → 名义 GDP 高 → 通胀高。</li>
+          <li><b>但缺口在流通速度（V）：</b>MV = PY。如果 V 下降，M 的增长就被抵消。</li>
+          <li><b>V 的代理变量：</b>劳动参与率与 V "高度相关"；上个月参与率<b>逆转下降</b>。</li>
+          <li><b>推论：</b>V "正在走平，实际上可能掉头向下"，从而<b>抵消货币增速对名义 GDP 的推动</b>。</li>
+        </ol>
+      </div>
+      <p>这是一个精巧但脆弱的论证——<strong>用劳动参与率去代理货币流通速度</strong>，在实证上并不稳固。但它的方向与"通胀下行"的整体判断一致，属于"支撑性证据"而非"决定性证据"。</p>
+
+      <h3><span class="h3n">20.3</span>扩散指数：从 50% 出头走向 30% 多</h3>
+      <blockquote>
+        "这里是扩散指数。沃什主席非常关注它：有多大比例的价格环比上涨 0.3% 或更多？可以看到现在处于 50% 出头，比新冠刚过后好得多。但沃什主席希望它回到 30% 多。我们认为扩散指数会到达那里，而且正在下行途中。可以看到 6 个月扩散指数低于 12 个月扩散指数。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:26%">指标</th><th style="width:22%">当前</th><th style="width:22%">目标</th><th>信号</th></tr></thead>
+          <tbody>
+            <tr><td><strong>价格扩散指数</strong></td><td><b>50% 出头</b></td><td>沃什希望 <b>30% 多</b></td><td>较新冠后大幅改善，但仍高于目标</td></tr>
+            <tr><td><strong>6 个月 vs 12 个月</strong></td><td>6M <b>低于</b> 12M</td><td>—</td><td><b>下行趋势确认</b>（短期动能弱于长期）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>"6 个月低于 12 个月"是一个标准的<b>趋势确认信号</b>：它说明通胀的<b>广度</b>（多少品类在涨）正在收窄，而不是"少数品类涨得凶"。这与第 13 节"核心通胀下滑、整体被能源扰动"完全一致。</p>
+    </section>
+
+    <!-- 21 -->
+    <section id="s21">
+      <div class="sec-head"><div class="sec-num">21</div><h2 class="sec-title">劳动力与人口结构：一场"时机恰好"的替代</h2></div>
+      <p class="sec-sub">伍德在这里提出了一个很少被讨论的观点：AI 替代劳动的时间点，恰好与婴儿潮退休的时间点重合——"至少从人口结构角度看，时机是好的"。</p>
+
+      <h3><span class="h3n">21.1</span>失业率的两层结构</h3>
+      <blockquote>
+        "这里是失业率。我们确实得到了两项非常重要的指标。这里可以看到总体失业率降至 4%。16 至 24 岁年龄组的失业率维持在 9.3%。所以它仍处于高位，趋势向上，但也许正在企稳。我注意到就业报告中自雇者占比大幅上升，那可能是年轻人在用 AI 创业，当然，我们一直在鼓励这一点。"
+      </blockquote>
+      <div class="stats">
+        <div class="stat"><div class="v">4.0<small>%</small></div><div class="k">总体失业率（下降）</div></div>
+        <div class="stat"><div class="v">9.3<small>%</small></div><div class="k">16–24 岁失业率（高位、趋势向上、或企稳）</div></div>
+        <div class="stat"><div class="v">大幅<small>上升</small></div><div class="k">就业报告中自雇者占比</div></div>
+        <div class="stat"><div class="v">3<small>%</small></div><div class="k">工资同比增速（报告环比 0.2%）</div></div>
+      </div>
+      <p>她对"自雇者占比大幅上升"的解读很有个人色彩：<strong>"那可能是年轻人在用 AI 创业，当然，我们一直在鼓励这一点。"</strong> 这是一个乐观解读，但也存在另一种可能——<strong>找不到全职工作的人被迫自雇</strong>。同一个数据，两种叙事，读者需要自己判断。这正是本篇反复出现的模式：<strong>ARK 总是选择"技术乐观"的那一种解释</strong>。</p>
+
+      <h3><span class="h3n">21.2</span>家庭调查：同比也在下降</h3>
+      <blockquote>
+        "这里是家庭调查就业人数的同比变化。它环比下降了，而按同比看，可以看到也是下降的。这很有意思。这是生产率的一部分，是生产率提高的原因。每工时产出在上升。我认为它下降的另一个原因是婴儿潮一代正在退休。所以，如果我们必须经历一个生产率起飞、AI 将取代一些人的时期——只是因为现实中有很多非常单调的工作，或工作中单调的部分可以由 AI 完成——至少从人口结构角度看，时机是好的。"
+      </blockquote>
+      <p>这段话包含三个独立判断，需要拆开：</p>
+      <ul>
+        <li><strong>判断一：</strong>就业下降"是生产率提高的原因"——即<b>分子（产出）不变、分母（工时）减少</b>，每工时产出自然上升。</li>
+        <li><strong>判断二：</strong>另一个原因是<b>婴儿潮退休</b>——这是人口结构性的，与 AI 无关。</li>
+        <li><strong>判断三（核心）：</strong>"至少从人口结构角度看，时机是好的"——<b>AI 替代的时点，正好赶上劳动力自然减少的时点</b>，因此社会摩擦小于"劳动力充裕时被替代"的情形。</li>
+      </ul>
+      <p>这个论点相当精妙，但也很容易被误读为"AI 导致失业没关系"。伍德的实际表述更谨慎：她强调的是<b>"单调的工作"或"工作中单调的部分"</b>可被 AI 完成，而不是"所有工作"。</p>
+
+      <h3><span class="h3n">21.3</span>劳动力规模：罕见的加速收缩</h3>
+      <blockquote>
+        "这是劳动力规模，印证我刚才所说的。可以看到它正在加速下降。这主要是婴儿潮一代。我猜想也包括移民回国，原因在美国这里显而易见。但可以看到，劳动力通常是增长的，通常只在衰退或新冠这样的危机中收缩。所以这有些不寻常。我想这几乎就是需要是发明之母。如果婴儿潮一代正在退休，我们需要以某种方式接替他们，却找不到合适的技能组合，那就是个问题。但如果他们离开的是会计、法律这类基于规则的工作，那么 AI 可以来救场。我确实认为这是 AI 将继续非常缓慢地——是强劲地增长的另一个原因。"
+      </blockquote>
+      <p>这段话信息密度极高，拆成四点：</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:26%">要点</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>现象</strong></td><td>劳动力规模<b>加速下降</b>，主要是婴儿潮退休；她"猜想也包括移民回国"</td></tr>
+            <tr><td><strong>异常性</strong></td><td>劳动力"通常是增长的，通常只在衰退或新冠这样的危机中收缩"——所以当前"有些不寻常"</td></tr>
+            <tr><td><strong>机制</strong></td><td>"需要是发明之母"：退休造成岗位空缺，但"找不到合适的技能组合"，于是 AI 填补</td></tr>
+            <tr><td><strong>落点</strong></td><td>若退休者离开的是<b>会计、法律这类基于规则的工作</b>，AI 可以"救场"——这是 AI 强劲增长的另一个原因</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>注意她当场自我修正了一次（"非常缓慢地——是强劲地增长"），这个口误恰好暴露了她的真实判断：<strong>不是缓慢，是强劲</strong>。</p>
+
+      <h3><span class="h3n">21.4</span>消费者信心与工资：两个"安心信号"</h3>
+      <blockquote>
+        "这里是消费者信心。今天公布了一个读数，略有上升，不是因为现状，现状实际上下降了，而是因为对未来的预期。这是好消息。"
+      </blockquote>
+      <blockquote>
+        "这里是工资增速，3%；这份就业报告中是 0.2%，所以同比 3%。我们认为生产率增速将开始超过 3%。我们认为工资增长会随之跟上，那将是双赢。但就目前而言，我确信美联储把这视为一个令人安心的信号，说明通胀没有在体系中根深蒂固。"
+      </blockquote>
+      <div class="duo">
+        <div class="panel a">
+          <h4>消费者信心</h4>
+          <ul>
+            <li>总体读数<b>略有上升</b>；</li>
+            <li>但<b>现状分项下降</b>；</li>
+            <li>上升全部来自<b>对未来的预期</b>；</li>
+            <li>伍德评价："这是好消息"。</li>
+          </ul>
+        </div>
+        <div class="panel b">
+          <h4>工资增速</h4>
+          <ul>
+            <li>同比 <b>3%</b>，当月环比 <b>0.2%</b>；</li>
+            <li>生产率增速将<b>开始超过 3%</b>；</li>
+            <li>工资会<b>随之跟上</b> → "双赢"；</li>
+            <li>美联储视其为<b>通胀未根深蒂固</b>的安心信号。</li>
+          </ul>
+        </div>
+      </div>
+      <p>"生产率超过工资增速"这个组合，在经济学上意味着<strong>单位劳动力成本下降</strong>——这是最纯粹的反通胀力量。她的"双赢"表述是：企业利润率改善 + 实际工资上升，两者可以同时发生，因为饼在变大。</p>
+
+      <h3><span class="h3n">21.5</span>储蓄率：一个被忽略的下行风险</h3>
+      <blockquote>
+        "这里是储蓄率，仍然非常低。所以这里股市下跌的问题在于，储蓄率下降的部分原因是高收入消费者因股市升值而感觉手头宽裕，愿意动用一些储蓄，或者支出超过收入。这可能会反转，我们需要在美国这个假日季留意这一点。"
+      </blockquote>
+      <p>这是全场少数几处她主动提示<b>下行风险</b>的地方，逻辑是标准的"财富效应反转"：</p>
+      <div class="check">
+        <ol>
+          <li>股市上涨 → 高收入消费者感觉更富 → <b>储蓄率下降、支出超过收入</b>；</li>
+          <li>这支撑了消费数据（也是她"经济强劲"论断的一部分）；</li>
+          <li>但如果<b>股市下跌</b>，这个机制会<b>反向运转</b>：消费收缩、储蓄率回升；</li>
+          <li>时点风险：<b>假日季</b>（消费最集中的时候）。</li>
+        </ol>
+      </div>
+      <p>这条风险与第 15 节"黑色星期五销售不错、看不出罢买迹象"形成对冲——<strong>她的乐观消费判断，恰恰建立在"财富效应还在起作用"这个可能反转的前提上</strong>。这是一个自我限定，值得记录。</p>
+    </section>
+
+    <!-- 22 -->
+    <section id="s22">
+      <div class="sec-head"><div class="sec-num">22</div><h2 class="sec-title">住房：一个被 7% 利率锁死的市场</h2></div>
+      <p class="sec-sub">伍德的语气在这里罕见地带了情绪："我看着这张图会说，哇，成屋销售……这令人震惊。"</p>
+
+      <h3><span class="h3n">22.1</span>成屋销售：回到几十年前</h3>
+      <blockquote>
+        "我看着这张图会说，哇，成屋销售。这是抵押贷款利率超过 7% 的情况，尽管利率已经回落了一点。这令人震惊。你得回到——我记得在 1970 年代末，我还在上大学，刚刚进入我们这一行。我记得非常清楚，当时房屋销量是 500 万套。而现在远低于这个水平，今天的人口还多得多。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:24%">时点</th><th style="width:24%">成屋销量</th><th>背景</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1970 年代末</strong></td><td class="num"><b>约 500 万套</b></td><td>她"刚进入这一行"时的记忆锚点</td></tr>
+            <tr><td><strong>当前</strong></td><td class="num"><b>远低于 500 万套</b></td><td>而"今天的人口还多得多"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>她的重点不是绝对数字，而是<b>人均口径的崩塌</b>："现在远低于这个水平，今天的人口还多得多。" 这意味着<b>按人口调整后的住房交易量，处在历史极低分位</b>。</p>
+
+      <h3><span class="h3n">22.2</span>建筑商：被迫用价格换销量</h3>
+      <blockquote>
+        "待售房屋方面，建筑商需要把这些房子消化出去。住宅建筑股遭到重创。所以建筑商被迫通过定价把房子卖掉。这一点在价格上可以看到：新房销售价格加速下跌，就连此前显出一点生气的成屋价格，也回到了基本没有升值的状态。"
+      </blockquote>
+      <ul>
+        <li><strong>库存压力：</strong>建筑商"需要把这些房子消化出去"；</li>
+        <li><strong>股价结果：</strong>"住宅建筑股遭到重创"；</li>
+        <li><strong>行为结果：</strong>"被迫通过定价把房子卖掉"；</li>
+        <li><strong>价格结果：</strong><b>新房销售价格加速下跌</b>；成屋价格"回到基本没有升值的状态"。</li>
+      </ul>
+      <p>这是本文对<b>住宅建筑商</b>最直接的空头表述，也是第 26 节给出"看空/回避 ITB、XHB"的依据。</p>
+
+      <h3><span class="h3n">22.3</span>锁定效应：2%–3% 与 7% 之间的鸿沟</h3>
+      <blockquote>
+        "这里当然就是房主和购房者抱怨的大约 7% 的利率。他们不想放弃 2% 到 3% 的抵押贷款利率，而对首次购房者来说根本负担不起，除非价格再大幅下降。"
+      </blockquote>
+      <div class="fig">
+        <div class="fig-t">图 11 · 抵押贷款利率的"锁定鸿沟"</div>
+        <div class="fig-d">存量房主持有 2%–3% 的低息贷款，新购房者面对约 7% 的利率。</div>
+        <div class="bar-row">
+          <div class="lb">存量房贷利率</div>
+          <div class="bar-track"><div class="bar-fill g" style="width:31%"></div></div>
+          <div class="vl">2–3%</div>
+        </div>
+        <div class="bar-row">
+          <div class="lb">新发放利率</div>
+          <div class="bar-track"><div class="bar-fill r" style="width:100%"></div></div>
+          <div class="vl">≈7%</div>
+        </div>
+        <div class="fig-f">按 7% 满格等比缩放。约 4 个百分点的利差，意味着置换后月供上升约 50%——这是"锁定效应"（lock-in effect）的量化基础。</div>
+      </div>
+      <p>这个机制解释了一个悖论：<strong>为什么利率这么高，房价却没崩？</strong> 因为供给被锁死了——存量房主不愿卖，市场上没有房源，于是成交量崩塌而价格黏性极强。而<strong>建筑商是唯一被迫出货的一方</strong>，所以它们承担了全部的价格压力。</p>
+      <p>伍德的隐含推论是：<strong>住房的通缩是真实的，但被"成交量崩塌"而非"价格崩塌"所掩盖</strong>——这正好呼应第 13 节"住房价格通缩没有得到正确衡量，或者要经过非常非常长的滞后"。</p>
+    </section>
+
+    <!-- 23 -->
+    <section id="s23">
+      <div class="sec-head"><div class="sec-num">23</div><h2 class="sec-title">制造业复兴、资本品突破与利润率的"挤压—救场"</h2></div>
+      <p class="sec-sub">这一节把"实体与数字融合"从叙事落到了订单数据上。</p>
+
+      <h3><span class="h3n">23.1</span>PMI：制造业救场，住房拖累</h3>
+      <blockquote>
+        "这里是采购经理指数。在这一项上我们走出了滚动式衰退，但住房没有，实际上住房正陷得更深，不过制造业来救场了。美国出现制造业复兴，很多企业愿意迁到这里。税收政策一直很好，放松监管很好。我们认为这会持续下去。"
+      </blockquote>
+      <div class="duo">
+        <div class="panel a">
+          <h4>制造业：走出滚动式衰退</h4>
+          <ul>
+            <li>PMI <b>已走出滚动式衰退</b>；</li>
+            <li>驱动一：<b>企业迁入</b>（回流/友岸）；</li>
+            <li>驱动二：<b>税收政策</b>友好；</li>
+            <li>驱动三：<b>放松监管</b>；</li>
+            <li>判断："我们认为这会持续下去"。</li>
+          </ul>
+        </div>
+        <div class="panel b">
+          <h4>住房：陷得更深</h4>
+          <ul>
+            <li>住房<b>没有</b>走出滚动式衰退；</li>
+            <li>"实际上住房正陷得更深"；</li>
+            <li>与第 22 节的成交崩塌、价格下跌互相印证；</li>
+            <li>结论：<b>两个利率敏感部门严重分化</b>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3><span class="h3n">23.2</span>资本品订单：一个"突破"的形态</h3>
+      <blockquote>
+        "这里可以看到，我前面提过的，剔除飞机的非国防资本品订单出现突破。可以看到它有多快。在我展示过的硬件占 GDP 百分比那张图上，我们认为现在正处于突破点。"
+      </blockquote>
+      <p>这是她用来"交叉验证"硬件支出突破的第二个指标。<strong>剔除飞机（波动大）的非国防资本品订单</strong>是衡量企业设备投资最干净的指标之一。她说"出现突破"、"可以看到它有多快"，并把它与第 11 节的"硬件占 GDP 突破 50 年区间"直接挂钩。</p>
+      <p>两个指标同向，构成了她"这不是周期、是结构"论断的实证基础：<strong>如果只是补库存，订单会脉冲式上升后回落；如果是结构性资本开支周期，订单会台阶式抬升并维持。</strong></p>
+
+      <h3><span class="h3n">23.3</span>利润率：先被挤压，再被生产率救回</h3>
+      <p>这是全场对"投资逻辑"最诚实的一段，因为她承认了一个负面后果：</p>
+      <blockquote>
+        "这里是利润率，生产率将切实帮助利润率。但本周我们多次讨论利润率：随着这个智能体世界爆发式增长，公司将不得不在技术上多花很多钱，以加固自身、抵御恶意行为者。所以我们认为这有点像 Y2K，当时是紧急支出，现在也是紧急支出。我认为科技，尤其是硬件端，增长之快将让我们非常惊讶。利润率可能受到冲击，但生产率会来救场。事实上，从企业最高管理层的角度看，如果利润率因所有这些额外支出受到冲击，这会增强他们推动生产率提升的决心。"
+      </blockquote>
+      <div class="check">
+        <ol>
+          <li><b>正向力量：</b>生产率提升 → 单位成本下降 → <b>利润率改善</b>。</li>
+          <li><b>负向力量：</b>智能体爆发 → 企业"不得不在技术上多花很多钱"加固防御 → <b>费用上升、利润率受冲击</b>。</li>
+          <li><b>类比：</b>"这有点像 Y2K，当时是紧急支出，现在也是紧急支出。"</li>
+          <li><b>净判断：</b>"利润率可能受到冲击，但生产率会来救场。"</li>
+          <li><b>反身性机制：</b>利润率被挤压 → <b>反而增强管理层推动生产率的决心</b>（压力变成动力）。</li>
+        </ol>
+      </div>
+      <div class="callout warn">
+        <b>这是全文最容易被忽略的"利空"：</b>市场普遍把"网络安全升级"当作纯利好（利好安全厂商），但伍德明确指出它对<b>所有企业</b>都是一项<b>额外的成本</b>。换言之，这是一个<b>利润在部门之间的再分配</b>：安全厂商、算力厂商的营收增加，等于其他所有企业的费用增加。<b>总量上它可能是"效率损失"（防御性支出不创造产出），只是在 ARK 的框架里，这部分损失被生产率提升盖过了。</b>
+      </div>
+
+      <h3><span class="h3n">23.4</span>收入增长 vs 就业：生产率的最终证据</h3>
+      <blockquote>
+        "这里是看生产率的另一个角度。可以看到企业收入增长在加速，但私营部门就业没有。所以这是真实的，我们得到了大量印证，而且正在带来回报。你在利润率中看到了这一点。所以我认为公司会做得更多。"
+      </blockquote>
+      <p>这个"收入加速 + 就业不动"的组合，是生产率提升最直接的宏观表达。她的结论是<strong>"这是真实的"</strong>，并且"正在带来回报"（体现在利润率中）。</p>
+      <p>但这里同样存在另一种解释：<strong>收入增长可能来自价格上涨（名义值），而就业不动可能来自需求疲弱</strong>。要排除这种解释，需要看实际（剔除通胀）收入与工时。伍德没有给这个细节，这是论证的一个薄弱环节。</p>
+    </section>
+
+    <!-- 24 -->
+    <section id="s24">
+      <div class="sec-head"><div class="sec-num">24</div><h2 class="sec-title">市场指标：标普/黄金、CDS 与高收益利差</h2></div>
+      <p class="sec-sub">这一节是她的"市场体温计"，也是判断"这轮风波是否已传导到信用市场"的关键。</p>
+
+      <h3><span class="h3n">24.1</span>标普/黄金：守住区间，等待向上突破</h3>
+      <blockquote>
+        "这里是我们的一些市场指标。这是标普与黄金之比，仍守在那个区间内，这很好。市场最近有些不安。我们认为，随着投资者不再担心 AI 炒作、不再逐月分析每家公司——也就是前沿实验室——的数据，它最终会向上突破。把这些数据汇总起来并理解到：当你汇总所有收入时，随着它们在竞争中交替领先、变得越来越好，这个新世界将继续以快于迄今任何人预期的速度向前推进。我们认为这一点会继续成立。"
+      </blockquote>
+      <p>用"标普/黄金"而不是"标普"本身，是一个刻意的选择：<strong>它衡量的是"股票相对于硬通货"的真实购买力</strong>，剔除了美元贬值的干扰。她说"仍守在那个区间内，这很好"——即<b>股票相对黄金没有跑输</b>，这与第 06 节"比特币相对黄金见底"是同一套相对强弱框架。</p>
+      <p>她给出的突破条件是<strong>行为层面的</strong>：投资者"不再担心 AI 炒作、不再逐月分析每家前沿实验室的数据"。这句话其实是在批评市场的高频焦虑——<strong>月度 ARR 数据本身噪音极大，不该成为定价依据</strong>。</p>
+
+      <h3><span class="h3n">24.2</span>CDS：平静，但可能改变</h3>
+      <blockquote>
+        "这里是利差或信用违约互换，很平静，没有对破产的担忧。随着我们听到更多公司因没有做好加固而遭到攻击——我说的是智能体、恶意行为者——这种情况可能改变。所以这将帮助我们去芜存菁。"
+      </blockquote>
+      <p>两个要点：<strong>（1）当前信用市场"很平静"，没有系统性违约担忧</strong>——这印证了第 06 节"没有避险买盘"的判断；<strong>（2）但她预期会改变</strong>，因为会有公司"因没有做好加固而遭到攻击"，而这"将帮助我们去芜存菁"。</p>
+      <p>"去芜存菁"（separate the wheat from the chaff）是她全场反复使用的词，也是她 2027 年判断的核心：<strong>这轮升级会淘汰一批公司，同时让另一批公司脱颖而出</strong>。</p>
+
+      <h3><span class="h3n">24.3</span>高收益债：160 个基点，与超大规模厂商的"新身份"</h3>
+      <blockquote>
+        "这是高收益债或者说垃圾债利差。它们有些偏高，像 CoreWeave 这类公司、超大规模云厂商是其中一部分。我想它们相对 SOFR 或美国国债的利差已升至 160，而以前我们甚至不看超大规模云厂商的利差，它们不在这一行情里。我们并不担心超大规模云厂商会，比方说，倒闭。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:26%">观察</th><th>内容</th><th style="width:24%">含义</th></tr></thead>
+          <tbody>
+            <tr><td><strong>利差水平</strong></td><td>相对 SOFR 或美债<b>已升至约 160 个基点</b></td><td>"有些偏高"，但非危机水平</td></tr>
+            <tr><td><strong>参与主体</strong></td><td>CoreWeave 这类算力公司、<b>超大规模云厂商</b></td><td>算力资本开支已进入信用市场定价</td></tr>
+            <tr><td><strong>结构性变化</strong></td><td>"以前我们甚至不看超大规模云厂商的利差，它们不在这一行情里"</td><td><b>云厂商从"无风险"变成"需要看利差"</b></td></tr>
+            <tr><td><strong>ARK 判断</strong></td><td>"我们并不担心超大规模云厂商会倒闭"</td><td>不构成系统性风险，但构成<b>融资成本上升</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这段最有价值的信息是那句"以前我们甚至不看超大规模云厂商的利差"。它标记了一个<b> regime change（体制切换）</b>：当云厂商开始发行债务为 AI 资本开支融资，它们就从"现金牛科技公司"变成了"需要信用分析的杠杆主体"。<strong>这是 2026 年 AI 叙事里最被低估的结构性变化之一。</strong></p>
+    </section>
+
+    <!-- 25 -->
+    <section id="s25">
+      <div class="sec-head"><div class="sec-num">25</div><h2 class="sec-title">结论：去芜存菁，与主动管理的回归</h2></div>
+      <p class="sec-sub">伍德用一段非常"基金经理"的话收尾——她谈的不是宏观，而是"谁能在 2027 年跑赢"。</p>
+
+      <h3><span class="h3n">25.1</span>John Lilly 的选股标准</h3>
+      <blockquote>
+        "但我确实想以这一点收尾，这要归功于 John Lilly 今天在我们头脑风暴会上的观点：那些只会给补丁打补丁、在补丁的补丁上继续打补丁的公司，不会是表现最好的。其中一些会失败，会因为所遭受的那类攻击而失败。所以我确实认为网络安全方面存在紧迫感，而且正如 Frank 提到的，AI 将在网络安全和持久运行的智能体之间发挥巨大作用。持久智能体是网络安全的一部分，但应用范围会广泛得多，比如为消费者寻找最划算交易的持久智能体，等等。所以它将非常非常普及。"
+      </blockquote>
+      <p>这段话给出了三条可以操作的判断：</p>
+      <ul>
+        <li><strong>负面筛选：</strong>"只会给补丁打补丁"的公司<b>不会是最好的</b>，且"其中一些会失败"——这是一个明确的<b>做空/回避</b>标准，针对的是技术债沉重的传统软件与 IT 服务商。</li>
+        <li><strong>正面筛选：</strong>安全能力成为<b>生存门槛</b>，因此"网络安全方面存在紧迫感"。</li>
+        <li><strong>外延扩张：</strong>持久智能体的应用"广泛得多"——不只是安全，还包括"为消费者寻找最划算交易"这类<b>商业代理</b>场景。</li>
+      </ul>
+
+      <h3><span class="h3n">25.2</span>"这场革命才刚开始"——与 2000 年的三点对比</h3>
+      <p>她用亲历者身份做了一次对比，这段是全场最有历史感的部分：</p>
+      <blockquote>
+        "这场 AI 革命、这场技术革命才刚刚开始。经历这个时刻对我来说非常有意思，因为我经历过科技和电信泡沫，那时我们不需要说服任何人相信一场革命正在发生。但它走得太过头了，最终太多资本过早地追逐太少的机会，还有了暗光纤。如今，我认为芯片短缺将持续相当长一段时间。存储也许不会，它的商品化程度最高，但 GPU、CPU 会，因为我们仍处于这场技术革命的非常早期阶段。"
+      </blockquote>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:20%">维度</th><th style="width:36%">2000 年科技电信泡沫</th><th>2026 年 AI 周期（ARK 判断）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>共识状态</strong></td><td>"不需要说服任何人相信一场革命正在发生"——<b>共识极度充分</b></td><td>仍有很多人"用周期性方式看待"——<b>共识不充分</b></td></tr>
+            <tr><td><strong>资本配置</strong></td><td>"太多资本过早地追逐太少的机会"</td><td>资本在追逐<b>真实存在的瓶颈</b>（GPU、CPU、电力）</td></tr>
+            <tr><td><strong>过剩形态</strong></td><td><b>暗光纤</b>（dark fiber）——建成了但没人用</td><td>芯片短缺持续，"仍处于非常早期"</td></tr>
+            <tr><td><strong>商品化风险</strong></td><td>普遍</td><td><b>存储</b>商品化程度最高，"也许不会"短缺；<b>GPU、CPU 会</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这段对比里藏着一个非常重要的<b>板块级判断</b>：<strong>她明确把"存储"从"短缺受益"名单里剔除了</strong>——理由是"商品化程度最高"。这与第 13 节"存储涨价但会回落、最终供给过剩"完全一致。而 GPU、CPU 被她列为"短缺将持续相当长一段时间"。</p>
+
+      <h3><span class="h3n">25.3</span>2027：主动管理重新受青睐</h3>
+      <blockquote>
+        "说到这里，我祝大家光明节非常快乐，我想今天是光明节第一天。也祝大家圣诞快乐，新年庆祝美好愉快。我认为到 2027 年，会有更多投资者理解我刚才说的很多内容，市场将开始去芜存菁、作出区分，这对主动型股票管理人非常重要。所以我确实认为，我们将看到主动管理继续重新受到青睐，不只是在 2027 年，而是在今后多年，AI 智能体也会帮助我们。敬请期待。"
+      </blockquote>
+      <p>这段话的投资含义有两层：</p>
+      <ul>
+        <li><strong>市场层面：</strong>2027 年市场会"去芜存菁、作出区分"——意味着<b>指数普涨结束，个股分化加剧</b>。这对宽基指数（如 SPY、QQQ）是中性偏负，对选股型策略是正面。</li>
+        <li><strong>资管行业层面：</strong>"主动管理继续重新受到青睐"——这是 ARK 的商业模式叙事，也是她对"被动投资主导"的一次反向押注。</li>
+      </ul>
+      <p>她还补了一个有趣的细节："AI 智能体也会帮助我们"——即<b>AI 本身会成为主动管理者的研究工具</b>，进一步拉大"会用 AI 的基金"与"不会用的基金"之间的差距。这与第 15 节"采用者 +11%、未采用者 −2%"是同一个逻辑在资管行业的映射。</p>
+    </section>
+
+    <!-- 26 -->
+    <section id="s26">
+      <div class="sec-head"><div class="sec-num">26</div><h2 class="sec-title">美股与 ETF 映射：把观点翻译成标的</h2></div>
+      <p class="sec-sub">先做一个必要的说明：<strong>本文原文并未给出任何具体个股代码</strong>。ARK 的表述停留在主题与机制层面（"网络安全""前沿实验室""芯片短缺""黄金继续跌"）。下表的标的是<strong>依据原文逻辑推导出的对应载体</strong>，并标注了"支撑强度"——强=原文直接论述该方向；中=原文有明确机制但未点名行业；弱=逻辑延伸、原文未涉及。</p>
+
+      <div class="callout warn">
+        <b>阅读前提：</b>本表是<b>观点—标的的映射研究</b>，不是投资建议，也不代表 ARK 的实际持仓。ARK 旗下基金（ARKK/ARKW/ARKF 等）的持仓会随时变动，且其集中度与波动率远高于普通 ETF。所有标的仅用于说明"如果接受该观点，对应的市场载体是什么"，<b>不构成任何买卖要约</b>。
+      </div>
+
+      <h3><span class="h3n">26.1</span>主线一：网络安全升级周期（原文最直接、最强的一条）</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:16%">方向</th><th style="width:20%">强度</th><th style="width:30%">代表标的</th><th>原文依据与传导逻辑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>强</b></td>
+              <td><b>ETF：</b>CIBR、HACK、BUG、WCBR、IHAK<br><b>个股：</b>PANW、CRWD、ZS、FTNT、CHKP、CYBR、OKTA、S、TENB、QLYS、RPD</td>
+              <td>漏洞披露从 4.8 万（2025）升至 7 万+（2026 至今）；全球网安支出 2440 亿美元；SemiAnalysis 估 2027 年 500 亿美元收入机会；官方敦促"迅速或提前升级"；"这有点像 Y2K，当时是紧急支出，现在也是紧急支出"。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>强</b></td>
+              <td><b>身份与访问：</b>OKTA、CYBR、MSFT（Entra）<br><b>云原生安全：</b>CRWD、ZS、S</td>
+              <td>"持久智能体是网络安全的一部分"——若企业普遍部署常驻智能体，<b>机器身份认证与最小权限</b>的需求会非线性上升，这是传统边界防护（防火墙）覆盖不到的部分。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">回避</span></td>
+              <td><b>中</b></td>
+              <td>技术债沉重的传统 IT 服务商、单点安全硬件厂商、部分传统软件（IGV 中的落后成分）</td>
+              <td>John Lilly："只会给补丁打补丁、在补丁的补丁上继续打补丁的公司，不会是表现最好的。其中一些会失败。"<b>这是板块内部的结构性淘汰，不是板块整体利空。</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">26.2</span>主线二：前沿 AI 实验室——只能买"上市代理"</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:16%">方向</th><th style="width:20%">强度</th><th style="width:30%">代表标的</th><th>原文依据与传导逻辑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>强</b></td>
+              <td><b>MSFT</b>（OpenAI 最大战略投资方 + Azure）<br><b>AMZN</b>（Anthropic 主要投资方 + AWS）<br><b>GOOGL</b>（Anthropic 投资方 + Gemini 自研）<br><b>NVDA</b>（两家共同算力供应商）</td>
+              <td>Anthropic ARR 810 亿美元、OpenAI 500 亿美元，"已跻身全球最大两家软件公司"；网安 500 亿美元机会主要流向"前沿实验室"。<b>OpenAI 与 Anthropic 均未上市，只能通过投资方与算力供应商间接持有。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-mid">中性偏多</span></td>
+              <td><b>中</b></td>
+              <td><b>ARKK</b>、<b>ARKW</b>（主动管理，集中持有创新平台）</td>
+              <td>伍德："2027 年市场将开始去芜存菁、作出区分，这对主动型股票管理人非常重要。"ARK 自家产品是这一判断的最直接载体，但<b>波动率与集中度风险显著高于宽基</b>。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">观察</span></td>
+              <td><b>中</b></td>
+              <td>模型层纯标的（未上市为主）</td>
+              <td>"据传 OpenAI 的收入或 ARR 过去两个月持平，而 Google 的份额上升，甚至相对 Anthropic 也是如此。"<b>份额轮动加剧，单一模型公司的估值锚（ARR 增速）可能失效。</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">26.3</span>主线三：算力——GPU/CPU 短缺持续，存储被明确排除</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:16%">方向</th><th style="width:20%">强度</th><th style="width:30%">代表标的</th><th>原文依据与传导逻辑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>强</b></td>
+              <td><b>ETF：</b>SMH、SOXX、XSD<br><b>个股：</b>NVDA、AMD、AVGO、MRVL、ARM、TSM、ASML、AMAT、LRCX、KLAC</td>
+              <td>"我认为芯片短缺将持续相当长一段时间……但 GPU、CPU 会，因为我们仍处于这场技术革命的非常早期阶段。"；剔除飞机的非国防资本品订单"出现突破"；硬件占 GDP 比重"刚刚突破"50 年区间。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-mid">相对谨慎</span></td>
+              <td><b>强</b></td>
+              <td><b>MU、WDC、STX、SNDK</b>（存储）</td>
+              <td>伍德原话："<b>存储也许不会，它的商品化程度最高</b>"；"硬件价格通胀确实上升了，存储价格就是很好的例子……但我们认为这一通胀率会下降……最后出现供给过剩。"<b>这是原文中唯一被点名"可能不短缺"的硬件子行业。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>中</b></td>
+              <td><b>电力与数据中心：</b>VRT、ETN、GEV、CEG、PWR、NEE<br><b>REITs：</b>DLR、EQIX、IRM<br><b>ETF：</b>GRID、XLU</td>
+              <td>"由于数据中心，由于实体与数字的融合……我们认为这一比例会高得多"；弗吉尼亚是数据中心最密集的州；行业正"补贴电价、降低房产税、兴建新学校"以换取社会许可。<b>电力是硬件支出的物理约束。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>中</b></td>
+              <td><b>工业自动化/回流：</b>ROK、EMR、HON、ETN、GE<br><b>ETF：</b>XLI、IYJ</td>
+              <td>"美国出现制造业复兴，很多企业愿意迁到这里。税收政策一直很好，放松监管很好"；PMI"走出了滚动式衰退"；"越南、墨西哥和其他国家从中受益"。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-mid">主题/高波动</span></td>
+              <td><b>弱</b></td>
+              <td><b>后量子与量子安全：</b>IBM（企业级量子安全方案）、ARQQ、LAES<br><b>航天/轨道数据中心：</b>RKLB、ASTS；ETF：ARKX、UFO、ROKT</td>
+              <td>"升级到后量子密码技术，以及我们现在所说的'后 AI'密码技术"；"最终也涉及搭载轨道数据中心的太空领域"；路易斯安那 1,000 亿美元航天投入。<b>纯度低、市值小、波动大，属主题卫星仓位。</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">26.4</span>主线四：加密资产——"相对黄金见底"</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:16%">方向</th><th style="width:20%">强度</th><th style="width:30%">代表标的</th><th>原文依据与传导逻辑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>中偏强</b></td>
+              <td><b>现货 ETF：</b>IBIT、FBTC、ARKB、BITB、GBTC<br><b>相关股：</b>COIN、MSTR、HOOD、CLSK、MARA、RIOT</td>
+              <td>"比特币相对黄金似乎确实已经见底"；价格"触及已实现价格（市场成本基础）"，"这通常发生在筑底阶段"，"上一次是上轮熊市"；"我们一直在等这个信号"；协议层升级"很可能是净利好"。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>中</b></td>
+              <td><b>以太坊：</b>ETHA、ETHE、FETH<br><b>Solana：</b>FSOL、SOLZ</td>
+              <td>以太坊把后量子时间表从 2029 提前到 2027、再提前到"明年一季度末"；Solana"也做了类似的事"；唐宁承认"以太坊和 Solana 发布的升级比比特币多"，<b>转身更快</b>。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">短期逆风</span></td>
+              <td><b>中</b></td>
+              <td>代币化 / RWA 相关标的</td>
+              <td>"机构现在在退缩，说：等一下，也许代币化……如果没有这一系列公告，我们本来可能推进得很快，现在也许不会那么快了。"<b>这是原文明确承认的短期负面。</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">26.5</span>主线五：利率、美元与"明确的空头"</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:16%">方向</th><th style="width:20%">强度</th><th style="width:30%">代表标的</th><th>原文依据与传导逻辑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-mid">结构性看多</span></td>
+              <td><b>中</b></td>
+              <td><b>长久期美债：</b>TLT、IEF、EDV、GOVT</td>
+              <td>10 年期通胀预期"现在是 2.2"，需进入"1 字头"才会触发顿悟；曲线"继续趋平并最终倒挂"。<b>注意：这不是"衰退买债"，而是"通胀预期下破买债"；实际收益率上行是逆风，久期不宜过度拉长。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-up">看多</span></td>
+              <td><b>中</b></td>
+              <td><b>UUP</b>（美元指数 ETF）</td>
+              <td>"我们一直在预判美元会走强……我们预计它还会大幅上涨"；美国增速快于世界、ROIC 上升；美元走强是"强大的抗通胀力量"。<b>副作用：海外收入占比高的跨国公司承压。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">看空</span></td>
+              <td><b>强</b></td>
+              <td><b>黄金：</b>GLD、IAU、GLDM<br><b>金矿：</b>GDX、GDXJ</td>
+              <td>"金价在特朗普总统宣布对他的任命当天见顶，从 5600 多回落……现在仍在 3600 左右。<b>我们确实预计它会继续下跌</b>"；本周"避险买盘并没有出现，黄金继续下跌"。<b>这是全文最直接的空头表述。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">看空</span></td>
+              <td><b>强</b></td>
+              <td><b>原油：</b>USO、XLE、OIH、XOP</td>
+              <td>"我们认为油价会非常非常低，正在酝酿一轮大幅下跌……最终看到 30 至 35 美元，我们不会感到意外。"<b>注意这是"最终"的中枢判断，无时间表。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">看空</span></td>
+              <td><b>强</b></td>
+              <td><b>住宅建筑：</b>ITB、XHB<br><b>个股：</b>DHI、LEN、PHM、NVR、TOL</td>
+              <td>"住宅建筑股遭到重创。所以建筑商被迫通过定价把房子卖掉"；"新房销售价格加速下跌"；成屋销量"远低于"1970 年代末的 500 万套；7% 新利率 vs 2%–3% 存量利率的锁定效应。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-mid">谨慎</span></td>
+              <td><b>中</b></td>
+              <td><b>高收益债：</b>HYG、JNK、SJNK</td>
+              <td>利差"已升至 160"（相对 SOFR 或美债）；"随着我们听到更多公司因没有做好加固而遭到攻击……这种情况可能改变"；"这将帮助我们去芜存菁"。<b>信用风险在上升，但尚未系统性。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-mid">相对</span></td>
+              <td><b>中</b></td>
+              <td><b>美股 vs 黄金：</b>SPY/QQQ 相对 GLD</td>
+              <td>"标普与黄金之比，仍守在那个区间内，这很好……我们认为它最终会向上突破。"<b>这是一个相对强弱判断，不是绝对看多美股。</b></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">谨慎</span></td>
+              <td><b>弱</b></td>
+              <td><b>可选消费：</b>XLY；高收入客群依赖型零售</td>
+              <td>"储蓄率仍然非常低……储蓄率下降的部分原因是高收入消费者因股市升值而感觉手头宽裕……这可能会反转，我们需要在美国这个假日季留意这一点。"</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-down">负面</span></td>
+              <td><b>弱</b></td>
+              <td>规则型人力服务（会计、法律 BPO 类）</td>
+              <td>"如果他们离开的是会计、法律这类基于规则的工作，那么 AI 可以来救场"；临时帮工增加说明"公司开始更多地把劳动力视为可变成本"。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">26.6</span>组合层面：一个符合原文逻辑的"核心—卫星"结构</h3>
+      <p>如果要把上述映射组织成一个组合，原文的逻辑顺序（先确定性、后弹性）大致对应如下层次。<strong>这只是逻辑推演，不是配置建议。</strong></p>
+      <div class="fig">
+        <div class="fig-t">图 12 · 按"原文支撑强度"排列的配置层次</div>
+        <div class="fig-d">左侧为原文直接论述的方向（确定性高、弹性中等），右侧为逻辑延伸（弹性大、确定性低）。</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;">
+          <div style="background:#f2f6fa;border:1px solid #cfdae5;border-radius:3px;padding:13px 14px;">
+            <div style="font-size:10px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;">核心 · 强支撑</div>
+            <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2);"><b>网络安全</b><br>CIBR / HACK / BUG<br><b>算力</b><br>SMH / SOXX<br><b>前沿 AI 代理</b><br>MSFT / AMZN / GOOGL</div>
+          </div>
+          <div style="background:#f7f9f4;border:1px solid #d5dfcb;border-radius:3px;padding:13px 14px;">
+            <div style="font-size:10px;letter-spacing:.08em;color:#4a6b3a;font-weight:700;margin-bottom:6px;">卫星 · 中支撑</div>
+            <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2);"><b>电力与数据中心</b><br>GRID / VRT / ETN<br><b>加密资产</b><br>IBIT / ETHA<br><b>美元</b><br>UUP</div>
+          </div>
+          <div style="background:#fbf7ef;border:1px solid #e5dcc4;border-radius:3px;padding:13px 14px;">
+            <div style="font-size:10px;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:6px;">对冲 · 低相关</div>
+            <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2);"><b>长久期国债</b><br>TLT / IEF<br><span style="color:var(--ink-3)">（押注通胀预期下破，非衰退）</span><br><b>主动管理</b><br>ARKK / ARKW</div>
+          </div>
+          <div style="background:#fbf1f0;border:1px solid #e8cdc9;border-radius:3px;padding:13px 14px;">
+            <div style="font-size:10px;letter-spacing:.08em;color:var(--up);font-weight:700;margin-bottom:6px;">回避 · 明确看空</div>
+            <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2);"><b>黄金</b> GLD / GDX<br><b>原油</b> USO / XLE<br><b>住宅建筑</b> ITB / XHB<br><b>存储</b> MU / WDC</div>
+          </div>
+        </div>
+        <div class="fig-f">"强支撑"指原文有明确论述；"中支撑"指原文有机制但未点名行业；"回避"指原文给出明确方向性判断。<b>层次越靠右，越依赖推论，越需要独立验证。</b></div>
+      </div>
+
+      <h3><span class="h3n">26.7</span>必须持续跟踪的 9 个数据</h3>
+      <p>原文的价值在于它给出了一组<strong>可被证伪的观察点</strong>。下表把它们整理成一张跟踪清单——如果这些数据反向变化，文中的结论就应当被下调。</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:6%">#</th><th style="width:26%">指标</th><th style="width:20%">当前值（原文）</th><th>证伪条件</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>年度漏洞披露数量</td><td>7 万+（2026 至今）</td><td>增速回落至 4.8 万以下 → 升级周期论弱化</td></tr>
+            <tr><td class="num">2</td><td>全球网安支出</td><td>2440 亿美元</td><td>增速低于 IT 总支出增速 → "生存成本"论弱化</td></tr>
+            <tr><td class="num">3</td><td>以太坊后量子时间表</td><td>明年一季度末</td><td>再度推迟 → "生态动员"论证伪</td></tr>
+            <tr><td class="num">4</td><td>比特币"已实现价格"</td><td>本周首次触及</td><td>持续跌破成本基础 → "筑底"论证伪</td></tr>
+            <tr><td class="num">5</td><td>Cloudflare 后量子流量占比</td><td>73%</td><td>停滞不前 → "基础设施已就绪"论弱化</td></tr>
+            <tr><td class="num">6</td><td>10 年期通胀预期</td><td>2.2%</td><td>回升至 2.5%+ → "通胀预期下破"论证伪</td></tr>
+            <tr><td class="num">7</td><td>价格扩散指数</td><td>50% 出头</td><td>反弹 → 通胀广度重新扩大</td></tr>
+            <tr><td class="num">8</td><td>Ramp 中位数 AI 支出</td><td>16 美元/人/月</td><td>不增长 → "还有很长的路"变成"路走不动"</td></tr>
+            <tr><td class="num">9</td><td>高收益债利差</td><td>约 160bp</td><td>快速走阔至 300bp+ → 信用事件启动，"去芜存菁"变"系统性风险"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 27 -->
+    <section id="s27">
+      <div class="sec-head"><div class="sec-num">27</div><h2 class="sec-title">观点全集清单：75 条，逐条归档</h2></div>
+      <p class="sec-sub">为避免任何观点遗漏，以下按原文出现顺序把全部可辨识的判断压缩为 <b>75 条</b>，力求不遗漏任何一处论点。带 ★ 的 17 条是原文中具有"可交易性"的明确判断。</p>
+
+      <div class="check">
+        <ol>
+          <li><b>AI 在纯数学上的突破是真实的、且速度超出预期</b>：OpenAI 解出纳维－斯托克斯（9 月）、Anthropic 给出黎曼猜想解答（11 月 20 日），"倒推 12 个月很难预料"。</li>
+          <li><b>市场把三件事混为一谈</b>：数学突破、后量子理论研究、当今密码学风险升高——媒体报道"把这些事件混在一起"，造成困惑。</li>
+          <li><b>Anthropic 周一的研究与当今密码学无关</b>："这项结果目前基本上还停留在理论层面"。</li>
+          <li>★ <b>12 月 2 日联合声明的准确含义</b>：风险<b>升高了</b>，但<b>没有迫在眉睫或广泛的威胁</b>；要求"迅速或提前升级"到后量子与"后 AI"密码。</li>
+          <li><b>部分科技公司已获知内情但未公开</b>：它们"似乎已获知具体进展的内情，但这些内容没有在此范围之外广泛分享"。</li>
+          <li><b>延迟披露是行业惯例且有其道理</b>：避免黑客在升级完成前掌握漏洞。</li>
+          <li><b>不透明本身放大了恐惧</b>："正是缺乏透明度导致了恐惧和传言"；普林斯的说法"可能比应有的程度更不祥"。</li>
+          <li>★ <b>RSA 是"一切"</b>：影响面不止加密资产，而是银行与整个数字信任体系；银行与政府"正在得到特殊待遇"。</li>
+          <li><b>ECC 与公有区块链绑定更深</b>：这解释了消息一出加密资产先跌。</li>
+          <li>★ <b>Y2K 类比成立但有致命差异</b>：相似在"五年筹备 + 泡沫收尾 + 升级起点"；差异在"这次不会到点结束"。</li>
+          <li><b>AI 会持续发现新缺陷</b>："如果我们在未来几年就发现了关于宇宙的一切可知之事，我会非常惊讶"。</li>
+          <li><b>范式转变</b>：从"一次性构建和部署"转向"随时间持续演进"。</li>
+          <li><b>AI 既是问题也是解药</b>："AI 也将是应对当今企业所面临挑战的解决方案的一部分"。</li>
+          <li><b>持续性智能体刚刚起步</b>：需要不断更新，应用范围远大于安全（如为消费者找最优交易）。</li>
+          <li>★ <b>漏洞数量：4.8 万 → 7 万+</b>；上升有两个原因（AI 更能找漏洞 + 新软件制造新缺陷）。</li>
+          <li>★ <b>2440 亿美元全球网安支出</b>；<b>500 亿美元</b>（SemiAnalysis，2027，仅网安给前沿实验室）。</li>
+          <li><b>"给补丁打补丁"造成推倒替换需求</b>：很多公司"确实需要比以往做多得多的推倒替换"。</li>
+          <li><b>Anthropic ARR 810 亿、OpenAI 500 亿</b>：已跻身全球最大两家软件公司。</li>
+          <li><b>机会远大于传统软件</b>：本质是"全部知识工作"，规模 40 万亿美元；"我们还处在非常早期"。</li>
+          <li><b>三条链同时加速</b>：以太坊 2029→2027→明年一季度末；Solana 类似；比特币 1 月底前出 BIP。</li>
+          <li><b>比特币并非僵化</b>："行动是深思熟虑的，同时会对照外界对它的要求来把握节奏"；此前主要从量子角度考虑。</li>
+          <li><b>改变的不是升级本身，而是时间表</b>——这是净利好的来源。</li>
+          <li><b>2018 年通胀漏洞 24 小时修复</b>：证明去中心化系统具备应急能力。</li>
+          <li><b>ARK 内部分歧</b>：ETH/SOL 升级频率高于比特币，"惯性程度不同"；但"最快 1 月就拿出计划……比我预期的快"。</li>
+          <li>★ <b>黄金未获避险买盘</b>：这是最反直觉的信号；若 RSA 被破"会影响一切，包括银行"。</li>
+          <li>★ <b>比特币相对黄金似乎已见底</b>：本周"重大考验"未破新低，但"正在测试"。</li>
+          <li>★ <b>比特币触及"已实现价格"</b>：类似市场成本基础，"通常发生在筑底阶段"，"上一次是上轮熊市"；ARK 一直在等。</li>
+          <li><b>信号迟到的原因</b>：机构"非常认真地对待"新资产类别，承接了抛压。</li>
+          <li><b>本周机构在退缩</b>：代币化推进"也许不会那么快了"。</li>
+          <li><b>两类公告</b>：协议层（升级）与机构用户层（改计划）；后者有人成为解方，有人"松一松油门"。</li>
+          <li><b>风险来源错位</b>：机构今年防的是量子，"没想到 AI 竟会抢在量子之前"；但有了时间表，"确定性就高得多"。</li>
+          <li>★ <b>Cloudflare：20%+ 互联网流量；后量子加密已占人类流量 73%</b>；预计本周后飙升。</li>
+          <li><b>流动性叠加放大了市场反应</b>；长期利率与"金属/黄金比价"的相关性失效，原因是技术革命提速实际增长。</li>
+          <li><b>1994 年警示</b>：大宗商品热潮 + 美联储角力，使"长久期的创新类股票"处境艰难。</li>
+          <li><b>供应链重构</b>：越南、墨西哥等国受益于回流与分散。</li>
+          <li><b>贸易逆差扩大是"增长型逆差"</b>：美国增长快于世界、AI/SAI 建设在美国。</li>
+          <li><b>"美国复兴"地理</b>：亚利桑那→路易斯安那；路易斯安那 1,000 亿航天；研究三角区；弗吉尼亚数据中心最密集。</li>
+          <li><b>数据中心需要社会许可</b>：补贴电价、降房产税、建学校与文化设施；"这不是政治话题，这是美国复兴"；底特律寓言警示"拒绝即边缘化"。</li>
+          <li><b>15 项技术融合</b>；推理成本年降 <b>99%</b>、训练成本年降 <b>75%</b>，将全球扩散。</li>
+          <li><b>硬件+软件支出占 GDP 约 5%</b>（各 2.5%–3%），ARK 模型指向<b>两位数</b>；硬件刚突破 50 年区间，将"弥补失去的 20–25 年"。</li>
+          <li><b>4.3% 增长中 1.3 个百分点来自 AI</b>（环比年化口径，本人保留更正）。</li>
+          <li><b>通胀被高估的四个来源</b>：硬件涨价会退潮（存储为例）、软件通缩被严重低估、住房通缩计量滞后、油价将跌至 30–35。</li>
+          <li><b>Truflation 背离</b>：整体通胀因伊朗能源回升，核心通胀持续下滑；"最终通胀数据会因此出现巨大的重述"。</li>
+          <li>★ <b>Ramp 分层</b>：前 1% 每员工每月 1 万美元、前 10% 700–800 美元、中位数 16 美元 → "还有很长的路"。</li>
+          <li><b>杰文斯悖论</b>：成本降得越快，用量爆发越多。</li>
+          <li><b>竞争动态</b>：OpenAI ARR 两个月持平传闻、Google 份额上升（"Nemo"）、模型商交替领先；影响芯片与数据中心收入；但 OpenAI 在性价比曲线更多层级领先。</li>
+          <li><b>就业悖论</b>：就业报告大幅低于预期、家庭调查净减少、临时帮工增加（劳动力被视为可变成本）；但 GDP 4.3%、黑五销售不错 → 弱就业 = 生产率起飞。</li>
+          <li>★ <b>采用者 +11%、未采用者 −2%</b>（每在册岗位实际产出相对趋势）；"两类公司的生产率将有天壤之别"。</li>
+          <li><b>全球实际 GDP 增速 3% → 7%（2030/31）→ 9%</b>；多数人"仍在用周期性方式看待"。</li>
+          <li><b>名义 GDP 与长期利率强相关</b>；实际增长加速 + 通胀下修 → 6%–7% 区间，长期利率落在该区间。</li>
+          <li><b>收益率曲线趋平并最终倒挂</b>；工业革命时期倒挂时间超 <b>60%</b>、平均 <b>100bp</b>、最高 <b>500bp</b>。</li>
+          <li><b>长端上行的原因是实际收益率，不是通胀</b>；"债券市场在这一点上是对的"；10 年期通胀预期 2.2%，需进"1 字头"才有顿悟。</li>
+          <li><b>美元将大幅上涨</b>；贸易加权指数（6 国）失真，美联储指标接近历史高点；美元走强是抗通胀力量。</li>
+          <li>★ <b>黄金继续下跌</b>：5,600 见顶 → 3,500 以下 → 约 3,600 → 预计继续跌；沃什在关注黄金。</li>
+          <li>★ <b>油价 30–35 美元</b>：交通运输转向电网。</li>
+          <li><b>赤字恶化（国防开支为主因）</b>；若增速加快，2028 年底有望回到 3%。</li>
+          <li><b>财政与货币刺激同步退潮</b>：四年移动平均口径下"现在实际上在下降"。</li>
+          <li><b>流通速度走平/掉头向下</b>：与劳动参与率高度相关，会抵消货币增速对名义 GDP 的推动。</li>
+          <li><b>扩散指数 50% 出头 → 沃什希望 30% 多</b>；6 个月低于 12 个月，处下行途中。</li>
+          <li><b>失业率 4%、16–24 岁 9.3%</b>；自雇者占比大幅上升（可能是年轻人用 AI 创业）。</li>
+          <li><b>劳动力规模加速下降</b>（婴儿潮 + 移民回国），"通常只在衰退或危机中收缩"，"有些不寻常"；"需要是发明之母"，AI 可接替会计、法律等规则型工作。</li>
+          <li><b>消费者信心略升（预期改善、现状下降）</b>；工资同比 3%、环比 0.2%；生产率将超 3%，工资跟上 → "双赢"，美联储视为安心信号。</li>
+          <li><b>储蓄率极低</b>，部分来自股市财富效应；"这可能会反转"，假日季需留意。</li>
+          <li>★ <b>住房被锁死</b>：成屋销量远低于 1970 年代末的 500 万套（人口更多）；建筑商被迫降价；新房价格加速下跌；7% 新利率 vs 2%–3% 存量利率。</li>
+          <li><b>PMI 走出滚动式衰退，制造业救场，住房陷得更深</b>；制造业复兴靠迁入 + 税收 + 放松监管。</li>
+          <li><b>剔除飞机的非国防资本品订单"出现突破"</b>，与硬件占 GDP 突破互相验证。</li>
+          <li><b>利润率先被挤压、再被生产率救回</b>：安全支出是"紧急支出"，但利润率受挤压会"增强推动生产率的决心"。</li>
+          <li><b>企业收入加速而私营就业不动</b> → 生产率提升"是真实的，正在带来回报"。</li>
+          <li><b>标普/黄金比守住区间</b>，待投资者不再逐月盯前沿实验室数据后向上突破。</li>
+          <li><b>CDS 平静但可能改变</b>：会有公司"因没有做好加固而遭到攻击"；"这将帮助我们去芜存菁"。</li>
+          <li><b>高收益利差升至约 160bp</b>，CoreWeave 与超大规模云厂商在内；"以前我们甚至不看超大规模云厂商的利差"；但不担心其倒闭。</li>
+          <li>★ <b>只打补丁的公司会失败</b>（John Lilly）：不会是最好的，部分会因攻击而失败。</li>
+          <li><b>与 2000 年泡沫的三点差异</b>：当年无需说服任何人、资本过早追逐过少机会、暗光纤；如今芯片短缺持续、仍处早期。</li>
+          <li>★ <b>存储可能不短缺</b>："商品化程度最高"；GPU、CPU 会持续短缺。</li>
+          <li>★ <b>2027 年市场去芜存菁</b>，主动管理重新受青睐，"不只 2027 年，而是今后多年"，AI 智能体也会帮助主动管理人。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 28 -->
+    <section id="s28">
+      <div class="sec-head"><div class="sec-num">28</div><h2 class="sec-title">风险与反面：这份多头论证最脆弱的六处</h2></div>
+      <p class="sec-sub">一份负责任的精读，必须把原文自身承认的风险与逻辑缺口都摆出来。以下六点，前三点是原文明确承认的，后三点是逻辑上的薄弱环节。</p>
+
+      <h3><span class="h3n">28.1</span>原文自己承认的三个风险</h3>
+      <div class="duo">
+        <div class="panel a">
+          <h4>① 机构可能在"松油门"</h4>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.75;margin:0;">唐宁原话："机构现在在退缩，说：等一下，也许代币化……如果没有这一系列公告，我们本来可能推进得很快，现在也许不会那么快了。"<br><br><b>影响：</b>代币化 / RWA 叙事的推进节奏可能被推迟数个季度，相关标的的估值溢价会被压缩。</p>
+        </div>
+        <div class="panel b">
+          <h4>② 单一模型公司份额轮动</h4>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.75;margin:0;">"据传 OpenAI 的收入或 ARR 过去两个月持平，而 Google 的份额上升，甚至相对 Anthropic 也是如此。"<br><br><b>影响：</b>以 ARR 增速为锚的估值体系会剧烈波动；"交替领先"能解释谁受伤，但解释不了<b>总盘子是否失速</b>。</p>
+        </div>
+      </div>
+      <div class="panel" style="border-top:3px solid var(--up);margin-bottom:26px;">
+        <h4 style="color:var(--up);">③ 利润率会被安全支出挤压</h4>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.75;margin:0;">"公司将不得不在技术上多花很多钱，以加固自身、抵御恶意行为者……利润率可能受到冲击，但生产率会来救场。"<br><br><b>影响：</b>这是一次<b>利润在部门间的再分配</b>——安全与算力厂商的营收，等于其他所有企业的费用。总量上它更接近"防御性成本"而非"效率增益"，只是被生产率提升盖过。</p>
+      </div>
+
+      <h3><span class="h3n">28.2</span>逻辑上的三个薄弱环节</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:22%">缺口</th><th style="width:38%">问题所在</th><th>如果被证伪，会怎样</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>① "6%–7%"与"曲线倒挂"并存</strong></td>
+              <td>若长期利率真的落到 6%–7%，对估值是巨大利空；但同时又判断曲线趋平倒挂。两者只能靠"短端上行更快"来调和，而原文没有把这个机制讲透。</td>
+              <td>若长端真的升到 6%–7%，<b>高估值成长股的贴现率假设需要整体上修</b>，第 26 节的"核心—卫星"结构会同时受损。</td>
+            </tr>
+            <tr>
+              <td><strong>② 赤字 3% 与 r ≈ g</strong></td>
+              <td>"2028 年底赤字回到 3%"依赖"增长快于利率"。但若长端利率上行至 6%–7%、名义增长也在 6%–7%，则 r ≈ g，债务动态极其脆弱。</td>
+              <td>赤字路径失守 → 期限溢价上升 → 长端利率更高 → 反过来压制第 26 节的成长股与长久期国债。</td>
+            </tr>
+            <tr>
+              <td><strong>③ "弱就业 = 生产率"的单一路径</strong></td>
+              <td>历史上就业走弱通常领先消费走弱 2–4 个季度。ARK 把弱就业全部归因于生产率，排除了"需求转弱"的可能。</td>
+              <td>若消费在 2027 年上半年转弱，"生产率起飞"会变成"需求衰退"，而<b>衰退中 AI 资本开支是最先被砍的</b>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="h3n">28.3</span>还有三个"事件级"风险</h3>
+      <ul>
+        <li><strong>信息不对称的反噬：</strong>原文承认"银行正在从 Mythos、Anthropic 和 OpenAI 那里得到特殊待遇，政府也是"。如果后续披露显示<b>风险比公开口径更严重</b>，那么当前"没有迫在眉睫威胁"的安抚会被推翻，市场的反向定价会非常剧烈。</li>
+        <li><strong>技术细节被误读：</strong>唐宁自己说"这些新发现可能涉及 RSA 或椭圆曲线密码学（当然我们并不确定）"。如果最终证实只是<b>特定参数或特定实现</b>的弱点，而非算法本身被破，那么本轮恐慌性抛售会快速修复——但反之，如果证实是算法级弱点，影响将远超加密资产。</li>
+        <li><strong>1994 式估值杀：</strong>伍德主动提到 1994 年"美联储与大宗商品热潮角力，给长久期创新类股票造成非常艰难的处境"。如果 2027 年出现"能源扰动 + 核心通胀黏性 + 美联储鹰派"的组合，<b>最先被杀的仍是高估值、长久期的创新资产</b>——这与她对 2027 年的乐观并不矛盾，而是路径上的波动。</li>
+      </ul>
+
+      <div class="callout">
+        <b>一句话总结这份多头论证的结构：</b>它的地基是"AI 让实际增长率永久抬升"，中间层是"因此通胀会下修、利率结构会变化"，表层是"因此安全支出、算力、加密资产、非美资产都会重估"。<b>地基一旦松动，上面三层会同时失效</b>——这也是为什么伍德花了三分之二的篇幅讲宏观，而不是讲股票。
+      </div>
+    </section>
+
+    <footer>
+      <p><b>原文信息</b>　标题《木头姐专访｜AI 实验室将成这轮加密升级的最大受益者，安全升级或成新一轮支出周期，AI 引爆的加密警报可能打破市场的低迷》；来源：微信公众号「404K」，2026 年 12 月 6 日 00:00 发布；原始节目：ARK Invest《In The Know》，主持人 Cathie Wood，嘉宾 Frank Downing（ARK 企业 AI 与云业务研究总监）。</p>
+      <p><b>本文性质</b>　本文件是对上述公开访谈的<b>结构化精读与观点整理</b>，所有观点归属原讲话人。文中"美股与 ETF 映射"部分为基于原文逻辑的<b>研究性推导</b>，原文并未给出任何证券代码、评级或目标价。</p>
+      <p><b>图表说明</b>　文中所有图形均为<b>依据原文文字描述重绘的示意图</b>（SVG / CSS 实现，无外部图片），条形长度按标注口径等比或对数缩放，<b>不代表精确行情数据</b>；涉及价格的图示已在图注中标注数据来源与示意性质。</p>
+
+      <div class="disclaimer">
+        <b>免责声明</b>　本文件仅供学习、研究与信息参考，<b>不构成任何投资建议、要约或要约邀请</b>，亦不构成对任何证券、基金、数字资产的推荐。文中提及的公司名称、ETF 代码仅用于说明观点与市场载体之间的对应关系，不代表其当前或未来的投资价值。证券市场与数字资产价格波动剧烈，历史表现与第三方预测均不代表未来收益。ARK Invest 旗下基金的实际持仓与本文件所列标的可能完全不同且随时变动。读者应基于自身财务状况、风险承受能力独立判断，并在必要时咨询持牌专业人士。任何依据本文件作出的投资决策，风险由决策者自行承担。
+      </div>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
