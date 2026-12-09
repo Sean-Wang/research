@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特斯拉与 SpaceX「联姻」告吹 · 海豚投研全文精读与美股/ETF 投资映射</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e4e7ed; --line2:#eef0f4;
+  --text:#15181d; --text2:#3c434e; --muted:#6b7480;
+  --blue:#1f6feb; --blue-bg:#eef4ff;
+  --teal:#0e9f8a; --teal-bg:#e7f7f4;
+  --amber:#b8730a; --amber-bg:#fdf5e7;
+  --red:#c8362c; --red-bg:#fdeeee;
+  --green:#0e7d63; --green-bg:#e9f6f2;
+  --purple:#6d4aff; --purple-bg:#f1eeff;
+  --steel:#2f5d8a; --steel-bg:#ecf2f8;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- header ---------- */
+header{padding:64px 0 6px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--red);background:var(--red-bg);
+  padding:6px 12px;border-radius:999px;margin-bottom:20px;
+}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+h1{font-size:34px;line-height:1.35;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:16.5px;color:var(--text2);line-height:1.8;max-width:900px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{
+  font-size:12.5px;color:var(--muted);background:var(--card);
+  border:1px solid var(--line);border-radius:8px;padding:5px 11px;
+}
+.chip b{color:var(--text);font-weight:600}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 26px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.kpi::after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--blue)}
+.kpi.t::after{background:var(--teal)} .kpi.a::after{background:var(--amber)}
+.kpi.r::after{background:var(--red)} .kpi.p::after{background:var(--purple)}
+.kpi.s::after{background:var(--steel)}
+.kpi .l{font-size:12px;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi .v small.pc{margin-left:1px}
+.kpi .n{font-size:12px;color:var(--text2);margin-top:5px}
+.kpi .n b{color:var(--blue)} .kpi.t .n b{color:var(--teal)}
+.kpi.a .n b{color:var(--amber)} .kpi.r .n b{color:var(--red)}
+.kpi.p .n b{color:var(--purple)} .kpi.s .n b{color:var(--steel)}
+.dn{color:var(--green)!important} .up{color:var(--red)!important}
+
+/* ---------- toc ---------- */
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;margin-bottom:52px;box-shadow:var(--shadow);
+}
+.toc h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
+.toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 32px;counter-reset:t}
+.toc li{counter-increment:t;font-size:14px}
+.toc li a{color:var(--text2);text-decoration:none;display:flex;gap:9px;padding:5px 0;border-bottom:1px dashed transparent}
+.toc li a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.toc li a::before{
+  content:counter(t,decimal-leading-zero);font-size:11px;font-weight:700;
+  color:var(--blue);font-variant-numeric:tabular-nums;padding-top:3px;min-width:20px;
+}
+
+/* ---------- section ---------- */
+section{margin-bottom:56px;scroll-margin-top:24px}
+h2{
+  font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.5;
+  margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px;
+}
+h2 .num{
+  font-size:12px;font-weight:800;color:#fff;background:var(--text);
+  border-radius:6px;padding:3px 8px;letter-spacing:.04em;flex:0 0 auto;
+  font-variant-numeric:tabular-nums;transform:translateY(-2px);
+}
+h3{font-size:16px;font-weight:700;margin:26px 0 12px;color:var(--text)}
+h3 .sn{color:var(--muted);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+h4{font-size:14.5px;font-weight:700;margin:20px 0 8px;color:var(--text2)}
+p{margin-bottom:12px;color:var(--text2)}
+p strong,li strong,td strong{color:var(--text);font-weight:700}
+.lead{font-size:16px;color:var(--text);line-height:1.85}
+ul,ol{margin:10px 0 16px 22px;color:var(--text2)}
+li{margin-bottom:7px}
+li::marker{color:var(--blue)}
+
+/* ---------- callout ---------- */
+.call{
+  border-radius:12px;padding:16px 20px;margin:18px 0;
+  border-left:3px solid var(--blue);background:var(--blue-bg);
+}
+.call.t{border-left-color:var(--teal);background:var(--teal-bg)}
+.call.a{border-left-color:var(--amber);background:var(--amber-bg)}
+.call.r{border-left-color:var(--red);background:var(--red-bg)}
+.call.p{border-left-color:var(--purple);background:var(--purple-bg)}
+.call.s{border-left-color:var(--steel);background:var(--steel-bg)}
+.call .h{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.call.t .h{color:var(--teal)} .call.a .h{color:var(--amber)}
+.call.r .h{color:var(--red)} .call.p .h{color:var(--purple)}
+.call.s .h{color:var(--steel)}
+.call p{margin:0;color:var(--text);font-size:14.5px;line-height:1.8}
+.call p+p{margin-top:8px}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line2)}
+th{background:#fafbfc;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+td:first-child,th:first-child{text-align:left;white-space:normal;min-width:130px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafbfc}
+td.l{text-align:left;white-space:normal}
+table.tcol{table-layout:fixed}
+table.tcol td{white-space:normal}
+table.tcol td:nth-child(2){text-align:left}
+table.tcol th{text-align:left}
+
+/* ---------- chart ---------- */
+.chart{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px 18px;margin:22px 0;box-shadow:var(--shadow);
+}
+.chart .ct{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px}
+.chart .cs{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12px;color:var(--text2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;transform:translateY(-1px)}
+.note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* ---------- tag ---------- */
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.02em;vertical-align:middle}
+.tag.long{background:var(--red-bg);color:var(--red)}
+.tag.neu{background:var(--amber-bg);color:var(--amber)}
+.tag.short{background:var(--green-bg);color:var(--green)}
+.tag.core{background:var(--blue-bg);color:var(--blue)}
+.tag.pur{background:var(--purple-bg);color:var(--purple)}
+.tag.sp{background:var(--steel-bg);color:var(--steel)}
+
+/* ---------- grid cards ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.card .ch{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .cb{font-size:13px;color:var(--text2);line-height:1.75}
+.card .cb b{color:var(--text)}
+.card.neg{border-top:3px solid var(--green)}
+.card.pos{border-top:3px solid var(--red)}
+.card.keep{border-top:3px solid var(--teal)}
+.card.warn{border-top:3px solid var(--amber)}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:20px}
+.tl .ev::before{
+  content:"";position:absolute;left:-26px;top:7px;width:10px;height:10px;border-radius:50%;
+  background:var(--card);border:2px solid var(--muted);
+}
+.tl .ev.hot::before{border-color:var(--red);background:var(--red)}
+.tl .ev .d{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl .ev .x{font-size:14px;color:var(--text2);line-height:1.75}
+.tl .ev .x b{color:var(--text)}
+.tl .ev.hot .d{color:var(--red)}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 10px;align-items:stretch}
+.flow .n{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 10px;font-size:12.5px;line-height:1.6;text-align:center;color:var(--text2);position:relative;
+}
+.flow .n b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.flow .n::after{
+  content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:14px;font-weight:700;
+}
+.flow .n:last-child::after{content:""}
+.flowback{
+  text-align:center;font-size:12.5px;color:var(--red);background:var(--red-bg);
+  border-radius:8px;padding:8px 12px;margin-bottom:18px;font-weight:600;
+}
+
+/* ---------- stock card ---------- */
+.stock{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);
+  border-left:3px solid var(--line);
+}
+.stock.up{border-left-color:var(--red)}
+.stock.mid{border-left-color:var(--amber)}
+.stock.down{border-left-color:var(--green)}
+.stock .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stock .tk{font-size:14px;font-weight:800;letter-spacing:.02em}
+.stock .nm{font-size:12.5px;color:var(--muted)}
+.stock .sb{font-size:13px;color:var(--text2);line-height:1.78}
+.stock .sb b{color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding-top:24px;margin-top:60px;font-size:12px;color:var(--muted);line-height:1.8}
+footer b{color:var(--text2)}
+
+@media (max-width:860px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .toc ol{grid-template-columns:1fr}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow .n::after{display:none}
+  h1{font-size:26px}
+  table{font-size:12px}
+  th,td{padding:8px 10px}
+  .chart{padding:18px 14px 14px}
+}
+@media print{
+  body{background:#fff}
+  .chart,.card,.kpi,.stock,.toc{box-shadow:none}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">深度研究 · 海豚投研原文精读</div>
+  <h1>特斯拉：与 SpaceX「联姻」告吹，<em>单飞身价还不便宜？</em></h1>
+  <p class="sub">两份 8-K，终结了一场有望成为史上最大合并的交易。海豚投研用六个问题拆开这件事：为什么谈崩、这一跌跌掉的是什么、不合并失去了什么又保住了什么、SpaceX 算不算赢家、合并还有没有可能重启、两只股票现在值多少钱。本文完整保留原文全部论点、数据与测算，文末给出对应美股与 ETF 的投资映射。</p>
+  <div class="meta">
+    <span class="chip">来源 · <b>长桥证券 · 海豚投研</b></span>
+    <span class="chip">事件 · <b>2026-12-07 盘前 8-K</b></span>
+    <span class="chip">主体 · <b>TSLA / SPCX / QQQ</b></span>
+    <span class="chip">核心结论 · <b>合并溢价已挤干，单飞估值不便宜</b></span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi r">
+      <div class="l">特斯拉 12/7 单日</div>
+      <div class="v dn">-10.4<small class="pc">%</small></div>
+      <div class="n">收于 <b>$368.12</b>，跌破 10/20 起点</div>
+    </div>
+    <div class="kpi r">
+      <div class="l">单日市值蒸发</div>
+      <div class="v">≈1,700<small>亿美元</small></div>
+      <div class="n">市值回落至 <b>约 1.45 万亿</b></div>
+    </div>
+    <div class="kpi a">
+      <div class="l">2028 年市盈率对比</div>
+      <div class="v">138<small class="pc">×</small><small style="margin-left:6px">vs 14×</small></div>
+      <div class="n">特斯拉 <b>138 倍</b> / SpaceX 14 倍</div>
+    </div>
+    <div class="kpi p">
+      <div class="l">收盘价中的合并溢价</div>
+      <div class="v">≈9<small class="pc">%</small></div>
+      <div class="n">约 <b>$33/股</b>、1,300 亿美元</div>
+    </div>
+    <div class="kpi t">
+      <div class="l">市场隐含成交概率</div>
+      <div class="v">26–36<small class="pc">%</small></div>
+      <div class="n">从未把合并当 <b>定局</b></div>
+    </div>
+    <div class="kpi s">
+      <div class="l">海豚君击球区</div>
+      <div class="v">≈$300</div>
+      <div class="n">对应约 1.2 万亿市值 · 当前仍高 <b>约 21%</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s00">核心结论速览</a></li>
+    <li><a href="#s01">为什么谈崩：两套算法，一个价格</a></li>
+    <li><a href="#s02">这一跌，跌掉的是什么</a></li>
+    <li><a href="#s03">失去了什么、保住了什么、要扛什么</a></li>
+    <li><a href="#s04">SpaceX 赢了吗</a></li>
+    <li><a href="#s05">合并还会重启吗</a></li>
+    <li><a href="#s06">两只股票怎么看</a></li>
+    <li><a href="#s07">美股与 ETF 投资映射</a></li>
+    <li><a href="#s08">数据速查与风险清单</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 00 ============ -->
+<section id="s00">
+  <h2><span class="num">00</span>核心结论速览</h2>
+  <p class="lead">这场「联姻」的结局不是价格没谈拢这么简单，而是<strong>两种估值语言无法翻译成同一个换股比例</strong>。海豚投研的完整判断可以压缩成八条。</p>
+
+  <ol>
+    <li><strong>是「分手」，不是「冷静期」。</strong> 两家独立特别委员会「未能就包括估值在内的条款达成一致」，同时做了三件事：终止讨论、解散委员会、解聘顾问。公告没有留「暂停」「择期再谈」的口子，要重谈就得从头再来，时间以季度计。</li>
+    <li><strong>根子是两套算法。</strong> SpaceX 看现在的利润，觉得特斯拉太贵；特斯拉股东看未来的 AI，觉得自己被低估。市值一个 1.62 万亿、一个 1.79 万亿，体量相当；但 2028 年净利润预期一个是 117 亿美元、一个是 1,289 亿美元，差了十倍。</li>
+    <li><strong>换股比例只能定一个数。</strong> 定低了特斯拉股东不答应，定高了 SpaceX 外部股东吃大亏。只要市盈率还是 138 倍对 14 倍，这笔交易在现在的股价下基本谈不成。</li>
+    <li><strong>这一天跌掉的只是「彩礼」。</strong> 12/7 的 -10.4% 里，约 2.2 个百分点是跟随大盘（β≈1.4 × QQQ -1.6%），剩下约 8 个百分点才是合并告吹本身，对应收盘价里约 9% 的合并溢价。特斯拉单飞的「身价」还没有被重新定价。</li>
+    <li><strong>短期利空，长期未必是坏事。</strong> 丢掉的是用 124～138 倍市盈率的股票去换 14 倍市盈率利润的机会，而且那是 2028 年的预期利润；保住的是 AI 的全部好处、中国业务、一股一票，也不用替 SpaceX 的巨额算力投入买单。</li>
+    <li><strong>SpaceX 是「中性偏正面」。</strong> 免于摊薄约四成、免于再付 20% 以上溢价，但收盘仍跌 2.9%（比大盘拖累多跌约 1 个百分点），解禁、融资、叙事三个压力接踵而至。</li>
+    <li><strong>门关紧了，但没上锁。</strong> 短期内别指望重启；只要马斯克同时掌控两家、Terafab 把两家绑在一起，合并就一直是远期选项，能不能重启关键看两家估值差能不能缩小。</li>
+    <li><strong>两只股票都不便宜。</strong> 特斯拉合并溢价已挤干，但单飞估值仍比 β 路径高约 15%、比击球区高约 21%，回到 300 美元上下（约 1.2 万亿）再考虑；SpaceX 现价 1.74 万亿高于中性估值 1.5 万亿上下，解禁前后若跌到 1.4 万亿～1.5 万亿以下，才是更好的买点。</li>
+  </ol>
+
+  <div class="call r">
+    <div class="h">一句话</div>
+    <p>合并预期这块「地板」被抽走之后，特斯拉的估值要靠 FSD、Robotaxi 这些自身进展来托底，而它们大多要到 2027 年。回到 10 月 20 日的起点，不等于回到了合理位置。</p>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s01">
+  <h2><span class="num">01</span>为什么谈崩：两套算法，一个价格</h2>
+
+  <h3><span class="sn">1.1</span>事件本身：一个半月，两份 8-K</h3>
+  <p>美东时间 12 月 7 日开盘前，<strong>特斯拉（TSLA.US）</strong>与 <strong>SpaceX（SPCX.US）</strong>先后提交 8-K：两家的独立特别委员会「未能就包括估值在内的条款达成一致」，终止合并讨论，委员会解散，顾问聘用一并终止。SpaceX 还补了一句：<strong>公司将继续执行独立发展的战略。</strong></p>
+
+  <div class="tl">
+    <div class="ev">
+      <div class="d">10 月 20 日</div>
+      <div class="x">马斯克公开表示合并「<b>是个好主意</b>」。合并预期开始进入股价。</div>
+    </div>
+    <div class="ev">
+      <div class="d">10/20 – 12/03</div>
+      <div class="x">特斯拉累计上涨 <b>13.7%</b>，同期 QQQ 跌 6.3%、SpaceX 跌 6.1%，成为科技股回调里少有的「避风港」。这段超额收益，恰好替特斯拉补上了三季报后「<b>缺催化</b>」的空档。</div>
+    </div>
+    <div class="ev">
+      <div class="d">12 月 3 日</div>
+      <div class="x">股东大会，董事长 Robyn Denholm 称「<b>有进展，但不能保证达成</b>」。</div>
+    </div>
+    <div class="ev hot">
+      <div class="d">12 月 7 日 盘前</div>
+      <div class="x">两份 8-K 同时发出：<b>终止讨论、解散委员会、解聘顾问</b>。史上最大合并的「联姻」公开化一个半月，以两份简短公告收场。</div>
+    </div>
+    <div class="ev hot">
+      <div class="d">12 月 7 日 收盘</div>
+      <div class="x">特斯拉 <b class="dn">-10.4%</b> 至 368.12 美元，市值约 1.45 万亿，一天蒸发约 1,700 亿美元，收盘价跌破 10 月 20 日的 373.71 美元；SpaceX <b class="dn">-2.9%</b>，纳指 100 ETF（QQQ）<b class="dn">-1.6%</b>，机器人和自动驾驶板块跌幅居前。</div>
+    </div>
+    <div class="ev">
+      <div class="d">12 月 8 日</div>
+      <div class="x">SpaceX 上市 180 天锁定期到期，剩余员工股份解禁。</div>
+    </div>
+  </div>
+
+  <h3><span class="sn">1.2</span>是「分手」，不是「冷静期」</h3>
+  <p>两份 8-K 都把<strong>估值</strong>放在第一位，而且都做了三件事：终止讨论、解散委员会、解聘顾问。海豚君强调这个细节的含义：如果只是想施压，通常会<strong>保留委员会</strong>、对外说「暂停」。连委员会都解散了，要重谈就得重新组委员会、请顾问、做尽调，<strong>时间以季度计</strong>。</p>
+
+  <h3><span class="sn">1.3</span>核心矛盾：市值一样大，利润差了十倍</h3>
+  <p>按 12 月 4 日收盘价，特斯拉市值约 <strong>1.62 万亿美元</strong>，SpaceX 约 <strong>1.79 万亿美元</strong>，体量相当；但按彭博一致预期，SpaceX 2028 年净利润约 <strong>1,289 亿美元</strong>，特斯拉只有约 <strong>117 亿美元</strong>，对应 2028 年市盈率一个约 14 倍，一个约 138 倍。</p>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>指标（2028 年一致预期）</th><th>特斯拉 TSLA</th><th>SpaceX SPCX</th><th>差异</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>市值（12/4 收盘）</td><td>约 1.62 万亿</td><td>约 1.79 万亿</td><td>体量相当</td></tr>
+        <tr><td>净利润预期</td><td>约 117 亿美元</td><td>约 1,289 亿美元</td><td><strong>约 11 倍</strong></td></tr>
+        <tr><td>隐含市盈率</td><td>约 138 倍</td><td>约 14 倍</td><td><strong>约 10 倍差</strong></td></tr>
+        <tr><td>每股收益（合并前）</td><td>约 3.3 美元</td><td>约 9.49 美元</td><td>—</td></tr>
+        <tr><td>每股可分得 2028 年利润（合并后）</td><td>约 17 美元</td><td>约 5.43 美元</td><td>特斯拉放大 <strong>约 5 倍</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">注：原文在表格测算处用「约 138 倍」，在后文结论处表述为「124 倍对 14 倍」，两处口径略有差异（对应不同取价日），此处按 12/4 收盘价与一致预期测算列示 138 倍。</div>
+
+  <div class="chart">
+    <div class="ct">图 1 · 同样体量的市值，十倍的市盈率落差</div>
+    <div class="cs">2028 年预期市盈率对比（按 12 月 4 日收盘市值与彭博一致预期净利润测算）</div>
+    <svg viewBox="0 0 660 185" role="img" aria-label="特斯拉与SpaceX的2028年市盈率对比柱状图">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <!-- gridlines -->
+        <g stroke="#eef0f4" stroke-width="1">
+          <line x1="110" y1="34" x2="110" y2="152"/>
+          <line x1="227.5" y1="34" x2="227.5" y2="152"/>
+          <line x1="345" y1="34" x2="345" y2="152"/>
+          <line x1="462.5" y1="34" x2="462.5" y2="152"/>
+          <line x1="580" y1="34" x2="580" y2="152"/>
+        </g>
+        <!-- axis -->
+        <line x1="110" y1="152" x2="600" y2="152" stroke="#d7dce5" stroke-width="1.5"/>
+
+        <!-- SpaceX -->
+        <text x="96" y="63" text-anchor="end" font-size="12.5" font-weight="700" fill="#15181d">SpaceX</text>
+        <text x="96" y="79" text-anchor="end" font-size="11" fill="#6b7480">利润 1,289 亿</text>
+        <rect x="110" y="45" width="47" height="30" rx="4" fill="#2f5d8a"/>
+        <text x="167" y="65" font-size="14" font-weight="800" fill="#2f5d8a">≈14×</text>
+
+        <!-- Tesla -->
+        <text x="96" y="123" text-anchor="end" font-size="12.5" font-weight="700" fill="#15181d">特斯拉</text>
+        <text x="96" y="139" text-anchor="end" font-size="11" fill="#6b7480">利润 117 亿</text>
+        <rect x="110" y="105" width="463" height="30" rx="4" fill="#c8362c"/>
+        <text x="563" y="125" font-size="14" font-weight="800" fill="#ffffff" text-anchor="end">≈138×</text>
+
+        <!-- ticks -->
+        <g font-size="10.5" fill="#8b939f" text-anchor="middle">
+          <text x="110" y="170">0</text>
+          <text x="227.5" y="170">35×</text>
+          <text x="345" y="170">70×</text>
+          <text x="462.5" y="170">105×</text>
+          <text x="580" y="170">140×</text>
+        </g>
+      </g>
+    </svg>
+    <div class="note">同样的市值体量，特斯拉要用 138 倍的 2028 年利润去换 SpaceX 的 14 倍——这是整笔交易谈不成的数学根源。</div>
+  </div>
+
+  <h4>交易结构：SpaceX 增发新股，换取特斯拉全部股份</h4>
+  <p>海豚君按 12 月 4 日收盘价做了简单测算（不考虑协同效应和交易成本），两边的账本如下：</p>
+
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid #2f5d8a">
+      <div class="ch"><span class="tag sp">SpaceX 的账</span> 让利的一方？</div>
+      <div class="cb">
+        按股价比，<b>1 股特斯拉换约 3.11 股 SpaceX</b>，SpaceX 要新发约 <b>123 亿股</b>；老股东 2028 年每股收益从 <b>9.49 美元降到约 5.43 美元</b>，被摊薄约 <b>四成</b>。<br><br>
+        反过来，特斯拉股东每股能分到的 2028 年利润约 <b>17 美元</b>，是特斯拉自己 3.3 美元的 <b>5 倍</b>。在 SpaceX 看来，<b>平价换股已经是让利</b>。
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid #c8362c">
+      <div class="ch"><span class="tag long">特斯拉股东的账</span> 觉得自己吃亏，还要溢价</div>
+      <div class="cb">
+        换股后他们只占新公司约 <b>48%</b>，而每股可分利润却放大 5 倍——账面上明明是赚的，为什么还觉得亏？理由有三个，见下。
+      </div>
+    </div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">图 2 · 平价换股下，SpaceX 老股东的每股收益被摊薄约四成</div>
+    <div class="cs">2028 年每股收益（美元），合并前 vs 合并后</div>
+    <svg viewBox="0 0 660 190" role="img" aria-label="SpaceX每股收益摊薄示意图">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <line x1="90" y1="150" x2="620" y2="150" stroke="#d7dce5" stroke-width="1.5"/>
+        <g stroke="#eef0f4" stroke-width="1">
+          <line x1="90" y1="118" x2="620" y2="118"/>
+          <line x1="90" y1="86" x2="620" y2="86"/>
+          <line x1="90" y1="54" x2="620" y2="54"/>
+        </g>
+        <g font-size="10.5" fill="#8b939f" text-anchor="end">
+          <text x="82" y="154">0</text>
+          <text x="82" y="122">3</text>
+          <text x="82" y="90">6</text>
+          <text x="82" y="58">9</text>
+        </g>
+
+        <rect x="150" y="49" width="110" height="101" rx="4" fill="#2f5d8a"/>
+        <text x="205" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#2f5d8a">$9.49</text>
+        <text x="205" y="172" text-anchor="middle" font-size="12" fill="#3c434e">合并前</text>
+
+        <rect x="400" y="92" width="110" height="58" rx="4" fill="#8fa9c2"/>
+        <text x="455" y="83" text-anchor="middle" font-size="15" font-weight="800" fill="#2f5d8a">$5.43</text>
+        <text x="455" y="172" text-anchor="middle" font-size="12" fill="#3c434e">合并后</text>
+
+        <path d="M 270 70 C 320 70, 340 100, 392 100" stroke="#c8362c" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+        <polygon points="392,100 383,95 383,105" fill="#c8362c"/>
+        <text x="330" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#c8362c">-43%</text>
+      </g>
+    </svg>
+    <div class="note">若再叠加给特斯拉股东 20% 以上的溢价，SpaceX 老股东的摊薄将接近一半——这正是 SpaceX 一方愿意接受「平价」却不愿再加价的原因。</div>
+  </div>
+
+  <h4>特斯拉股东要求溢价的三个理由</h4>
+  <div class="grid3">
+    <div class="card">
+      <div class="ch"><span class="tag core">理由 a</span> 未来的一半要分出去</div>
+      <div class="cb">特斯拉的股价本来就押在 <b>Robotaxi 和 Optimus</b> 上，换股后他们只占新公司约 <b>48%</b>，这些业务将来真成了，<b>一半好处要分给 SpaceX 股东</b>。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag core">理由 b</span> 话语权被收走</div>
+      <div class="cb">现在马斯克在特斯拉只有约 <b>两成投票权</b>，合并后他一个人就有约 <b>56%</b> 的投票权，公司怎么走基本他说了算，中小股东投不投票都改变不了结果，<b>交出话语权要补偿</b>。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag core">理由 c</span> 弃权等于反对</div>
+      <div class="cb">合并要特斯拉<b>全部已发行股份过半数同意</b>，弃权等于反对；不给好处，股东不会投赞成票。</div>
+    </div>
+  </div>
+  <p>所以市场普遍认为，特斯拉股东<strong>至少要拿到约 20% 的溢价</strong>才肯换。</p>
+
+  <h3><span class="sn">1.4</span>更麻烦的是：市场越相信合并，合并就越难谈成</h3>
+  <p>这是一个自我强化的死结。换股比例看两家的股价比，大家看好合并就去买特斯拉，特斯拉越涨，SpaceX 要增发的新股越多，老股东越吃亏，越不肯点头。</p>
+
+  <div class="flow">
+    <div class="n"><b>市场看好合并</b>预期升温</div>
+    <div class="n"><b>资金买入特斯拉</b>押注换股</div>
+    <div class="n"><b>特斯拉股价上涨</b>股价比走高</div>
+    <div class="n"><b>SpaceX 需增发更多新股</b>摊薄加剧</div>
+  </div>
+  <div class="flowback">↺ 老股东更不肯点头 → 合并更难谈成 → 但预期仍在 → 循环加强</div>
+
+  <h3><span class="sn">1.5</span>价格之外，还有两道坎</h3>
+  <div class="grid2">
+    <div class="card warn">
+      <div class="ch"><span class="tag neu">坎一</span> 中国业务</div>
+      <div class="cb"><b>上海工厂</b>是特斯拉最重要的生产和出口基地，SpaceX 则是<b>美国重要的国防承包商</b>，两者装进一家公司，<b>数据隔离、出口主体拆分</b>都是绕不开的监管难题。</div>
+    </div>
+    <div class="card warn">
+      <div class="ch"><span class="tag neu">坎二</span> 政治窗口</div>
+      <div class="cb"><b>中期选举后民主党拿下国会两院</b>，华盛顿对马斯克可能不再那么友好。</div>
+    </div>
+  </div>
+
+  <div class="call r">
+    <div class="h">海豚君判断</div>
+    <p>谈崩的根子在于两边算账的方法不一样：<strong>SpaceX 看现在的利润，觉得特斯拉太贵；特斯拉股东看未来的 AI，觉得自己被低估。</strong></p>
+    <p>换股比例只能定一个数，定低了特斯拉股东不答应，定高了 SpaceX 的外部股东吃大亏。只要市盈率还是 124 倍对 14 倍，这笔交易在现在的股价下基本谈不成。</p>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s02">
+  <h2><span class="num">02</span>这一跌，跌掉的是什么</h2>
+
+  <h3><span class="sn">2.1</span>一个半月的合并行情，一天抹平</h3>
+  <p>10 月 20 日至 12 月 3 日，特斯拉涨了 <strong>13.7%</strong>，同期 QQQ 跌 6.3%、SpaceX 跌 6.1%，特斯拉成了科技股回调里少有的「避风港」。12 月 7 日一天就把这段超额收益全部吐回，<strong>收盘价跌破了 10 月 20 日的起点</strong>。</p>
+
+  <div class="chart">
+    <div class="ct">图 3 · 一个半月的超额收益，一天还清</div>
+    <div class="cs">左：10/20–12/3 区间涨跌幅；右：12/7 单日涨跌幅</div>
+    <svg viewBox="0 0 660 240" role="img" aria-label="区间涨跌幅与单日涨跌幅对比柱状图">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <!-- panel titles -->
+        <text x="10" y="16" font-size="11.5" font-weight="700" fill="#6b7480">10/20 – 12/3 区间</text>
+        <text x="350" y="16" font-size="11.5" font-weight="700" fill="#6b7480">12/7 单日</text>
+
+        <!-- Panel A -->
+        <line x1="10" y1="125" x2="330" y2="125" stroke="#d7dce5" stroke-width="1.5"/>
+        <rect x="40" y="70" width="44" height="55" rx="3" fill="#c8362c"/>
+        <text x="62" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#c8362c">+13.7%</text>
+        <rect x="146" y="125" width="44" height="25" rx="3" fill="#0e7d63"/>
+        <text x="168" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7d63">-6.3%</text>
+        <rect x="252" y="125" width="44" height="24" rx="3" fill="#0e7d63"/>
+        <text x="274" y="167" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7d63">-6.1%</text>
+        <g font-size="11" fill="#3c434e" text-anchor="middle">
+          <text x="62" y="192">特斯拉</text>
+          <text x="168" y="192">QQQ</text>
+          <text x="274" y="192">SpaceX</text>
+        </g>
+
+        <!-- divider -->
+        <line x1="336" y1="30" x2="336" y2="205" stroke="#eef0f4" stroke-width="1"/>
+
+        <!-- Panel B -->
+        <line x1="350" y1="125" x2="655" y2="125" stroke="#d7dce5" stroke-width="1.5"/>
+        <rect x="372" y="125" width="44" height="42" rx="3" fill="#0e7d63"/>
+        <text x="394" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7d63">-10.4%</text>
+        <rect x="472" y="125" width="44" height="12" rx="3" fill="#0e7d63"/>
+        <text x="494" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7d63">-2.9%</text>
+        <rect x="572" y="125" width="44" height="7" rx="3" fill="#0e7d63"/>
+        <text x="594" y="150" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7d63">-1.6%</text>
+        <g font-size="11" fill="#3c434e" text-anchor="middle">
+          <text x="394" y="210">特斯拉</text>
+          <text x="494" y="210">SpaceX</text>
+          <text x="594" y="210">QQQ</text>
+        </g>
+
+        <!-- annotation -->
+        <text x="10" y="232" font-size="11" fill="#8b939f">↑ 涨 / ↓ 跌（红色为上涨，绿色为下跌；左右两栏同一比例尺）</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3><span class="sn">2.2</span>市场给合并定了多少价：约 9% 的溢价</h3>
+  <p>海豚君把 -10.4% 拆成两部分：特斯拉相对纳指 100 的 β 约 <strong>1.4</strong>，当天 QQQ 跌 1.6%，对应特斯拉「跟跌」约 <strong>2.2%</strong>；剩下约 <strong>8 个百分点</strong>，才是合并告吹本身造成的。</p>
+
+  <div class="chart">
+    <div class="ct">图 4 · -10.4% 的解剖：8 个百分点是合并告吹，2.2 个百分点是跟随大盘</div>
+    <div class="cs">按 β≈1.4 拆分 12 月 7 日特斯拉单日跌幅</div>
+    <svg viewBox="0 0 660 130" role="img" aria-label="特斯拉单日跌幅拆分堆叠条">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <text x="10" y="26" font-size="12" fill="#6b7480">跌幅构成</text>
+        <rect x="110" y="40" width="110" height="40" rx="3" fill="#9db4c9"/>
+        <rect x="220" y="40" width="410" height="40" rx="3" fill="#0e7d63"/>
+        <text x="165" y="65" text-anchor="middle" font-size="12.5" font-weight="800" fill="#20405a">-2.2%</text>
+        <text x="425" y="65" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">-8.2%（合并告吹）</text>
+        <text x="110" y="104" font-size="11.5" fill="#20405a">β 跟跌：1.4 × (-1.6%)</text>
+        <text x="300" y="104" font-size="11.5" fill="#0e7d63">事件冲击：合并溢价挤出</text>
+        <text x="530" y="104" font-size="13" font-weight="800" fill="#15181d">合计 -10.4%</text>
+      </g>
+    </svg>
+    <div class="note">折算下来，12 月 4 日的收盘价里约含 9% 的合并溢价（约 33 美元/股，市值约 1,300 亿美元）。</div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="ch"><span class="tag core">测算</span> 溢价金额</div>
+      <div class="cb">约 <b>9%</b>，对应约 <b>33 美元/股</b>、市值约 <b>1,300 亿美元</b>。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag core">测算</span> 隐含成交概率</div>
+      <div class="cb">若合并落地时特斯拉股东能拿到 <b>25%～35%</b> 的溢价，倒推市场此前给的成交概率只有 <b>26%～36%</b>。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag core">推论</span> 从来没当成定局</div>
+      <div class="cb">市场从未把合并当成必然事件——这也解释了为什么跌得凶，却没有跌到「交易破裂」的极端定价。</div>
+    </div>
+  </div>
+
+  <div class="call a">
+    <div class="h">海豚君判断</div>
+    <p>这一天跌掉的<strong>只是合并溢价</strong>，特斯拉单飞的「身价」还没有被重新定价。合并预期这块「地板」抽走之后，估值要靠 FSD、Robotaxi 这些自身进展来托底，而它们大多要到 2027 年。</p>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s03">
+  <h2><span class="num">03</span>失去了什么、保住了什么、要扛什么</h2>
+
+  <h3><span class="sn">3.1</span>失去的：用贵股票换 SpaceX 利润的机会</h3>
+  <p>特斯拉的 AI 估值本来就比 SpaceX 高，合并对特斯拉股东最大的吸引力，是<strong>用 124 倍市盈率的股票换到 14 倍市盈率、利润多十倍的 SpaceX</strong>，每股能分到的 2028 年利润放大约 5 倍。</p>
+  <p>现在这笔账做不成了。不过海豚君提醒：<strong>这些利润是 2028 年的预期，不是现在就能拿到的现金。</strong></p>
+
+  <h3><span class="sn">3.2</span>保住的：AI 的全部好处、中国业务和一股一票</h3>
+  <div class="grid3">
+    <div class="card keep">
+      <div class="ch"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">保住 a</span> AI 好处不用分</div>
+      <div class="cb">不合并，<b>Robotaxi、Optimus 将来的好处全归特斯拉股东</b>，不用分一半给 SpaceX 股东。</div>
+    </div>
+    <div class="card keep">
+      <div class="ch"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">保住 b</span> 中国业务 + 一股一票</div>
+      <div class="cb">上海工厂不用为了 SpaceX 的国防背景去<b>隔离或剥离</b>；特斯拉保留<b>一股一票</b>，中小股东的投票照样算数。</div>
+    </div>
+    <div class="card keep">
+      <div class="ch"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">保住 c</span> 不用替 SpaceX 出钱</div>
+      <div class="cb">SpaceX 自己也缺钱：前三季度资本开支已达 <b>481 亿美元</b>，2027 年光新增约 <b>10GW 算力</b>就要投 <b>3,000 亿美元以上</b>。真合并了，特斯拉的现金反而可能被拉去填这个坑。</div>
+    </div>
+  </div>
+
+  <h3><span class="sn">3.3</span>要自己扛的：资本开支</h3>
+  <p>特斯拉 2026 年资本开支约 <strong>200 亿美元</strong>，管理层明确明年会明显上升、2028 年到<strong>数百亿美元量级</strong>；按海豚君预计，2027、2028 年自由现金流约 <strong>-93 亿、-74 亿美元</strong>。</p>
+
+  <div class="chart">
+    <div class="ct">图 5 · 单飞之后，自由现金流转负</div>
+    <div class="cs">海豚君预计的特斯拉自由现金流（亿美元）；账上 454 亿美元现金及投资够今年用</div>
+    <svg viewBox="0 0 660 210" role="img" aria-label="特斯拉2027与2028年自由现金流为负的柱状图">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <line x1="90" y1="45" x2="620" y2="45" stroke="#d7dce5" stroke-width="1.5"/>
+        <g stroke="#eef0f4" stroke-width="1">
+          <line x1="90" y1="81" x2="620" y2="81"/>
+          <line x1="90" y1="117" x2="620" y2="117"/>
+          <line x1="90" y1="153" x2="620" y2="153"/>
+        </g>
+        <g font-size="10.5" fill="#8b939f" text-anchor="end">
+          <text x="82" y="49">0</text>
+          <text x="82" y="85">-30</text>
+          <text x="82" y="121">-60</text>
+          <text x="82" y="157">-90</text>
+        </g>
+
+        <rect x="180" y="45" width="90" height="112" rx="4" fill="#0e7d63"/>
+        <text x="225" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7d63">-93</text>
+        <text x="225" y="196" text-anchor="middle" font-size="12" fill="#3c434e">2027E</text>
+
+        <rect x="400" y="45" width="90" height="89" rx="4" fill="#5cae9b"/>
+        <text x="445" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7d63">-74</text>
+        <text x="445" y="196" text-anchor="middle" font-size="12" fill="#3c434e">2028E</text>
+
+        <text x="530" y="60" font-size="11.5" fill="#6b7480">2026 资本开支</text>
+        <text x="530" y="78" font-size="14" font-weight="800" fill="#15181d">约 200 亿美元</text>
+        <text x="530" y="100" font-size="11.5" fill="#6b7480">2028 资本开支</text>
+        <text x="530" y="118" font-size="14" font-weight="800" fill="#15181d">数百亿量级</text>
+      </g>
+    </svg>
+    <div class="note">账上 454 亿美元现金及投资够今年用，2027 年之后股权或债务融资的概率明显上升。</div>
+  </div>
+
+  <h3><span class="sn">3.4</span>没变的：Terafab 和算力仍把两家绑在一起</h3>
+  <p>合并告吹不代表两家断开。<strong>Terafab 由两家联手推进</strong>，8 月宣布初期投资 <strong>168 亿美元</strong>，<strong>英特尔提供 14A 工艺授权</strong>。项目已向 ASML 传达到 2030 年最多约 <strong>100 台 EUV</strong> 的需求，但还没有转成订单，<strong>首台设备也推迟到 2027 年初</strong>，2028 年之前基本只投钱、不产生收入。</p>
+  <p>另外，<strong>xAI 的大模型和算力都在 SpaceX 体内</strong>，特斯拉要么自建 <strong>Cortex 训练集群</strong>，要么向 SpaceX 买。</p>
+
+  <div class="grid4">
+    <div class="card">
+      <div class="ch">初期投资</div>
+      <div class="cb"><b>168 亿美元</b><br><span style="color:var(--muted)">8 月宣布</span></div>
+    </div>
+    <div class="card">
+      <div class="ch">工艺授权</div>
+      <div class="cb"><b>英特尔 14A</b><br><span style="color:var(--muted)">代工工艺</span></div>
+    </div>
+    <div class="card">
+      <div class="ch">EUV 需求</div>
+      <div class="cb"><b>最多约 100 台</b><br><span style="color:var(--muted)">至 2030 年，未转订单</span></div>
+    </div>
+    <div class="card">
+      <div class="ch">首台设备</div>
+      <div class="cb"><b>2027 年初</b><br><span style="color:var(--muted)">已推迟，2028 前无收入</span></div>
+    </div>
+  </div>
+
+  <div class="call s">
+    <div class="h">海豚君判断</div>
+    <p>合并告吹对特斯拉<strong>短期是利空，长期未必是坏事</strong>：丢掉的是换 SpaceX 利润的机会，而且是 2028 年的预期利润；保住的是 AI 的全部好处、中国业务和一股一票，也不用替 SpaceX 的巨额算力投入买单。</p>
+    <p>两家并没有断开，马斯克两边都是老板，<strong>Terafab 出资和算力采购的价格偏向哪一边，才是特斯拉股东接下来真正要盯的。</strong></p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s04">
+  <h2><span class="num">04</span>SpaceX 赢了吗</h2>
+
+  <h3><span class="sn">4.1</span>免于稀释：这是实打实的好事</h3>
+  <p>对 SpaceX 股东来说，合并告吹是件好事：平价换股，每股利润就要被<strong>摊薄约四成</strong>，再给特斯拉股东付 20% 以上的溢价，<strong>摊薄接近一半</strong>。现在两样都不用了，SpaceX 盘前一度涨近 2%。</p>
+
+  <h3><span class="sn">4.2</span>但赢得有限：解禁、融资和叙事</h3>
+  <p>SpaceX 收盘仍跌 <strong>2.9%</strong>，比大盘拖累的幅度<strong>多跌约 1 个百分点</strong>，压力来自三方面：</p>
+
+  <div class="grid3">
+    <div class="card warn">
+      <div class="ch"><span class="tag neu">压力 a</span> 解禁</div>
+      <div class="cb">上市 <b>180 天的锁定期于 12 月 8 日到期</b>，剩余员工股份将解禁，筹码压力就在眼前；马斯克本人的锁定期要到 <b>2027 年年中</b>。</div>
+    </div>
+    <div class="card warn">
+      <div class="ch"><span class="tag neu">压力 b</span> 融资</div>
+      <div class="cb">2027 年为新增约 <b>10GW 算力</b>要投入 <b>3,000 亿美元以上</b>，增发新股融资几乎不可避免。</div>
+    </div>
+    <div class="card warn">
+      <div class="ch"><span class="tag neu">压力 c</span> 叙事</div>
+      <div class="cb">「<b>AI + 芯片 + 机器人 + 能源</b>」的一体化故事暂时没有统一的上市载体，特斯拉的现金流、汽车和机器人这些 AI 终端也装不进来。</div>
+    </div>
+  </div>
+
+  <div class="call t">
+    <div class="h">海豚君判断</div>
+    <p>对 SpaceX 来说，合并告吹是「<strong>中性偏正面</strong>」：拿掉了稀释的悬念，但没有带来基本面重估，<strong>解禁后的筹码消化和巨额资本开支怎么融资，才是它接下来的主线。</strong></p>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s05">
+  <h2><span class="num">05</span>合并还会重启吗</h2>
+
+  <h3><span class="sn">5.1</span>门关紧了，但没有上锁</h3>
+  <p>委员会解散、顾问解聘，要重启就得重新组委员会、请顾问、做尽调，<strong>至少几个月</strong>。但公告<strong>没有任何「停止接触」的约束</strong>，马斯克同时掌握两家公司，AI、芯片、机器人这些合并逻辑<strong>一个都没消失</strong>。</p>
+  <p>市场也有两种看法：一种认为这只是<strong>先停下来压价</strong>，过段时间还会回到桌上；另一种认为这说明<strong>独立委员会在认真把关</strong>，想法没错，只是价格谈不拢。</p>
+
+  <h3><span class="sn">5.2</span>重启需要的四个条件</h3>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid #1f6feb">
+      <div class="ch"><span class="tag core">核心条件</span> a. 估值差缩小</div>
+      <div class="cb">
+        这是最关键的一条。马斯克虽然在 SpaceX 有<b>八成以上投票权</b>，但他两边都是老板，<b>不能拿自己的票硬推</b>，把关的是要对外部股东负责的独立委员会。估值差不缩小，换股比例怎么定都没法交代。<br><br>
+        缩小的路有三条：<br>
+        ① <b>特斯拉股价继续下跌</b>；<br>
+        ② <b>特斯拉 AI 收入提前兑现、利润预期大幅上调</b>；<br>
+        ③ <b>SpaceX 股价上涨</b>，换股的「货币」变贵。
+      </div>
+    </div>
+    <div>
+      <div class="card warn" style="margin-bottom:12px">
+        <div class="ch"><span class="tag neu">条件 b</span> 中国业务方案</div>
+        <div class="cb">上海工厂是<b>隔离、剥离还是保留</b>，必须拿出监管上说得通的方案。</div>
+      </div>
+      <div class="card warn" style="margin-bottom:12px">
+        <div class="ch"><span class="tag neu">条件 c</span> 治理安排</div>
+        <div class="cb">比如<b>除去马斯克自己的票</b>，其他股东也要过半数同意，以及<b>马斯克薪酬条款</b>怎么处理。</div>
+      </div>
+      <div class="card warn">
+        <div class="ch"><span class="tag neu">条件 d</span> 政治窗口</div>
+        <div class="cb">新国会对马斯克、对「国防承包商和中国业务同在一家公司」的审查会更严，<b>重启越晚，窗口越窄</b>。</div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="sn">5.3</span>一个反向逻辑</h3>
+  <p>反过来看，<strong>特斯拉跌得越多，两家估值差越小，SpaceX 要增发的新股越少，重启的可能性反而越大。</strong>这与「跌了就是坏事」的直觉正好相反，也是这只股票在当前价位的一个隐含期权。</p>
+
+  <div class="call p">
+    <div class="h">海豚君判断</div>
+    <p>短期内别指望合并重启；但只要马斯克同时掌控两家公司、Terafab 把两家绑在一起，合并就一直是<strong>远期选项</strong>，能不能重启，关键看两家估值差能不能缩小。</p>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s06">
+  <h2><span class="num">06</span>两只股票怎么看</h2>
+
+  <h3><span class="sn">6.1</span>特斯拉：「彩礼」退了，「身价」还没进击球区</h3>
+  <p>回到 10 月 20 日的起点，<strong>不等于回到了合理位置</strong>。10 月 20 日以来 QQQ 累计跌了约 10%，特斯拉若只按 β 跟随大盘，股价应在<strong>约 320 美元</strong>；按 12 月 7 日收盘价，特斯拉市值约 1.45 万亿美元，<strong>仍比这条路径高约 15%，比海豚君的击球区高约 21%</strong>。</p>
+
+  <div class="chart">
+    <div class="ct">图 6 · 回到起点，不等于回到合理位置</div>
+    <div class="cs">特斯拉关键价位与三条参照线（美元/股）</div>
+    <svg viewBox="0 0 660 320" role="img" aria-label="特斯拉股价关键价位阶梯图">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <!-- 击球区 band -->
+        <rect x="90" y="231" width="470" height="30" fill="#eef4ff"/>
+        <text x="100" y="251" font-size="11" font-weight="700" fill="#1f6feb">击球区 ≈ $300（约 1.2 万亿市值）</text>
+
+        <!-- gridlines -->
+        <g stroke="#eef0f4" stroke-width="1">
+          <line x1="90" y1="54.7" x2="560" y2="54.7"/>
+          <line x1="90" y1="98.7" x2="560" y2="98.7"/>
+          <line x1="90" y1="142.7" x2="560" y2="142.7"/>
+          <line x1="90" y1="186.7" x2="560" y2="186.7"/>
+          <line x1="90" y1="230.7" x2="560" y2="230.7"/>
+        </g>
+        <!-- y axis -->
+        <line x1="90" y1="34" x2="90" y2="266" stroke="#d7dce5" stroke-width="1.5"/>
+        <g font-size="10.5" fill="#8b939f" text-anchor="end">
+          <text x="82" y="58">420</text>
+          <text x="82" y="102">390</text>
+          <text x="82" y="146">360</text>
+          <text x="82" y="190">330</text>
+          <text x="82" y="234">300</text>
+        </g>
+
+        <!-- 12/4 level -->
+        <line x1="90" y1="68" x2="560" y2="68" stroke="#b9c2cf" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="568" y="72" font-size="11.5" fill="#6b7480">12/4 收盘 约 $411</text>
+        <text x="568" y="88" font-size="10.5" fill="#8b939f">市值 1.62 万亿</text>
+
+        <!-- 10/20 level -->
+        <line x1="90" y1="123" x2="560" y2="123" stroke="#9aa4b2" stroke-width="1.2"/>
+        <text x="568" y="127" font-size="11.5" font-weight="600" fill="#3c434e">10/20 起点 $373.71</text>
+
+        <!-- 12/7 close -->
+        <line x1="90" y1="131" x2="560" y2="131" stroke="#c8362c" stroke-width="2.2"/>
+        <text x="568" y="146" font-size="11.5" font-weight="800" fill="#c8362c">12/7 收盘 $368.12</text>
+
+        <!-- beta path -->
+        <line x1="90" y1="200" x2="560" y2="200" stroke="#b8730a" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="568" y="204" font-size="11.5" font-weight="700" fill="#b8730a">β 路径 ≈ $320</text>
+        <text x="568" y="220" font-size="10.5" fill="#b8730a">QQQ -10% × β1.4</text>
+
+        <!-- distance annotation -->
+        <line x1="470" y1="131" x2="470" y2="200" stroke="#c8362c" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="464" y="170" text-anchor="end" font-size="11" font-weight="700" fill="#c8362c">高约 15%</text>
+
+        <line x1="380" y1="200" x2="380" y2="246" stroke="#1f6feb" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="374" y="228" text-anchor="end" font-size="11" font-weight="700" fill="#1f6feb">高约 21%</text>
+      </g>
+    </svg>
+    <div class="note">12/4 收盘价由 12/7 收盘价与 -10.4% 跌幅反推得出（约 411 美元），原文直接给出的是对应市值 1.62 万亿美元。</div>
+  </div>
+
+  <h4>击球区为什么定在 300 美元上下（约 1.2 万亿美元）</h4>
+  <p>原因是三季报把几个关键节点都往后推了：</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="ch">消费者车辆的无人监督 FSD</div>
+      <div class="cb">推迟到 <b>2027 年二季度</b></div>
+    </div>
+    <div class="card">
+      <div class="ch">Optimus 规模化</div>
+      <div class="cb">至少还要 <b>一年</b></div>
+    </div>
+    <div class="card">
+      <div class="ch">Robotaxi 像样的利润贡献</div>
+      <div class="cb">要到 <b>2027 年下半年</b></div>
+    </div>
+  </div>
+  <p>短期的 Optimus 演示、全天候运营、Cybercab 新增城市<strong>只能验证路线图，撑不起大行情</strong>。接下来最关键的变量，已经从「会不会合并」变回「<strong>Robotaxi 能不能跑出规模</strong>」。</p>
+
+  <h4>进展确实在加快</h4>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid #1f6feb">
+      <div class="ch">无人监督运营</div>
+      <div class="cb"><b>8 个市场</b>开展无人监督运营并<b>全天候服务</b>；累计无人监督里程约 <b>1,110 万英里</b>，<b>三周左右翻了一倍</b>。</div>
+    </div>
+    <div class="card" style="border-top:3px solid #1f6feb">
+      <div class="ch">Cybercab 与中国</div>
+      <div class="cb">继奥斯汀之后在<b>达拉斯</b>投入商业运营，<b>12 月 10 日登陆迈阿密</b>；中国也开始推送<b>部分获批的城市辅助驾驶功能</b>。</div>
+    </div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">图 7 · 无人监督里程三周翻倍（万英里）</div>
+    <div class="cs">累计无人监督里程，覆盖 8 个市场、全天候服务</div>
+    <svg viewBox="0 0 660 150" role="img" aria-label="无人监督累计里程三周翻倍">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <text x="10" y="42" font-size="12" fill="#3c434e">约三周前</text>
+        <rect x="110" y="28" width="220" height="24" rx="4" fill="#b9cfe3"/>
+        <text x="342" y="46" font-size="13" font-weight="700" fill="#2f5d8a">≈555 万</text>
+
+        <text x="10" y="92" font-size="12" fill="#3c434e">目前</text>
+        <rect x="110" y="78" width="440" height="24" rx="4" fill="#1f6feb"/>
+        <text x="562" y="96" font-size="13" font-weight="800" fill="#1f6feb">1,110 万</text>
+
+        <text x="10" y="132" font-size="11.5" fill="#6b7480">8 个市场 · 全天候运营 · Cybercab 12/10 登陆迈阿密</text>
+      </g>
+    </svg>
+    <div class="note">只要时间线不再后移，单飞特斯拉的 AI 期权就有支撑；一旦再推迟，1.2 万亿美元也未必守得住。</div>
+  </div>
+
+  <h3><span class="sn">6.2</span>SpaceX：解禁前后等更好的买点</h3>
+  <p>按 12 月 7 日收盘价，SpaceX 市值约 <strong>1.74 万亿美元</strong>，仍高于海豚君 <strong>1.5 万亿美元上下的中性估值</strong>（算力租赁约 3,150 亿 + 航天及星链约 9,000 亿 + AI 应用约 2,700 亿～3,100 亿美元）。解禁带来的抛压和 2027 年的融资，短期都会压着股价。</p>
+
+  <div class="chart">
+    <div class="ct">图 8 · SpaceX 中性估值拆解与现价位置</div>
+    <div class="cs">单位：亿美元。三段加总约 1.49–1.53 万亿，对应中性估值 1.5 万亿上下</div>
+    <svg viewBox="0 0 660 200" role="img" aria-label="SpaceX估值拆解堆叠条与现价对比">
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <!-- bar -->
+        <rect x="130" y="66" width="82" height="46" fill="#6d4aff"/>
+        <rect x="212" y="66" width="235" height="46" fill="#2f5d8a"/>
+        <rect x="447" y="66" width="70" height="46" fill="#1f6feb"/>
+        <rect x="517" y="66" width="11" height="46" fill="#a8c0f5"/>
+
+        <text x="171" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3,150</text>
+        <text x="329" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">9,000（航天及星链）</text>
+        <text x="486" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2,700–3,100</text>
+
+        <!-- markers -->
+        <line x1="496" y1="46" x2="496" y2="126" stroke="#0e7d63" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="496" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7d63">1.4 万亿（更好买点下沿）</text>
+
+        <line x1="522" y1="46" x2="522" y2="126" stroke="#b8730a" stroke-width="1.6"/>
+        <text x="522" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#b8730a">中性 1.5 万亿</text>
+
+        <line x1="584" y1="46" x2="584" y2="132" stroke="#c8362c" stroke-width="2.2"/>
+        <text x="584" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8362c">现价 1.74 万亿</text>
+
+        <!-- axis -->
+        <line x1="130" y1="126" x2="650" y2="126" stroke="#d7dce5" stroke-width="1.2"/>
+        <g font-size="10.5" fill="#8b939f" text-anchor="middle">
+          <text x="130" y="146">0</text>
+          <text x="261" y="146">5,000</text>
+          <text x="391" y="146">10,000</text>
+          <text x="522" y="146">15,000</text>
+          <text x="652" y="146">20,000</text>
+        </g>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#6d4aff"></i>算力租赁 约 3,150 亿</span>
+      <span><i style="background:#2f5d8a"></i>航天及星链 约 9,000 亿</span>
+      <span><i style="background:#1f6feb"></i>AI 应用 约 2,700–3,100 亿</span>
+    </div>
+    <div class="note">现价仍高于中性估值约 15%，解禁前后若跌到 1.4 万亿～1.5 万亿美元以下，才是更好的买点。</div>
+  </div>
+
+  <div class="call r">
+    <div class="h">海豚君结论</div>
+    <p><strong>特斯拉：</strong>合并溢价已经挤干，但单飞的估值依然不便宜，<strong>回到 300 美元上下（约 1.2 万亿美元）再考虑</strong>。</p>
+    <p><strong>SpaceX：</strong>免于稀释，但估值也不便宜，<strong>解禁前后若跌到 1.4 万亿～1.5 万亿美元以下，才是更好的买点</strong>。</p>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s07">
+  <h2><span class="num">07</span>美股与 ETF 投资映射</h2>
+
+  <p class="lead">原文只对两只个股给了明确的方向与价位，ETF 部分仅作为相对基准出现。下面先列<strong>原文直接观点</strong>，再给<strong>基于原文逻辑的引申映射</strong>，两者严格区分。</p>
+
+  <h3><span class="sn">7.1</span>原文直接给出的观点</h3>
+  <div class="tw">
+    <table class="tcol">
+      <colgroup><col style="width:14%"><col style="width:15%"><col style="width:33%"><col style="width:38%"></colgroup>
+      <thead>
+        <tr><th>标的</th><th>参考价 / 估值</th><th>原文观点</th><th>触发条件 / 目标位</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="l"><strong>TSLA</strong><br><span style="color:var(--muted);font-size:11.5px">特斯拉</span></td>
+          <td>$368.12<br>约 1.45 万亿</td>
+          <td class="l"><span class="tag neu">偏谨慎 / 不追</span><br>合并溢价已挤干，但单飞估值不便宜；短期缺向上催化</td>
+          <td class="l"><strong>回到 $300 上下（约 1.2 万亿）再考虑</strong>；若 Robotaxi 时间线再推迟，1.2 万亿也未必守得住</td>
+        </tr>
+        <tr>
+          <td class="l"><strong>SPCX</strong><br><span style="color:var(--muted);font-size:11.5px">SpaceX</span></td>
+          <td>约 1.74 万亿</td>
+          <td class="l"><span class="tag short">中性偏正面</span><br>免于稀释，但估值不便宜；解禁与融资压制短期股价</td>
+          <td class="l"><strong>跌到 1.4 万亿～1.5 万亿以下才是更好买点</strong>；中性估值 1.5 万亿上下</td>
+        </tr>
+        <tr>
+          <td class="l"><strong>QQQ</strong><br><span style="color:var(--muted);font-size:11.5px">纳指 100 ETF</span></td>
+          <td>12/7 单日 -1.6%</td>
+          <td class="l"><span class="tag core">仅作基准</span><br>原文未给方向性建议，只用于拆解特斯拉的 β 与相对强弱</td>
+          <td class="l">特斯拉 β≈1.4；QQQ 自 10/20 累计跌约 10%，对应特斯拉 β 路径约 $320</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="sn">7.2</span>ETF 视角的引申映射 <span class="tag pur">本文引申 · 非原文</span></h3>
+  <p>原文提到 12 月 7 日「机器人和自动驾驶板块跌幅居前」，这是事件驱动退潮时的典型板块联动。沿着这条线索，可以做三层映射：</p>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="ch"><span class="tag core">第一层</span> 基准 β</div>
+      <div class="cb">
+        <b>QQQ（纳指 100）</b>：特斯拉是其重要权重股，事件性溢价消失后股价回归 β。<br><br>
+        原文给出的量化关系是：<b>β≈1.4</b>，QQQ 每跌 1%，特斯拉「应跌」约 1.4%。这条关系是判断「跌多少才算跌透」的标尺。
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag pur">第二层</span> 主题弹性</div>
+      <div class="cb">
+        <b>机器人与自动驾驶主题 ETF</b>：12/7 跌幅居前。<br><br>
+        逻辑上，主题 ETF 里特斯拉权重越高，事件冲击的传导越直接；反过来，一旦 Robotaxi 里程、城市扩张继续加速，<b>主题 ETF 的向上弹性也会大于个股</b>。原文未点名具体产品，此处仅为板块层面的推演。
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag pur">第三层</span> 分散单一公司风险</div>
+      <div class="cb">
+        若想表达「AI 兑现」而不愿承担单一公司的时间线风险（FSD 推迟、Optimus 推迟、Robotaxi 利润推迟），<b>用宽基或主题 ETF 替代个股</b>是原文逻辑的自然延伸——但原文并未推荐任何具体 ETF 标的。
+      </div>
+    </div>
+  </div>
+
+  <div class="call p">
+    <div class="h">操作层面的读法</div>
+    <p><strong>不追高、等位置、盯时间线。</strong> 原文对特斯拉的操作含义不是「卖出」，而是「现在不是买点」：合并溢价已挤干意味着下行空间被事件因素释放，但 1.45 万亿相对 1.2 万亿的击球区仍有约 21% 的距离。真正的买点信号来自两件事——<strong>股价回到 300 美元上下</strong>，或<strong>Robotaxi 规模化把 2027 年的利润预期提前兑现</strong>。</p>
+  </div>
+
+  <h3><span class="sn">7.3</span>三个可跟踪的验证指标</h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>指标</th><th>当前值</th><th>看什么</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">无人监督里程</td><td>约 1,110 万英里</td><td class="l">三周翻倍能否延续；增速放缓即时间线风险回归</td></tr>
+        <tr><td class="l">运营城市 / 市场数</td><td>8 个市场</td><td class="l">Cybercab 12/10 迈阿密之后的扩张节奏</td></tr>
+        <tr><td class="l">Terafab 出资与算力采购价</td><td>初期 168 亿美元</td><td class="l">价格偏向哪一边，直接决定特斯拉股东利益</td></tr>
+        <tr><td class="l">SpaceX 解禁后筹码</td><td>12/8 员工股解禁</td><td class="l">马斯克本人锁定期到 2027 年年中</td></tr>
+        <tr><td class="l">两家估值差</td><td>约 138× vs 14×</td><td class="l">缩窄是合并重启的唯一前提</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s08">
+  <h2><span class="num">08</span>数据速查与风险清单</h2>
+
+  <h3><span class="sn">8.1</span>全部关键数字</h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>项目</th><th>数值</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">特斯拉 12/7 收盘</td><td>$368.12 / -10.4%</td><td class="l">跌破 10/20 起点 $373.71</td></tr>
+        <tr><td class="l">特斯拉市值（12/7）</td><td>约 1.45 万亿美元</td><td class="l">单日蒸发约 1,700 亿美元</td></tr>
+        <tr><td class="l">特斯拉市值（12/4）</td><td>约 1.62 万亿美元</td><td class="l">反推股价约 $411</td></tr>
+        <tr><td class="l">SpaceX 市值</td><td>约 1.79 万亿（12/4）<br>约 1.74 万亿（12/7）</td><td class="l">12/7 收跌 2.9%</td></tr>
+        <tr><td class="l">2028 年净利润预期</td><td>TSLA 约 117 亿 / SPCX 约 1,289 亿</td><td class="l">彭博一致预期</td></tr>
+        <tr><td class="l">2028 年市盈率</td><td>TSLA 约 138× / SPCX 约 14×</td><td class="l">原文另处表述为 124× vs 14×</td></tr>
+        <tr><td class="l">换股比例</td><td>1 股 TSLA ≈ 3.11 股 SPCX</td><td class="l">按 12/4 收盘价</td></tr>
+        <tr><td class="l">SpaceX 需新发股份</td><td>约 123 亿股</td><td class="l">不考虑协同与交易成本</td></tr>
+        <tr><td class="l">SpaceX 老股东 EPS</td><td>$9.49 → 约 $5.43</td><td class="l">摊薄约四成</td></tr>
+        <tr><td class="l">特斯拉股东每股可分利润</td><td>约 $17（自身 $3.3）</td><td class="l">放大约 5 倍</td></tr>
+        <tr><td class="l">特斯拉股东换股后持股</td><td>约 48%</td><td class="l">马斯克投票权约 56%</td></tr>
+        <tr><td class="l">特斯拉股东要求溢价</td><td>约 20% 以上</td><td class="l">市场普遍预期</td></tr>
+        <tr><td class="l">10/20–12/3 涨跌幅</td><td>TSLA +13.7% / QQQ -6.3% / SPCX -6.1%</td><td class="l">特斯拉成「避风港」</td></tr>
+        <tr><td class="l">12/7 单日</td><td>TSLA -10.4% / SPCX -2.9% / QQQ -1.6%</td><td class="l">机器人与自动驾驶板块领跌</td></tr>
+        <tr><td class="l">特斯拉对纳指 β</td><td>约 1.4</td><td class="l">对应跟跌约 2.2%</td></tr>
+        <tr><td class="l">收盘价内含合并溢价</td><td>约 9%（约 $33/股）</td><td class="l">约 1,300 亿美元市值</td></tr>
+        <tr><td class="l">隐含成交概率</td><td>26%–36%</td><td class="l">按 25%–35% 溢价倒推</td></tr>
+        <tr><td class="l">特斯拉 2026 资本开支</td><td>约 200 亿美元</td><td class="l">2028 到数百亿量级</td></tr>
+        <tr><td class="l">特斯拉自由现金流</td><td>2027E -93 亿 / 2028E -74 亿</td><td class="l">海豚君预计</td></tr>
+        <tr><td class="l">特斯拉现金及投资</td><td>454 亿美元</td><td class="l">够今年用，2027 后融资概率上升</td></tr>
+        <tr><td class="l">SpaceX 前三季度资本开支</td><td>481 亿美元</td><td class="l">2027 年算力投入 3,000 亿以上</td></tr>
+        <tr><td class="l">Terafab 初期投资</td><td>168 亿美元</td><td class="l">英特尔 14A 授权</td></tr>
+        <tr><td class="l">Terafab EUV 需求</td><td>至 2030 年最多约 100 台</td><td class="l">未转订单，首台推迟到 2027 初</td></tr>
+        <tr><td class="l">特斯拉击球区</td><td>约 $300 / 约 1.2 万亿</td><td class="l">现价高出约 21%</td></tr>
+        <tr><td class="l">SpaceX 中性估值</td><td>约 1.5 万亿</td><td class="l">3,150 + 9,000 + 2,700~3,100 亿</td></tr>
+        <tr><td class="l">无人监督运营</td><td>8 个市场 / 约 1,110 万英里</td><td class="l">三周左右翻倍</td></tr>
+        <tr><td class="l">关键时间点</td><td>FSD 2027Q2 / Robotaxi 利润 2027H2</td><td class="l">Optimus 规模化至少再一年</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="sn">8.2</span>风险清单</h3>
+  <ol>
+    <li><strong>估值差风险：</strong>只要 138× 对 14× 的落差存在，合并在任何价位上都难以成交；反过来，若特斯拉股价大幅下跌，估值差缩小，合并重启概率反而上升。</li>
+    <li><strong>监管风险：</strong>上海工厂与 SpaceX 的国防承包商身份同处一家公司，数据隔离与出口主体拆分没有现成方案。</li>
+    <li><strong>政治风险：</strong>中期选举后民主党拿下国会两院，对马斯克及「国防 + 中国业务」组合的审查会更严，重启窗口随时间收窄。</li>
+    <li><strong>治理风险：</strong>马斯克合并后投票权约 56%，中小股东话语权被大幅稀释；其薪酬条款如何处理尚未明确。</li>
+    <li><strong>资本开支与融资风险：</strong>特斯拉 2027/2028 自由现金流为负，融资概率上升；SpaceX 2027 年 3,000 亿美元以上的算力投入几乎必然依赖增发。</li>
+    <li><strong>解禁抛压：</strong>SpaceX 员工股 12/8 解禁，马斯克本人锁定期至 2027 年年中。</li>
+    <li><strong>时间线风险（最关键）：</strong>FSD、Optimus、Robotaxi 三个节点都已后移；一旦再推迟，1.2 万亿美元的击球区也未必守得住。</li>
+    <li><strong>关联交易风险：</strong>Terafab 出资与算力采购的定价偏向哪一边，直接影响特斯拉股东利益，而马斯克同时是两边的老板。</li>
+  </ol>
+
+  <div class="call">
+    <div class="h">读这篇报告的三个提醒</div>
+    <p>一、<strong>「跌了 10.4%」不等于「便宜了 10.4%」</strong>——跌掉的 9% 本来就是合并预期，不是基本面。</p>
+    <p>二、<strong>「谈崩」不等于「断交」</strong>——Terafab、xAI 算力、同一个老板，两家的绑定一点没松。</p>
+    <p>三、<strong>「不合并」对特斯拉长期未必是坏事</strong>——省下了替 SpaceX 填算力坑的钱，也保住了 AI 的全部 upside 和一股一票。</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>资料来源：</b>长桥证券 · 海豚投研《特斯拉：与 SpaceX「联姻」告吹，单飞身价还不便宜？》，2026 年 12 月 8 日。本文为原文内容的完整结构化梳理，所有观点、测算与目标价均归原作者，未作增删改写；标注「本文引申」的部分为基于原文逻辑的延伸，不构成原作者观点。</p>
+  <p style="margin-top:10px"><b>免责声明：</b>本页仅为公开研究报告的阅读笔记与信息整理，不构成任何证券买卖建议或投资要约。文中价格、市值、盈利预测均为原文引用的历史或预测数据，可能随市场变化失效。投资涉及风险，决策请以官方披露文件与自身独立判断为准。</p>
+  <p style="margin-top:10px;color:#9aa4b2">生成时间：2026-12-08 · 单文件 HTML，全部图表由 SVG/CSS 绘制，无外部图片依赖。</p>
+</footer>
+
+</div>
+</body>
+</html>

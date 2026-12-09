@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英特尔富国银行会议 · John Pitzer 访谈全文精读与美股 ETF 映射</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#15171c;
+    --ink2:#3c424e;
+    --ink3:#6c7480;
+    --line:#e3e6eb;
+    --blue:#1f4f8f;
+    --blue2:#2f6fc4;
+    --blue-soft:#eef3fa;
+    --red:#c0392b;
+    --red-soft:#fdeeec;
+    --green:#1e7a4b;
+    --green-soft:#eaf6ef;
+    --amber:#9a6200;
+    --amber-soft:#fdf4e4;
+    --purple:#5b3fa8;
+    --purple-soft:#f2edfb;
+    --gold:#a8813a;
+    --r:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 100px;}
+
+  /* ---------- header ---------- */
+  header.top{padding:52px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px;}
+  .kicker{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:14px;text-transform:uppercase;}
+  h1{font-size:33px;line-height:1.28;margin:0 0 14px;letter-spacing:-.02em;font-weight:700;}
+  .sub{font-size:16.5px;color:var(--ink2);margin:0 0 20px;line-height:1.65;}
+  .meta{font-size:12.5px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:6px 18px;}
+  .meta b{color:var(--ink2);font-weight:600;}
+  .srcline{margin-top:14px;font-size:12px;color:var(--ink3);word-break:break-all;}
+
+  /* ---------- headings ---------- */
+  h2{font-size:22px;margin:56px 0 12px;padding-top:22px;border-top:1px solid var(--line);font-weight:700;letter-spacing:-.01em;}
+  h2 .num{color:var(--gold);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums;}
+  h3{font-size:17.5px;margin:32px 0 8px;font-weight:650;line-height:1.5;}
+  h3 .ch{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+  h4{font-size:14.5px;margin:20px 0 6px;font-weight:650;color:var(--ink2);}
+  p{margin:9px 0;}
+  ul,ol{margin:8px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  strong{font-weight:650;}
+  em{font-style:normal;background:linear-gradient(transparent 62%,#fbe9b8 62%);padding:0 1px;}
+  .up{color:var(--red);font-weight:650;}
+  .down{color:var(--green);font-weight:650;}
+
+  /* ---------- KPI ---------- */
+  .tldr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 15px 13px;}
+  .kpi .lab{font-size:11.5px;color:var(--ink3);margin-bottom:6px;line-height:1.4;}
+  .kpi .val{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .kpi .note{font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5;}
+  .kpi.neg .val{color:var(--red);}
+  .kpi.pos .val{color:var(--green);}
+  .kpi.warn .val{color:var(--amber);}
+  .kpi.blue .val{color:var(--blue);}
+
+  /* ---------- boxes ---------- */
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;}
+  .box.blue{background:var(--blue-soft);border-color:#d3e0f2;}
+  .box.red{background:var(--red-soft);border-color:#f6d5d0;}
+  .box.amber{background:var(--amber-soft);border-color:#f0dfbe;}
+  .box.green{background:var(--green-soft);border-color:#cfe8d9;}
+  .box.purple{background:var(--purple-soft);border-color:#ddd2f3;}
+  .box h4{margin-top:0;}
+  .box p:last-child{margin-bottom:0;}
+  .box ul:last-child{margin-bottom:0;}
+
+  /* ---------- quote ---------- */
+  .quote{
+    border-left:3px solid var(--gold);background:#fcfaf4;
+    padding:12px 18px;margin:14px 0;border-radius:0 6px 6px 0;
+    font-size:14.5px;color:#4a3f2a;line-height:1.75;
+  }
+  .quote .who{display:block;font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:4px;}
+
+  /* ---------- implication ---------- */
+  .impl{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;
+    padding:11px 15px;margin:14px 0;font-size:13.5px;color:var(--ink2);line-height:1.7;
+  }
+  .impl .tag{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:2px 7px;margin-top:2px;letter-spacing:.04em;}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{background:#f0f2f5;text-align:left;padding:10px 12px;font-weight:650;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px;}
+  td{padding:9px 12px;border-bottom:1px solid #eef0f3;vertical-align:top;line-height:1.65;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fafbfc;}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;letter-spacing:.03em;white-space:nowrap;}
+  .pill.bull{background:var(--red-soft);color:var(--red);}
+  .pill.bear{background:var(--green-soft);color:var(--green);}
+  .pill.neu{background:#eef0f3;color:var(--ink3);}
+  .pill.watch{background:var(--amber-soft);color:var(--amber);}
+
+  /* ---------- chart ---------- */
+  figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 12px;}
+  figure svg{display:block;width:100%;height:auto;}
+  figcaption{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.6;}
+  figcaption b{color:var(--ink2);font-weight:650;}
+  .fig-t{font-size:14px;font-weight:650;margin-bottom:2px;color:var(--ink);}
+  .fig-s{font-size:12px;color:var(--ink3);margin-bottom:10px;}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;margin:22px 0 8px;padding-left:4px;}
+  .tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#d9c08c,#cbd5e1);}
+  .tl-item{position:relative;padding:0 0 20px 38px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:5px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold);}
+  .tl-item .d{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em;}
+  .tl-item .t{font-size:14.5px;font-weight:650;margin:1px 0 3px;}
+  .tl-item .c{font-size:13.5px;color:var(--ink2);line-height:1.7;}
+
+  /* ---------- formula ---------- */
+  .formula{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;gap:6px;margin:20px 0;}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 12px;text-align:center;}
+  .fcard .fl{font-size:11.5px;color:var(--ink3);margin-bottom:5px;}
+  .fcard .fv{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .fcard .fn{font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5;}
+  .fop{text-align:center;font-size:20px;color:var(--ink3);font-weight:300;}
+
+  /* ---------- funnel ---------- */
+  .funnel{margin:18px 0;}
+  .frow{display:flex;align-items:stretch;gap:10px;margin-bottom:8px;}
+  .fbar{border-radius:7px;padding:11px 14px;color:#fff;font-size:13px;font-weight:600;line-height:1.5;display:flex;flex-direction:column;justify-content:center;}
+  .fbar small{font-weight:400;opacity:.9;font-size:11.5px;display:block;margin-top:2px;}
+  .f1{background:linear-gradient(90deg,#1f4f8f,#2f6fc4);}
+  .f2{background:linear-gradient(90deg,#3b6ea8,#5a8fc7);}
+  .f3{background:linear-gradient(90deg,#6f8f6a,#8aa87f);}
+  .f4{background:linear-gradient(90deg,#a8813a,#c8a45c);}
+
+  /* ---------- lines ---------- */
+  .lines{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0;}
+  .line-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;}
+  .line-card .no{position:absolute;top:12px;right:16px;font-size:26px;font-weight:800;color:#eef1f5;line-height:1;letter-spacing:-.03em;}
+  .line-card h4{margin:0 0 6px;font-size:15px;}
+  .line-card p{font-size:13.5px;margin:0 0 8px;color:var(--ink2);}
+  .line-card .tk{font-size:12px;color:var(--ink3);}
+  .line-card .tk b{color:var(--blue);font-weight:650;}
+
+  /* ---------- nav ---------- */
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:22px 0 4px;font-size:13px;}
+  nav.toc b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:8px;font-weight:700;}
+  nav.toc a{display:inline-block;color:var(--ink2);text-decoration:none;margin:3px 14px 3px 0;border-bottom:1px solid transparent;}
+  nav.toc a:hover{color:var(--blue);border-bottom-color:var(--blue);}
+
+  .disc{background:#fbfbfc;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-top:34px;font-size:12.5px;color:var(--ink3);line-height:1.75;}
+  .disc b{color:var(--ink2);}
+
+  @media (max-width:860px){
+    .tldr{grid-template-columns:repeat(2,1fr);}
+    .lines{grid-template-columns:1fr;}
+    .formula{grid-template-columns:1fr;gap:8px;}
+    .fop{transform:rotate(90deg);}
+    h1{font-size:26px;}
+    body{font-size:14.5px;}
+  }
+  @media print{
+    body{background:#fff;}
+    figure,.box,.tbl-wrap{break-inside:avoid;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Wells Fargo TMT Conference · Transcript Deep Read</div>
+  <h1>英特尔：2027 年 PC 再降 10%、服务器 CPU 增 30%<br>从 18A 良率到 14A 进展的完整逻辑链</h1>
+  <p class="sub">富国银行半导体分析师 Joe Quatrochi 对话英特尔投资者关系与全球资金管理负责人 John Pitzer。这是陈立武上任 18 个月后，英特尔管理层对「PC 触底、服务器缺货、代工爬坡、毛利率被新业务稀释」四条主线最完整的一次公开交底。</p>
+  <div class="meta">
+    <span><b>原文标题</b>　英特尔富国会议要点</span>
+    <span><b>受访</b>　John Pitzer（Intel IR 负责人）</span>
+    <span><b>主持</b>　Joe Quatrochi（Wells Fargo 半导体分析师）</span>
+    <span><b>原文发布</b>　2026-12-09</span>
+    <span><b>本报告</b>　2026-12-09</span>
+  </div>
+  <div class="srcline">原文链接：https://mp.weixin.qq.com/s/4aPHUyxBosY9W6kNt9cIEw</div>
+</header>
+
+<div class="tldr">
+  <div class="kpi neg">
+    <div class="lab">2027 年 PC 终端消费量</div>
+    <div class="val">−10%</div>
+    <div class="note">2026 年已降 12%，两年连续下滑为史上最差</div>
+  </div>
+  <div class="kpi pos">
+    <div class="lab">2027 年服务器 CPU TAM</div>
+    <div class="val">+30%</div>
+    <div class="note">公司明确不承诺跟上出货增速</div>
+  </div>
+  <div class="kpi warn">
+    <div class="lab">Q4 PC 业务环比指引</div>
+    <div class="val">≥ −20%</div>
+    <div class="note">库存调整第一个实质性季度</div>
+  </div>
+  <div class="kpi blue">
+    <div class="lab">Q3 数据中心环比</div>
+    <div class="val">+17%</div>
+    <div class="note">原指引仅 +3%~5%，同比 +78%</div>
+  </div>
+  <div class="kpi">
+    <div class="lab">2026 资本开支</div>
+    <div class="val">200 亿美元</div>
+    <div class="note">Q4 支出节奏约为 Q3 的两倍</div>
+  </div>
+  <div class="kpi warn">
+    <div class="lab">Q4 毛利率指引</div>
+    <div class="val">−600bps</div>
+    <div class="note">事故/销量/组合各 200bps</div>
+  </div>
+  <div class="kpi">
+    <div class="lab">外部晶圆营收目标</div>
+    <div class="val">2029</div>
+    <div class="note">原定 2028 年末，官方口径已后移</div>
+  </div>
+  <div class="kpi">
+    <div class="lab">增量毛利率法则</div>
+    <div class="val">40–60%</div>
+    <div class="note">2027 年最大变数是专用芯片占比</div>
+  </div>
+</div>
+
+<nav class="toc">
+  <b>目录</b>
+  <a href="#s0">导读：一句话看懂这场访谈</a>
+  <a href="#s1">16 个议题逐条精读</a>
+  <a href="#s2">关键数字总表</a>
+  <a href="#s3">美股与 ETF 投资映射</a>
+  <a href="#s4">五条投资主线</a>
+  <a href="#s5">多空分歧与待验证假设</a>
+  <a href="#s6">跟踪日历</a>
+</nav>
+
+<h2 id="s0"><span class="num">00</span>导读：一句话看懂这场访谈</h2>
+
+<p>这场访谈的信息量集中在一个反常识的结构里：<strong>英特尔的营收正在高速增长，但增长的质量在下滑；市场最关心的不是需求，而是供应；最影响估值的不是 PC，而是毛利率被新业务稀释的速度。</strong></p>
+
+<div class="box blue">
+  <h4>四条主线，一句话各说清</h4>
+  <ul>
+    <li><strong>PC：不是需求崩了，是内存涨价把整机价格顶上去、客户开始去库存。</strong>2026 年终端消费量降 12%，2027 年再降 10%，公司自己承认这是「PC 业务见过的最差两年」。但公司强调<em>没有出现降配</em>——企业买的是满配机器，这被解读为 AI 基建下客户端 CPU 反而更重要。</li>
+    <li><strong>服务器：需求 30% 增长，英特尔只能跟上一部分，缺口来自 Intel 7-10 而不是 Intel 3。</strong>今年多做的 100 亿美元营收里，有一部分是「吃库存」吃出来的，季初库存已从正常降到「令人不安」再到「不可持续」，这是 2027 年初最大逆风。</li>
+    <li><strong>代工：18A 良率是陈立武上任以来改善最大的 KPI，年底达标；14A 缺陷密度「非常好」，可类比 22nm；但外部晶圆营收目标已实质后移到 2029 年。</strong></li>
+    <li><strong>毛利率：三大新业务（专用芯片、先进封装、晶圆）是数十亿美元级机会，但初期全部稀释毛利率。</strong>增量毛利率 40% 还是 60%，取决于专用芯片业务跑得多快——这是 2027 年最大变数。</li>
+  </ul>
+</div>
+
+<h2 id="s1"><span class="num">01</span>16 个议题逐条精读</h2>
+<p style="font-size:13.5px;color:var(--ink3);margin-top:-2px;">按原文顺序完整还原，不合并、不省略。原文后半段编号重置为「二、三」，本报告统一编为议题 14–16。</p>
+
+<h3><span class="ch">议题 01</span>开场与前瞻性声明</h3>
+<ul>
+  <li>主持人 <strong>Joe Quatrochi</strong>（富国银行半导体分析师），受访人 <strong>John Pitzer</strong>（英特尔投资者关系与全球资金管理负责人）。</li>
+  <li>标准披露声明：讨论可能包含受风险与不确定性影响的<strong>前瞻性陈述</strong>，并可能提及<strong>非 GAAP 财务指标</strong>。</li>
+  <li>风险因素与 non-GAAP 与 GAAP 的<strong>调节表</strong>，参见英特尔最新财报新闻稿、<strong>10-K 年报</strong>及向 SEC 提交的其他文件。</li>
+</ul>
+
+<h3><span class="ch">议题 02</span>Q3 的「冰火两重天」与 Q4 指引</h3>
+<ul>
+  <li>Q3 <strong>营收、毛利率、每股收益三项全部超出预期</strong>，但内部结构极度分化：<strong>PC 弱于指引，数据中心远强于指引</strong>。</li>
+  <li>指引设定时的假设：PC 环比<strong>大致持平</strong>——注意正常季节性 Q3 环比应为<strong>高个位数到低双位数增长</strong>，给出「持平」本身就已经计入了 DRAM 涨价带来的部分疲软；数据中心原指引<strong>环比 +3%~5%</strong>。</li>
+  <li>实际结果：<strong>PC 环比 −8%</strong>；<strong>数据中心环比 +17%</strong>。</li>
+  <li>需求节奏的转折点非常具体：季度<strong>头两个月客户仍在打电话催货</strong>，8 月中下旬 PC 趋势仍相当强劲；<strong>8 月下旬进入 9 月，客户下单节奏才真正改变</strong>。</li>
+  <li>数据中心自<strong>去年此时起持续供应紧张</strong>，团队每季度都在找新增产能与供应，<strong>出货仍低于需求</strong>。对比 1 月 1 日市场对服务器业务的预期，靠今年以来多找的晶圆与基板，这项业务<strong>多创造了约 100 亿美元营收</strong>。</li>
+  <li>Q4 指引：<strong>PC 环比至少下降 20%</strong>，这是 PC 库存调整的<strong>第一个实质性季度</strong>；数据中心仍会有不错增长。</li>
+  <li>2027 年展望：PC 市场依然疲软，继 2026 年消费量下降约 <strong>12%</strong> 之后，<strong>2027 年同比下降约 10%</strong>；但数据中心「<strong>又会是一个非常好的增长年份</strong>」。</li>
+</ul>
+
+<figure>
+  <div class="fig-t">Q3 2026 各业务同比增速：一条腿在跑，一条腿在退</div>
+  <div class="fig-s">单位：同比 %　｜　数据来源：英特尔 2026 财年第三财季财报（2026-10-29 公布）</div>
+  <svg viewBox="0 0 680 268" role="img" aria-label="Q3 2026 各业务同比增速条形图">
+    <line x1="130" y1="42" x2="130" y2="222" stroke="#e3e6eb" stroke-width="1"/>
+    <line x1="224.5" y1="42" x2="224.5" y2="222" stroke="#9aa3af" stroke-width="1.5"/>
+    <line x1="319.1" y1="42" x2="319.1" y2="222" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="413.6" y1="42" x2="413.6" y2="222" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="508.2" y1="42" x2="508.2" y2="222" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="602.7" y1="42" x2="602.7" y2="222" stroke="#eef0f3" stroke-width="1"/>
+
+    <text x="120" y="71" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">数据中心与 AI</text>
+    <rect x="224.5" y="52" width="368.7" height="30" rx="3" fill="#c0392b"/>
+    <text x="601" y="72" font-size="13" fill="#c0392b" font-weight="700">+78%</text>
+
+    <text x="120" y="116" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">晶圆代工</text>
+    <rect x="224.5" y="97" width="274.2" height="30" rx="3" fill="#c0392b" opacity=".82"/>
+    <text x="507" y="117" font-size="13" fill="#c0392b" font-weight="700">+58%</text>
+
+    <text x="120" y="161" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">公司整体</text>
+    <rect x="224.5" y="142" width="99.3" height="30" rx="3" fill="#c0392b" opacity=".62"/>
+    <text x="332" y="162" font-size="13" fill="#c0392b" font-weight="700">+21%</text>
+
+    <text x="120" y="206" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">客户端计算（PC）</text>
+    <rect x="200.9" y="187" width="23.6" height="30" rx="3" fill="#1e7a4b"/>
+    <text x="192" y="207" text-anchor="end" font-size="13" fill="#1e7a4b" font-weight="700">−5%</text>
+
+    <text x="224.5" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">0</text>
+    <text x="319.1" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+20</text>
+    <text x="413.6" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+40</text>
+    <text x="508.2" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+60</text>
+    <text x="602.7" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+80</text>
+    <text x="60" y="262" font-size="11" fill="#9aa3af">配色约定：红涨绿跌</text>
+  </svg>
+  <figcaption><b>读法：</b>营收 165.13 亿美元同比 +21%，但增长完全由数据中心（+78%，15 年来最强）与代工（+58%）贡献，PC 端（−5%）在拖后腿。这也是「PC 表态影响一致预期、数据中心供应表态影响股价」这句自嘲的由来。</figcaption>
+</figure>
+
+<h3><span class="ch">议题 03</span>PC 调整何时见底</h3>
+<ul>
+  <li>对「明年降 10%」的信心来源：<strong>先降 12% 再降 10%，可能是 PC 业务见过的最差两年</strong>。核心归因是<strong>内存价格上涨</strong>，且公司认为<strong>短期不会缓解</strong>。</li>
+  <li>走势形态（这是全篇最可操作的节奏判断）：
+    <ul>
+      <li><strong>Q4</strong>：库存调整第一季，<strong>出货量将明显低于终端消费 TAM</strong>；</li>
+      <li><strong>Q1、Q2</strong>：出货仍<strong>低于</strong>消费量；</li>
+      <li><strong>下半年</strong>：客户库存状况改善，出货<strong>大致贴近消费量</strong>，从而体现出<strong>半年环比增长</strong>。</li>
+    </ul>
+  </li>
+  <li>长期定位：PC 仍是「<strong>对我们非常重要的业务</strong>」。</li>
+  <li>一个令人鼓舞的细节：出货量虽不足，但市场上<strong>完全没有出现降配</strong>——企业采购买的是<strong>功能配置齐全的 PC</strong>。公司据此论证：随着 AI 基础设施建设推进，<strong>客户端级 CPU 会变得非常重要</strong>。</li>
+</ul>
+
+<figure>
+  <div class="fig-t">PC 终端消费量的两年下滑与 2027 年季度节奏</div>
+  <div class="fig-s">单位：%　｜　左：年度同比　右：管理层给出的季度相对强弱（定性）</div>
+  <svg viewBox="0 0 680 250" role="img" aria-label="PC 终端消费量年度下滑与季度节奏">
+    <text x="20" y="22" font-size="12" fill="#6c7480" font-weight="600">年度终端消费量同比</text>
+    <line x1="20" y1="58" x2="330" y2="58" stroke="#9aa3af" stroke-width="1.5"/>
+    <rect x="60" y="58" width="86" height="144" rx="3" fill="#1e7a4b" opacity=".85"/>
+    <text x="103" y="222" text-anchor="middle" font-size="14" fill="#1e7a4b" font-weight="700">−12%</text>
+    <text x="103" y="240" text-anchor="middle" font-size="11.5" fill="#6c7480">2026</text>
+    <rect x="196" y="58" width="86" height="120" rx="3" fill="#1e7a4b" opacity=".65"/>
+    <text x="239" y="198" text-anchor="middle" font-size="14" fill="#1e7a4b" font-weight="700">−10%</text>
+    <text x="239" y="240" text-anchor="middle" font-size="11.5" fill="#6c7480">2027E</text>
+
+    <line x1="368" y1="34" x2="368" y2="232" stroke="#e3e6eb" stroke-width="1"/>
+
+    <text x="392" y="22" font-size="12" fill="#6c7480" font-weight="600">2027 年出货 vs 终端消费</text>
+    <text x="392" y="52" font-size="12.5" fill="#3c424e">Q4'26　出货 <tspan fill="#1e7a4b" font-weight="700">远低于</tspan> 消费</text>
+    <rect x="392" y="60" width="240" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="392" y="60" width="72" height="8" rx="4" fill="#1e7a4b"/>
+    <text x="392" y="98" font-size="12.5" fill="#3c424e">Q1'27　出货 <tspan fill="#1e7a4b" font-weight="700">仍低于</tspan> 消费</text>
+    <rect x="392" y="106" width="240" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="392" y="106" width="120" height="8" rx="4" fill="#1e7a4b" opacity=".7"/>
+    <text x="392" y="144" font-size="12.5" fill="#3c424e">Q2'27　出货 <tspan fill="#1e7a4b" font-weight="700">仍低于</tspan> 消费</text>
+    <rect x="392" y="152" width="240" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="392" y="152" width="168" height="8" rx="4" fill="#1e7a4b" opacity=".5"/>
+    <text x="392" y="190" font-size="12.5" fill="#3c424e">H2'27　出货 <tspan fill="#c0392b" font-weight="700">贴近</tspan> 消费，现环比增长</text>
+    <rect x="392" y="198" width="240" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="392" y="198" width="238" height="8" rx="4" fill="#c0392b" opacity=".75"/>
+    <text x="392" y="228" font-size="11" fill="#9aa3af">深色条 = 出货相对终端消费的覆盖度</text>
+  </svg>
+  <figcaption><b>读法：</b>PC 的「底部」不在 2026Q4，也不在 2027Q1，而在 <b>2027 年年中</b>——管理层明确说库存要到年中才改善、出货才贴近消费。这是整篇访谈里对 PC 链条最有价值的时间锚点。</figcaption>
+</figure>
+
+<h3><span class="ch">议题 04</span>端侧 AI 与 Nova Lake 布局</h3>
+<ul>
+  <li>核心判断：<strong>未来 1 至 3 年，市场去年对「服务器级 CPU 在 AI 基建中的重要性」的那次顿悟，会在客户端级 CPU 上重演。</strong></li>
+  <li>铺垫已在进行：去年 CES 与 <strong>Perplexity</strong> 谈智能体设备；竞争对手在 <strong>COMPUTEX</strong> 也谈；预计<strong>几周后的 CES 会有更多内容</strong>。</li>
+  <li>产品设想：本地部署一台<strong>智能体主机</strong>，装载<strong>相对较大的 LLM</strong>，在设备端<strong>免费生成 token</strong>，从而<strong>改善 token 经济性、降低延迟、提升安全性</strong>。</li>
+  <li>人事：2026 年 Q2 为这项业务聘请<strong>来自高通的 Alex</strong> 任负责人，其<strong>非常看好边缘端长期机会，例如机器人</strong>。</li>
+  <li>节奏判断：<strong>未来两到三个季度会是一段艰难时期</strong>，但长期增长轨迹相当强劲、路线图有竞争力。</li>
+  <li>产品：<strong>2027 年初发布 Nova Lake</strong>，是 <strong>Panther Lake 的继任者</strong>，性能与功耗进一步提升，且<strong>覆盖整个 PC 产品线</strong>（Panther Lake 仅是笔记本芯片）。Nova Lake <strong>同时覆盖笔记本与台式机</strong>。</li>
+  <li>份额目标：Nova Lake 有望<strong>在整体市场夺回份额</strong>，尤其是<strong>高端台式机</strong>——该市场出货量相对较少，但<strong>产品 ASP 很高</strong>。期待 2027 年全年持续推进。</li>
+</ul>
+
+<h3><span class="ch">议题 05</span>服务器 CPU 需求与供应瓶颈（全篇最关键的一节）</h3>
+<ul>
+  <li>市场出现<strong>重大拐点</strong>：服务器 CPU TAM 今年、明年可<strong>增长超过 30%</strong>。</li>
+  <li>但对股价影响最大的表态是供应：<strong>公司没有承诺跟上 30% 的出货量增速</strong>，原因很直白——<strong>没有清晰的能见度</strong>。陈立武与 David Zinsner 风格保守，<strong>不为没有清晰能见度的事做承诺</strong>。</li>
+  <li>结构性亮点：<strong>Granite 已是 Xeon 系列中营收贡献第一的产品</strong>；<strong>明年 Granite 的出货量增速将是这 30% 的数倍</strong>。靠的是用 <strong>Intel 3</strong> 推动 Granite 爬坡 + 寻找新增基板。<strong>如果有更多 Intel 3 产能和更多基板，Granite 能增长得更快。</strong></li>
+  <li>瓶颈定位极其明确：<strong>如果明年跟不上出货增长，原因更多在 Intel 7-10，而非 Intel 3 和 Granite。</strong></li>
+  <li>为什么不能承诺每季环比增长：任何一季的出货与创收能力取决于两点——<strong>① 季内足够早拿到、能转化为成品并发运的供应；② 季初手头的库存</strong>。</li>
+  <li><strong>「吃库存」的真相</strong>：今年不断上调 DCAI 预期、多创造 100 亿美元营收，<strong>其中一部分来自动用季初库存</strong>——库存已从正常水平降到<strong>「令人不安」</strong>，再到<strong>「不可持续」</strong>。这构成<strong>2027 年初最大的逆风</strong>。</li>
+  <li>随着时间在年内推进，对增加供应的能力更有把握，<strong>营收实际上将取决于供应增长</strong>。</li>
+  <li>扩产动作：<strong>俄勒冈重新生产 Intel 3</strong> 以补充晶圆产出；<strong>本季度在俄勒冈开始 Intel 3 晶圆投片，到年中形成晶圆产出</strong>；<strong>爱尔兰扩产空间很大，设备装配率略高于一半，爱尔兰晶圆投片量同比很可能增长 100%</strong>。</li>
+</ul>
+
+<div class="quote">
+  <span class="who">原文</span>
+  「正如我之前说的，我们在增加供应方面做得不错，不过如果能更快增加供应，营收也会增长得更快。」
+</div>
+
+<div class="impl">
+  <span class="tag">投资含义</span>
+  <div>这条对<strong>竞争格局</strong>的意义大于对英特尔自身：<strong>30% 的 TAM 增长 + 英特尔无法全额供货 = 缺口必然被 AMD 与 Arm 阵营吃掉</strong>。英特尔越强调「供应受限而非需求受限」，越是在给竞争对手的份额扩张做背书。</div>
+</div>
+
+<h3><span class="ch">议题 06</span>头节点份额与 Xeon 路线图</h3>
+<ul>
+  <li>关键前提：<strong>看今年、明年以及 2028 年初，全行业市场份额更多取决于供应</strong>——取决于谁能拿出更多晶圆，<strong>路线图竞争力的影响相对较小</strong>。这是理解份额波动的第一性原理。</li>
+  <li>长期服务器市场三大块（管理层给出的结构判断）：<strong>头节点 25%、传统服务器 25%、智能体 50%</strong>。</li>
+  <li>头节点：<strong>起步份额非常高，只可能朝一个方向走</strong>，尤其伙伴兼竞争对手已推出方案，例如<strong>英伟达 Vera Rubin</strong>。<strong>头节点份额会随时间走低。</strong></li>
+  <li>对冲手段：<strong>与英伟达联合开发，把一款定制 Xeon 完全集成到 NVLink 中</strong>，长期有助于头节点地位。</li>
+  <li>真正的机会：<strong>智能体（agentic）以及核心企业市场</strong>。</li>
+  <li>Granite：只看路线图不谈供应，<strong>Granite 目前很有竞争力</strong>；衡量竞争力看<strong>性能与成本</strong>两个维度，两者都对得起它的级别；<strong>Granite 将是明年营收增长的核心驱动力</strong>。</li>
+  <li>Diamond Rapids：陈立武加入前的架构决策<strong>不包含 SMT，那是个错误</strong>，他本人说得很清楚。但<strong>智能体 AI 的兴起让单线程性能受到更多关注</strong>，而 <strong>Diamond 的单线程性能其实相当好</strong>——<strong>它很可能会比最初设想的更强</strong>。</li>
+  <li>Clearwater Forest（首款 E-core 产品）：<strong>反响非常好，目前需求是供应量的 2.5 倍</strong>。</li>
+  <li>后续路线：Diamond 之后是 <strong>Coral Rapids</strong>，能让公司在市场上<strong>达到理想的性能位置</strong>，但<strong>成本可能还没完全达到想要的水平</strong>；陈立武已开始谈 Coral 之后的 <strong>Iron Rapids</strong>，并让<strong>内部与外部设计团队同时发力</strong>。</li>
+  <li>时间表口径：<strong>只说 Diamond Rapids 在明年</strong>；<strong>Coral Rapids 发布日未谈</strong>；后续每代都<strong>尽可能把时间往前提</strong>。</li>
+</ul>
+
+<figure>
+  <div class="fig-t">管理层对长期服务器市场结构的判断</div>
+  <div class="fig-s">口径：长期结构占比（管理层定性判断）　｜　非当期营收占比</div>
+  <svg viewBox="0 0 680 196" role="img" aria-label="服务器市场结构占比堆叠图">
+    <text x="40" y="34" font-size="12" fill="#6c7480">长期结构：头节点 25%　·　传统服务器 25%　·　智能体 50%</text>
+    <rect x="40" y="52" width="150" height="60" fill="#1f4f8f"/>
+    <rect x="190" y="52" width="150" height="60" fill="#3b6ea8"/>
+    <rect x="340" y="52" width="300" height="60" fill="#a8813a"/>
+    <text x="115" y="80" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">25%</text>
+    <text x="115" y="99" text-anchor="middle" font-size="11.5" fill="#dbe6f5">头节点</text>
+    <text x="265" y="80" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">25%</text>
+    <text x="265" y="99" text-anchor="middle" font-size="11.5" fill="#dbe6f5">传统服务器</text>
+    <text x="490" y="80" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">50%</text>
+    <text x="490" y="99" text-anchor="middle" font-size="11.5" fill="#f3e6cd">智能体（Agentic）</text>
+    <text x="40" y="136" font-size="12" fill="#3c424e">英特尔份额走势：<tspan fill="#1e7a4b" font-weight="700">头节点 ↓（Vera Rubin 等竞争）</tspan>　·　<tspan fill="#c0392b" font-weight="700">智能体与企业市场 ↑（真正的机会）</tspan></text>
+    <text x="40" y="160" font-size="11.5" fill="#9aa3af">注：份额短期由「谁能拿到更多晶圆」决定，路线图竞争力影响相对较小</text>
+    <text x="40" y="180" font-size="11.5" fill="#9aa3af">2030 年服务器 CPU 芯片 TAM 预计超过 2000 亿美元</text>
+  </svg>
+  <figcaption><b>读法：</b>英特尔在「存量高地」（头节点）守不住，但把赌注押在「增量主战场」（智能体，占长期一半）。这意味着它的份额叙事从「守份额」切换为「换赛道」——短期报表上看不出，但决定了 2028 年之后的竞争位置。</figcaption>
+</figure>
+
+<h3><span class="ch">议题 07</span>核心数增长与单核价格</h3>
+<ul>
+  <li>既有趋势延续：对比今年数据中心的<strong>出货量增长与营收增长，ASP 大幅提升</strong>，<strong>ASP 对营收增长的拉动远大于出货量</strong>。</li>
+  <li>主因是<strong>产品组合</strong>：随着 <strong>Granite 占比上升</strong>，其<strong>核心数远多于 Sapphire Rapids 或 Emerald Rapids</strong>。</li>
+  <li>分析框架：<strong>核心数增长 × 每核心 ASP 变化 ≈ 营收增速</strong>。</li>
+  <li>关键预期：<strong>未来每核心 ASP 大致持平</strong>——这<strong>明显好于历史趋势</strong>，过去长期是<strong>每年下降约 10% 至 15%</strong>。</li>
+  <li>推论：随着核心密度更高的产品推出、核心数持续上升，<strong>增长有机会大幅超过自身出货量增速</strong>。</li>
+  <li>核心数增速：今年在出货量增长相对温和的情况下，<strong>核心数增长约 40% 至 50%</strong>；在更高基数上，<strong>可能看到 30% 至 40% 的增长</strong>。</li>
+</ul>
+
+<div class="formula">
+  <div class="fcard">
+    <div class="fl">核心数增长</div>
+    <div class="fv" style="color:#c0392b;">30–40%</div>
+    <div class="fn">2027E（2026 年 40–50%）</div>
+  </div>
+  <div class="fop">×</div>
+  <div class="fcard">
+    <div class="fl">每核心 ASP 变化</div>
+    <div class="fv">0%</div>
+    <div class="fn">持平；历史为 −10%~−15%/年</div>
+  </div>
+  <div class="fop">=</div>
+  <div class="fcard">
+    <div class="fl">服务器营收增速</div>
+    <div class="fv" style="color:#c0392b;">≫ 出货量</div>
+    <div class="fn">增长的主要来源是「核心数」而非「颗数」</div>
+  </div>
+</div>
+
+<div class="impl">
+  <span class="tag">投资含义</span>
+  <div>「每核 ASP 持平」是一个被低估的利润杠杆：<strong>核心数涨 30–40%、单价不跌，等于单位硅片收入结构性抬升</strong>。这也解释了为什么英特尔敢在出货量增长受限的情况下仍给出强劲的服务器营收叙事——<strong>它卖的是核心数，不是颗数</strong>。</div>
+</div>
+
+<h3><span class="ch">议题 08</span>x86 对 Arm，与专用定制芯片（ASIC）</h3>
+<ul>
+  <li>十年争论的主流看法：<strong>Arm 的每瓦性能高于 x86，是结构上更优的内核</strong>。</li>
+  <li>英特尔的反驳一（PC 已验证）：某家基于 Arm 内核的新进入者设定了相当高的 PC 份额目标，<strong>但从未真正实现</strong>，原因是<strong>其笔记本续航实际并不比 Lunar Lake 或 Panther Lake 更好</strong>。</li>
+  <li>反驳二（安全）：<strong>英特尔在 x86 内核安全上的投入超过所有竞争对手的总和</strong>。在<strong>自主智能体四处运行、执行任务的世界里，安全受到的关注会比过去更大</strong>。</li>
+  <li>尚未证明的战场（超大规模）：Arm 最有力的论据是<strong>超大规模厂商是房间里最聪明的人，而他们都在基于 Arm 内核打造自己的芯片</strong>。英特尔的回应是：<strong>超大规模行业开启这段旅程时，x86 ISA 并未向他们开放</strong>。</li>
+  <li>陈立武推动的重大战略变化：<strong>加倍投入「专用定制芯片」（purpose-built silicon，即外界所称 ASIC）</strong>。</li>
+  <li>规模变化：陈立武加入时该业务<strong>年化营收约 2 亿美元</strong>，集中在网络领域；<strong>如今仅凭网络领域的成功，年化营收已达数十亿美元，并在急剧增长</strong>。</li>
+  <li>扩张路径：<strong>网络 → 计算 → 加速器</strong>。</li>
+  <li>2027 年重要 KPI：<strong>能否在专用定制芯片业务中拿下一家超大规模客户，让它从 Arm 转到 x86</strong>。做到这一点，将成为「x86 即便不优于 Arm、也与之相当」的关键证据。</li>
+  <li>前提条件：<strong>推出一个优化程度更高、更现代化的 x86 内核</strong>（Srini Iyengar 团队在做），<strong>未必需要 Xeon 系列的全部向后兼容性</strong>，因为 ASIC 客户没有这方面要求。</li>
+  <li>客户为何可能回来：<strong>Arm 开始以自己的商用芯片进入这个市场，正在变成竞争者</strong>。</li>
+  <li>业务形态：<strong>目前很像博通和迈威尔科技</strong>——提供设计服务，<strong>晶圆服务与先进封装在外部完成</strong>。</li>
+  <li>独特价值主张：<strong>长期成为客户 ASIC 需求的一站式供应商</strong>（IP 模块 + 设计服务 + 晶圆服务 + 先进封装），<strong>让超大规模厂商省掉中间商</strong>。</li>
+</ul>
+
+<h3><span class="ch">议题 09</span>GPU 推理战略与潜在市场扩张</h3>
+<ul>
+  <li><strong>D 系列 GPU（代号 Crescent Island）已推向市场</strong>，目前是<strong>数据中心产品</strong>。</li>
+  <li><strong>需求非常强劲</strong>，对照 2027 年需求，公司正努力解决<strong>如何提供相应产能</strong>。</li>
+  <li>长期看，Crescent Island 对<strong>客户端业务</strong>同样重要（本地部署 AI 智能体主机）——<strong>数据中心 IP 模块将复用到客户端</strong>。</li>
+  <li>战略定位极其明确：<strong>瞄准功耗优化型推理，而非在加速型数据中心里训练基础 LLM</strong>。</li>
+  <li>核心信念：<strong>长期看功耗优化型推理市场会更大</strong>。</li>
+  <li>TAM 放大逻辑（本节最有价值的推演）：服务器 CPU 到 <strong>2030 年 TAM 超 2000 亿美元</strong>，那是<strong>芯片 TAM</strong>；若按 <strong>50% 毛利率</strong>粗算，意味着 <strong>1000 亿美元利润 + 1000 亿美元销货成本</strong>；而<strong>销货成本的大部分是设计服务、晶圆服务与先进封装</strong>——<strong>英特尔身处这些新业务，有机会把 2000 亿美元的 TAM 提升到大得多的规模</strong>。</li>
+</ul>
+
+<div class="funnel">
+  <div class="frow">
+    <div class="fbar f1" style="flex:0 0 46%;">服务器 CPU 芯片 TAM（2030E）<small>约 2000 亿美元</small></div>
+    <div class="fbar f2" style="flex:1;">毛利率 50%<small>粗算拆解，仅用于说明量级</small></div>
+  </div>
+  <div class="frow">
+    <div class="fbar f2" style="flex:1;">利润 1000 亿美元</div>
+    <div class="fbar f3" style="flex:1;">销货成本 1000 亿美元<small>大头 = 设计服务 + 晶圆服务 + 先进封装</small></div>
+  </div>
+  <div class="frow">
+    <div class="fbar f4" style="flex:1;">英特尔可触达 TAM = 芯片 TAM + 上述三项服务收入<small>「2000 亿」这个数字被重新定义，而非被替换</small></div>
+  </div>
+</div>
+
+<h3><span class="ch">议题 10</span>资本开支与 Intel 3 扩产</h3>
+<ul>
+  <li>2026 年资本开支<strong>按计划达到 200 亿美元</strong>；这意味着 <strong>Q4 资本支出节奏约为 Q3 的 2 倍</strong>。</li>
+  <li><strong>明年资本开支将显著增加</strong>，但<strong>尚未给出明确数字</strong>。</li>
+  <li>复杂性来源：<strong>芯片解耦（disaggregation）策略让产能规划复杂了很多</strong>。</li>
+  <li>一句话定调：<strong>「考虑明年的增长时，条条道路都要经过 Intel 3。」</strong></li>
+  <li>因此投资者真正该盯的是<strong>Intel 3 产能提升的进展</strong>。原因是产品按<strong>CPU 芯粒（tile）+ 制造节点</strong>来划分，但<strong>非 CPU 芯粒的产地很少被讨论</strong>：
+    <ul>
+      <li><strong>Granite</strong>：CPU 芯粒在 <strong>Intel 3</strong>；</li>
+      <li><strong>Nova Lake</strong>：CPU 芯粒在 <strong>18A-P</strong>，但 <strong>I/O 芯粒仍在 Intel 3</strong>；</li>
+      <li><strong>Clearwater Forest 与 Diamond Rapids</strong>：CPU 芯粒在 <strong>18A-P</strong>，但<strong>基础裸片（base die）在 Intel 3</strong>。</li>
+    </ul>
+  </li>
+  <li>结论：<strong>需要大量 Intel 3 产能</strong>来支持未来一年左右推出的所有新产品。</li>
+  <li>三条扩产路径：<strong>① 爱尔兰（当前 Intel 3 主力厂，装配率约一半，明年大幅扩产）；② 俄勒冈（重启，本季投片，明年年中产出）；③ 亚利桑那（作为另一个分流阀，争取更多产能）</strong>。</li>
+  <li>生产周期：<strong>从投片到产出大约 6 个月</strong>，这是判断供应拐点的时间尺度。</li>
+</ul>
+
+<div class="tl">
+  <div class="tl-item">
+    <div class="d">2026 Q4</div>
+    <div class="t">俄勒冈 Intel 3 开始晶圆投片</div>
+    <div class="c">同时 Q4 资本支出节奏约为 Q3 的两倍；PC 业务进入库存调整第一个实质性季度，环比至少 −20%。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2027 年中（投片后约 6 个月）</div>
+    <div class="t">俄勒冈 Intel 3 形成晶圆产出</div>
+    <div class="c">爱尔兰投片量同比可能 +100%；这是「供应能否追上需求」的第一个可验证节点。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2027 H1</div>
+    <div class="t">PC 出货仍低于终端消费</div>
+    <div class="c">季初库存处于「不可持续」水平，构成 2027 年初最大逆风；Diamond Rapids 计划于年内推出。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2027 H2</div>
+    <div class="t">PC 出货贴近消费量，出现半年环比增长；EMIB-T 开始爬坡</div>
+    <div class="c">Nova Lake 全年推进；先进封装（Foveros / EMIB / EMIB-T）供应链进入准备期。</div>
+  </div>
+  <div class="tl-item">
+    <div class="d">2028 年末 → 更可能 2029 年</div>
+    <div class="t">外部晶圆营收目标时间</div>
+    <div class="c">官方口径已实质后移；即使拿到设计订单，转化为产生营收的晶圆仍需时间。</div>
+  </div>
+</div>
+
+<h3><span class="ch">议题 11</span>产能调配与基板紧张</h3>
+<ul>
+  <li>PC → 服务器的产能腾挪：<strong>在 Intel 7 上有过这样的机会</strong>。看 Emerald Rapids 与 Sapphire Rapids，今年做了很多调配——<strong>多创造的 100 亿美元营收，部分就靠把 Intel 7 上的客户端晶圆转给 Emerald 和 Sapphire</strong>。</li>
+  <li>到了 <strong>Intel 3，腾挪空间较小</strong>，因为 Intel 3 上<strong>基本没有生产客户端产品，它是服务器专用</strong>；反而随着 <strong>Nova Lake 爬坡，需要 Intel 3 来支持</strong>。</li>
+  <li>基板同理：<strong>Intel 7 节点客户端与服务器基板相同，可以取舍调配</strong>；但 <strong>Granite 正从行业标准基板转向 EMIB</strong>，<strong>两者不能直接互换</strong>，重新分配需要时间。</li>
+  <li>外部封装：<strong>兴趣令人非常振奋，且涵盖所有封装类型——Foveros、EMIB 和 EMIB-T</strong>。很多投资者<strong>误以为外部先进封装只等于 EMIB-T</strong>。</li>
+  <li>已落地客户：陈立武在 TomorrowX 峰会与<strong>微软发布联合新闻稿，微软已签约成为 EMIB 先进封装客户</strong>。</li>
+  <li>EMIB-T：<strong>2027 年下半年开始爬坡</strong>，现在就在准备供应链。</li>
+  <li>技术挑战：EMIB-T 的优势是能构建<strong>大得多、复杂得多的 SoC</strong>，而这需要<strong>大得多的基板</strong>；公司是<strong>第一个真正攻克超大基板难题的公司</strong>，正与供应商合作提升良率，<strong>进步不错但爬坡前还需进一步改善</strong>。</li>
+  <li>基板供需：<strong>紧张程度超过整个行业所面临的水平，且这一趋势不会放缓</strong>。</li>
+  <li>份额现状：<strong>基板市场份额 20% 出头</strong>，与最大竞争对手大致相当；另有几家分别在 <strong>15% 左右和 10% 出头</strong>。</li>
+  <li>目标：考虑先进封装机会（自有服务器 + 更重要的是外部业务），<strong>很多情景下未来几年必须把基板份额提高一倍</strong>。</li>
+</ul>
+
+<div class="impl">
+  <span class="tag">投资含义</span>
+  <div><strong>基板份额要从 20% 出头翻倍</strong>——这是全篇最容易被忽略的硬指标。它同时意味着两件事：<strong>上游基板/载板供应商的订单能见度极高</strong>，以及<strong>封装环节可能成为 2027–2028 年英特尔营收超预期的隐藏变量</strong>。</div>
+</div>
+
+<h3><span class="ch">议题 12</span>代工良率与外部客户进展</h3>
+<ul>
+  <li>18A 良率：<strong>如果要选一个自 18 个月前陈立武加入以来改善最显著的 KPI，那就是 Intel 18A 良率</strong>；<strong>仍按计划在今年年底达到行业标准良率</strong>。</li>
+  <li>18A-P：<strong>18A 积累的所有经验都将传导至 18A-P</strong>；<strong>正开始 Nova Lake 晶圆投片，对这条良率曲线感觉良好</strong>。</li>
+  <li>14A：<strong>缺陷密度曲线看起来非常好</strong>。与历史节点比较，<strong>最具可比性的是 Intel 22nm</strong>——十多年前爬坡，<strong>可能是公司爬坡过的最好节点</strong>。<strong>对缺陷密度与 SRAM 良率非常振奋。</strong></li>
+  <li>14A 进度标志：<strong>0.9 版 PDK 已发布</strong>——这是客户作出<strong>硬性设计决策</strong>所需的关键 PDK。</li>
+  <li>外部客户：<strong>信心在持续增强</strong>；<strong>不会谈论具体客户</strong>（不符合行业惯例），<strong>工作是埋头执行</strong>；<strong>转型不会在几个季度内完成</strong>。</li>
+  <li>时间表：<strong>外部晶圆营收目标时间一直是 2028 年末，可能会更往 2029 年看</strong>，<strong>这一点其实没有变化</strong>。</li>
+  <li>提醒：<strong>即使拿到了设计订单，要把它变成产生营收的晶圆，仍有工作要做</strong>。</li>
+</ul>
+
+<div class="box amber">
+  <h4>这里有一处「话术」值得注意</h4>
+  <p>「目标一直是 2028 年末，我可能会把它更往 2029 年看，<strong>这一点其实没有变化</strong>」——把时间点后移，同时声明「没有变化」，是典型的管理预期手法。<strong>实质含义是：外部晶圆营收的可见收入被推迟了至少一年</strong>，代工故事在 2027 年的报表上基本不会体现。</p>
+</div>
+
+<h3><span class="ch">议题 13</span>让成熟节点晶圆厂更久满载</h3>
+<ul>
+  <li>历史商业模式的问题：<strong>公司从来不是一家做 N-1 的公司</strong>——在最先进制程上<strong>快速爬坡、又快速退坡</strong>，然后把一切转到下一代，<strong>从未真正享受到「曲线下面积」带来的收益</strong>。</li>
+  <li>转折点：<strong>Intel 7 是第一个让公司从「长时间保持资产满载」中受益的节点</strong>，而且<strong>更多是机缘巧合，而非战略使然</strong>。</li>
+  <li>如今的认知：<strong>让较老节点更长时间保持满载，好处非常可观</strong>。</li>
+  <li>硬数据：<strong>目前在 Intel 7 上，每 1 美元有形账面净值能产生 6 至 8 美元自由现金流。</strong></li>
+  <li>延展：<strong>Intel 3 及之后的节点将继续这样做</strong>；<strong>芯片解耦策略有助于实现这一点</strong>。</li>
+  <li>Intel 3 当前的特殊角色：同时承担 <strong>Granite 的计算芯粒、Clearwater 与 Diamond 的基础裸片、Nova Lake 的 I/O 裸片</strong>——<strong>这正是让晶圆厂更长时间保持较高负荷的途径</strong>。</li>
+  <li>客户结构：<strong>正在接触很多不使用最先进制程的客户</strong>；陈立武在 TomorrowX 谈到<strong>一家客户不是 14A 客户，而是 18A-P 客户</strong>。</li>
+</ul>
+
+<div class="quote">
+  <span class="who">原文</span>
+  「我认为，要实现我们认为股东期望、我们也希望给予他们的回报，真正的秘诀是让这些晶圆厂更长时间保持较高负荷。」
+</div>
+
+<div class="impl">
+  <span class="tag">投资含义</span>
+  <div>「<strong>1 美元有形账面净值 → 6–8 美元 FCF</strong>」是这场访谈里唯一一个<strong>资本回报率口径</strong>的硬指标。它把英特尔的重资产从「折旧包袱」重新定义为「现金流引擎」——这是估值方法从 PB 转向 FCF 收益率的逻辑基础。</div>
+</div>
+
+<h3><span class="ch">议题 14</span>毛利率走势与经验法则</h3>
+<ul>
+  <li>继续引导市场参考 <strong>40% 至 60% 的增量毛利率经验法则</strong>，认为这是正确的思考方式。</li>
+  <li>对核心传统业务（客户端 + 服务器 CPU），<strong>历史规律大体仍然成立</strong>。</li>
+  <li>商业模式的不同之处：正在进入<strong>三大新增长业务——专用芯片（PBS）、先进封装、晶圆</strong>。它们是<strong>数十亿美元级的营收机会</strong>，但<strong>至少在初期会稀释毛利率</strong>。</li>
+  <li>沟通难点：<strong>在新业务快速增长的同时，让投资者相信核心传统业务正在取得进展</strong>。</li>
+  <li>Q4 毛利率指引比 Q3 实际<strong>低约 600 个基点</strong>，拆解如下：</li>
+</ul>
+
+<figure>
+  <div class="fig-t">Q4 毛利率指引的 600bps 拆解</div>
+  <div class="fig-s">单位：GAAP 毛利率 %　｜　Q3 实际 43.0%，Q4 指引约 37.0%</div>
+  <svg viewBox="0 0 680 330" role="img" aria-label="毛利率瀑布图">
+    <line x1="40" y1="92" x2="650" y2="92" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="40" y1="172" x2="650" y2="172" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="40" y1="252" x2="650" y2="252" stroke="#eef0f3" stroke-width="1"/>
+    <text x="34" y="96" text-anchor="end" font-size="11" fill="#9aa3af">45%</text>
+    <text x="34" y="176" text-anchor="end" font-size="11" fill="#9aa3af">40%</text>
+    <text x="34" y="256" text-anchor="end" font-size="11" fill="#9aa3af">35%</text>
+
+    <rect x="60" y="92" width="72" height="168" rx="3" fill="#1f4f8f"/>
+    <text x="96" y="84" text-anchor="middle" font-size="13" fill="#1f4f8f" font-weight="700">43.0%</text>
+    <text x="96" y="278" text-anchor="middle" font-size="11.5" fill="#6c7480">Q3 实际</text>
+
+    <line x1="132" y1="92" x2="160" y2="92" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="160" y="92" width="72" height="32" rx="3" fill="#c0392b"/>
+    <text x="196" y="84" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <text x="196" y="278" text-anchor="middle" font-size="11" fill="#6c7480">以色列事故</text>
+
+    <line x1="232" y1="124" x2="260" y2="124" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="260" y="124" width="72" height="32" rx="3" fill="#c0392b" opacity=".82"/>
+    <text x="296" y="116" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <text x="296" y="278" text-anchor="middle" font-size="11" fill="#6c7480">销量</text>
+
+    <line x1="332" y1="156" x2="360" y2="156" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="360" y="156" width="72" height="32" rx="3" fill="#c0392b" opacity=".64"/>
+    <text x="396" y="148" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <text x="396" y="278" text-anchor="middle" font-size="11" fill="#6c7480">产品组合</text>
+
+    <line x1="432" y1="188" x2="460" y2="188" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="460" y="188" width="72" height="72" rx="3" fill="#3b6ea8"/>
+    <text x="496" y="180" text-anchor="middle" font-size="13" fill="#3b6ea8" font-weight="700">37.0%</text>
+    <text x="496" y="278" text-anchor="middle" font-size="11.5" fill="#6c7480">Q4 指引</text>
+
+    <text x="560" y="96" font-size="11.5" fill="#6c7480">事故部分<tspan fill="#3c424e" font-weight="600">不应重演</tspan></text>
+    <text x="560" y="128" font-size="11.5" fill="#6c7480">组合下滑最大驱动<tspan fill="#3c424e" font-weight="600">= PBS</tspan></text>
+    <text x="60" y="312" font-size="11" fill="#9aa3af">注：Q4 指引较 Q3 实际低约 600bps，三项各贡献约 200bps</text>
+  </svg>
+  <figcaption><b>读法：</b>600bps 里有 200bps 是一次性事故（以色列），另外 400bps 是结构性的（销量 + 组合）。真正需要担心的是<b>产品组合那 200bps</b>——它的最大驱动是专用芯片业务，而这项业务正是公司最想加速的。</figcaption>
+</figure>
+
+<ul>
+  <li>2027 年的变数规则（非常干净的判读工具）：
+    <ul>
+      <li><strong>如果增量毛利率是 40%，原因很可能是 PBS 营收占比高于目前规划</strong>；</li>
+      <li><strong>如果增量毛利率是 60%，原因很可能是 PBS 营收占比低于目前规划</strong>。</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="quote">
+  <span class="who">原文</span>
+  「它是影响 2027 年的最大变数之一。」
+</div>
+
+<div class="impl">
+  <span class="tag">投资含义</span>
+  <div>这是一个<strong>反向的估值陷阱</strong>：英特尔最被看好的新业务（ASIC/先进封装），恰恰是<strong>毛利率的最大杀手</strong>。因此「PBS 拿到大客户」这条利好，在<strong>短期报表上会表现为毛利率下滑</strong>。看到毛利率走低就卖、看到毛利率走高就买，很可能完全做反。</div>
+</div>
+
+<h3><span class="ch">议题 15</span>两大机会与收尾</h3>
+<ul>
+  <li>方法论表态：<strong>对亚当·斯密那只看不见的手相当敬重</strong>——<strong>只要时间够长，市场很善于把事情判断对</strong>。</li>
+  <li><strong>机会一：专用芯片业务。</strong>18 个月前陈立武加入时，外界<strong>有很多猜测认为公司有意出售这项业务</strong>；陈立武做完首轮客户倾听之旅后，带回公司的重要结论是：<strong>不应该出售，应该加倍投入</strong>，而公司已经这么做了。<strong>一站式供应商的价值主张，随时间可以变得非常有力。</strong></li>
+  <li><strong>机会二：客户端级 CPU。</strong>当前环境<strong>很难对 PC 市场持乐观态度</strong>；但想想客户端级 CPU 对 AI 基础设施建设将会多么重要——<strong>很难想象，如果长期没有多得多的客户端级 CPU，如何能以经济的方式把 AI 推向边缘端</strong>。</li>
+</ul>
+
+<h2 id="s2"><span class="num">02</span>关键数字总表</h2>
+<p style="font-size:13.5px;color:var(--ink3);margin-top:-2px;">把访谈里所有可量化口径抽出来，便于逐季对照验证。</p>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>维度</th><th>口径 / 数值</th><th>时间</th><th>性质</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PC 终端消费量</td><td class="n">−12%</td><td>2026</td><td>实际/接近实际</td></tr>
+    <tr><td>PC 终端消费量</td><td class="n">−10%</td><td>2027E</td><td>指引</td></tr>
+    <tr><td>PC 业务环比</td><td class="n">−8%</td><td>2026Q3</td><td>实际（指引为持平）</td></tr>
+    <tr><td>PC 业务环比</td><td class="n">≥ −20%</td><td>2026Q4</td><td>指引</td></tr>
+    <tr><td>数据中心环比</td><td class="n">+17%</td><td>2026Q3</td><td>实际（指引 +3%~5%）</td></tr>
+    <tr><td>服务器 CPU TAM</td><td class="n">+30%+</td><td>2027E</td><td>行业判断</td></tr>
+    <tr><td>Granite 出货增速</td><td class="n">30% 的数倍</td><td>2027E</td><td>公司判断</td></tr>
+    <tr><td>核心数增长</td><td class="n">40%–50%</td><td>2026</td><td>实际</td></tr>
+    <tr><td>核心数增长</td><td class="n">30%–40%</td><td>2027E</td><td>判断（更高基数）</td></tr>
+    <tr><td>每核心 ASP</td><td class="n">大致持平</td><td>未来</td><td>指引（历史 −10%~−15%）</td></tr>
+    <tr><td>资本开支</td><td class="n">200 亿美元</td><td>2026</td><td>按计划达成</td></tr>
+    <tr><td>Q4 资本支出 / Q3</td><td class="n">约 2 倍</td><td>2026Q4</td><td>节奏</td></tr>
+    <tr><td>资本开支</td><td class="n">显著增加（无数字）</td><td>2027</td><td>指引</td></tr>
+    <tr><td>爱尔兰晶圆投片量</td><td class="n">同比 +100%</td><td>2027E</td><td>判断</td></tr>
+    <tr><td>爱尔兰设备装配率</td><td class="n">略高于 50%</td><td>当前</td><td>现状</td></tr>
+    <tr><td>投片 → 产出周期</td><td class="n">约 6 个月</td><td>—</td><td>生产周期</td></tr>
+    <tr><td>Intel 7 资本效率</td><td class="n">1 美元有形净值 → 6–8 美元 FCF</td><td>当前</td><td>实际</td></tr>
+    <tr><td>增量毛利率</td><td class="n">40%–60%</td><td>2027</td><td>经验法则</td></tr>
+    <tr><td>Q4 毛利率</td><td class="n">−600bps（200/200/200）</td><td>2026Q4</td><td>指引</td></tr>
+    <tr><td>Clearwater Forest 需求/供应</td><td class="n">2.5 倍</td><td>当前</td><td>实际</td></tr>
+    <tr><td>基板市场份额</td><td class="n">20% 出头</td><td>当前</td><td>实际</td></tr>
+    <tr><td>基板份额目标</td><td class="n">未来几年翻倍</td><td>2028 前后</td><td>目标</td></tr>
+    <tr><td>外部晶圆营收目标</td><td class="n">2028 年末 → 更可能 2029</td><td>—</td><td>目标（已后移）</td></tr>
+    <tr><td>PBS 业务规模</td><td class="n">2 亿 → 数十亿美元（年化）</td><td>18 个月</td><td>实际</td></tr>
+    <tr><td>2030 服务器 CPU TAM</td><td class="n">＞2000 亿美元</td><td>2030E</td><td>行业判断</td></tr>
+    <tr><td>长期服务器结构</td><td class="n">头节点 25 / 传统 25 / 智能体 50</td><td>长期</td><td>判断</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="s3"><span class="num">03</span>美股与 ETF 投资映射</h2>
+
+<p>这一节把访谈里的<strong>因果链</strong>拆成可交易的标的。逻辑链条只有一条主干：<strong>AI 基建推高服务器需求 → 服务器 CPU TAM +30% → 但英特尔被晶圆与基板卡住 → 缺口外溢给竞争者 → 同时内存涨价压制 PC → PC 链条进入两年的量价背离。</strong></p>
+
+<h3>英特尔自身：一个「基本面向上、估值向下」的错位</h3>
+
+<figure>
+  <div class="fig-t">INTC 的 52 周价格位置</div>
+  <div class="fig-s">单位：美元　｜　截至 2026-12-08 前后公开市场数据，非实时报价</div>
+  <svg viewBox="0 0 680 168" role="img" aria-label="INTC 52 周价格区间">
+    <line x1="60" y1="86" x2="620" y2="86" stroke="#eef0f3" stroke-width="10" stroke-linecap="round"/>
+    <line x1="83.1" y1="86" x2="193" y2="86" stroke="#1e7a4b" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <line x1="193" y1="86" x2="584.3" y2="86" stroke="#c0392b" stroke-width="10" stroke-linecap="round" opacity=".22"/>
+
+    <circle cx="83.1" cy="86" r="6" fill="#fff" stroke="#1e7a4b" stroke-width="3"/>
+    <text x="83.1" y="66" text-anchor="middle" font-size="12" fill="#1e7a4b" font-weight="700">34.95</text>
+    <text x="83.1" y="112" text-anchor="middle" font-size="10.5" fill="#6c7480">52 周低</text>
+
+    <circle cx="193" cy="86" r="7" fill="#1f4f8f" stroke="#fff" stroke-width="2.5"/>
+    <text x="193" y="66" text-anchor="middle" font-size="12.5" fill="#1f4f8f" font-weight="700">约 58.5</text>
+    <text x="193" y="112" text-anchor="middle" font-size="10.5" fill="#1f4f8f" font-weight="700">现价区间</text>
+
+    <circle cx="390.3" cy="86" r="6" fill="#fff" stroke="#a8813a" stroke-width="3"/>
+    <text x="390.3" y="66" text-anchor="middle" font-size="12" fill="#a8813a" font-weight="700">100.78</text>
+    <text x="390.3" y="112" text-anchor="middle" font-size="10.5" fill="#6c7480">分析师均价目标</text>
+
+    <circle cx="584.3" cy="86" r="6" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+    <text x="584.3" y="66" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">142.35</text>
+    <text x="584.3" y="112" text-anchor="middle" font-size="10.5" fill="#6c7480">52 周高</text>
+
+    <text x="60" y="146" font-size="11" fill="#9aa3af">当前价距 52 周高点回撤约 59%；距 52 周低点上涨约 67%；市值约 3100 亿美元</text>
+  </svg>
+  <figcaption><b>读法：</b>股价在 Q3 财报后单日盘后一度跌超两成，此后持续在 55–62 美元区间震荡。<b>现价距分析师均价目标仍有约 70% 空间</b>，但距 52 周高点已回撤近六成——这个组合本身就是「预期被打掉、但逻辑没被推翻」的典型形态。</figcaption>
+</figure>
+
+<div class="box red">
+  <h4>为什么这场访谈对 INTC 的股价是「先利空、后利多」</h4>
+  <ul>
+    <li><strong>利空的部分全在短期：</strong>Q4 PC 环比 ≥−20%、Q4 毛利率 −600bps、2027Q1 库存逆风、无法承诺数据中心逐季增长。这四项直接压低了 2027 上半年的盈利预期。</li>
+    <li><strong>利多的部分全在中长期：</strong>服务器 TAM +30%、Granite 增速是 30% 的数倍、18A 年底达标、14A 缺陷密度对标 22nm、PBS 从 2 亿到数十亿、基板份额要翻倍。</li>
+    <li><strong>两者的时间差大约是三到四个季度</strong>——这正是估值重塑通常发生的位置。</li>
+  </ul>
+</div>
+
+<h3>直接与间接受益 / 受损标的</h3>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>标的</th><th>代码</th><th>与访谈的逻辑关联</th><th>方向</th><th>关键风险</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>英特尔</strong></td><td>INTC</td>
+      <td>访谈主体。四条主线（服务器缺货、18A/14A 良率、先进封装、PBS）全部指向 2027H2 之后的营收结构改善；但 2027H1 被 PC 与库存双杀。</td>
+      <td><span class="pill bull">偏多（中长期）</span></td>
+      <td>PBS 占比上升反而压低毛利率；外部晶圆营收已后移到 2029</td>
+    </tr>
+    <tr>
+      <td><strong>AMD</strong></td><td>AMD</td>
+      <td>最直接的「缺口承接者」。英特尔明确说<strong>明年跟不上 30% 的出货增长，瓶颈在 Intel 7-10</strong>——这部分需求只能由 EPYC 接走。份额提升是机械性的，不需要 AMD 做对什么。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>自身也受先进制程产能约束；企业 IT 预算若收缩则同步受损</td>
+    </tr>
+    <tr>
+      <td><strong>英伟达</strong></td><td>NVDA</td>
+      <td>双重身份：① <strong>Vera Rubin 是英特尔头节点份额下滑的直接原因</strong>（利空英特尔）；② 同时<strong>与英特尔联合开发定制 Xeon 集成进 NVLink</strong>（绑定关系）。对 NVDA 本身，服务器 CPU 越紧张，整机方案价值越高。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>AI 资本开支节奏；本访谈未提供 NVDA 自身需求增量信息</td>
+    </tr>
+    <tr>
+      <td><strong>微软</strong></td><td>MSFT</td>
+      <td>已<strong>签约成为英特尔 EMIB 先进封装客户</strong>（TomorrowX 联合新闻稿）。同时是端侧 AI / Copilot+ PC 的主要推手，Nova Lake 与「本地智能体主机」叙事与其战略同向。</td>
+      <td><span class="pill bull">偏多（边际利好）</span></td>
+      <td>封装订单体量相对微软总营收极小，对股价影响有限</td>
+    </tr>
+    <tr>
+      <td><strong>美光</strong></td><td>MU</td>
+      <td><strong>全篇最确定的受益方</strong>。英特尔把 PC 疲软的主因直接归给<strong>内存涨价且短期不会缓解</strong>——这是需求端对存储价格的一次官方背书。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>涨价若过度抑制终端需求，2027H2 后可能反噬（量缩）</td>
+    </tr>
+    <tr>
+      <td><strong>Arm Holdings</strong></td><td>ARM</td>
+      <td>访谈里被点名的<strong>长期受威胁方</strong>：英特尔把「2027 年拿下一家超大规模客户从 Arm 转 x86」设为公开 KPI，并称 Arm 自研商用芯片「正在变成竞争者」。</td>
+      <td><span class="pill neu">中性偏空</span></td>
+      <td>该 KPI 落地概率不高；Arm 在超大规模自研中地位仍稳固</td>
+    </tr>
+    <tr>
+      <td><strong>博通</strong></td><td>AVGO</td>
+      <td>英特尔明确说<strong>自己的 PBS 业务「很像博通和迈威尔」</strong>——即公开宣示进入同一赛道。短期无实质冲击，长期是 ASIC 设计服务份额的竞争者。</td>
+      <td><span class="pill neu">中性</span></td>
+      <td>博通在超大规模客户关系与 IP 上仍显著领先</td>
+    </tr>
+    <tr>
+      <td><strong>迈威尔</strong></td><td>MRVL</td>
+      <td>同上，被点名为对标对象。英特尔以「一站式（IP + 设计 + 晶圆 + 封装）」为差异化，恰好是 Marvell 缺少晶圆与封装的部分。</td>
+      <td><span class="pill neu">中性偏空</span></td>
+      <td>定制 ASIC 需求总量在扩张，份额之争未必是零和</td>
+    </tr>
+    <tr>
+      <td><strong>应用材料</strong></td><td>AMAT</td>
+      <td>资本开支链条：2026 年 200 亿美元、Q4 是 Q3 两倍、<strong>2027 年显著增加</strong>，且爱尔兰扩产、俄勒冈重启、亚利桑那分流三地同时推进。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>2027 年资本开支无具体数字，增幅存在预期差</td>
+    </tr>
+    <tr>
+      <td><strong>泛林集团</strong></td><td>LRCX</td>
+      <td>同上，且「让成熟节点更久满载」意味着<strong>N-1 节点的设备与升级需求被拉长</strong>，而非一次性采购。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>存储资本开支与逻辑资本开支可能此消彼长</td>
+    </tr>
+    <tr>
+      <td><strong>科磊</strong></td><td>KLAC</td>
+      <td>良率爬坡的直接受益者：18A 年底达行业标准良率、14A 缺陷密度对标 22nm、0.9 PDK 已发布——<strong>每一步良率改善都对应检测与量测强度提升</strong>。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>估值处于高位，对订单节奏敏感</td>
+    </tr>
+    <tr>
+      <td><strong>安靠</strong></td><td>AMKR</td>
+      <td>先进封装主题的纯玩家。英特尔称外部封装涵盖 Foveros / EMIB / EMIB-T 且「兴趣令人振奋」，说明<strong>先进封装整体产能处于卖方市场</strong>。</td>
+      <td><span class="pill watch">观察</span></td>
+      <td>与英特尔自有封装存在直接竞争，未必分到订单</td>
+    </tr>
+    <tr>
+      <td><strong>惠普</strong></td><td>HPQ</td>
+      <td>PC 链条受损方：<strong>2026 −12%、2027 −10% 的终端量下滑 + 内存成本上升</strong>，量价双杀，且公司明确说「完全没有降配」意味着<strong>成本无法通过降规格转嫁</strong>。</td>
+      <td><span class="pill bear">偏空</span></td>
+      <td>若内存价格在 2027H2 回落，毛利率有修复弹性</td>
+    </tr>
+    <tr>
+      <td><strong>戴尔</strong></td><td>DELL</td>
+      <td>同上，且企业 PC 占比更高。访谈提到企业采购「买的是功能配置齐全的 PC」，短期 ASP 有支撑，但 2027H1 的库存调整会先打到出货。</td>
+      <td><span class="pill bear">偏空</span></td>
+      <td>AI 服务器业务占比上升可能对冲 PC 疲软</td>
+    </tr>
+    <tr>
+      <td><strong>高通</strong></td><td>QCOM</td>
+      <td>访谈暗指的对象：<strong>「某家基于 Arm 内核的新进入者设定了高 PC 份额目标但从未实现」</strong>，且其笔记本续航并不优于 Lunar Lake / Panther Lake。这是对 Arm PC 叙事的直接否定。</td>
+      <td><span class="pill neu">中性偏空</span></td>
+      <td>PC 业务占比小；手机与汽车业务才是主逻辑</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>ETF 层面的表达方式</h3>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>ETF</th><th>代码</th><th>适配本文逻辑的原因</th><th>方向</th><th>注意</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>VanEck 半导体</strong></td><td>SMH</td>
+      <td>覆盖 NVDA、AVGO、MU、AMAT、LRCX、KLAC、AMD 等本文几乎所有受益标的，是「服务器 CPU + 内存涨价 + 资本开支」三条线的一篮子表达。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>权重高度集中于 NVDA/TSM，英特尔权重相对低，对本文的纯度不如 SOXX</td>
+    </tr>
+    <tr>
+      <td><strong>iShares 半导体</strong></td><td>SOXX</td>
+      <td>英特尔权重显著高于 SMH，<strong>是表达「英特尔困境反转」最直接的 ETF 工具</strong>；同时覆盖设备与模拟链。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>INTC 权重高意味着短期会同步承受 PC 与毛利率利空</td>
+    </tr>
+    <tr>
+      <td><strong>SPDR 标普半导体（等权）</strong></td><td>XSD</td>
+      <td>等权结构，<strong>单一个股（含英特尔）的影响力被放大</strong>，适合表达「中小市值半导体 + 英特尔修复」的组合观点。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>流动性弱于 SMH/SOXX；等权也意味着不享受龙头溢价</td>
+    </tr>
+    <tr>
+      <td><strong>First Trust 纳斯达克半导体</strong></td><td>FTXL</td>
+      <td>覆盖面更广、包含更多设备与材料公司，与「资本开支显著增加 + 成熟节点满载」这条线的契合度更高。</td>
+      <td><span class="pill watch">观察</span></td>
+      <td>规模与流动性较小，买卖价差更宽</td>
+    </tr>
+    <tr>
+      <td><strong>科技板块选择</strong></td><td>XLK</td>
+      <td>当不想承担单一半导体波动、但又想保留 MSFT（EMIB 客户 + 端侧 AI）与 NVDA 敞口时的折中方案。</td>
+      <td><span class="pill neu">中性</span></td>
+      <td>半导体权重被软件稀释，对本文逻辑的敏感度低</td>
+    </tr>
+    <tr>
+      <td><strong>韩国市场</strong></td><td>EWY</td>
+      <td>三星与 SK 海力士合计权重高，是<strong>「内存涨价且短期不缓解」这条判断最纯粹的表达</strong>，且不受美股半导体估值影响。</td>
+      <td><span class="pill bull">偏多</span></td>
+      <td>受汇率与地缘因素扰动；与 MU 存在重复暴露</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box amber">
+  <h4>一个必须说明的口径问题</h4>
+  <p>本文所有「方向」判断都是<strong>对访谈内容的逻辑推演，不是对个股的评级</strong>。英特尔管理层在访谈中<strong>不会、也没有</strong>评论其他公司；把「英特尔供应不足」推演为「AMD 受益」，是分析者的推论而非原文观点。同理，「内存涨价压制 PC」是英特尔对自身业务的归因，不能直接等同于存储厂商的盈利预测。</p>
+</div>
+
+<h2 id="s4"><span class="num">04</span>五条投资主线</h2>
+
+<div class="lines">
+  <div class="line-card">
+    <div class="no">01</div>
+    <h4>服务器 CPU 的「供给约束型景气」</h4>
+    <p>TAM +30%，但龙头供不上货。这种景气最典型的特征是<strong>涨价与份额再分配同时发生</strong>——受益的不只是龙头，更是能交货的二线。</p>
+    <div class="tk">表达：<b>AMD</b>（份额）、<b>SOXX / SMH</b>（板块）</div>
+  </div>
+  <div class="line-card">
+    <div class="no">02</div>
+    <h4>内存涨价是 2027 年最硬的成本变量</h4>
+    <p>英特尔把 PC 两年最差下滑的主因归给内存，并说「短期不会缓解」。这是需求方对<strong>存储价格粘性</strong>的罕见确认。</p>
+    <div class="tk">表达：<b>MU</b>、<b>EWY</b>；反向：<b>HPQ / DELL</b></div>
+  </div>
+  <div class="line-card">
+    <div class="no">03</div>
+    <h4>资本开支的「三地同时开工」</h4>
+    <p>2026 年 200 亿美元、Q4 翻倍、2027 年显著增加，爱尔兰 / 俄勒冈 / 亚利桑那同时推进，且成熟节点要「更久满载」。</p>
+    <div class="tk">表达：<b>AMAT</b>、<b>LRCX</b>、<b>KLAC</b>、<b>FTXL</b></div>
+  </div>
+  <div class="line-card">
+    <div class="no">04</div>
+    <h4>先进封装是被低估的第二增长曲线</h4>
+    <p>微软已签约 EMIB；Foveros / EMIB / EMIB-T 全线有外部兴趣；EMIB-T 于 2027H2 爬坡；基板份额要从 20% 出头翻倍。</p>
+    <div class="tk">表达：<b>INTC</b>（自有）、<b>MSFT</b>（客户）、<b>AMKR</b>（同业）</div>
+  </div>
+  <div class="line-card">
+    <div class="no">05</div>
+    <h4>端侧 AI 是一个 2028 年才兑现的期权</h4>
+    <p>「本地智能体主机 + 大 LLM + 免费 token」的设想目前只有概念、样机与人事安排，Nova Lake 2027 年初才发布，商业化要更晚。</p>
+    <div class="tk">表达：<b>INTC</b>、<b>MSFT</b>；时间成本高，不宜提前定价</div>
+  </div>
+  <div class="line-card">
+    <div class="no">—</div>
+    <h4>一条不该做的交易</h4>
+    <p>不要因为「PBS 拿到超大规模客户」就去买英特尔——按管理层自己的规则，<strong>那会让增量毛利率落到 40% 而不是 60%</strong>。这个利好会在毛利率上先表现为利空。</p>
+    <div class="tk">这是本文最反直觉、也最实用的一条</div>
+  </div>
+</div>
+
+<h2 id="s5"><span class="num">05</span>多空分歧与待验证假设</h2>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th style="width:50%">看多的三条依据（管理层口径）</th><th style="width:50%">看空的三条依据（同一份材料里的反证）</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>① 服务器 TAM +30%，Granite 增速是其数倍</strong><br>需求侧不需要论证，只需要产能。核心数增长 30–40% + 每核 ASP 持平，营收弹性远大于出货弹性。</td>
+      <td><strong>① 增长的「质量」在恶化</strong><br>今年多出的 100 亿美元营收里，有一部分是<strong>吃季初库存</strong>吃出来的，库存已到「不可持续」水平。这意味着<strong>明年的增长要先填补今年的透支</strong>。</td>
+    </tr>
+    <tr>
+      <td><strong>② 18A 良率年底达行业标准，14A 缺陷密度对标 22nm</strong><br>这是陈立武任内改善最大的 KPI，且 0.9 PDK 已交付，客户可做硬性设计决策。</td>
+      <td><strong>② 代工收入被推后到 2029</strong><br>「2028 年末，可能会更往 2029 年看，这一点其实没有变化」——<strong>代工故事在 2027 年报表上几乎为零</strong>，但折旧与资本开支已经开始计入。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 新业务打开 TAM：PBS 从 2 亿到数十亿、封装客户落地、基板份额翻倍</strong><br>「一站式供应商」是结构性差异化，尤其对想省掉中间商的超大规模厂商。</td>
+      <td><strong>③ 新业务全部稀释毛利率</strong><br>三大新业务「至少在初期会稀释毛利率」，而 PBS 是 2027 年<strong>最大变数</strong>。规模越成功，毛利率越难看。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box purple">
+  <h4>三个必须在 2027 年验证的关键假设</h4>
+  <ol>
+    <li><strong>Intel 3 产能能否在 2027 年中如期形成产出。</strong>这是「条条道路都要经过 Intel 3」的唯一验证点。俄勒冈 Q4 投片、6 个月周期、年中产出——延迟一个季度，全年营收指引就要重做。</li>
+    <li><strong>每核心 ASP 能否真的「持平」。</strong>这是全篇最乐观、也最缺乏外部验证的假设。历史上是每年 −10%~−15%，如今说持平，等于<strong>假设竞争格局从价格战转为供给约束</strong>。若实际仍下滑 5%，核心数增长 30–40% 带来的营收弹性会被吃掉一半。</li>
+    <li><strong>PBS 能否拿下一家从 Arm 转 x86 的超大规模客户。</strong>管理层把它设为 2027 年公开 KPI，但同时也承认「需要先推出更现代化的 x86 内核」。这是一个<strong>需要两个条件同时成立</strong>的目标。</li>
+  </ol>
+</div>
+
+<h2 id="s6"><span class="num">06</span>跟踪日历：什么时候该重新看这份材料</h2>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>时间</th><th>事件</th><th>要验证什么</th><th>影响标的</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="n">2027 年 1 月</td><td>CES 2027</td><td>端侧 AI / 智能体主机的具体产品形态；Nova Lake 是否如约发布</td><td>INTC、MSFT、QCOM</td></tr>
+    <tr><td class="n">2027 年 1 月下旬</td><td>2026 Q4 财报</td><td>PC 环比是否真的 ≥−20%；毛利率是否落在 37% 附近；季初库存降到什么水平</td><td>INTC、HPQ、DELL、MU</td></tr>
+    <tr><td class="n">2027 年 4 月</td><td>2027 Q1 财报</td><td>服务器能否恢复环比增长；Intel 3 产能爬坡的定性描述</td><td>INTC、AMD</td></tr>
+    <tr><td class="n">2027 年年中</td><td>俄勒冈 Intel 3 产出节点</td><td>供应拐点的第一个硬验证；爱尔兰投片量是否同比翻倍</td><td>INTC、AMAT、LRCX</td></tr>
+    <tr><td class="n">2027 年内</td><td>Diamond Rapids 发布</td><td>单线程性能是否真的「比最初设想更强」；SMT 缺失的实际影响</td><td>INTC、AMD、ARM</td></tr>
+    <tr><td class="n">2027 年下半年</td><td>EMIB-T 开始爬坡</td><td>超大基板良率是否达标；外部封装客户是否从 1 家变多家</td><td>INTC、MSFT、AMKR</td></tr>
+    <tr><td class="n">2027 年全年</td><td>PBS 客户 KPI</td><td>是否出现「从 Arm 转 x86」的超大规模客户</td><td>INTC、AVGO、MRVL、ARM</td></tr>
+    <tr><td class="n">2028 年末 / 2029</td><td>外部晶圆营收</td><td>从「设计订单」到「产生营收的晶圆」的转化进度</td><td>INTC</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">07</span>总结一下</h2>
+
+<div class="box green">
+  <p><strong>这场访谈真正的信息不是「英特尔好不好」，而是「英特尔把问题定义清楚了」。</strong></p>
+  <p>它承认了三件难看的事：PC 要经历史上最差的两年、服务器供不上货、毛利率会被自己最看好的新业务拖低。同时它也给出了三条可验证的路径：Intel 3 产能、18A/14A 良率、先进封装与 PBS 的一站式模式。</p>
+  <p>对投资者而言，最有价值的三句话是：</p>
+  <ul>
+    <li><strong>PC 的底在 2027 年年中</strong>，不是 2026Q4，也不是 2027Q1——库存改善与出货贴近消费量都发生在下半年。</li>
+    <li><strong>服务器 30% 的 TAM 增长，英特尔只能吃下一部分</strong>，剩下的缺口是竞争者的机械性份额。这比任何需求预测都更确定。</li>
+    <li><strong>毛利率下滑不必然是坏事</strong>——按管理层自己的规则，增量毛利率落到 40% 恰恰说明高毛利的 ASIC 业务跑得比规划更快。看到毛利率降就卖，很可能做反。</li>
+  </ul>
+  <p style="margin-bottom:0;">至于股价，现价对应的是一个「短期利空已充分定价、长期逻辑尚未被验证」的中间状态。<strong>真正的分歧点不在 PC，而在 2027 年年中那批 Intel 3 晶圆能不能按时出来。</strong></p>
+</div>
+
+<div class="disc">
+  <b>数据与口径说明</b><br>
+  ① 本报告正文观点、引述与前瞻数字<strong>全部来自原文访谈</strong>（微信公众号文章《英特尔富国会议要点》，2026-12-09 发布），未作删改或合并。<br>
+  ② Q3 2026 财务数据（营收 165.13 亿美元 / 同比 +21% / GAAP 毛利率 43% / DCAI 同比 +78% / 代工同比 +58% / CCG 同比 −5%）来自英特尔 2026 财年第三财季公开财报及公开报道，用于校验访谈中的定性表述。<br>
+  ③ 行情数据（INTC 约 58.5 美元、市值约 3100 亿美元、52 周区间 34.95–142.35 美元、分析师均价目标 100.78 美元）为 2026-12-08 前后<strong>公开市场信息</strong>，非实时报价，仅用于说明价格位置，不构成任何价位判断。<br>
+  ④ 本次金融数据接口不可用，行情部分已改用公开信息并在文中标注，特此说明。<br>
+  ⑤ 所有「方向」标签均为<strong>基于访谈逻辑的推演</strong>，不代表对任何证券的评级或目标价。
+</div>
+
+<div class="disc" style="margin-top:14px;background:#fff8f6;border-color:#f3d9d3;">
+  <b>免责声明</b><br>
+  ⚠️ 以上内容由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。投资有风险，决策需谨慎。文中提及的所有公司、代码与 ETF 仅用于说明产业逻辑，不构成买卖要约。前瞻性陈述受多重风险与不确定性影响，实际结果可能与文中预期存在重大差异。
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>176 倍的诱惑：MiniMax 把 KV Cache 搬进 SSD · 全文精读与美股/ETF 投资映射</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --ink-2:#3d4450; --ink-3:#6b7280;
+    --line:#e4e7ec; --blue:#1f5fbf; --blue-soft:#eaf1fc; --red:#c0392b; --red-soft:#fdeeec;
+    --green:#1e7a4b; --green-soft:#eaf6ef; --amber:#a86400; --amber-soft:#fdf3e3;
+    --purple:#5b3fa8; --purple-soft:#f1ecfb; --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px 90px;}
+
+  header.top{padding:54px 0 26px;border-bottom:1px solid var(--line);margin-bottom:22px;}
+  .kicker{font-size:12.5px;letter-spacing:.14em;color:var(--blue);font-weight:600;margin-bottom:14px;}
+  h1{font-size:31px;line-height:1.32;margin:0 0 12px;letter-spacing:-.015em;font-weight:700;}
+  .sub{font-size:16.5px;color:var(--ink-2);margin:0 0 18px;line-height:1.65;}
+  .meta{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 20px;}
+
+  h2{font-size:22px;margin:54px 0 10px;padding-top:20px;border-top:1px solid var(--line);font-weight:700;letter-spacing:-.01em;}
+  h2 .num{color:var(--blue);font-weight:600;margin-right:9px;}
+  h3{font-size:17.5px;margin:34px 0 8px;font-weight:650;}
+  h3 .ch{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--ink-2);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px;letter-spacing:.03em;}
+  h4{font-size:14.5px;margin:22px 0 6px;font-weight:650;color:var(--ink-2);}
+  p{margin:9px 0;}
+  ul,ol{margin:9px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  strong{font-weight:650;}
+
+  .tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 26px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;}
+  .kpi .lab{font-size:12px;color:var(--ink-3);margin-bottom:6px;line-height:1.4;}
+  .kpi .val{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.25;}
+  .kpi .note{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.5;}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0;}
+  .box.blue{background:var(--blue-soft);border-color:#cfdff7;}
+  .box.red{background:var(--red-soft);border-color:#f6d5d0;}
+  .box.amber{background:var(--amber-soft);border-color:#f0dfbe;}
+  .box.green{background:var(--green-soft);border-color:#cfe8d9;}
+  .box.purple{background:var(--purple-soft);border-color:#ddd2f5;}
+  .box h4{margin-top:0;}
+  .box p:last-child{margin-bottom:0;}
+  .box ul:last-child,.box ol:last-child{margin-bottom:0;}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--card);}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6;}
+  th{background:#f0f2f5;font-weight:650;font-size:12px;color:var(--ink-2);}
+  tr:last-child td{border-bottom:none;}
+  td.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:600;white-space:nowrap;color:var(--blue);}
+  td.n{color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;}
+  .tbl-note{font-size:12px;color:var(--ink-3);margin:-6px 0 18px;line-height:1.6;}
+
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin:0 5px 4px 0;white-space:nowrap;}
+  .t-blue{background:var(--blue-soft);color:var(--blue);}
+  .t-red{background:var(--red-soft);color:var(--red);}
+  .t-green{background:var(--green-soft);color:var(--green);}
+  .t-amber{background:var(--amber-soft);color:var(--amber);}
+  .t-purple{background:var(--purple-soft);color:var(--purple);}
+  .t-gray{background:#eef0f3;color:var(--ink-2);}
+
+  .chain{display:flex;align-items:stretch;gap:0;margin:20px 0;flex-wrap:wrap;}
+  .chain .node{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 10px;text-align:center;}
+  .chain .node .n{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:4px;}
+  .chain .node .t{font-size:13px;font-weight:650;line-height:1.4;}
+  .chain .node .s{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.4;}
+  .chain .arrow{display:flex;align-items:center;color:#b9c0cc;font-size:16px;padding:0 5px;}
+
+  /* ===== 分层堆叠图 ===== */
+  .stack{margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);}
+  .stack .lay{display:grid;grid-template-columns:132px 1fr 92px;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);}
+  .stack .lay:last-child{border-bottom:none;}
+  .stack .lay .k{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;}
+  .stack .lay .d{font-size:12.5px;color:var(--ink-2);line-height:1.62;}
+  .stack .lay .s{text-align:right;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;}
+  .stack .lay.closed{background:#fdf7f6;}
+  .stack .lay.closed .s{color:var(--red);}
+  .stack .lay.open{background:#f3f9f6;}
+  .stack .lay.open .s{color:var(--green);}
+  .stack .lay.hw{background:#f7f9fc;}
+  .stack .lay.hw .s{color:var(--ink-3);}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  .grid2 .box{margin:0;}
+
+  .pt{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:12px 16px;margin:10px 0;}
+  .pt .h{font-weight:650;font-size:14px;margin-bottom:3px;}
+  .pt .b{font-size:13.5px;color:var(--ink-2);}
+  .pt.red{border-left-color:var(--red);}
+  .pt.green{border-left-color:var(--green);}
+  .pt.amber{border-left-color:var(--amber);}
+  .pt.purple{border-left-color:var(--purple);}
+
+  .quote{background:#fbfbfc;border:1px solid var(--line);border-left:3px solid var(--ink-2);border-radius:6px;padding:12px 16px;margin:12px 0;font-size:14px;color:var(--ink-2);}
+  .quote .who{display:block;font-size:11.5px;color:var(--ink-3);margin-top:6px;letter-spacing:.02em;}
+
+  .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.75;}
+
+  .step{display:flex;gap:14px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+  .step .no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .step .c{flex:1;}
+  .step .c .t{font-weight:650;font-size:14.5px;margin-bottom:3px;}
+  .step .c .b{font-size:13.5px;color:var(--ink-2);}
+
+  /* ===== 目录 ===== */
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:22px 0 8px;}
+  nav.toc .h{font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:600;margin-bottom:10px;}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;columns:2;column-gap:30px;font-size:13px;}
+  nav.toc li{margin:4px 0;break-inside:avoid;}
+  nav.toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted #cfd4dd;}
+  nav.toc a:hover{color:var(--blue);border-bottom-color:var(--blue);}
+
+  /* ===== 图表通用 ===== */
+  figure{margin:20px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 12px;}
+  figure svg{display:block;width:100%;height:auto;}
+  figcaption{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.6;}
+  figcaption b{color:var(--ink-2);font-weight:600;}
+
+  /* ===== CSS 条形图 ===== */
+  .bars{margin:6px 0 2px;}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #eef0f3;}
+  .bar-row:last-child{border-bottom:none;}
+  .bar-row .bl{font-size:12.5px;color:var(--ink-2);line-height:1.35;}
+  .bar-row .bl small{display:block;font-size:10.5px;color:var(--ink-3);}
+  .bar-track{background:#f2f4f7;border-radius:4px;height:22px;position:relative;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;
+    font-size:11px;font-weight:700;color:#fff;white-space:nowrap;}
+  .bar-row .bv{font-size:12px;font-weight:650;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+  /* ===== 时间轴 ===== */
+  .tl{position:relative;margin:22px 0 6px;padding-left:26px;}
+  .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#cfdff7,#e4e7ec);}
+  .tl .ev{position:relative;padding:0 0 16px 0;}
+  .tl .ev:before{content:"";position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--blue);}
+  .tl .ev.hot:before{background:var(--red);border-color:var(--red);}
+  .tl .ev .d{font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:.02em;}
+  .tl .ev.hot .d{color:var(--red);}
+  .tl .ev .t{font-size:14px;font-weight:650;margin:1px 0 2px;}
+  .tl .ev .b{font-size:13px;color:var(--ink-2);line-height:1.65;}
+
+  /* ===== 对比表内高亮 ===== */
+  .up{color:var(--red);font-weight:650;}
+  .down{color:var(--green);font-weight:650;}
+  .hl{background:#fffbe8;}
+
+  @media (max-width:820px){
+    .tldr{grid-template-columns:repeat(2,1fr);}
+    nav.toc ol{columns:1;}
+    .grid2{grid-template-columns:1fr;}
+    .bar-row{grid-template-columns:96px 1fr 76px;}
+    h1{font-size:25px;}
+    .chain{flex-direction:column;}
+    .chain .arrow{transform:rotate(90deg);padding:2px 0;}
+  }
+  @media (max-width:520px){
+    .tldr{grid-template-columns:1fr;}
+    body{font-size:14.5px;}
+    table{font-size:12px;}
+    th,td{padding:7px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">研报精读 · AI 推理成本 / 存储分层 / 美股与 ETF 投资映射</div>
+  <h1>176 倍的诱惑：MiniMax 把 KV Cache 搬进 SSD，HBM 的定价逻辑开始松动</h1>
+  <p class="sub">一篇关于「用 1.25 美元/GB 的固态硬盘，去扛 220 美元/GB 的高带宽显存」的技术报道。它表面在讲一个开源项目，实质在讲 AI 推理的第四层成本革命——以及这场革命会怎样重新分配存储产业链的利润。</p>
+  <div class="meta">
+    <span>原文：《MiniMax 176倍"做多"SSD》，腾讯科技，2026-12-08 16:41</span>
+    <span>精读整理：2026-12-08</span>
+    <span>行情基准：2026-12-07 美股收盘 / 12-04 估值</span>
+  </div>
+</header>
+
+<div class="tldr">
+  <div class="kpi"><div class="lab">单位容量成本差</div><div class="val" style="color:var(--red);">176 倍</div><div class="note">HBM 约 220 美元/GB vs SSD 约 1.25 美元/GB</div></div>
+  <div class="kpi"><div class="lab">高并发吞吐差（1,152 路）</div><div class="val" style="color:var(--red);">22.7 倍</div><div class="note">SSD 方案 47,600 TPS vs 全 HBM 方案 2,100 TPS</div></div>
+  <div class="kpi"><div class="lab">低并发时几乎无损</div><div class="val">14.2 ms</div><div class="note">768 路下中位延迟与全 HBM 方案完全一致</div></div>
+  <div class="kpi"><div class="lab">单会话 KV 中位数</div><div class="val">5.48 GB</div><div class="note">一个双节点单元挂 1,700–4,000 会话 = 9.4–21.9 TB</div></div>
+  <div class="kpi"><div class="lab">开源范围（已核对 GitHub）</div><div class="val">MIT</div><div class="note">仅块级 I/O 库 + 单块读写示例；不含权重、预取调度、压测脚本</div></div>
+  <div class="kpi"><div class="lab">同日市场反应</div><div class="val" style="color:var(--green);">-11.35%</div><div class="note">12/07 闪迪跌 11.35%、美光跌 6.73%、费半跌 3.96%</div></div>
+</div>
+
+<nav class="toc">
+  <div class="h">目录</div>
+  <ol>
+    <li><a href="#c1">一、这篇文章到底在讲什么</a></li>
+    <li><a href="#c2">二、先把 KV Cache 讲清楚</a></li>
+    <li><a href="#c3">三、三层存储的成本悬崖</a></li>
+    <li><a href="#c4">四、MFlashKV 的三招与架构</a></li>
+    <li><a href="#c5">五、实测数据：拐点出现在 1,152 路</a></li>
+    <li><a href="#creadme">六、官方 README 核对：到底开源了什么</a></li>
+    <li><a href="#c6">七、这不是一家公司的路线</a></li>
+    <li><a href="#c7">八、谷歌的同题不同解</a></li>
+    <li><a href="#c8">九、产业含义：HBM 没有被替代</a></li>
+    <li><a href="#c9">十、这篇文章可能错在哪</a></li>
+    <li><a href="#c10">十一、美股 / ETF 投资映射</a></li>
+    <li><a href="#c11">十二、三种情景与跟踪清单</a></li>
+    <li><a href="#c12">十三、总结与资料来源</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 一 ============ -->
+<h2 id="c1"><span class="num">一</span>这篇文章到底在讲什么</h2>
+
+<p>原文是一篇典型的技术新闻 + 产业评论。它的新闻内核只有一句话：<strong>2026 年 12 月 7 日晚，MiniMax 以 MIT 协议开源了 NVMe 存储引擎 MFlashKV，把大模型推理中的 KV 缓存从 GPU 显存卸载到普通固态硬盘上。</strong></p>
+
+<p>但它的产业内核要大得多。原文把它放进了一个"中国实验室三次降本"的叙事里：</p>
+
+<div class="chain">
+  <div class="node"><div class="n">第一次</div><div class="t">MoE 稀疏激活</div><div class="s">减少单次推理算力</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="n">第二次</div><div class="t">稀疏 / 线性注意力</div><div class="s">降低长上下文开销</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="n">第三次</div><div class="t">KV 缓存下移</div><div class="s">显存 → DRAM → SSD</div></div>
+</div>
+
+<p>原文的核心论断可以拆成五条，后面每一章都会回到这五条上：</p>
+
+<div class="pt"><div class="h">论断 1：成本差是数量级的，不是百分比的</div><div class="b">HBM 约 220 美元/GB，DRAM 10–34 美元/GB，SSD 约 1.25 美元/GB。最贵与最便宜之间差 <strong>176 倍</strong>。这意味着只要能把一部分数据从 HBM 挪出去，单位容量的账就是降一个数量级。</div></div>
+
+<div class="pt"><div class="h">论断 2：过去挪不动，是因为慢；现在挪得动，是因为"预判"</div><div class="b">SSD 的读写速度远低于显存，简单搬运会拖慢生成。MFlashKV 的关键不是把 SSD 变快，而是用<strong>内核旁路 + 异步读取 + 模型侧提前两层预取</strong>，把延迟藏进计算流水线里。</div></div>
+
+<div class="pt"><div class="h">论断 3：瓶颈不是算力，是显存容量</div><div class="b">在长对话、高并发场景下，全 HBM 方案会因为显存耗尽而被迫驱逐缓存、重新计算，吞吐从 38,800 TPS 断崖式跌到 2,100 TPS。<strong>真正的对比不是"快与慢"，而是"崩与不崩"。</strong></div></div>
+
+<div class="pt"><div class="h">论断 4：这不是孤例，而是行业共识的形成</div><div class="b">DeepSeek 用 PB 级 NVMe 池做分布式缓存（磁盘命中率 56.3%），月之暗面 + 清华的 Mooncake 做 P/D 分离的多层缓存，谷歌在 12 月 4 日为 Gemini 4 上线基于 SSD 的持久化隐式缓存。<strong>三条路线，同一个方向：存储分层。</strong></div></div>
+
+<div class="pt"><div class="h">论断 5：降本不等于硬件需求减少</div><div class="b">原文明确写道：推理成本下降会降低 AI 应用门槛，模型调用规模扩大，反而带动 GPU、SSD 和云服务需求。<strong>这是全文最重要、也最容易被读者忽略的一句——它直接否定了"利空硬件"的简单推论。</strong></div></div>
+
+<div class="box amber">
+  <h4>阅读提示：这篇文章有两层，别混在一起</h4>
+  <p><strong>第一层是技术事实</strong>：开源项目、架构设计、压测数据、许可协议。这一层可验证，也确实有硬货（35 页论文 + 代码 + 双后端）。</p>
+  <p><strong>第二层是产业叙事</strong>：把一次单点优化，讲成"中国实验室第三次底层突破"、讲成"HBM 霸权松动"。这一层有修辞成分，需要打折扣看。原文自己在结尾也留了余地——承认测试"仍有待进一步验证"。</p>
+</div>
+
+<!-- ============ 二 ============ -->
+<h2 id="c2"><span class="num">二</span>先把 KV Cache 讲清楚：为什么 HBM 一定装不下</h2>
+
+<h3><span class="ch">01</span>大模型是"金鱼脑"，缓存就是它的笔记本</h3>
+
+<p>原文用了一个很准确的比喻：大模型本身像"金鱼脑"。你让一个编程 Agent 干活，每一轮它都要把系统提示词、工具说明、前面聊过的代码和报错，原封不动再发一遍。</p>
+
+<p>如果每次都从头重算，成本是这样的（原文引用海外开发者 @Saboo_Shubham_ 的测算）：</p>
+
+<figure>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bl">无缓存<small>每轮全量重算</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#d9534f,#c0392b);">15.00 美元</div></div>
+      <div class="bv" style="color:var(--red);">100 轮</div>
+    </div>
+    <div class="bar-row">
+      <div class="bl">有 KV 缓存<small>首轮后复用</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:6%;background:linear-gradient(90deg,#3f9c6d,#1e7a4b);min-width:64px;">0.89</div></div>
+      <div class="bv" style="color:var(--green);">省 20 倍</div>
+    </div>
+  </div>
+  <figcaption><b>一个 5 万 Token 的 Agent 对话，连跑 100 轮。</b>首轮 0.15 美元；有缓存后每轮 0.0075 美元，100 轮合计 0.89 美元。缓存命中带来的不只是省钱，还有首 Token 延迟的下降。数据来源：原文引用 @Saboo_Shubham_ 测算（以 Gemini 4 Neon 计价）。</figcaption>
+</figure>
+
+<p>只要开头不变、新消息往尾巴上追加，就能一直吃这个红利。<strong>一旦缓存被删或过期，下一轮立刻打回原形、全价重算。</strong>这就是矛盾所在：这份缓存删不得，但机房装不下。</p>
+
+<h3><span class="ch">02</span>算一笔容量账：一个双节点单元要 9.4–21.9 TB</h3>
+
+<p>原文给出了 MiniMax 基于真实 Agent 任务的统计：</p>
+
+<table>
+  <tr><th style="width:38%">口径</th><th style="width:22%">数值</th><th>含义</th></tr>
+  <tr><td>单条会话历史缓存中位数</td><td class="n" style="color:var(--red);font-size:14px;">5.48 GB</td><td>Agent 任务常要停下等编译、等工具返回，服务端不敢删缓存</td></tr>
+  <tr><td>单个双节点单元承载会话数</td><td class="n">1,700–4,000</td><td>高并发长任务场景</td></tr>
+  <tr><td>该单元仅"存记忆"所需容量</td><td class="n" style="color:var(--red);font-size:14px;">9.4–21.9 TB</td><td>5.48 GB × 1,700 ≈ 9.4 TB；× 4,000 ≈ 21.9 TB</td></tr>
+  <tr><td>单卡 HBM 容量</td><td class="n">100–200 GB</td><td>国产卡约为海外旗舰一半</td></tr>
+  <tr><td>单台服务器插满主板内存</td><td class="n">约 4 TB</td><td>即使插满，仍差好几倍</td></tr>
+</table>
+
+<div class="box red">
+  <h4>把这段账换算成钱，才知道 176 倍有多刺眼</h4>
+  <p>按原文给出的单位成本（HBM 220 美元/GB、SSD 1.25 美元/GB）粗略折算，一个双节点单元要"装下"这些历史缓存：</p>
+  <ul>
+    <li><strong>全放 HBM：</strong>9.4 TB ≈ <strong>207 万美元</strong>；21.9 TB ≈ <strong>482 万美元</strong>——注意，这还只是"记忆"的存储成本，不含算力。</li>
+    <li><strong>全放 SSD：</strong>9.4 TB ≈ <strong>1.18 万美元</strong>；21.9 TB ≈ <strong>2.74 万美元</strong>。</li>
+    <li>差值约 <strong>205 万–479 万美元 / 单元</strong>。这就是为什么 MiniMax 宁可花力气改内核、改模型结构，也要把这块搬走。</li>
+  </ul>
+  <p class="tbl-note" style="margin-bottom:0;">口径说明：这是按原文单位成本做的<b>静态容量成本</b>估算，未计 SSD 冗余、寿命折损、网络与运维，也未计 HBM 本身无法简单"按 GB 扩容"的物理限制。仅用于说明量级。</p>
+</div>
+
+<h3><span class="ch">03</span>原文的"图书馆"比喻，其实是个很准的架构图</h3>
+
+<div class="quote">
+  显卡旁边的 HBM 是手边很小但极贵的书桌，伸手就能拿书，多摊几本就满了。主板内存像隔壁借阅室，每 GB 10 到 34 美元，并发一高照样挤爆。真能敞开放的，只有地下几层的大书库——每 GB 只要 1.25 美元、能轻松扩到 PB 级的普通固态硬盘池。
+  <span class="who">——原文对三层存储的比喻</span>
+</div>
+
+<p>这个比喻之所以准，是因为它同时讲清了三件事：<strong>容量、延迟、成本</strong>。而 MFlashKV 的全部工程努力，本质上就是在"不增加取书次数"的前提下，把书桌变小、把书库变大。</p>
+
+<!-- ============ 三 ============ -->
+<h2 id="c3"><span class="num">三</span>三层存储的成本悬崖：一张图看懂为什么必须搬</h2>
+
+<figure>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bl">HBM<small>GPU 显存 · 100–200GB/卡</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#e06666,#c0392b);">220 美元/GB</div></div>
+      <div class="bv" style="color:var(--red);">100×</div>
+    </div>
+    <div class="bar-row">
+      <div class="bl">DRAM<small>主板内存 · 可至 4TB</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,#e8a33d,#a86400);">10–34 美元/GB</div></div>
+      <div class="bv" style="color:var(--amber);">8–27×</div>
+    </div>
+    <div class="bar-row">
+      <div class="bl">NVMe SSD<small>普通固态盘 · 可至 PB 级</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:7%;min-width:58px;background:linear-gradient(90deg,#3f9c6d,#1e7a4b);">1.25</div></div>
+      <div class="bv" style="color:var(--green);">1×</div>
+    </div>
+  </div>
+  <figcaption><b>单位容量成本（对数刻度，条形长度按 log10 缩放）。</b>SSD 与 HBM 相差约 176 倍，与 DRAM 相差约 8–27 倍。数据来源：原文引述 MFlashKV 论文。注意：这是论文的成本假设，实际成交价随口径、容量、时点差异很大，详见第十章的口径质疑。</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:16%">层级</th><th style="width:16%">典型容量</th><th style="width:15%">带宽</th><th style="width:13%">延迟</th><th style="width:16%">单位成本</th><th>在推理中的角色</th></tr>
+  <tr><td><strong>HBM</strong></td><td class="n">40–288 GB/卡</td><td class="n">2–8 TB/s</td><td class="n">约 100 ns</td><td class="n" style="color:var(--red);">约 220 美元/GB</td><td>模型权重 + 热 KV + 全部计算</td></tr>
+  <tr><td><strong>DRAM</strong></td><td class="n">512 GB–4 TB</td><td class="n">100–400 GB/s</td><td class="n">约 100 ns 级</td><td class="n" style="color:var(--amber);">10–34 美元/GB</td><td>温 KV 缓冲、前缀缓存</td></tr>
+  <tr><td><strong>NVMe SSD</strong></td><td class="n">单盘至 245 TB<br>集群至 PB 级</td><td class="n">单盘 14–28 GB/s<br>（PCIe 5.0/6.0）</td><td class="n">数十–数百 μs</td><td class="n" style="color:var(--green);">约 1.25 美元/GB</td><td>冷 KV、长历史、跨请求复用池</td></tr>
+</table>
+<p class="tbl-note">带宽/延迟为公开规格的典型区间，随产品代次差异较大；成本为原文口径。表内 SSD 单盘容量参考 TrendForce 2026Q3 企业级 SSD 报告（245–256TB 已量产）。</p>
+
+<div class="box blue">
+  <h4>这张表最容易被误读的地方</h4>
+  <p>很多人看到"SSD 便宜 176 倍"就以为"SSD 可以替代 HBM"。<strong>不能。</strong>看第三列和第四列：SSD 的带宽差 2–3 个数量级，延迟差 3 个数量级。</p>
+  <p>MFlashKV 做的事情，不是让 SSD 变成 HBM，而是<strong>把"必须放在 HBM 里的数据"从 100% 降到 3% 以内</strong>——剩下的 97% 走 SSD，而延迟被预取掩盖掉了。<strong>这是"少用"，不是"替代"。</strong>这个区别，决定了后面所有投资判断的方向。</p>
+</div>
+
+<!-- ============ 四 ============ -->
+<h2 id="c4"><span class="num">四</span>MFlashKV 的三招：把普通硬盘跑出显存速度</h2>
+
+<p>原文把工程细节压缩得比较厉害。结合技术报道与论文摘要，这套引擎的核心是"两减一藏"：<strong>减少要搬的数据、减少搬运的次数、把剩下的延迟藏起来。</strong></p>
+
+<h3><span class="ch">04</span>第一招：目录压缩 14.2 倍，把"索引"留在显存</h3>
+
+<p>M4 不会每生成一个 Token 都通读百万 Token 前文，而是先扫一遍"目录"挑重点。MiniMax 把这份目录<strong>压缩了 14.2 倍</strong>，变成巴掌大的"袖珍本"，一直摊在显存桌面上——<strong>查目录绝不跑地下室</strong>。</p>
+
+<p>配套的是 MSA2（MiniMax Sparse Attention 2）：全部 <strong>68 个注意力层</strong>都换成稀疏注意力，让 128 个查询头共享 1 个 KV 头（MQA 思路），每层每个 Token 只缓存一个 256 维向量，<strong>把每个 Token 所需的 KV 容量降到上一代 MSA 的约四分之一</strong>。旋转位置编码被限制在 64 维子空间，其余维度留给纯 Value，避免位置信息污染数值。</p>
+
+<div class="box">
+  <h4>为什么这一步是前提，而不是配菜</h4>
+  <p>如果没有 MSA2 先把 KV 砍到 1/4，那么"搬去 SSD"的数据量会大 4 倍，预取窗口要覆盖的数据也大 4 倍，延迟根本藏不住。<strong>原文有一句话点到但没展开：长程 Agent 任务里真正需要计算的数据大概只有千分之二。</strong>先把 99.8% 的无效计算筛掉，剩下的搬运量才落在 SSD 能承受的区间里。</p>
+  <p>这也解释了为什么 MFlashKV 不能当成"通用插件"用——它和模型结构是<strong>共同设计</strong>的。</p>
+</div>
+
+<h3><span class="ch">05</span>第二招：把数据切得"严丝合缝"，4 KB 装满一箱</h3>
+
+<p>固态硬盘取货最少拉一整箱 <strong>4 KB</strong>。过去数据太碎，一次只用到几十字节，<strong>浪费了 93.8% 的运力</strong>。MiniMax 直接在模型里把<strong>每 16 个 Token 的记忆压成刚好 4 KB</strong>——模型点一块、硬盘拉一箱，一点空气都不多运。</p>
+
+<p>这一招听着朴素，但它是"把存储粒度对齐到 SSD 物理页"的设计。技术报道的表述是：M4 在注意力结构设计阶段就把存储粒度精确对齐到固态硬盘物理页。</p>
+
+<h3><span class="ch">06</span>第三招：训练时学会"提前两层下单"</h3>
+
+<p>这是整套方案里最"反常识"的一招。传统做法（如 Janus）不动模型，只能边算边猜下一层要翻哪页，猜错了还得现场停下来补拿，<strong>足足 23.4% 的时间耗在干等硬盘</strong>。</p>
+
+<p>M4 一共 68 层，像一座 68 层的流水线工厂。MFlashKV 在<strong>训练时</strong>就定死规矩：走到 28 楼时，顺手把 30 楼要用的书挑好并直接下单，后面绝不反悔补拿。趁着 29 层干活的工夫，后台早就把缺的那几箱书从硬盘运上桌了。</p>
+
+<div class="box green">
+  <h4>代价与收益：续训适配后的模型质量</h4>
+  <p>这种"预取纪律"是写进模型行为里的，所以需要续训适配。原文给出的结果是：<strong>数学与多模态成绩基本持平，长程编程任务 DeepSWE 反而反超原版 3.26 个百分点。</strong></p>
+  <p>这个 +3.26pp 值得注意——它说明"为存储而训练"不必然是能力损失。但也要注意：这是单一内部基准，且只在一个任务族上为正，不能推广成"预取训练能提升模型能力"。</p>
+</div>
+
+<h3><span class="ch">07</span>收尾两招：共享显存池 + 绕开 CPU</h3>
+
+<ul>
+  <li><strong>共享大桌：</strong>把全卡剩余显存打通成一张共享池，每轮答题前把热门资料提前摊上桌热身。结果 <strong>93.8% 的内容直接在显存里就能摸到</strong>，真正要跑硬盘取的漏网之鱼只剩不到 3%。</li>
+  <li><strong>GPU 直按门铃：</strong>取这不到 3% 的数据时，显卡跳过"图书管理员"（CPU），自己拉专线向远端 NVMe 发起读写。按完门铃也不傻等，转身接着算手头这一层，快用到了再一把收货——<strong>全程 0 个 CPU 核参与</strong>。</li>
+</ul>
+
+<p>技术上这叫"内核旁路 + 加速器直连 NVMe"，也是它必须做成自定义 Linux 内核模块的原因。原文的表述是：通过自定义内核模块优化数据读写路径，支持计算芯片直接向 NVMe 发起读写请求。</p>
+
+<figure>
+<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MFlashKV 数据流架构示意图">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#9aa4b2"/>
+    </marker>
+    <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <!-- 背景分区 -->
+  <rect x="20" y="30" width="500" height="330" rx="10" fill="#f7f9fc" stroke="#e4e7ec"/>
+  <text x="36" y="52" font-size="11.5" font-weight="700" fill="#1f5fbf" letter-spacing="1">GPU / 加速卡侧</text>
+
+  <rect x="540" y="30" width="300" height="330" rx="10" fill="#fbfaf7" stroke="#e4e7ec"/>
+  <text x="556" y="52" font-size="11.5" font-weight="700" fill="#a86400" letter-spacing="1">存储侧（远端）</text>
+
+  <!-- HBM -->
+  <rect x="44" y="72" width="452" height="64" rx="7" fill="#fff" stroke="#e8c4be"/>
+  <text x="60" y="94" font-size="12.5" font-weight="700" fill="#c0392b">HBM 显存 · 约 220 美元/GB</text>
+  <text x="60" y="113" font-size="11.5" fill="#6b7280">① 模型权重　② 压缩 14.2 倍的"目录"　③ 全卡共享 KV 池（命中 93.8%）</text>
+  <text x="60" y="128" font-size="11" fill="#9aa4b2">带宽 2–8 TB/s · 延迟约 100 ns</text>
+
+  <!-- 计算层 -->
+  <rect x="44" y="152" width="452" height="52" rx="7" fill="#eaf1fc" stroke="#cfdff7"/>
+  <text x="60" y="173" font-size="12.5" font-weight="700" fill="#1f5fbf">68 层解码流水线（MSA2 稀疏注意力）</text>
+  <text x="60" y="191" font-size="11.5" fill="#3d4450">每 16 个 Token 的记忆压成 1 个 4 KB 页 · 走到第 N 层就预取第 N+2 层</text>
+
+  <!-- 预取 -->
+  <rect x="44" y="220" width="452" height="46" rx="7" fill="#fff" stroke="#d8e6f8"/>
+  <text x="60" y="240" font-size="12" font-weight="650" fill="#3d4450">异步预取引擎（训练期写死"提前两层"，不猜测、不返工）</text>
+  <text x="60" y="257" font-size="11" fill="#9aa4b2">原方案 23.4% 时间耗在等盘 → 现在等待占比 0.2%</text>
+
+  <!-- CPU 被绕过 -->
+  <rect x="44" y="282" width="180" height="58" rx="7" fill="#f2f4f7" stroke="#e4e7ec" stroke-dasharray="4 3"/>
+  <text x="58" y="303" font-size="11.5" font-weight="700" fill="#9aa4b2">CPU / 主机内存</text>
+  <text x="58" y="320" font-size="11" fill="#b9c0cc">本路径 0 核参与</text>
+  <text x="58" y="334" font-size="10.5" fill="#c8cdd6">（传统路径的"传话筒"）</text>
+
+  <!-- 直连 -->
+  <rect x="240" y="282" width="256" height="58" rx="7" fill="#fdeeec" stroke="#f0c9c2"/>
+  <text x="256" y="303" font-size="11.5" font-weight="700" fill="#c0392b">加速器直连 NVMe（内核旁路）</text>
+  <text x="256" y="321" font-size="11" fill="#6b7280">自定义 Linux 内核模块 · 远端 NVMe-oF 读写</text>
+
+  <!-- SSD -->
+  <rect x="566" y="88" width="248" height="80" rx="7" fill="#fff" stroke="#cfe8d9"/>
+  <text x="582" y="110" font-size="12.5" font-weight="700" fill="#1e7a4b">NVMe SSD 池 · 约 1.25 美元/GB</text>
+  <text x="582" y="129" font-size="11.5" fill="#6b7280">冷 KV / 长历史 / 跨会话复用</text>
+  <text x="582" y="147" font-size="11" fill="#9aa4b2">单盘至 245TB · 集群可扩至 PB 级</text>
+  <text x="582" y="162" font-size="11" fill="#9aa4b2">单盘 14–28 GB/s（PCIe 5.0/6.0）</text>
+
+  <!-- 双后端 -->
+  <rect x="566" y="190" width="248" height="70" rx="7" fill="#fbfaf7" stroke="#e4e7ec"/>
+  <text x="582" y="211" font-size="11.5" font-weight="700" fill="#a86400">双后端（同一套代码）</text>
+  <text x="582" y="230" font-size="11.5" fill="#3d4450">· 英伟达 Hopper 及更新架构</text>
+  <text x="582" y="247" font-size="11.5" fill="#3d4450">· 华为昇腾 950（950DT，144GB / 4TB/s）</text>
+
+  <!-- 许可 -->
+  <rect x="566" y="282" width="248" height="58" rx="7" fill="#f1ecfb" stroke="#ddd2f5"/>
+  <text x="582" y="303" font-size="11.5" font-weight="700" fill="#5b3fa8">MIT 许可 · 35 页论文</text>
+  <text x="582" y="321" font-size="11" fill="#6b7280">代码 + 双后端文档已开源</text>
+
+  <!-- 箭头 -->
+  <path d="M270,136 L270,150" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M270,204 L270,218" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M500,240 L540,240 L540,140 L562,140" stroke="#c0392b" stroke-width="1.8" fill="none" marker-end="url(#arR)"/>
+  <text x="532" y="196" font-size="10.5" fill="#c0392b" font-weight="600" text-anchor="middle" transform="rotate(-90 532 196)">异步读 / 预取回填</text>
+  <path d="M240,311 L224,311" stroke="#c8cdd6" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="238" y="352" font-size="10.5" fill="#b9c0cc">虚线 = 已被绕开的旧路径</text>
+</svg>
+<figcaption><b>MFlashKV 数据流：HBM 只留"目录 + 热数据"，冷数据走 SSD，延迟靠提前两层的异步预取掩盖。</b>图为本报告依据原文与技术报道重绘，非原文配图。</figcaption>
+</figure>
+
+<!-- ============ 五 ============ -->
+<h2 id="c5"><span class="num">五</span>实测数据：拐点出现在 1,152 路并发</h2>
+
+<p>原文给出的压测条件是：MiniMax-M4（总参 2.74 万亿、单 Token 激活约 660 亿、百万 Token 上下文），回放平均会话长度约 <strong>11.4 万 Token</strong>。这是典型的长程 Agent 负载。</p>
+
+<figure>
+<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不同并发下三种方案的输出吞吐对比">
+  <defs>
+    <marker id="arR2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <!-- 网格 -->
+  <g stroke="#eef0f3" stroke-width="1">
+    <line x1="70" y1="340" x2="830" y2="340"/>
+    <line x1="70" y1="290" x2="830" y2="290"/>
+    <line x1="70" y1="240" x2="830" y2="240"/>
+    <line x1="70" y1="190" x2="830" y2="190"/>
+    <line x1="70" y1="140" x2="830" y2="140"/>
+    <line x1="70" y1="90" x2="830" y2="90"/>
+  </g>
+  <g font-size="10.5" fill="#9aa4b2" text-anchor="end">
+    <text x="62" y="344">0</text>
+    <text x="62" y="294">10k</text>
+    <text x="62" y="244">20k</text>
+    <text x="62" y="194">30k</text>
+    <text x="62" y="144">40k</text>
+    <text x="62" y="94">50k</text>
+  </g>
+  <text x="70" y="30" font-size="11" fill="#6b7280">输出吞吐（Token / 秒）</text>
+
+  <!-- 768 组 -->
+  <rect x="104" y="146" width="40" height="194" rx="3" fill="#c0392b" opacity="0.82"/>
+  <text x="124" y="138" font-size="10.5" fill="#c0392b" font-weight="700" text-anchor="middle">38,800</text>
+  <rect x="192" y="147.5" width="40" height="192.5" rx="3" fill="#1f5fbf" opacity="0.88"/>
+  <text x="212" y="139.5" font-size="10.5" fill="#1f5fbf" font-weight="700" text-anchor="middle">38,500</text>
+  <text x="170" y="362" font-size="12" fill="#3d4450" font-weight="650" text-anchor="middle">768 路并发</text>
+  <text x="170" y="378" font-size="10.5" fill="#9aa4b2" text-anchor="middle">基本打平 · 14.2ms</text>
+
+  <!-- 1152 组 -->
+  <rect x="364" y="329.5" width="40" height="10.5" rx="3" fill="#c0392b" opacity="0.82"/>
+  <text x="384" y="321.5" font-size="10.5" fill="#c0392b" font-weight="700" text-anchor="middle">2,100</text>
+  <rect x="408" y="125.5" width="40" height="214.5" rx="3" fill="#a86400" opacity="0.85"/>
+  <text x="428" y="117.5" font-size="10.5" fill="#a86400" font-weight="700" text-anchor="middle">42,900</text>
+  <rect x="452" y="102" width="40" height="238" rx="3" fill="#1f5fbf" opacity="0.88"/>
+  <text x="472" y="94" font-size="10.5" fill="#1f5fbf" font-weight="700" text-anchor="middle">47,600</text>
+  <text x="430" y="362" font-size="12" fill="#3d4450" font-weight="650" text-anchor="middle">1,152 路并发</text>
+  <text x="430" y="378" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="650">分水岭 · 22.7 倍</text>
+
+  <!-- 1920 组 -->
+  <rect x="712" y="71" width="40" height="269" rx="3" fill="#1f5fbf" opacity="0.88"/>
+  <text x="732" y="63" font-size="10.5" fill="#1f5fbf" font-weight="700" text-anchor="middle">53,800</text>
+  <text x="690" y="362" font-size="12" fill="#3d4450" font-weight="650" text-anchor="middle">1,920 路并发</text>
+  <text x="690" y="378" font-size="10.5" fill="#9aa4b2" text-anchor="middle">23.1ms · 等盘仅占 0.2%</text>
+
+  <!-- 图例 -->
+  <g font-size="11" fill="#3d4450">
+    <rect x="560" y="24" width="10" height="10" rx="2" fill="#c0392b" opacity="0.82"/>
+    <text x="576" y="33">全 HBM</text>
+    <rect x="640" y="24" width="10" height="10" rx="2" fill="#a86400" opacity="0.85"/>
+    <text x="656" y="33">全 DRAM</text>
+    <rect x="724" y="24" width="10" height="10" rx="2" fill="#1f5fbf" opacity="0.88"/>
+    <text x="740" y="33">MFlashKV</text>
+  </g>
+
+  <!-- 缺失数据占位 -->
+  <text x="168" y="338" font-size="12" fill="#c8cdd6" text-anchor="middle">—</text>
+  <text x="644" y="338" font-size="12" fill="#c8cdd6" text-anchor="middle">—</text>
+  <text x="688" y="338" font-size="12" fill="#c8cdd6" text-anchor="middle">—</text>
+
+  <!-- 断裂标注 -->
+  <text x="296" y="252" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="700">显存耗尽</text>
+  <text x="296" y="266" font-size="10.5" fill="#c0392b" text-anchor="middle">吞吐断崖</text>
+  <path d="M312,278 L350,318" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arR2)"/>
+</svg>
+<figcaption><b>三种方案在长会话回放下的输出吞吐。</b>768 路时 SSD 方案与全 HBM 几乎无差（38,500 vs 38,800）；1,152 路时全 HBM 因显存耗尽被迫驱逐重算，跌到 2,100，SSD 方案升到 47,600；1,920 路时 SSD 方案达 53,800，中位延迟 23.1ms。空白柱表示原文未披露该组合数据。数据来源：原文及 MFlashKV 论文。</figcaption>
+</figure>
+
+<table>
+  <tr><th style="width:14%">并发</th><th style="width:19%">全 HBM</th><th style="width:19%">全 DRAM</th><th style="width:24%">MFlashKV（SSD）</th><th>关键判读</th></tr>
+  <tr>
+    <td class="n">768 路</td>
+    <td class="n">38,800 TPS<br>14.2 ms</td>
+    <td class="n">—</td>
+    <td class="n" style="color:var(--blue);font-weight:650;">38,500 TPS<br>14.2 ms</td>
+    <td><strong>打平。</strong>这是全文最容易被忽略、也最重要的一组数据：<span class="tag t-green">SSD 方案没有变慢</span></td>
+  </tr>
+  <tr class="hl">
+    <td class="n">1,152 路</td>
+    <td class="n" style="color:var(--red);">2,100 TPS<br>（显存耗尽）</td>
+    <td class="n">42,900 TPS</td>
+    <td class="n" style="color:var(--blue);font-weight:650;">47,600 TPS<br>17.1 ms</td>
+    <td><strong>分水岭。</strong>全 HBM 崩了 94.6%，SSD 方案反而是全组最高。<span class="tag t-red">22.7 倍</span></td>
+  </tr>
+  <tr>
+    <td class="n">1,920 路</td>
+    <td class="n">—</td>
+    <td class="n">—</td>
+    <td class="n" style="color:var(--blue);font-weight:650;">53,800 TPS<br>23.1 ms</td>
+    <td>跨机器硬盘池继续线性扩张，等盘时间仅占 <strong>0.2%</strong></td>
+  </tr>
+</table>
+<p class="tbl-note">TPS = 每秒输出 Token 数；延迟为单 Token 中位延迟。全 DRAM 方案在 1,152 路时为 42,900 TPS，低于 SSD 方案——这说明当容量足够时，SSD 的"慢"已经被预取完全掩盖，而 DRAM 受主板插槽上限约束、无法继续扩容。</p>
+
+<div class="box blue">
+  <h4>怎么正确读这组数字：它不是"SSD 比 HBM 快"</h4>
+  <p>最容易被误读的一句话是"便宜 176 倍的固态硬盘跑出顶级显存速度"。<strong>准确的表述是：在长会话、高并发的特定负载下，用 SSD 承接冷 KV 的方案，端到端吞吐不低于全 HBM 方案。</strong></p>
+  <p>原因不在 SSD 快，而在两点：</p>
+  <ol>
+    <li><strong>瓶颈本来就不在 HBM 带宽上</strong>，而在 HBM 容量。全 HBM 方案在 1,152 路时不是"算得慢"，是"装不下、被迫重算"。</li>
+    <li><strong>97% 的请求根本没碰到 SSD</strong>。共享显存池命中 93.8%，剩下不到 3% 才走盘，且被提前两层的预取掩盖。</li>
+  </ol>
+  <p>所以这不是一次"介质替代"，是一次<strong>"容量换带宽"的调度优化</strong>。理解这一点，才不会把结论错误地外推到训练场景，也不会错误地做空 HBM。</p>
+</div>
+
+<!-- ============ 六 · README 核对 ============ -->
+<h2 id="creadme"><span class="num">六</span>官方 README 核对：开源仓库到底给了什么</h2>
+
+<p>原文标题说"开源 NVMe 存储引擎"，读者很容易以为：拿到代码就能复现 47,600 TPS。但仓库 README 的第一句话，就把这个预期校准了。</p>
+
+<div class="quote">
+  MFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD. Each IoLink owns one NVMe I/O queue pair.
+  <span style="display:block;margin-top:7px;font-size:13px;color:var(--ink-3);border-top:1px dashed #dde1e8;padding-top:7px;">（MFlashKV 让加速器内核直接读写 NVMe SSD 上的 4 KiB 块；每个 IoLink 独占一对 NVMe I/O 队列。）</span>
+  <span class="who">——GitHub: MiniMax-AI/MFlashKV，README 首段（2026-12-06 首批提交）</span>
+</div>
+
+<p><strong>它交付的是"块级 I/O 原语"，不是"KV 缓存系统"。</strong>这个区别，决定了后面很多判断的分寸。</p>
+
+<h3><span class="ch">08</span>一张图看清开源的边界</h3>
+
+<div class="stack">
+  <div class="lay closed"><div class="k">应用 / 推理框架</div><div class="d">决定"什么时候搬哪一块"：MSA2 的预取调度、共享显存池的淘汰策略、与 M4 的 68 层流水线对齐</div><div class="s">未开源</div></div>
+  <div class="lay open"><div class="k">MFlashKV</div><div class="d">决定"怎么把 4 KiB 块搬过去"：IoLink、批量描述符、两阶段提交与收割、<code>mflashkv_target.ko</code> 内核模块</div><div class="s">MIT 开源</div></div>
+  <div class="lay open"><div class="k">文档与示例</div><div class="d">API_IOLINK.md、DESIGN.md、target/README.md，以及 CUDA / 昇腾各一对 read / write 单块示例</div><div class="s">MIT 开源</div></div>
+  <div class="lay hw"><div class="k">硬件与运行时</div><div class="d">Hopper+ GPU + RoCEv2 网卡（DOCA 3.4）／昇腾 950 AIV + CANN 9.2 + URMA；一块被独占的 NVMe SSD</div><div class="s">需自备</div></div>
+</div>
+
+<p class="tbl-note" style="margin-top:-4px">README 原文：<strong>The application owns payload memory and chooses the link for each request.</strong>（应用拥有 payload 内存，并为每个请求选择链路。）也就是说，"预判下一层要读什么"这件事发生在 MFlashKV <strong>之上</strong>，并不在这个仓库里。</p>
+
+<h3><span class="ch">09</span>给了什么、没给什么</h3>
+
+<div class="grid2">
+  <div class="box green">
+    <h4>仓库里确实有的</h4>
+    <ul>
+      <li>块级 I/O 库，<strong>两套后端共用同一套描述符数组</strong>，设备侧请求计数与每请求状态布局一致</li>
+      <li><code>mflashkv_target.ko</code> 内核模块：在 SSD 宿主上独占控制器、创建 I/O 队列、导出队列/数据槽/门铃，控制接口在 <code>/dev/mflashkv_target</code></li>
+      <li>队列深度可配 <strong>256 / 512 / 1024 / 2048</strong>（默认 2048，示例用 256）</li>
+      <li>target 支持 <strong>DRAM 后端与 HBM 后端</strong>两种（<code>make target</code> / <code>make target-hbm</code>）</li>
+      <li>三份设计文档 + 35 页论文</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h4>仓库里没有的</h4>
+    <ul>
+      <li><strong>KV 缓存管理器与预取调度器</strong>——决定命中率 93.8% 的那部分逻辑</li>
+      <li><strong>M4 模型权重</strong>（官方称"完成安全评测后几周内开源"，截至 12-08 仍未发布）</li>
+      <li><strong>压测脚本与复现路径</strong>——没有 1,152 路并发、11.4 万 Token 回放的任何代码</li>
+      <li><strong>任何性能数字</strong>：README 通篇没有一条 benchmark</li>
+      <li>与 vLLM / SGLang 等主流框架的集成</li>
+    </ul>
+  </div>
+</div>
+
+<div class="box amber">
+  <h4>这一条最重要：仓库自己不给数字</h4>
+  <p>一篇 35 页论文 + 一个开源仓库，最容易被忽略的细节是：<strong>论文里的 22.7 倍、53,800 TPS，在 README 里一个都没有出现。</strong></p>
+  <p>README 只讲 API、编译、部署、恢复，不讲成绩。这本身是一种克制，也说明这些数字属于"研究成果"而非"产品规格"。<strong>对投资者的含义：把它们当方向性证据，而不是可依赖的产能承诺。</strong></p>
+</div>
+
+<h3><span class="ch">10</span>两条后端：门槛比原文描述的高得多</h3>
+
+<table>
+  <tr><th style="width:13%">维度</th><th style="width:44%">CUDA 后端</th><th>昇腾后端</th></tr>
+  <tr><td><strong>数据路径</strong></td><td>一个 GPU warp 通过 <strong>DOCA GPUNetIO</strong> 驱动一个 <strong>RoCEv2</strong> RC 队列对</td><td>一个 AIV 驱动专属 <strong>UDMA</strong> 队列，连到本地 CPU URMA 端点导出的段</td></tr>
+  <tr><td><strong>操作系统</strong></td><td class="n">Linux x86-64</td><td class="n">Linux AArch64</td></tr>
+  <tr><td><strong>加速器</strong></td><td>Hopper 及更新架构</td><td>昇腾 950 AIV</td></tr>
+  <tr><td><strong>软件栈</strong></td><td>C++17、CUDA Toolkit、<strong>DOCA 3.4</strong>、libibverbs / libmlx5</td><td>CANN（含 Bisheng）、<strong>ACLSHMEM（源码需与库版本匹配）</strong>、HCCP、libRA、liburma</td></tr>
+  <tr><td><strong>网络</strong></td><td>支持 DOCA GPUNetIO verbs 的 <strong>RoCEv2 网卡</strong> + GPUDirect RDMA 对等内存</td><td>URMA / UDMA 链路</td></tr>
+  <tr><td><strong>验证版本</strong></td><td>README 未标注具体版本</td><td><strong>CANN 9.2.0 + hcomm 9.2.2 头文件</strong>（版本钉得很死）</td></tr>
+</table>
+<p class="tbl-note">来源：GitHub README 的 Build 章节与后端说明表。</p>
+
+<p>这张表修正了原文一个容易产生的误解。<strong>原文说"支持计算芯片直接向 NVMe 固态硬盘发起读写请求"，读起来像是本地直连；但 CUDA 路径实际走的是 RoCEv2 远程队列对</strong>——数据要跨网络，所以需要 RDMA 网卡、DOCA 3.4 与 GPUDirect RDMA。这也解释了技术报道里为什么反复出现"远端 NVMe"这个词。</p>
+
+<div class="box blue">
+  <h4>部署门槛意味着什么</h4>
+  <ul>
+    <li><strong>这不是"装个库"。</strong>CUDA 侧要 RDMA 网络 + DOCA 3.4 + GPUDirect RDMA 对等内存注册，等于把存储网络单独规划一遍。</li>
+    <li><strong>昇腾侧版本钉死。</strong>CANN 9.2.0、hcomm 9.2.2、还要"与已安装库匹配的 ACLSHMEM 源码"——这是典型的<strong>早期工程态</strong>，离"开箱可用"还有距离。</li>
+    <li><strong>仓库极新。</strong>首批提交在 <strong>2026 年 12 月 6 日</strong>，其中一条提交是 "Restore MIT license and README badges"——许可证曾被改动后恢复，说明这次发布节奏很赶。</li>
+  </ul>
+</div>
+
+<h3><span class="ch">11</span>最硬的一条：它会独占整块 SSD</h3>
+
+<p>README 里有一段几乎没有人转述、但对判断"能不能规模化"最关键的内容：</p>
+
+<div class="quote">
+  The <code>mflashkv_target.ko</code> kernel module runs on the SSD host. It takes <strong>exclusive control</strong> of the selected NVMe controller... Before takeover, <strong>unmount filesystems, disable swap</strong> on the controller and stop I/O to all its namespaces. Once the native nvme driver is unbound, <strong>Linux loses block-device access</strong> to those namespaces and their filesystems.
+  <span class="who">——README，"SSD access while the target module is active"</span>
+</div>
+
+<p>这段话的信息量，比原文那句"独占专用固态硬盘"大得多。它意味着三件事：</p>
+
+<ol>
+  <li><strong>盘要从操作系统里"摘出去"。</strong>不是分一个分区、挂一个目录，而是解绑原生 nvme 驱动，Linux 对这些命名空间彻底失去块设备访问。这块盘在运行期间<strong>不能被别的程序使用</strong>。</li>
+  <li><strong>只读会话可以恢复。</strong>停止 target、卸载模块、重新绑定驱动后，Linux 能重新发现原分区并挂载未受损的文件系统——README 明确说接管不会格式化或擦除介质。</li>
+  <li><strong>但写入不可逆。</strong>write 示例绕过文件系统，从 namespace 1 起始位置按 4 KiB 块计数，可能写到文件内容、分区表或文件系统元数据。<strong>"重新绑定驱动无法撤销一次写入"</strong>，README 因此直接要求：只能在<strong>专用的、离线的、内容可被覆盖</strong>的 SSD 上运行。</li>
+</ol>
+
+<div class="box red">
+  <h4>这一条把"重装备"从判断变成了事实</h4>
+  <p>后文"这篇文章可能错在哪"一章原本把"需独占专用盘"列为需要打折扣的一点。README 把这条钉死了：<strong>它要求的不是"一块专用盘"，而是"一块从操作系统里摘出来的裸盘"。</strong></p>
+  <p>对规模化部署的含义很直接：<strong>每增加一份 KV 缓存容量，就要增加一份不能作他用的裸盘。</strong>这在超大规模自建集群里可行（运维团队能管裸盘池），但在中小客户、公有云多租户环境里几乎不可行——<strong>因为它与"块存储多租户隔离"天然冲突</strong>。</p>
+  <p>换句话说：<strong>这个方案的天花板不在技术，在运维模型。</strong></p>
+</div>
+
+<h3><span class="ch">12</span>对投资判断的三处修正</h3>
+
+<table>
+  <tr><th style="width:19%">原判断</th><th style="width:38%">README 带来的修正</th><th>方向</th></tr>
+  <tr>
+    <td>NAND 获得新需求池</td>
+    <td>需求真实，但<strong>可寻址市场比想象的小</strong>：需要 RDMA 网络 + 裸盘独占 + 改模型训练，短期只有少数自建集群能落地</td>
+    <td><span class="tag t-amber">下调斜率</span>方向不变，节奏放慢</td>
+  </tr>
+  <tr>
+    <td>22.7 倍待验证</td>
+    <td><strong>从"待验证"升级为"开源范围不含验证所需组件"</strong>：仓库没有 KV 管理器、没有压测脚本、没有性能数字</td>
+    <td><span class="tag t-red">证据降级</span>应视为研究成果</td>
+  </tr>
+  <tr>
+    <td>利好 GPU / 云</td>
+    <td>CUDA 路径<strong>强绑定 DOCA + RoCEv2 + GPUDirect RDMA</strong>，这恰好是英伟达网络业务的腹地</td>
+    <td><span class="tag t-green">强化</span>利好英伟达网络侧，不只是 GPU</td>
+  </tr>
+</table>
+
+<p>第三条值得单独说一句。这套方案要跑起来，GPU 必须能<strong>绕过 CPU 直接对远端盘发起 RDMA 读写</strong>，这依赖 DOCA GPUNetIO 与 GPUDirect RDMA——都是英伟达的软件栈。<strong>换言之，"用便宜 SSD 替代贵 HBM"这件事，在工程上反而加深了对英伟达网络生态的依赖。</strong>这是原文没有涉及、但对持仓判断很实际的一层。</p>
+
+<!-- ============ 六 ============ -->
+<h2 id="c6"><span class="num">七</span>这不是一家公司的路线：从 DeepSeek 到 Mooncake</h2>
+
+<p>原文把 MFlashKV 放进了一条清晰的技术演进线里。这条线值得单独画出来，因为它决定了"这是一次性新闻，还是产业趋势"。</p>
+
+<table>
+  <tr><th style="width:15%">阶段</th><th style="width:16%">代表</th><th style="width:30%">做法</th><th>效果 / 数据</th></tr>
+  <tr>
+    <td><strong>第一波</strong><br><span class="t-gray tag">省算力</span></td>
+    <td>DeepSeek 等<br>MoE 架构</td>
+    <td>稀疏激活，每次推理只调用部分专家</td>
+    <td>以稀疏激活减少单次推理所需计算量，是 2024–2025 年国产模型降本的主力</td>
+  </tr>
+  <tr>
+    <td><strong>第二波</strong><br><span class="t-gray tag">省显存</span></td>
+    <td>稀疏注意力<br>线性注意力</td>
+    <td>改进注意力机制，减少长上下文的冗余计算</td>
+    <td>M4 的 MSA2 把每 Token 的 KV 降到上一代的<strong>约 1/4</strong></td>
+  </tr>
+  <tr>
+    <td><strong>第三波</strong><br><span class="t-gray tag">省介质</span></td>
+    <td>DeepSeek 3FS<br>Mooncake<br>MFlashKV</td>
+    <td>把 KV 缓存下移到 DRAM / SSD，做存储分层与调度</td>
+    <td>DeepSeek 已用 <strong>PB 级 NVMe 池</strong>，磁盘缓存命中率 <strong>56.3%</strong>；MFlashKV 进一步做到加速器直连</td>
+  </tr>
+</table>
+
+<h3><span class="ch">13</span>DeepSeek：先把"大仓库"建起来</h3>
+
+<p>原文指出，DeepSeek 较早把这一思路引入大规模推理系统：在优化注意力机制、压缩 KV 缓存的同时，探索利用 CPU 内存和 NVMe SSD 构建分布式缓存池，把暂时用不到的历史数据保留下来，减少重复计算。公开技术资料显示，<strong>其推理系统已使用 PB 级 NVMe SSD 存储池，磁盘缓存命中率超过 56.3%。</strong></p>
+
+<p>技术报道补充了 DeepSeek 路线的另一面：建超大分布式硬盘池扛住全网重复前缀，把静态常识挪出显存，再开源昇腾底层加速组件，把单卡效率榨到 <strong>98.5%</strong>。这条路线可以概括为<strong>"大仓库 + 榨算子"</strong>。</p>
+
+<h3><span class="ch">14</span>Mooncake：把预填充和解码拆开</h3>
+
+<p>月之暗面与清华大学联合推出的 Mooncake，把思路扩展为<strong>分离式推理架构</strong>：将预填充（prefill）和解码（decode）两个阶段拆开部署，并利用 GPU 显存、CPU 内存和本地 SSD 构建多层缓存体系，根据数据访问需求分配存储资源。</p>
+
+<p>这套架构后来进入了更多推理框架和开发者的技术视野——它的意义在于：<strong>一旦 P/D 分离，KV 缓存就必须跨节点传输，"存储层"从一个附属组件变成了架构的一等公民。</strong></p>
+
+<h3><span class="ch">15</span>MFlashKV 的增量在哪：从"辅助存储"变成"主存储路径"</h3>
+
+<div class="quote">
+  它不再只是将 SSD 作为大规模推理集群的辅助存储，而是通过专门的 I/O 引擎、异步数据读取和模型侧预取机制，让 GPU 能够更高效地调用 SSD 中的历史 KV 缓存。
+  <span class="who">——原文对 MFlashKV 定位差异的表述</span>
+</div>
+
+<p>这句话是全文技术判断的重心。翻译成产业语言：<strong>过去 SSD 是"仓库"，现在 SSD 进了"生产线"。</strong>仓库是成本项，生产线是产能项——这个身份变化，才是 NAND 需求叙事可能被重估的原因。</p>
+
+<!-- ============ 七 ============ -->
+<h2 id="c7"><span class="num">八</span>谷歌的同题不同解：API 层缓存 vs 推理层卸载</h2>
+
+<p>原文最有价值的一段，是把 MiniMax 和谷歌放在一起对照——因为<strong>两家在几乎同一时间做了同一件事，但层次完全不同</strong>。</p>
+
+<h3><span class="ch">16</span>Loeber 在 X 上说的三句话</h3>
+
+<p>12 月 7 日前后，Google DeepMind 负责 Gemini API 的团队成员 <strong>Patrick Loeber（@patloeber）</strong>在 X 上披露了 Gemini 4 系列的三项进展。其要点被多家媒体一致转述为三条：</p>
+
+<div class="quote">
+  <strong>① 缓存命中率：</strong>近期优化使许多场景下的缓存命中率<strong>提升超过 10%</strong>。<br>
+  <strong>② 缓存未命中：</strong>自 <strong>11 月 29 日</strong>以来，全球缓存未命中次数<strong>大约减少了一半</strong>。<br>
+  <strong>③ 优先级：</strong>缓存优化仍是团队的 <strong>P0 级最高优先事项</strong>，后续还有更多更新计划。
+  <span class="who">——Patrick Loeber（Google DeepMind，Gemini API）在 X 的披露，经 InfoQ / 动察 Beating 等转述</span>
+</div>
+
+<div class="box" style="border-left:3px solid var(--ink-2);">
+  <h4 style="margin-bottom:6px;">关于"原帖原文"的说明</h4>
+  <p style="font-size:13px;color:var(--ink-3);margin:0;">X 的帖子正文需要登录才能读取（第三方镜像站亦已停服），因此<strong>无法逐字抓取原帖全文</strong>。上文三条为多家媒体一致转述的要点；其权威版本可在谷歌 <strong>Gemini API 更新日志（2026-12-04）</strong>中交叉核对，措辞如下。</p>
+</div>
+
+<div class="quote" style="border-left-color:var(--blue);background:#f7faff;">
+  Gemini 4 models can now store evicted implicit cache prefixes in <strong>encrypted durable storage (SSD)</strong> for up to <strong>12 hours</strong> to improve cache hit rates, at <strong>no additional storage cost</strong>. Hits from memory and SSD are billed at the same cached-input rate. Projects approved for <strong>zero data retention (ZDR)</strong> continue to use memory-only caching. Retention and hits are <strong>best-effort</strong>.
+  <span style="display:block;margin-top:7px;font-size:13px;color:var(--ink-2);border-top:1px dashed #dde1e8;padding-top:7px;">（Gemini 4 现在可以把被逐出的隐式缓存前缀存入<strong>加密的持久存储（SSD）</strong>，最长 <strong>12 小时</strong>，用于提升缓存命中率，且<strong>不额外收取存储费用</strong>；内存与 SSD 命中按<strong>相同的缓存输入费率</strong>计费；获批零数据保留（ZDR）的项目继续使用纯内存缓存；保留与命中均为<strong>尽力而为</strong>。）</span>
+  <span class="who">——Gemini API 更新日志，2026-12-04（要点转述，非逐字官方英文）</span>
+</div>
+
+<p>注意这里有一个容易被忽略的措辞差别：Loeber 讲的是<strong>"未命中率降低一半"</strong>（分母是全部请求），而官方日志讲的是<strong>"把被逐出的前缀存进 SSD"</strong>（机制）。前者是结果，后者是手段。<strong>媒体把两者合并成"缓存搬上 SSD 让未命中率减半"，因果链其实比这更复杂</strong>——见下一节。</p>
+
+<h3><span class="ch">17</span>为什么谷歌突然做这件事：开发者把账算给它看了</h3>
+
+<p>这不是一次主动的技术升级，更像是一次<strong>被用户逼出来的补丁</strong>。原文只写了结论，没写背景，而背景恰恰是这段材料里最有信息量的部分。</p>
+
+<p><strong>起因一：一位开发者的 150 次调用审计。</strong>11 月 19 日，使用 Antigravity 运行 Gemini 4 Neon 的开发者 Zydr114 公开审计了连续 150 次调用记录，发现：</p>
+
+<ul>
+  <li>一次约 <strong>50 分钟</strong>的编程任务中，出现 <strong>48 次完整缓存未命中</strong>；</li>
+  <li>其中 <strong>47 次</strong>被判断为<strong>非预期的服务端缓存逐出</strong>，仅 1 次由正常的上下文压缩导致；</li>
+  <li>约 <strong>1,666 万</strong>历史 Token 被迫重新处理，占整个会话未缓存输入量的约 <strong>95%</strong>；</li>
+  <li>若无这些异常，整次任务原本只需约 <strong>85 万</strong>未缓存输入 Token，实际产生了约 <strong>1,750 万</strong>。</li>
+</ul>
+
+<p><strong>起因二：上下文越长，缓存越容易失效。</strong>同一份审计给出了按上下文长度分层的未命中率，这组数据几乎完美解释了"为什么 Agent 场景最先崩"：</p>
+
+<figure>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bl">10 万–20 万 Token<small>中等长度会话</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:13.3%;min-width:52px;background:linear-gradient(90deg,#e8b04d,#c98a1e);">8.6%</div></div>
+      <div class="bv" style="color:var(--amber);">尚可接受</div>
+    </div>
+    <div class="bar-row">
+      <div class="bl">30 万–40 万 Token<small>长程 Agent</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:63%;background:linear-gradient(90deg,#d97a2b,#b85c14);">40.6%</div></div>
+      <div class="bv" style="color:#b85c14;">开始失控</div>
+    </div>
+    <div class="bar-row">
+      <div class="bl">40 万–50 万 Token<small>接近百万上下文</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#d9534f,#c0392b);">64.5%</div></div>
+      <div class="bv" style="color:var(--red);">近三分之二失效</div>
+    </div>
+  </div>
+  <figcaption><b>Gemini 4 Neon 缓存未命中率随上下文长度上升。</b>上下文从 10–20 万 Token 涨到 40–50 万 Token，未命中率从 8.6% 升到 64.5%，接近 7.5 倍。数据来源：开发者 Zydr114 对连续 150 次调用的公开审计（2026-11-19），经 InfoQ 转述。</figcaption>
+</figure>
+
+<p><strong>起因三：空闲 5–15 分钟，缓存就归零。</strong>12 月 1 日，另一位开发者 Shirosity 报告：连续执行工具调用时缓存通常能复用，但只要对话暂停 5 至 15 分钟，即使系统提示词、工具定义和历史记录完全一致，也经常出现缓存命中 Token 归零。其调用记录显示：首次请求 <strong>46,913</strong> 个输入 Token 中 <strong>37,451</strong> 个命中缓存；随后两次分别增至 53,228 与 56,027 个 Token，<strong>缓存统计字段直接消失</strong>。</p>
+
+<p>12 月 7 日，谷歌开发者论坛工作人员确认：<code>cachedContentTokenCount</code> 字段缺失，意味着此次请求<strong>没有使用任何隐式缓存</strong>，所有输入 Token 均按标准价格计费；此前 Gemini 4 的缓存仅存在内存中，空闲间隔会导致缓存被逐出。</p>
+
+<div class="box amber">
+  <h4>这段背景，改变了我们对"谷歌路线"的理解</h4>
+  <p>原文把谷歌描述成"主动把存储层优化列为 P0"。但从时间线看更准确的说法是：<strong>谷歌先是在 11 月 19 日上线 Gemini 4 Neon，随即被开发者和马斯克公开吐槽命中率太低，12 月 4 日才补上 SSD 持久化缓存，12 月 7 日由工程师出来解释。</strong></p>
+  <p>这个顺序很重要：<strong>它不是"技术领先者的前瞻布局"，而是"规模化服务商的被动救火"。</strong>而被动救火恰恰说明了一件事——<strong>当推理规模足够大时，缓存命中率会从"优化项"变成"可用性问题和毛利问题"。</strong></p>
+  <p>对投资的含义：<strong>缓存经济学是云厂商的利润杠杆，不是技术炫技。</strong>谁先把这件事做进默认路径，谁的单位推理成本就更低。</p>
+</div>
+
+<h3><span class="ch">18</span>四条硬限制：省钱没有想象中容易</h3>
+
+<p>SSD 缓存不等于"一定省 95%"。谷歌的技术文档里有四条限制，直接决定了实际折扣率：</p>
+
+<table>
+  <tr><th style="width:24%">限制</th><th style="width:22%">具体规则</th><th>实际影响</th></tr>
+  <tr>
+    <td><strong>最低输入门槛</strong></td>
+    <td class="n">4,096 Token</td>
+    <td>低于这个长度的请求不进入隐式缓存，短请求完全吃不到折扣</td>
+  </tr>
+  <tr>
+    <td><strong>严格前缀匹配</strong></td>
+    <td>从第一个 Token 起逐位比对</td>
+    <td>把时间戳、请求 ID 放在提示词开头，后面带再多相同文档也白搭；调整系统提示词、推理等级、工具定义同样会断链</td>
+  </tr>
+  <tr class="hl">
+    <td><strong>尾部 2,050 Token 重算</strong></td>
+    <td>新增内容不足 2,050 Token 时，上一轮末尾 2,050 Token 按标准价重算</td>
+    <td>官方示例：上轮 10,000 Token、本轮只新增 400，则仅 <strong>7,950</strong> 命中，其余 <strong>2,450</strong> 全价。反之，若一次新增 3,200 Token 的 Agent 工具调用且前缀不变，10,000 Token 可全部享折扣</td>
+  </tr>
+  <tr>
+    <td><strong>不占便宜的部分</strong></td>
+    <td>不支持显式缓存；缓存 Token 仍按 1:1 占用上下文窗口与标准 TPM 配额</td>
+    <td>无法自设保留时间；容量规划要单独测算，缓存不"免费扩容"</td>
+  </tr>
+</table>
+<p class="tbl-note">数据来源：Google 隐式缓存文档与限制说明（经 InfoQ 转述）。隐私侧：SSD 缓存加密存储、跨项目隔离、不用于付费服务模型训练；已获批 ZDR 的项目仍只用内存缓存；Interactions API 中设置 <code>store=False</code> 并不会关闭 SSD 隐式缓存。</p>
+
+<div class="box blue">
+  <h4>这四条限制，反过来证明了 MiniMax 路线的价值</h4>
+  <p>谷歌的限制全部来自一个事实：<strong>它优化的是"前缀"，不是"缓存本身"</strong>。前缀必须逐位匹配、尾部必须重算、命中还占 TPM——因为它面对的是<strong>多租户、无状态、不可控的 API 请求</strong>。</p>
+  <p>而 MiniMax 的方案可以改模型、改训练、独占硬件，所以能做到 4 KiB 页对齐、提前两层预取、93.8% 显存命中。<strong>一个是"在约束下尽力而为"，一个是"从零设计"。</strong></p>
+  <p>这也解释了两者效果量级的差异：谷歌是"未命中率减半"，MiniMax 是"高并发吞吐 22.7 倍"。<strong>不是谁更先进，而是可动用的自由度不同。</strong></p>
+</div>
+
+<h3><span class="ch">19</span>两条路线逐项对照</h3>
+
+<table>
+  <tr><th style="width:15%">维度</th><th style="width:42%">MiniMax MFlashKV</th><th>Google Gemini 4 durable implicit caching</th></tr>
+  <tr><td><strong>时间</strong></td><td>2026-12-07 开源（12-06 首批提交）</td><td>2026-12-04 更新日志生效；11-29 起未命中率改善</td></tr>
+  <tr><td><strong>层次</strong></td><td>推理引擎 / 存储层（模型内部）</td><td>API 层（提示词前缀缓存）</td></tr>
+  <tr><td><strong>卸载对象</strong></td><td>实时推理中的完整 KV 缓存，支撑高并发解码</td><td>被内存淘汰的<strong>缓存前缀</strong>，转存至加密 SSD</td></tr>
+  <tr><td><strong>命中粒度</strong></td><td>4 KiB 块（与 SSD 物理页对齐）</td><td>Token 级严格前缀匹配，最低 4,096 Token 起</td></tr>
+  <tr><td><strong>谁决定淘汰</strong></td><td>自研调度器：共享显存池 + 预取纪律</td><td>服务端 best-effort，开发者不可控</td></tr>
+  <tr><td><strong>保留时长</strong></td><td>随会话与盘容量，可长期</td><td>最长约 <strong>12 小时</strong>（自缓存创建起）</td></tr>
+  <tr><td><strong>费用</strong></td><td>自建硬件成本</td><td>SSD 存储<strong>不额外收费</strong>；命中仍享 <strong>95% 缓存输入折扣</strong></td></tr>
+  <tr><td><strong>机制</strong></td><td>加速器直连远端 NVMe（RoCEv2）、提前两层预取</td><td>内存 + SSD 双层缓存；前缀逐出后转存，尾部 2,050 Token 重算</td></tr>
+  <tr><td><strong>效果</strong></td><td>1,152 路下吞吐为全 HBM 的 22.7 倍</td><td>全球缓存未命中次数<strong>减少约一半</strong>；多数场景命中率提升 <strong>10% 以上</strong></td></tr>
+  <tr><td><strong>战略定位</strong></td><td>开源组件，争夺开发者生态</td><td>列为<strong>最高优先级（P0）</strong>项目持续推进</td></tr>
+</table>
+<p class="tbl-note">谷歌侧来源：Patrick Loeber（Google DeepMind，Gemini API）在 X 的披露（2026-12-07 前后，经 InfoQ / 动察 Beating 转述）＋ Gemini API 2026-12-04 更新日志 ＋ Google 隐式缓存文档与限制说明。谷歌产品负责人 Logan Kilpatrick 另表示，已将全部 API 速率限制提高到原来的三倍。<strong>X 原帖需登录，未能逐字获取；三条要点为多家媒体一致转述。</strong></p>
+
+<h3><span class="ch">20</span>两条路线的落点不同，但指向同一个结论</h3>
+
+<div class="box amber">
+  <h4>两条路线的落点不同，但指向同一个结论</h4>
+  <p>原文的表述很克制："两条技术路线的落点不同，思路却有相通之处：<strong>不再让所有数据都挤在昂贵的 GPU 显存和高速内存中，而是通过存储分层，让不同速度、不同成本的硬件各司其职。</strong>"</p>
+  <p>这句话的分量在于：<strong>当全球最有钱的 AI 公司（谷歌）和最能省钱的 AI 公司（MiniMax）在同一个月、用不同方法做同一件事时，这就不是一家公司的技术选择，而是行业的成本约束到了临界点。</strong></p>
+  <p>而谷歌把缓存优化列为 P0，说明它认为这件事的优先级高于很多模型能力项——<strong>但结合 11 月 19 日到 12 月 7 日这段"上线—被吐槽—打补丁—出解释"的时间线，更准确的读法是：P0 不是因为前瞻，而是因为疼。</strong>命中率掉到 64.5%，账单是按全价算的，这不解决不行。</p>
+</div>
+
+<!-- ============ 八 ============ -->
+<h2 id="c8"><span class="num">九</span>产业含义：HBM 没有被替代，而是被"重新定价"</h2>
+
+<p>这是全文最需要冷静判断的地方。原文的标题用了"176 倍做多 SSD"，很容易被读成"做空 HBM"。但原文自己的结尾给出了相反的判断：</p>
+
+<div class="quote">
+  推理成本下降也不意味着硬件需求减少。随着 AI 应用门槛降低，模型调用规模有望进一步扩大，进而带动 GPU、SSD 和云服务等基础设施需求。
+  <span class="who">——原文结尾段</span>
+</div>
+
+<h3><span class="ch">21</span>先看 HBM 这边：需求并没有停下来</h3>
+
+<p>原文引用汇丰对新一代 AI 芯片的测算：海外巨头还在拼命把 HBM 越堆越大。</p>
+
+<figure>
+  <div class="bars">
+    <div class="bar-row"><div class="bl">英伟达 Rubin Ultra<small>单颗 GPU HBM 容量</small></div><div class="bar-track"><div class="bar-fill" style="width:55%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">+33%</div></div><div class="bv">→ 384 GB</div></div>
+    <div class="bar-row"><div class="bl">AMD MI500<small>单颗 GPU HBM 容量</small></div><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">+78%</div></div><div class="bv">大幅提升</div></div>
+    <div class="bar-row"><div class="bl">Google TPU v9<small>AI ASIC</small></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">翻倍</div></div><div class="bv">216→288 GB 级</div></div>
+    <div class="bar-row"><div class="bl">AWS Trainium 4<small>AI ASIC</small></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">翻倍</div></div><div class="bv">同步翻倍</div></div>
+  </div>
+  <figcaption><b>汇丰测算：新一代 AI 芯片的 HBM 容量继续大涨。</b>2026 年 HBM 需求增长主力来自 AI ASIC，单颗芯片 HBM 容量由 96/192GB 拉升到 216/288GB；2027 年 Rubin Ultra 进一步推到 384GB。数据来源：原文引用 P Equity Research 转述汇丰测算。</figcaption>
+</figure>
+
+<p>但这里有一个非常关键的、原文没有展开的反向证据：<strong>英伟达近期被曝把 Rubin Ultra 的 HBM 配置从 12-Hi HBM4E（384GB）下调到 8-Hi HBM4（192GB），GPU 带宽同步削减约 13%。</strong>韩系券商（KB 证券）的解读是：这并非需求减弱，而是在 HBM 供应受限的情况下"尽量多出货"的妥协。</p>
+
+<div class="box red">
+  <h4>这条信息改变了整个论证的性质</h4>
+  <p>如果连英伟达都拿不到足够的 HBM、只能下调配置，那么"用 SSD 承接 KV 缓存"就不是一个"替代 HBM"的选项，而是<strong>HBM 短缺倒逼出来的必然演化</strong>。</p>
+  <p>换句话说：<strong>MFlashKV 不是 HBM 的竞争对手，它是 HBM 短缺的症状。</strong>症状出现，说明病情（供给紧张）是真的——而这恰恰是 HBM 价格与 HBM 厂商盈利的支撑，不是威胁。</p>
+  <p>真正会被侵蚀的，是"<strong>每一代芯片 HBM 容量必须翻倍</strong>"这个线性外推假设，而不是 HBM 的绝对出货量。</p>
+</div>
+
+<h3><span class="ch">22</span>再看 NAND 这边：一个新的需求池正在形成</h3>
+
+<p>原文没有给 SSD 侧的市场数据，但这恰恰是投资映射最需要补的一块。2026 年 Q3 的企业级 SSD 市场是这样的：</p>
+
+<figure>
+  <div class="bars">
+    <div class="bar-row"><div class="bl">三星<small>Enterprise SSD</small></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">32.0%</div></div><div class="bv">192.1 亿美元</div></div>
+    <div class="bar-row"><div class="bl">SK 海力士 + Solidigm<small>QLC 超高容量领先</small></div><div class="bar-track"><div class="bar-fill" style="width:70%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">22.4%</div></div><div class="bv">134.7 亿美元</div></div>
+    <div class="bar-row"><div class="bl">美光<small>环比增速最快</small></div><div class="bar-track"><div class="bar-fill" style="width:60.3%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">19.3%</div></div><div class="bv">116.0 亿美元</div></div>
+    <div class="bar-row"><div class="bl">铠侠<small>BiCS8 QLC</small></div><div class="bar-track"><div class="bar-fill" style="width:34.4%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">11.0%</div></div><div class="bv">66.0 亿美元</div></div>
+    <div class="bar-row"><div class="bl">闪迪<small>256TB QLC 量产</small></div><div class="bar-track"><div class="bar-fill" style="width:25%;background:linear-gradient(90deg,#7fa8e0,#1f5fbf);">8.0%</div></div><div class="bv">48.0 亿美元</div></div>
+  </div>
+  <figcaption><b>2026Q3 全球前五大企业级 SSD 厂商：合计营收 556.9 亿美元，环比增长 48.2%。</b>环比增速：美光 +66.1%（最高）、闪迪 +61.2%、SK 海力士集团 +56.1%、铠侠 +42.3%、三星 +34%。数据来源：TrendForce 2026Q3 内存行业研究报告（经媒体转述）。</figcaption>
+</figure>
+
+<div class="box green">
+  <h4>把两条线叠在一起，结论就清楚了</h4>
+  <ul>
+    <li><strong>HBM：</strong>需求仍在增长（ASIC 拉动、Rubin Ultra 到 384GB），但供给是硬约束，价格坚挺，甚至逼得英伟达降配。</li>
+    <li><strong>NAND / 企业级 SSD：</strong>2026Q3 环比 +48.2%，AI 推理是明确增量；而"KV 缓存进 SSD"给了一个<strong>此前不存在的新需求场景</strong>——它不替代任何存量，是纯增量。</li>
+    <li><strong>两者不是零和。</strong>存储分层的意思恰恰是：越贵的层越精贵地用，越便宜的层越大量地用。<strong>结果是 HBM 单价更高、NAND 用量更大。</strong></li>
+  </ul>
+  <p>这就是为什么原文那句"降本不意味着硬件需求减少"是整个论证的枢纽——它把"技术替代"翻译成了"需求扩张"。</p>
+</div>
+
+<h3><span class="ch">23</span>第三个含义：开放权重正在放大这件事的杠杆</h3>
+
+<p>原文在结尾前还有一段很容易被跳过的判断，但它其实是整篇报道的战略落点：</p>
+
+<div class="quote">
+  开放权重和配套工具的成熟，也让开发者能够自主微调、二次开发和本地部署，减少对闭源模型接口的依赖。这正是 DeepSeek、Qwen 等中国开源模型受到海外开发者关注的重要原因。
+  <span class="who">——原文第三节末段</span>
+</div>
+
+<p>把这句话和 MFlashKV 的 MIT 许可放在一起看，逻辑就闭合了：</p>
+
+<ul>
+  <li><strong>如果 MFlashKV 是闭源的</strong>，它只是一个厂商的内部优化，价值止步于 MiniMax 自己的集群。</li>
+  <li><strong>但它是 MIT 许可 + 35 页论文 + 双后端支持</strong>，意味着任何一家自建推理集群的公司都可以拿走这套方法。这让"KV 缓存下沉"从一个工程技巧，变成一个可以扩散的行业实践。</li>
+  <li><strong>而开源模型的崛起，恰好提供了扩散的土壤</strong>：开发者既然已经在本地部署 DeepSeek、Qwen、MiniMax，就自然会去优化自己的推理成本——这正是 SSD 方案的需求来源。</li>
+</ul>
+
+<div class="box purple">
+  <h4>原文的最后一句，其实是全篇的竞争判断</h4>
+  <p>"对大模型厂商来说，<strong>如何用更少的资源完成更多计算，正成为新的竞争焦点</strong>。"</p>
+  <p>这句话把整篇文章从"技术新闻"提升到了"竞争格局"：当模型能力的差距在缩小（开源模型在多项评测上追平闭源），<strong>成本效率就成了差异化的主战场</strong>。而成本效率的竞争，必然向上游传导为"对存储层级结构的重新设计"。</p>
+  <p>对投资者而言，这意味着一个反直觉的结论：<strong>模型层越卷价格，基础设施层越受益</strong>——因为卷价格的前提，是把每一分算力和每一 GB 存储都用到极致。</p>
+</div>
+
+<!-- ============ 九 ============ -->
+<h2 id="c9"><span class="num">十</span>这篇文章可能错在哪：七个需要打的折扣</h2>
+
+<p>原文本身已经承认了一部分局限（"仍有待进一步验证"），但作为投资判断，需要把折扣打得更狠一些。</p>
+
+<div class="pt red"><div class="h">1. 结果不可复现——这条已被官方仓库证实，不再只是推测</div><div class="b">MiniMax-M4 的模型权重尚未正式公开，外界无法完整复现测试。更关键的是，<strong>已核对 GitHub 仓库（见第六章）：开源范围只包含块级 I/O 库与两个单块读写示例，不含 KV 缓存管理器、预取调度、压测脚本，README 里也没有任何 benchmark 数字。</strong>也就是说，"不可复现"不是暂时的，而是<strong>开源边界本身就不包含那套系统</strong>。所有 22.7 倍、53,800 TPS 的数字，都应视为研究成果而非产品规格。</div></div>
+
+<div class="pt red"><div class="h">2. 基准不可比——昇腾 950DT 的内部数据 vs 公开的 InferenceX</div><div class="b">MiniMax 在与英伟达 GB300 对比吞吐量时，把<strong>未披露具体配置的昇腾 950DT 内部测试数据</strong>，与<strong>公开的 InferenceX 基准结果</strong>做对照。两边的 batch size、序列长度、精度、并发模型是否一致，外界无从判断。这类"内部数据 vs 公开榜单"的对比，通常是营销成分最高的部分。</div></div>
+
+<div class="pt amber"><div class="h">3. 176 倍的成本口径，可能被时间点放大了</div><div class="b">原文的 1.25 美元/GB 是论文的成本假设。但 2026 年的 NAND 已经历了历史级上涨：NAND 晶圆合约价自 2025 年 9 月底以来累计涨幅超过 600%，企业级 SSD 2026Q4 合约价预计再涨 23%–28%。<strong>在现货价高位上，"1.25 美元/GB"更像是理论下限而非可成交价。</strong>倍数方向没错，具体数值应当看作数量级示意。</div></div>
+
+<div class="pt amber"><div class="h">4. SSD 的寿命成本，原文只提了一句</div><div class="b">原文承认"KV 缓存频繁读写会加速硬盘损耗，企业级 SSD 的采购、维护和更换费用都需纳入长期部署成本"。但这句话的实际权重可能很大：<strong>KV 缓存是高频写入负载，而大容量盘普遍用 QLC，QLC 的写入寿命（DWPD）显著低于 TLC。</strong>用 QLC 承接高频写，要么牺牲寿命、要么改用 pSLC 混合模式（如群联、铠侠的方案），成本会上去。这笔账在原文明亮的 176 倍里是缺席的。</div></div>
+
+<div class="pt amber"><div class="h">5. 它是"重装备"，而且比想象的更重</div><div class="b">官方 README 的措辞比"独占专用固态硬盘"更硬：内核模块要<strong>独占整块 NVMe 控制器</strong>，加载前必须卸载文件系统、关闭 swap、停止该控制器所有命名空间的 I/O；解绑原生驱动后 Linux 彻底失去块设备访问。写入示例还可能覆盖分区表与文件系统元数据，且<strong>不可撤销</strong>。这意味着每增加一份 KV 容量，就要多一块不能作他用的裸盘——<strong>与公有云的多租户块存储天然冲突</strong>。可寻址市场因此比"所有 AI 推理"小得多，短期只有自建集群能落地。</div></div>
+
+<div class="pt amber"><div class="h">6. 中位延迟好看，尾部延迟没说</div><div class="b">全文给的延迟都是<strong>中位（P50）</strong>：14.2ms、17.1ms、23.1ms。但对 Agent 和实时交互，真正决定体验的是 <strong>P99</strong>。当 3% 的请求要走盘时，这部分请求的尾延迟可能比中位数高一个数量级——而这恰恰是用户感知最强的部分。原文没有披露 P99，这是一个明显的信息缺口。</div></div>
+
+<div class="pt purple"><div class="h">7. 单一厂商验证，生态尚未形成</div><div class="b">目前跑通的是 MiniMax 自己的 M4 + 自己的引擎 + 自己的集群。<strong>开源不等于可用</strong>：要让 vLLM、SGLang 等主流推理框架原生支持，要让更多模型在训练期就对齐 4KB 页和预取纪律，需要时间。把"一个项目的成功"直接外推成"行业标准已定"，是过度推断。</div></div>
+
+<!-- ============ 十 ============ -->
+<h2 id="c10"><span class="num">十一</span>美股 / ETF 投资映射</h2>
+
+<div class="box amber">
+  <h4>先立规矩：哪些是原文、哪些是推论</h4>
+  <p>这一章的全部内容是<span class="tag t-amber">推论</span>——原文没有给出任何投资建议、目标价或估值判断，它只是一篇技术产业报道。下面的映射是把原文的产业结论<strong>翻译成可持仓的表达</strong>，并叠加 2026 年 12 月 4–7 日的真实行情与卖方观点做交叉验证。</p>
+  <p class="tbl-note" style="margin-bottom:0;"><strong>数据来源</strong>：东方财富 / 富途（2026-12-07 美股收盘）；伯恩斯坦 2026-12-07 报告（经财联社转述）；高盛 2026-12-03、瑞穗 2026-12-07 目标价调整；TrendForce 2026Q3 企业级 SSD 报告。<strong>数据仅作逻辑校验，不构成投资建议，交易前请自行核实。</strong></p>
+</div>
+
+<h3><span class="ch">24</span>第一步：把文章压成三个可下注的判断</h3>
+
+<figure>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从技术结论到投资标的的传导链">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L8,3.5 z" fill="#9aa4b2"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="24" width="240" height="76" rx="8" fill="#eaf1fc" stroke="#cfdff7"/>
+  <text x="32" y="48" font-size="11" font-weight="700" fill="#1f5fbf" letter-spacing="1">技术事实</text>
+  <text x="32" y="69" font-size="12.5" fill="#16181d" font-weight="650">KV 缓存可以下移到 SSD</text>
+  <text x="32" y="87" font-size="11.5" fill="#6b7280">成本降 176×，高并发吞吐不降</text>
+
+  <rect x="300" y="24" width="240" height="76" rx="8" fill="#eaf6ef" stroke="#cfe8d9"/>
+  <text x="316" y="48" font-size="11" font-weight="700" fill="#1e7a4b" letter-spacing="1">产业推论</text>
+  <text x="316" y="69" font-size="12.5" fill="#16181d" font-weight="650">NAND 多了一个增量场景</text>
+  <text x="316" y="87" font-size="11.5" fill="#6b7280">不替代存量，纯新增需求池</text>
+
+  <rect x="584" y="24" width="260" height="76" rx="8" fill="#fdf3e3" stroke="#f0dfbe"/>
+  <text x="600" y="48" font-size="11" font-weight="700" fill="#a86400" letter-spacing="1">投资表达</text>
+  <text x="600" y="69" font-size="12.5" fill="#16181d" font-weight="650">做多 NAND 弹性 &gt; 做空 HBM</text>
+  <text x="600" y="87" font-size="11.5" fill="#6b7280">HBM 是供给约束，不是需求萎缩</text>
+
+  <path d="M256,62 L296,62" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#a2)"/>
+  <path d="M540,62 L580,62" stroke="#9aa4b2" stroke-width="1.6" marker-end="url(#a2)"/>
+
+  <!-- 三个判断 -->
+  <rect x="16" y="132" width="256" height="140" rx="8" fill="#fff" stroke="#e4e7ec"/>
+  <circle cx="40" cy="156" r="11" fill="#1f5fbf"/>
+  <text x="40" y="160" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+  <text x="60" y="160" font-size="12.5" font-weight="700" fill="#16181d">NAND 用量 &gt; NAND 价格</text>
+  <text x="32" y="185" font-size="11.5" fill="#3d4450">KV 下沉是"多买盘"，不是"少买盘"。</text>
+  <text x="32" y="203" font-size="11.5" fill="#3d4450">弹性在出货量（bit 需求），</text>
+  <text x="32" y="221" font-size="11.5" fill="#3d4450">而不在单 GB 涨价。</text>
+  <text x="32" y="247" font-size="11" fill="#1e7a4b" font-weight="650">→ 利好在 NAND 有产能的一方</text>
+
+  <rect x="300" y="132" width="256" height="140" rx="8" fill="#fff" stroke="#e4e7ec"/>
+  <circle cx="324" cy="156" r="11" fill="#1f5fbf"/>
+  <text x="324" y="160" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+  <text x="344" y="160" font-size="12.5" font-weight="700" fill="#16181d">HBM 增速 &lt; HBM 绝对量</text>
+  <text x="316" y="185" font-size="11.5" fill="#3d4450">被侵蚀的是"每代容量翻倍"</text>
+  <text x="316" y="203" font-size="11.5" fill="#3d4450">这个线性外推，不是出货量。</text>
+  <text x="316" y="221" font-size="11.5" fill="#3d4450">英伟达降配即是证据。</text>
+  <text x="316" y="247" font-size="11" fill="#c0392b" font-weight="650">→ 杀的是估值倍数，不是 EPS</text>
+
+  <rect x="584" y="132" width="260" height="140" rx="8" fill="#fff" stroke="#e4e7ec"/>
+  <circle cx="608" cy="156" r="11" fill="#1f5fbf"/>
+  <text x="608" y="160" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+  <text x="628" y="160" font-size="12.5" font-weight="700" fill="#16181d">推理便宜 → 调用量爆炸</text>
+  <text x="600" y="185" font-size="11.5" fill="#3d4450">这是原文自己的结论：</text>
+  <text x="600" y="203" font-size="11.5" fill="#3d4450">降本带动 GPU、SSD、云需求。</text>
+  <text x="600" y="221" font-size="11.5" fill="#3d4450">受益者是"卖铲子"的一侧。</text>
+  <text x="600" y="247" font-size="11" fill="#a86400" font-weight="650">→ 算力 + 存储 + 云，同向受益</text>
+</svg>
+<figcaption><b>从技术事实到投资表达的传导链。</b>关键分叉在第二步：<b>多数人会顺着"替代"叙事去做空 HBM，但证据指向的是"分层"而非"替代"。</b>图为本报告绘制。</figcaption>
+</figure>
+
+<h3><span class="ch">25</span>第二步：标的全景表</h3>
+
+<table>
+  <tr><th style="width:9%">代码</th><th style="width:12%">公司</th><th style="width:11%">12/04 估值</th><th style="width:30%">与本文逻辑的对应</th><th>定位</th></tr>
+  <tr>
+    <td class="code">SNDK</td><td><strong>闪迪</strong></td><td class="n">PE 6.59<br>前瞻 3.35</td>
+    <td>纯 NAND / 企业级 SSD。2026Q3 企业级 SSD 收入 48 亿美元（+61.2%），份额 8%；256TB QLC 已量产；FY26Q4 营收 89.65 亿美元（+372%），调整后毛利率 84.6%。<strong>KV 下沉最直接受益的纯标的</strong></td>
+    <td><span class="tag t-green">最直接</span>纯 NAND 弹性，但也是周期最锋利的双刃剑</td>
+  </tr>
+  <tr>
+    <td class="code">MU</td><td><strong>美光</strong></td><td class="n">PE 9.78<br>前瞻 4.16</td>
+    <td>唯一"<strong>HBM + NAND + 企业级 SSD</strong>"三重暴露的美股。2026Q3 企业级 SSD 收入 116 亿美元（+66.1%，增速第一），份额 19.3%；整体毛利率已达 87%。<strong>它同时站在"被替代"和"受益"两侧</strong></td>
+    <td><span class="tag t-blue">最纠结</span>逻辑对冲，但也是被卖方分歧最大的一只</td>
+  </tr>
+  <tr>
+    <td class="code">WDC</td><td><strong>西部数据</strong></td><td class="n">PE 12.25<br>前瞻 10.96</td>
+    <td>纯 HDD（2025.2 已分拆闪迪）。<strong>存储分层的间接受益者</strong>：越便宜的层越大量用，HDD 是冷数据层的地板。但本文的 KV 缓存场景用不上 HDD（延迟太高）</td>
+    <td><span class="tag t-amber">间接受益</span>逻辑成立但与本文无直接因果</td>
+  </tr>
+  <tr>
+    <td class="code">STX</td><td><strong>希捷</strong></td><td class="n">PE 28.49<br>前瞻 11.56</td>
+    <td>同上，HAMR 技术领先、近线盘供给纪律最好。但估值已明显高于同业（前瞻 11.56 vs 西数 10.96、美光 4.16）</td>
+    <td><span class="tag t-amber">间接受益</span>逻辑对，但已充分定价</td>
+  </tr>
+  <tr>
+    <td class="code">SIMO</td><td><strong>慧荣科技</strong></td><td class="n">—</td>
+    <td>SSD 主控芯片。企业级 SSD 的"卖水人"：容量越大、盘越多，主控需求越大。PCIe 6.0 企业级主控 SM8466 已流片，面向 512TB+ 盘，预计 2027 年底–2028 年初上市</td>
+    <td><span class="tag t-purple">卖水人</span>弹性大、体量小、波动极高</td>
+  </tr>
+  <tr>
+    <td class="code">MRVL</td><td><strong>Marvell</strong></td><td class="n">—</td>
+    <td>企业级 NVMe 控制器（Bravera SC6 本季度送样）+ 定制 ASIC。<strong>双重身份</strong>：既卖 SSD 主控，也帮云厂商做自研 AI 芯片（这些芯片恰恰更依赖存储分层）</td>
+    <td><span class="tag t-purple">卖水人</span>逻辑最"绕"但业务质量最高</td>
+  </tr>
+  <tr>
+    <td class="code">PSTG</td><td><strong>Pure Storage</strong></td><td class="n">—</td>
+    <td>全闪存阵列。企业级 SSD 从"部件"变成"系统"，全闪存厂商是把 NAND 卖给 AI 推理集群的直接渠道</td>
+    <td><span class="tag t-gray">下游集成</span>受益于 SSD 用量，但毛利被 NAND 涨价挤压</td>
+  </tr>
+  <tr>
+    <td class="code">NVDA</td><td><strong>英伟达</strong></td><td class="n">—</td>
+    <td>双重身份：① 它自己的 GB300/Rubin 就是 HBM 最大买家，HBM 降配会削弱单机价值量；② 但推理成本下降 → 调用量爆炸 → GPU 总需求上升。<strong>历史上"更便宜的推理"从未伤害过英伟达</strong></td>
+    <td><span class="tag t-blue">净受益</span>短期受 HBM 降配扰动，长期受益于杰文斯悖论</td>
+  </tr>
+  <tr>
+    <td class="code">GOOGL</td><td><strong>谷歌</strong></td><td class="n">—</td>
+    <td>把存储层优化列为 P0、上线 SSD 持久化缓存、API 限流提高到 3 倍。<strong>它是"降本 → 放量"这条链上执行力最强的一家</strong>，TPU 自研也让它对 HBM 议价更强</td>
+    <td><span class="tag t-green">受益</span>成本结构改善 + 云业务毛利</td>
+  </tr>
+  <tr>
+    <td class="code">—</td><td><strong>SK 海力士 / 三星</strong></td><td class="n">PE 4.73 / 5.92</td>
+    <td>HBM 双寡头（合计占 HBM 绝大多数份额）。<strong>它们是"被替代"叙事的第一受害者</strong>，但伯恩斯坦在降级美光的同一份报告里，仍维持两家"优于大盘"</td>
+    <td><span class="tag t-red">买不到</span>韩股上市，美股无纯正 ADR，只能用 ETF 间接持有</td>
+  </tr>
+</table>
+<p class="tbl-note">估值为 2026-12-04 收盘的滚动市盈率 / 预期市盈率（分析师一致预期），来源：东方财富转述。作为参照，FactSet 给出的标普 500 未来 12 个月市盈率为 <strong>17.5 倍</strong>。</p>
+
+<div class="box red">
+  <h4>这张表最重要的一行，是"买不到"的那一行</h4>
+  <p><strong>HBM 的两大寡头（SK 海力士、三星）都不在美股。</strong>这意味着：</p>
+  <ul>
+    <li>如果你想表达"HBM 被替代"的空头观点，<strong>在美股没有纯正标的</strong>——美光是唯一选择，但它同时有 19.3% 的企业级 SSD 份额，会被自己的另一条腿对冲掉。</li>
+    <li>如果你想表达"NAND 受益"的多头观点，<strong>闪迪是最纯的</strong>，但它已经涨了很多（2025 年 2 月分拆以来涨幅超 10 倍，2026 年前 11 个交易日涨超 82%）。</li>
+    <li>结果是：<strong>这个主题在美股上"最纯的表达"和"最便宜的表达"不是同一个标的</strong>。这是构建组合时最实际的问题。</li>
+  </ul>
+</div>
+
+<h3><span class="ch">26</span>第三步：估值——先看清"便宜"是真的还是假的</h3>
+
+<table>
+  <tr><th style="width:14%">标的</th><th style="width:13%">滚动 PE</th><th style="width:13%">前瞻 PE</th><th style="width:12%">PB</th><th>这个倍数在说什么</th></tr>
+  <tr><td><strong>闪迪 SNDK</strong></td><td class="n">6.59</td><td class="n" style="color:var(--red);font-weight:700;">3.35</td><td class="n">6.51</td><td>市场在定价"<strong>盈利已见顶</strong>"。3.35 倍前瞻 PE 意味着市场认为明年 EPS 会大幅回落</td></tr>
+  <tr><td><strong>美光 MU</strong></td><td class="n">9.78</td><td class="n" style="color:var(--red);font-weight:700;">4.16</td><td class="n">5.94</td><td>同上。伯恩斯坦把目标价从 1,300 砍到 760，正是对"峰值 EPS"打折</td></tr>
+  <tr><td><strong>西部数据 WDC</strong></td><td class="n">12.25</td><td class="n">10.96</td><td class="n">12.63</td><td>周期属性弱于 NAND，倍数也高一档</td></tr>
+  <tr><td><strong>希捷 STX</strong></td><td class="n">28.49</td><td class="n">11.56</td><td class="n">36.13</td><td>PB 36 倍——<strong>市场把它当成长股而非周期股在定价</strong></td></tr>
+  <tr><td><strong>铠侠</strong></td><td class="n">5.98</td><td class="n">2.19</td><td class="n">5.32</td><td>全球最低，纯 NAND，但只在东京上市</td></tr>
+  <tr><td><strong>SK 海力士</strong></td><td class="n">4.73</td><td class="n">2.51</td><td class="n">2.89</td><td>HBM 龙头给到 2.51 倍前瞻 PE，说明市场极度怀疑周期持续性</td></tr>
+  <tr><td><strong>三星电子</strong></td><td class="n">5.92</td><td class="n">2.65</td><td class="n">1.99</td><td>PB 不足 2 倍，是"综合性折价"</td></tr>
+  <tr style="background:#f7f9fc;"><td><strong>标普 500</strong></td><td class="n">—</td><td class="n" style="font-weight:700;">17.5</td><td class="n">—</td><td>存储股整体只有大盘的 1/5–1/4</td></tr>
+</table>
+
+<div class="box">
+  <h4>必须点破的算术陷阱：2–4 倍 PE 不是"便宜"，是"警告"</h4>
+  <p>看到 SK 海力士 2.51 倍、闪迪 3.35 倍，很多人的第一反应是"严重低估"。但周期股的常识恰恰相反：</p>
+  <p style="font-size:15.5px;text-align:center;margin:14px 0;font-weight:650;color:var(--ink);">盈利高点时的 3 倍 PE，往往就是最贵的时候。</p>
+  <p>因为分母（EPS）处在历史峰值，分子（股价）已经在为"峰值不可持续"打折。<strong>低 PE 不是市场犯错，是市场在给周期定价。</strong></p>
+  <p>所以真正要回答的不是"现在几倍 PE"，而是三个更硬的问题：</p>
+  <ol>
+    <li><strong>2027–2028 年的 NAND 长协价，能不能守住 2026 年的水平？</strong>（这是 EPS 路径的全部假设）</li>
+    <li><strong>"KV 缓存进 SSD"带来的 bit 需求增量，能不能对冲掉 2027 年中的价格见顶？</strong>（这是本文提供的新变量）</li>
+    <li><strong>2028 年"常态化"之后，毛利率的地板在哪？</strong>（这是终值假设）</li>
+  </ol>
+</div>
+
+<h3><span class="ch">27</span>第四步：卖方正在打架——这是最重要的市场信号</h3>
+
+<p>就在这篇报道发出的同一周，美光被三家投行连续调整，方向并不一致：</p>
+
+<table>
+  <tr><th style="width:13%">日期</th><th style="width:14%">机构</th><th style="width:20%">动作</th><th style="width:16%">目标价</th><th>理由</th></tr>
+  <tr><td class="n">12-03</td><td>高盛</td><td><span class="tag t-green">中性 → 买入</span></td><td class="n">1,250 → <strong>1,100</strong></td><td>升级但砍目标价：短期仍缺货，但 2028 年新增产能会压制价格</td></tr>
+  <tr><td class="n">12-07</td><td>瑞穗</td><td><span class="tag t-gray">维持</span></td><td class="n">1,400 → <strong>1,100</strong></td><td>下调目标价</td></tr>
+  <tr><td class="n">12-07</td><td>伯恩斯坦</td><td><span class="tag t-red">跑赢 → 与大盘持平</span></td><td class="n">1,300 → <strong>760</strong></td><td>44 页报告：美光比三星、海力士更依赖<strong>传统 DRAM</strong>；2027 年传统 DRAM 价格与出货将跑输 HBM</td></tr>
+</table>
+
+<p>市场当天的反应：<strong>美光跌 6.73%（盘中一度跌超 7%）、闪迪跌 11.35%、希捷跌近 7%、费城半导体指数跌 3.96%。</strong></p>
+
+<div class="box amber">
+  <h4>伯恩斯坦那张"时间表"，比降级本身更重要</h4>
+  <p>这份 44 页报告真正的核心，是给存储涨价排了个日程：</p>
+  <div class="tl" style="margin-top:14px;">
+    <div class="ev"><div class="d">2027 年年中</div><div class="t">NAND 价格见顶</div><div class="b">约 6 个月后。依据：出口管制收紧、中国云厂商已在削减内存采购、现货价开始走软</div></div>
+    <div class="ev"><div class="d">2027 年底</div><div class="t">DRAM 价格见顶</div><div class="b">约 12 个月后。传统 DRAM 的涨幅与出货将跑输 HBM</div></div>
+    <div class="ev"><div class="d">2028 年</div><div class="t">存储周期"逐步回归正常"</div><div class="b">但不是崩盘：伯恩斯坦自己测算的 2028 年常态化毛利率，<strong>DRAM 仍有 80%、NAND 仍有 50%</strong></div></div>
+  </div>
+  <p style="margin-top:14px;"><strong>这句话很关键："见顶"不等于"降价"。</strong>是从暴利回到高利，不是从盈利回到亏损。这个区别，决定了低 PE 是不是陷阱。</p>
+</div>
+
+<p>支撑"见顶"判断的还有两个已在发生的价格信号：</p>
+<ul>
+  <li><strong>DRAM：</strong>11 月通用 DRAM 合约价 28 美元，环比涨 1.8%——<strong>创新高，但涨幅在收窄</strong>。顶部最常见的形态是"还在涨，但涨得越来越少"。</li>
+  <li><strong>NAND：</strong>11 月合约价出现 <strong>23 个月来首次下跌</strong>，从 30.6 美元跌到 28.2 美元（-8%）；TrendForce 预计 2027 年一季度持平到跌 5%。<strong>NAND 是率先松动的那个。</strong></li>
+</ul>
+
+<div class="box red">
+  <h4>这两条价格信号，对本文的论点构成了直接的反向压力</h4>
+  <p>本文讲的是"NAND 需求会因为 KV 缓存下沉而增加"，但现实是 <strong>NAND 合约价已经在 2026 年 11 月首次下跌</strong>。</p>
+  <p>怎么解释这个矛盾？两种可能：</p>
+  <ol>
+    <li><strong>需求增量还没到</strong>——MFlashKV 12 月才开源，从开源到大规模部署至少需要 2–4 个季度，2027 年上半年才可能看到 bit 需求的实质拉动。而价格已经先跌了。</li>
+    <li><strong>需求增量太小</strong>——KV 缓存再大，也只是 NAND 总需求的一小部分（NAND 的大头仍是手机、PC、企业级存储阵列）。</li>
+  </ol>
+  <p><strong>无论哪一种，都意味着：不能把"技术突破"直接当成"价格支撑"。</strong>这是本文最容易被误用的地方。</p>
+</div>
+
+<h3><span class="ch">28</span>第五步：ETF——三条不同纯度的表达</h3>
+
+<table>
+  <tr><th style="width:12%">代码</th><th style="width:20%">名称</th><th style="width:11%">费率</th><th style="width:26%">存储暴露</th><th>适合表达什么</th></tr>
+  <tr>
+    <td class="code">DRAM</td><td><strong>Roundhill Memory ETF</strong><br><span style="font-size:11.5px;color:var(--ink-3)">2026-04-02 上市</span></td>
+    <td class="n">0.65%</td>
+    <td>全球首只<strong>纯存储</strong> ETF。成分股需 50% 以上收入来自 HBM/DRAM/NAND。前三大为三星（约 26.49%）、SK 海力士、美光，<strong>合计权重超 70%</strong></td>
+    <td><span class="tag t-green">最纯</span>一站式持有 HBM 双寡头 + NAND 原厂，是本文主题最贴合的载体</td>
+  </tr>
+  <tr>
+    <td class="code">SMH</td><td><strong>VanEck 半导体 ETF</strong></td><td class="n">约 0.35%</td>
+    <td>美光权重约 <strong>9.5%</strong>，其余为英伟达、台积电、博通等</td>
+    <td><span class="tag t-blue">均衡</span>同时持有"卖铲人"和"存储"，适合不想押单一环节的人</td>
+  </tr>
+  <tr>
+    <td class="code">SOXX</td><td><strong>iShares 半导体 ETF</strong></td><td class="n">约 0.35%</td>
+    <td>存储占比更低，更偏设计 + 设备</td>
+    <td><span class="tag t-gray">最分散</span>表达"AI 算力"而非"存储"</td>
+  </tr>
+</table>
+
+<div class="box blue">
+  <h4>DRAM 这只 ETF 的三个关键事实</h4>
+  <ul>
+    <li><strong>纯度极高，但集中度风险也极高。</strong>前三大权重超 70%，且三星、SK 海力士都是韩股——<strong>汇率、韩国监管、朝鲜半岛地缘风险都会进来</strong>。</li>
+    <li><strong>它已经涨过一大轮。</strong>2026 年 4 月 2 日上市，首日收 29.16 美元（+5.04%）；到 5 月 26 日累计涨幅约 <strong>120%</strong>；6 月规模突破 200 亿美元。7 月 3 日当周回撤 15.7%。</li>
+    <li><strong>它是主动管理型。</strong>意味着持仓会随基金经理判断变化（例如 2026 年 6 月纳入 A 股兆易创新、8 月调降其权重并纳入长鑫科技），<strong>不是被动的行业 beta</strong>。</li>
+  </ul>
+  <p class="tbl-note" style="margin-bottom:0;">规模与涨幅数据来源：公开报道与基金披露，截至 2026 年 6–7 月。<b>主动 ETF 的持仓会变，买入前务必查最新持仓。</b></p>
+</div>
+
+<h3><span class="ch">29</span>第六步：一个更稳的组合思路</h3>
+
+<p>如果只能给一句话的建议，本报告的判断是：<strong>不要用这个主题去做空 HBM，也不要用它去追高 NAND；用它来调整"存储内部"的结构权重。</strong></p>
+
+<div class="grid2">
+  <div class="box green">
+    <h4>偏多的三层结构</h4>
+    <ol>
+      <li><strong>底层（压舱石）：</strong>算力与云的"卖铲人"——推理成本下降的最大受益者，且不承担存储周期风险。</li>
+      <li><strong>中层（主题弹性）：</strong>NAND / 企业级 SSD 原厂。本文提供的增量叙事在这里，但要注意价格已在 2026 年 11 月见顶回落。</li>
+      <li><strong>卫星（高弹性）：</strong>SSD 主控（SIMO / MRVL）。体量小、弹性大，适合小仓位。</li>
+    </ol>
+  </div>
+  <div class="box red">
+    <h4>三个不要做</h4>
+    <ol>
+      <li><strong>不要做空 HBM。</strong>供给约束是价格支撑，英伟达降配反而证明了稀缺。</li>
+      <li><strong>不要把低 PE 当低估。</strong>3 倍前瞻 PE 是市场对峰值盈利的定价，不是错误。</li>
+      <li><strong>不要用单一新闻做仓位决策。</strong>这是一个不能被第三方复现的厂商自测结果。</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ 十一 ============ -->
+<h2 id="c11"><span class="num">十二</span>三种情景与跟踪清单</h2>
+
+<table>
+  <tr><th style="width:13%">情景</th><th style="width:10%">概率</th><th style="width:36%">路径</th><th>对存储股的含义</th></tr>
+  <tr>
+    <td><strong>牛：分层成为标准</strong></td><td class="n" style="color:var(--red);">30%</td>
+    <td>2027 年上半年，vLLM / SGLang 等主流框架原生支持 KV 卸载；多家云厂商在推理集群标配大容量 QLC SSD；企业级 SSD 需求再上一个台阶</td>
+    <td>NAND 的 bit 需求增量足以对冲价格见顶，<strong>闪迪、美光的盈利周期被拉长</strong>；SSD 主控弹性最大</td>
+  </tr>
+  <tr class="hl">
+    <td><strong>基准：分层是补充</strong></td><td class="n" style="font-weight:700;">50%</td>
+    <td>技术被采纳但速度慢，主要用于超大规模自建集群；NAND 价格按伯恩斯坦时间表在 2027 年中见顶，2028 年回归"高利非常态"</td>
+    <td><strong>存储股维持高波动、区间震荡</strong>；低 PE 长期化，赚 EPS 不赚估值；ETF 优于个股</td>
+  </tr>
+  <tr>
+    <td><strong>熊：一次性新闻</strong></td><td class="n" style="color:var(--green);">20%</td>
+    <td>因需模型协同训练、需独占盘、QLC 寿命问题，除 MiniMax 外少有人跟进；NAND 价格 2027 年上半年加速下行</td>
+    <td>NAND 纯标的回吐 2026 年涨幅；<strong>HBM 相对占优</strong>，因为它的需求来自 ASIC 与训练，不来自这个场景</td>
+  </tr>
+</table>
+<p class="tbl-note">概率为本报告主观判断，非卖方一致预期。</p>
+
+<h3><span class="ch">30</span>接下来盯什么：五个可验证的信号</h3>
+
+<table>
+  <tr><th style="width:26%">跟踪项</th><th style="width:16%">时间窗口</th><th>为什么重要</th></tr>
+  <tr><td><strong>M4 权重是否公开</strong></td><td>数周内（官方称"几周内开源"）</td><td>公开 = 第三方可复现 = 数据可信度跃升；不公开 = 22.7 倍始终是厂商自测</td></tr>
+  <tr><td><strong>主流推理框架是否原生支持</strong></td><td>2027 上半年</td><td>vLLM / SGLang 的支持是"从项目到标准"的分水岭</td></tr>
+  <tr><td><strong>NAND 合约价月度走势</strong></td><td>每月</td><td>11 月已出现 23 个月来首次下跌（30.6 → 28.2 美元）；若连续两季下跌，本文的需求叙事被证伪</td></tr>
+  <tr><td><strong>企业级 SSD 季度营收与 bit 出货</strong></td><td>每季度（TrendForce）</td><td>2026Q3 前五大合计 556.9 亿美元（+48.2%）。要看的是"量"能否继续环比增长，而不只是价</td></tr>
+  <tr><td><strong>英伟达下一代 HBM 配置</strong></td><td>2027 产品定义期</td><td>Rubin Ultra 已从 12-Hi 384GB 下调到 8-Hi 192GB。若继续下调，说明"每代容量翻倍"的假设真的失效了</td></tr>
+</table>
+
+<!-- ============ 十二 ============ -->
+<h2 id="c12"><span class="num">十三</span>总结</h2>
+
+<div class="box blue">
+  <h4>六句话总结全文</h4>
+  <ol>
+    <li><strong>技术上，这是一次真实的工程突破。</strong>用内核旁路 + 4KB 页对齐 + 提前两层预取，把"慢介质"的延迟藏进了计算流水线，在长会话高并发下做到了吞吐不降。93.8% 的显存命中率是这套方案成立的关键。</li>
+    <li><strong>但它不是"SSD 替代 HBM"。</strong>HBM 的带宽和延迟仍高 2–3 个数量级，SSD 只承接了不到 3% 的冷数据。准确的说法是"<strong>把必须放在 HBM 里的数据从 100% 降到 3%</strong>"。</li>
+    <li><strong>它出现的根本原因，是 HBM 太贵也太缺。</strong>连英伟达都被迫把 Rubin Ultra 的 HBM 从 384GB 降到 192GB——这个事实比任何技术参数都更能说明行业的真实约束。</li>
+    <li><strong>产业上，它给 NAND 增加了一个全新的需求池</strong>，而且这个需求池不替代任何存量。2026Q3 企业级 SSD 已经环比增长 48.2%，KV 下沉是叠加在这条曲线上的新变量。</li>
+    <li><strong>投资上，正确的表达是"调整存储内部结构"，不是"做空 HBM"。</strong>而且必须记住：NAND 合约价在 2026 年 11 月已经出现 23 个月来首次下跌——技术叙事再漂亮，也不能对抗价格周期。</li>
+    <li><strong>但要把开源的边界看清楚。</strong>GitHub 仓库交付的是<strong>块级 I/O 原语</strong>（4 KiB 块读写 + 独占控制器的内核模块），不含 KV 管理器、预取调度与压测脚本，README 里没有一条性能数字。所以 22.7 倍属于"论文成果"，不是"可复现的产品规格"。</li>
+  </ol>
+</div>
+
+<div class="quote" style="margin-top:22px;">
+  当 1.25 美元一 GB 的普通固态硬盘都能跑出显存的速度，往后算 AI 推理这笔账，真不用只盯着单卡配了多大 HBM 了。
+  <span class="who">——原文结尾</span>
+</div>
+
+<p>这句话是对的，但它有下半句：<strong>不用只盯 HBM 的容量，但要更盯 HBM 的供给。</strong>因为正是供给的稀缺，才让这套方案有了存在的必要；也正是这套方案的存在，才让"堆 HBM"这条路的天花板被看见。</p>
+
+<h2><span class="num">附</span>资料来源</h2>
+
+<ol style="font-size:13px;color:var(--ink-2);line-height:1.85;">
+  <li>腾讯科技《MiniMax 176倍"做多"SSD》，2026-12-08 16:41，文｜塞尔科克，编辑｜徐青阳 —— 本文精读的原文</li>
+  <li><strong>GitHub: MiniMax-AI/MFlashKV</strong> —— README（2026-12-06 首批提交）、API_IOLINK.md、DESIGN.md、target/README.md；含双后端数据路径、编译依赖、独占控制器与恢复说明（第六章主要依据）</li>
+  <li>MiniMax Research：MFlashKV 技术论文《LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving》（35 页）</li>
+  <li>腾讯云开发者社区《MiniMax 开源 MFlashKV：便宜 176 倍的固态硬盘，跑出顶级显存速度》，2026-12-07 —— 三招工程细节、1,920 路数据、伙伴日信息</li>
+  <li>新浪财经《国内 HBM 资源这么紧张，MiniMax 把 KV 放 SSD 里靠谱吗？》，2026-12-07 —— MSA2 千分之二有效数据、预取机制</li>
+  <li>第一财经《MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%》</li>
+  <li>InfoQ（经 36 氪授权转载）《谷歌 Gemini 4 Neon 缓存搬上 SSD：免费存储 12 小时，命中直接打 0.5 折》，2026-12-08 —— Patrick Loeber 三条披露、Zydr114 与 Shirosity 的调用审计、四条缓存限制</li>
+  <li><strong>Gemini API 更新日志（2026-12-04）</strong>与 Google 隐式缓存文档 / 限制说明 —— durable implicit caching 的机制、12 小时保留、ZDR 例外、4,096 Token 门槛与尾部 2,050 Token 规则</li>
+  <li>Patrick Loeber（Google DeepMind，Gemini API）在 X 的披露（2026-12-07 前后）—— <strong>原帖需登录，正文未能逐字获取</strong>，三条要点经 InfoQ / 动察 Beating 等一致转述</li>
+  <li>TrendForce《2026Q3 全球前五大企业级 SSD 厂商营收报告》（经媒体转述）</li>
+  <li>伯恩斯坦（Bernstein）2026-12-07 美光降级报告（经财联社转述）；高盛 2026-12-03、瑞穗 2026-12-07 目标价调整</li>
+  <li>汇丰（HSBC）新一代 AI 芯片 HBM 容量测算（经 P Equity Research 转述）</li>
+  <li>百度百科词条：MiniMax M4、Rubin Ultra、Roundhill Memory ETF、NAND 芯片合同价（用于交叉核对参数与时间线）</li>
+</ol>
+
+<div class="foot">
+  <p><strong>免责声明</strong>：本文是对公开报道的精读与延伸分析，不构成任何证券买卖建议或投资顾问服务。文中所有个股、ETF 的提及均为产业逻辑映射，不代表推荐。行情、估值、目标价数据来自公开渠道，可能存在延迟或误差，交易前请自行核实最新数据。</p>
+  <p><strong>关于数据口径</strong>：文中标注<span class="tag t-blue" style="margin:0 2px;">原文</span>的内容来自腾讯科技报道；标注<span class="tag t-amber" style="margin:0 2px;">推论</span>的内容为本报告基于公开信息的分析判断。原文的压测数据为厂商自测，M4 权重尚未公开，第三方暂无法完整复现。</p>
+  <p>制作：2026-12-08 · 正文约 1.5 万字 · 图表均为代码绘制（SVG / CSS），单文件、无外部图片依赖 · 已核对 GitHub 官方 README 与 Gemini API 更新日志</p>
+</div>
+
+</div>
+</body>
+</html>

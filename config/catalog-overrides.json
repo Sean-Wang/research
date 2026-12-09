@@ -180,5 +180,229 @@
     "category": "生活与训练",
     "cover": "MOVEMENT",
     "tag": "训练 · 动作指南"
+  },
+  "reports/公司研究/特斯拉与SpaceX合并告吹-海豚投研全文精读与美股ETF投资映射-20261208.html": {
+    "title": "特斯拉 × SpaceX：联姻告吹之后",
+    "description": "138 倍市盈率与 14 倍市盈率无法换股，跌掉的只是「彩礼」。",
+    "category": "公司研究",
+    "cover": "TSLA × SPCX",
+    "tag": "TSLA · SPCX · 合并"
+  },
+  "reports/人物访谈/MustafaSuleyman-微软AI-故意落后前沿与算力千倍-全文精读与美股ETF映射-20261208.html": {
+    "title": "苏莱曼：故意落后，再追千倍算力",
+    "description": "微软 AI 的取舍：不抢前沿，把算力放大一千倍。",
+    "category": "人物访谈",
+    "cover": "MSFT AI",
+    "tag": "MSFT · 微软 AI"
+  },
+  "reports/行业专题/MiniMax-MFlashKV-用SSD替代HBM-全文精读与美股ETF映射-20261208.html": {
+    "title": "176 倍的诱惑：把 KV Cache 搬进 SSD",
+    "description": "MiniMax 用 SSD 替代 HBM 的存储路线与产业链映射。",
+    "category": "行业专题",
+    "cover": "KV CACHE",
+    "tag": "AI · 存储"
+  },
+  "reports/行业专题/纳德拉-智能的两大前沿-全文精读-20261208.html": {
+    "title": "纳德拉：智能的两大前沿",
+    "description": "成本与业务结果、联合利华案例与五步落地框架。",
+    "category": "行业专题",
+    "cover": "智能经济学",
+    "tag": "微软 · 纳德拉 · 企业AI · 业务评测"
+  },
+  "reports/人物访谈/ColetteKress-英伟达-AI资本开支不见顶与供给约束-全文精读与美股ETF映射-20261202.html": {
+    "title": "CAPEX 不到顶",
+    "description": "英伟达 CFO：AI Capex 不会在 2027/2028 见顶，卡点是电与钱。",
+    "category": "人物访谈",
+    "cover": "NVDA · CAPEX",
+    "tag": "NVDA · 资本开支"
+  },
+  "reports/人物访谈/ArmCEO雷内哈斯-TomorrowX峰会-GPU造Token与CPU回归-全文精读与美股ETF映射-20261123.html": {
+    "title": "GPU 只造 Token，CPU 重回中心",
+    "description": "Arm CEO 雷内·哈斯：GPU 只造 Token，CPU 重回世界中心。",
+    "category": "人物访谈",
+    "cover": "ARM",
+    "tag": "ARM · 半导体"
+  },
+  "reports/人物访谈/CoreWeave-CFO纳斯达克大会访谈-全文精读与美股ETF投资映射-20261208.html": {
+    "title": "旧 GPU 更值钱",
+    "description": "30 万张合约到期、ARR 100 亿，旧 GPU 租价环比涨 30%–50%。",
+    "category": "人物访谈",
+    "cover": "COREWEAVE",
+    "tag": "CRWV · 算力租赁"
+  },
+  "reports/人物访谈/GavinBaker-TBPN-Anthropic与GPU价格及SpaceX-完整精读与美股ETF映射-20261120.html": {
+    "title": "算力还在涨价",
+    "description": "Gavin Baker 的 AI 资本循环：GPU 价格、Anthropic 与 SpaceX。",
+    "category": "人物访谈",
+    "cover": "AI CYCLE",
+    "tag": "AI · 资本循环"
+  },
+  "reports/人物访谈/GavinBaker-TomorrowX双场访谈-黄仁勋不可替代与更慢更长的AI周期-全文精读与美股ETF映射-20261120.html": {
+    "title": "更慢更长",
+    "description": "黄仁勋不可替代、出口管制的反效果与更长周期。",
+    "category": "人物访谈",
+    "cover": "SLOW CYCLE",
+    "tag": "NVDA · AI 周期"
+  },
+  "reports/人物访谈/IanBuck-英伟达GTC-机柜上太空与智能体经济学-全文精读与美股ETF投资映射-20261203.html": {
+    "title": "AI 工厂上太空",
+    "description": "机柜上太空、智能体经济学与算力、能源、主权。",
+    "category": "人物访谈",
+    "cover": "ORBIT",
+    "tag": "NVDA · 算力"
+  },
+  "reports/人物访谈/NitinAgrawal-CoreWeave-旧GPU续租涨价与2027资金缺口-全文精读与美股ETF映射-20261203.html": {
+    "title": "旧 GPU 是租约",
+    "description": "旧 GPU 不是折旧资产，2027 年资金缺口是真正的问题。",
+    "category": "人物访谈",
+    "cover": "COREWEAVE",
+    "tag": "CRWV · 资金缺口"
+  },
+  "reports/人物访谈/SamAltman-Semafor硅谷与世界访谈-双稿合并全文精读-20261117.html": {
+    "title": "战术性放缓",
+    "description": "从黄仁勋风波到递归自我改进的战术性放缓。",
+    "category": "人物访谈",
+    "cover": "OPENAI",
+    "tag": "OPENAI · 递归改进"
+  },
+  "reports/人物访谈/spacex-cfo-interview-orbital-compute-2026-11-19.html": {
+    "title": "轨道算力",
+    "description": "星舰复用、轨道算力与电力瓶颈。",
+    "category": "人物访谈",
+    "cover": "SPACEX",
+    "tag": "SPACEX · 轨道算力"
+  },
+  "reports/人物访谈/us-musk-dealbook-2025-summary-and-investment-map-2026-11-19.html": {
+    "title": "马斯克 DealBook",
+    "description": "DealBook 访谈全文精读与美股/ETF 投资映射。",
+    "category": "人物访谈",
+    "cover": "DEALBOOK",
+    "tag": "TSLA · 太空 · X"
+  },
+  "reports/人物访谈/usAMZN-amazon-ai-capex-thematic-analysis-2026-11-19.html": {
+    "title": "算力基本订满",
+    "description": "2027 年算力已基本订满，AWS 五年有望破万亿。",
+    "category": "人物访谈",
+    "cover": "AMZN",
+    "tag": "AMZN · AWS"
+  },
+  "reports/人物访谈/木头姐-ARK-AI引爆加密警报-后量子升级与美股ETF映射-全文精读-20261207.html": {
+    "title": "加密警报",
+    "description": "AI 引爆的加密警报，会不会是下一轮支出周期的起点？",
+    "category": "人物访谈",
+    "cover": "ARK · CRYPTO",
+    "tag": "加密 · 后量子"
+  },
+  "reports/人物访谈/木头姐-ARK-AI革命才刚开始-Anthropic千亿ARR与五大平台-全文精读与美股ETF映射-20261116.html": {
+    "title": "AI 革命刚开始",
+    "description": "7% 增长、10 万亿 Robotaxi 与 Anthropic 的 20 倍 PS。",
+    "category": "人物访谈",
+    "cover": "ARK",
+    "tag": "ARK · 资产配置"
+  },
+  "reports/人物访谈/美光UBS会议-DRAM小涨NAND小降-全文精读与美股ETF投资映射-20261202.html": {
+    "title": "长约生意",
+    "description": "DRAM 小幅上涨、NAND 略有下调：周期股改造成长约生意。",
+    "category": "人物访谈",
+    "cover": "MU",
+    "tag": "MU · 存储"
+  },
+  "reports/人物访谈/谷歌CEO皮查伊-BigTechnology万字访谈-全文精读与美股ETF投资映射-20261203.html": {
+    "title": "前沿不可谈判",
+    "description": "Argon、算力取舍、个人智能体与 RSI 的 12 个核心判断。",
+    "category": "人物访谈",
+    "cover": "GOOGL",
+    "tag": "GOOGL · 搜索"
+  },
+  "reports/人物访谈/闪迪CEO-瑞银科技AI大会-NAND合同化与HBF-全文精读与美股ETF映射-20261203.html": {
+    "title": "NAND 合同化",
+    "description": "NAND 从赌价到签约，HBF 与长约重塑读表方式。",
+    "category": "人物访谈",
+    "cover": "SNDK",
+    "tag": "SNDK · NAND"
+  },
+  "reports/公司研究/Anthropic-IPO路演全文精读-五项优势与算力乘数-20261111.html": {
+    "title": "算力乘数",
+    "description": "路演把算力乘数讲成护城河，万亿账单留给资产负债表。",
+    "category": "公司研究",
+    "cover": "ANTHROPIC",
+    "tag": "ANTHROPIC · IPO"
+  },
+  "reports/公司研究/Anthropic-上市后估值与观察仓评估-20261120.html": {
+    "title": "ANT 估值评估",
+    "description": "上市后估值区间与观察仓的建立、加仓与退出条件。",
+    "category": "公司研究",
+    "cover": "ANT",
+    "tag": "ANTHROPIC · 估值"
+  },
+  "reports/公司研究/英伟达复任后重建仓位复核-20261125.html": {
+    "title": "重建仓位",
+    "description": "黄仁勋复任后，英伟达仓位该不该重建、怎么建。",
+    "category": "公司研究",
+    "cover": "NVDA",
+    "tag": "NVDA · 仓位管理"
+  },
+  "reports/公司研究/英特尔富国会议-JohnPitzer访谈-全文精读与美股ETF映射-20261209.html": {
+    "title": "18A 到 14A",
+    "description": "2027 年 PC 再降 10%、服务器 CPU 增 30% 的完整逻辑链。",
+    "category": "公司研究",
+    "cover": "INTC",
+    "tag": "INTC · 制造"
+  },
+  "reports/公司研究/苹果谷歌25年与谷歌AI15年-双稿全文精读-结盟决裂与发明者错过未来-20261116.html": {
+    "title": "结盟与决裂",
+    "description": "苹果与谷歌二十五年：结盟、决裂、再续约。",
+    "category": "公司研究",
+    "cover": "AAPL × GOOGL",
+    "tag": "AAPL · GOOGL"
+  },
+  "reports/公司研究/黄仁勋绯闻门-董事会罢免与CEO去留-深度研究与观点全集-20261112.html": {
+    "title": "他会回归吗",
+    "description": "黄仁勋辞任英伟达 CEO：回不来，英伟达会变成什么？",
+    "category": "公司研究",
+    "cover": "NVDA",
+    "tag": "NVDA · 治理"
+  },
+  "reports/行业专题/OpenAI-ARR停滞与AI投入见顶-海豚投研全文精读与美股ETF映射-20261208.html": {
+    "title": "梦醒时分",
+    "description": "失速的 OpenAI 引爆 AI 投入见顶的悲观叙事。",
+    "category": "行业专题",
+    "cover": "OPENAI",
+    "tag": "OPENAI · AI 投入"
+  },
+  "reports/行业专题/Vanguard-成本平均法-一次性投入还是暂持现金-全文精读与实操指南-20261116.html": {
+    "title": "成本平均法",
+    "description": "现在一次性投入，还是暂时持有现金？Vanguard 的实操指南。",
+    "category": "行业专题",
+    "cover": "VANGUARD",
+    "tag": "投资方法 · DCA"
+  },
+  "reports/行业专题/长坡研究院-老黄走了AI泡沫就要破了吗-全文完整总结-20261117.html": {
+    "title": "AI 泡沫会破吗",
+    "description": "老黄离任与 AI 泡沫：长坡研究院的完整判断。",
+    "category": "行业专题",
+    "cover": "AI BUBBLE",
+    "tag": "AI · 泡沫"
+  },
+  "reports/财报解读/CoreWeave-3Q26财报-海豚研究全文精读与观点全集-20261111.html": {
+    "title": "硬抗妖气",
+    "description": "牛气答卷对上妖气股价：英伟达「干儿子」能否抬头。",
+    "category": "财报解读",
+    "cover": "CRWV",
+    "tag": "CRWV · 3Q26"
+  },
+  "reports/财报解读/Marvell-FY27Q3财报-上调指引为何换不来信任票-海豚研究全文精读-20261202.html": {
+    "title": "换不来信任票",
+    "description": "Marvell FY27Q3：上调指引为何换不来一份信任票。",
+    "category": "财报解读",
+    "cover": "MRVL",
+    "tag": "MRVL · FY27Q3"
+  },
+  "reports/财报解读/nvda-fy27q3-earnings-digest-2026-11-18.html": {
+    "title": "英伟达财报全景",
+    "description": "财报、电话会、现场与金融底座的完整摘要。",
+    "category": "财报解读",
+    "cover": "NVDA",
+    "tag": "NVDA · FY27Q3"
   }
 }
