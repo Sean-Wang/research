@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreWeave CFO 纳斯达克大会访谈 · 全文精读与美股/ETF 投资映射</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e4e7ed; --line2:#eef0f4;
+  --text:#15181d; --text2:#3c434e; --muted:#6b7480;
+  --blue:#1f6feb; --blue-bg:#eef4ff;
+  --teal:#0e9f8a; --teal-bg:#e7f7f4;
+  --amber:#b8730a; --amber-bg:#fdf5e7;
+  --red:#d92b2b; --red-bg:#fdeeee;
+  --purple:#6d4aff; --purple-bg:#f1eeff;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- header ---------- */
+header{padding:64px 0 6px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-bg);
+  padding:6px 12px;border-radius:999px;margin-bottom:20px;
+}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+h1{font-size:34px;line-height:1.35;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{font-size:16.5px;color:var(--text2);line-height:1.8;max-width:880px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{
+  font-size:12.5px;color:var(--muted);background:var(--card);
+  border:1px solid var(--line);border-radius:8px;padding:5px 11px;
+}
+.chip b{color:var(--text);font-weight:600}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 26px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.kpi::after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--blue)}
+.kpi.t::after{background:var(--teal)} .kpi.a::after{background:var(--amber)}
+.kpi.r::after{background:var(--red)} .kpi.p::after{background:var(--purple)}
+.kpi .l{font-size:12px;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi .n{font-size:12px;color:var(--text2);margin-top:5px}
+.kpi .n b{color:var(--blue)} .kpi.t .n b{color:var(--teal)}
+.kpi.a .n b{color:var(--amber)} .kpi.r .n b{color:var(--red)}
+.kpi.p .n b{color:var(--purple)}
+
+/* ---------- toc ---------- */
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;margin-bottom:52px;box-shadow:var(--shadow);
+}
+.toc h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
+.toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 32px;counter-reset:t}
+.toc li{counter-increment:t;font-size:14px}
+.toc li a{color:var(--text2);text-decoration:none;display:flex;gap:9px;padding:5px 0;border-bottom:1px dashed transparent}
+.toc li a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.toc li a::before{
+  content:counter(t,decimal-leading-zero);font-size:11px;font-weight:700;
+  color:var(--blue);font-variant-numeric:tabular-nums;padding-top:3px;min-width:20px;
+}
+
+/* ---------- section ---------- */
+section{margin-bottom:56px;scroll-margin-top:24px}
+h2{
+  font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.5;
+  margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px;
+}
+h2 .num{
+  font-size:12px;font-weight:800;color:#fff;background:var(--text);
+  border-radius:6px;padding:3px 8px;letter-spacing:.04em;flex:0 0 auto;
+  font-variant-numeric:tabular-nums;transform:translateY(-2px);
+}
+h3{font-size:16px;font-weight:700;margin:26px 0 12px;color:var(--text)}
+h4{font-size:14.5px;font-weight:700;margin:20px 0 8px;color:var(--text2)}
+p{margin-bottom:12px;color:var(--text2)}
+p strong,li strong,td strong{color:var(--text);font-weight:700}
+.lead{font-size:16px;color:var(--text);line-height:1.85}
+ul,ol{margin:10px 0 16px 22px;color:var(--text2)}
+li{margin-bottom:7px}
+li::marker{color:var(--blue)}
+
+/* ---------- callout ---------- */
+.call{
+  border-radius:12px;padding:16px 20px;margin:18px 0;
+  border-left:3px solid var(--blue);background:var(--blue-bg);
+}
+.call.t{border-left-color:var(--teal);background:var(--teal-bg)}
+.call.a{border-left-color:var(--amber);background:var(--amber-bg)}
+.call.r{border-left-color:var(--red);background:var(--red-bg)}
+.call.p{border-left-color:var(--purple);background:var(--purple-bg)}
+.call .h{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.call.t .h{color:var(--teal)} .call.a .h{color:var(--amber)}
+.call.r .h{color:var(--red)} .call.p .h{color:var(--purple)}
+.call p{margin:0;color:var(--text);font-size:14.5px;line-height:1.8}
+.call p+p{margin-top:8px}
+
+/* ---------- quote ---------- */
+blockquote{
+  margin:16px 0;padding:14px 20px;background:var(--card);
+  border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:10px;
+  font-size:14.5px;color:var(--text);line-height:1.8;
+}
+blockquote .who{display:block;margin-top:8px;font-size:12px;color:var(--muted);font-style:normal}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line2)}
+th{background:#fafbfc;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+td:first-child,th:first-child{text-align:left;white-space:normal;min-width:120px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafbfc}
+td.l{text-align:left;white-space:normal}
+
+/* ---------- chart ---------- */
+.chart{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px 18px;margin:22px 0;box-shadow:var(--shadow);
+}
+.chart .ct{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px}
+.chart .cs{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12px;color:var(--text2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;transform:translateY(-1px)}
+.note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* ---------- bar rows (css) ---------- */
+.bars{margin:6px 0 4px}
+.brow{display:grid;grid-template-columns:132px 1fr 96px;gap:12px;align-items:center;margin-bottom:11px}
+.brow .bl{font-size:12.5px;color:var(--text2);line-height:1.4}
+.brow .bt{height:22px;background:#f1f3f7;border-radius:5px;overflow:hidden;position:relative}
+.brow .bf{height:100%;border-radius:5px;background:var(--blue)}
+.brow .bv{font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- tag ---------- */
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.02em;vertical-align:middle}
+.tag.long{background:var(--red-bg);color:var(--red)}
+.tag.neu{background:var(--amber-bg);color:var(--amber)}
+.tag.short{background:var(--teal-bg);color:var(--teal)}
+.tag.core{background:var(--blue-bg);color:var(--blue)}
+.tag.pur{background:var(--purple-bg);color:var(--purple)}
+
+/* ---------- grid cards ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.card .ch{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .cb{font-size:13px;color:var(--text2);line-height:1.75}
+.card .cb b{color:var(--text)}
+
+/* ---------- stock card ---------- */
+.stock{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);
+  border-left:3px solid var(--line);
+}
+.stock.up{border-left-color:var(--red)}
+.stock.mid{border-left-color:var(--amber)}
+.stock.down{border-left-color:var(--teal)}
+.stock .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stock .tk{font-size:14px;font-weight:800;letter-spacing:.02em}
+.stock .nm{font-size:12.5px;color:var(--muted)}
+.stock .sb{font-size:13px;color:var(--text2);line-height:1.78}
+.stock .sb b{color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding-top:24px;margin-top:60px;font-size:12px;color:var(--muted);line-height:1.8}
+footer b{color:var(--text2)}
+
+@media (max-width:860px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .toc ol{grid-template-columns:1fr}
+  .grid2,.grid3{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .brow{grid-template-columns:104px 1fr 78px;gap:8px}
+  table{font-size:12px}
+  th,td{padding:8px 10px}
+  .chart{padding:18px 16px 14px}
+  .stock{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  .chart,.card,.kpi,.stock,.toc{box-shadow:none}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">深度研究 · 电话会议实录精读</div>
+  <h1>CoreWeave CFO：30 万张 GPU 合约将到期，ARR 看到 100 亿美元，<em>旧款 GPU 租价环比涨 30%–50%，新数据中心已无英伟达兜底</em></h1>
+  <p class="sub">摩根士丹利北美软件研究主管 Adam Wood 与 CoreWeave CFO Nitin Agrawal 在纳斯达克投资者大会上的完整对谈。九大议题、全部问答无删减梳理：融资闭环、执行与盈利拐点、供需失衡与定价权、单位电力营收、2027 年资本开支缺口、英伟达关系重构、许可与地域、Forge 平台变现、老卡续约与折旧。文末附美股与 ETF 的完整投资映射。</p>
+  <div class="meta">
+    <span class="chip">来源 · <b>微信公众号 404K</b></span>
+    <span class="chip">发布 · <b>2026-12-08 18:17</b></span>
+    <span class="chip">对话方 · <b>摩根士丹利 × CoreWeave</b></span>
+    <span class="chip">场合 · <b>纳斯达克投资者大会</b></span>
+    <span class="chip">主体 · <b>CRWV / NVDA / META</b></span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">营收积压订单</div><div class="v">1,325<small>亿美元</small></div><div class="n">开场口径 <b>&gt;1,300 亿</b></div></div>
+    <div class="kpi t"><div class="l">签约电力</div><div class="v">4.6<small>GW</small></div><div class="n">其中 <b>1.7 GW</b> 已启用</div></div>
+    <div class="kpi a"><div class="l">Q3 营业利润率</div><div class="v">10<small>%</small></div><div class="n">提前 <b>一个季度</b> 达标</div></div>
+    <div class="kpi r"><div class="l">到期 GPU 重签 ARR 机会</div><div class="v">100<small>亿美元</small></div><div class="n"><b>零新增 capex</b></div></div>
+    <div class="kpi p"><div class="l">2027–2028 到期 GPU</div><div class="v">30<small>万块</small></div><div class="n">13 万 + <b>17 万</b></div></div>
+    <div class="kpi"><div class="l">母公司资金缺口</div><div class="v">≈50<small>亿美元</small></div><div class="n">已由 <b>51.5 亿</b> 三笔交易补齐</div></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s00">核心结论：13 条</a></li>
+    <li><a href="#s01">融资公告与母公司资金安排</a></li>
+    <li><a href="#s02">技术优势、执行能力与盈利改善</a></li>
+    <li><a href="#s03">需求远超供给，定价走强</a></li>
+    <li><a href="#s04">单位电力营收与到期 GPU 重签</a></li>
+    <li><a href="#s05">2027 年资本开支与资金缺口</a></li>
+    <li><a href="#s06">英伟达合作关系与定制芯片</a></li>
+    <li><a href="#s07">许可审批、地域布局与客户服务</a></li>
+    <li><a href="#s08">Forge 平台与软件层变现</a></li>
+    <li><a href="#s09">老款 GPU 续约与折旧年限</a></li>
+    <li><a href="#s10">美股与 ETF 投资映射</a></li>
+    <li><a href="#s11">风险清单：八个反证</a></li>
+    <li><a href="#s12">跟踪抓手：九个验证指标</a></li>
+    <li><a href="#s13">数据速查表</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 00 核心结论 ============ -->
+<section id="s00">
+  <h2><span class="num">00</span>核心结论：十三条</h2>
+  <p class="lead">这场对谈的信息量集中在一件事上：<strong>CoreWeave 正在从「靠融资讲故事的算力批发商」切换为「靠定价权和资产复用赚钱的运营商」</strong>。CFO 用九组数字完成了这个叙事切换，同时也暴露了三个不可回避的新问题。</p>
+
+  <ol>
+    <li><strong>融资闭环成立。</strong> 到 2027 年的积压订单所需母公司资本已足额落实。三笔交易：Jane Street 30 亿美元股权融资安排、ATM 市价发行 6.5 亿美元、新客户预付 15 亿美元，合计 51.5 亿，覆盖约 50 亿美元缺口。</li>
+    <li><strong>资产支持融资被市场追着买。</strong> DDTL 4.5 最初按 SOFR+325 推介，获超额认购后收窄至 <strong>SOFR+300</strong> 定价，底层是一份<strong>由 Meta 支持的合同</strong>。这是全篇最硬的信用信号。</li>
+    <li><strong>盈利拐点已确认。</strong> 年初指引「低两位数」营业利润率，Q3 实际做到 <strong>10%</strong>，比计划提前一个季度；Q4 重申指引为「十几个百分点的低段至中段」。</li>
+    <li><strong>规模：</strong> 签约电力 4.6 GW，已启用 1.7 GW——<strong>九个月内启用容量翻了一倍</strong>（较去年底增近一倍）；积压订单 1,325 亿美元。</li>
+    <li><strong>供需极度失衡。</strong> 2027 年尚未分配的容量已经有限，而针对这部分容量的<strong>合格潜在需求是它的 10 倍</strong>；2028 年可用容量对应的需求也是「数倍」。</li>
+    <li><strong>老卡在涨价。</strong> 机群中 Ampere 与 Hopper 的租金<strong>环比上涨 30%–50%</strong>。需求同时覆盖最新一代和上一代，这直接否证了「旧卡到期即贬值归零」的看空逻辑。</li>
+    <li><strong>客户结构质变。</strong> 今年新增客户中<strong>超过一半是非 AI 与科技类客户</strong>；《财富》500 强中已有 <strong>10%</strong> 是客户；TCV 超 1 亿美元的订单同比约 <strong>2.5 倍</strong>；金融服务约占积压订单的 <strong>10%</strong>。</li>
+    <li><strong>单位经济在扩张。</strong> 4–5 年长约变现迈向<strong>每 MW 2,000–2,500 万美元</strong>；3–6 个月短约接近<strong>每 MW 4,000 万美元</strong>。即便算上组件涨价，新签合同利润率仍比历史高 <strong>5–10 个百分点</strong>。</li>
+    <li><strong>100 亿美元 ARR 机会是「免费的」。</strong> 2027 年约 13 万块 GPU 到期，对应 ARR 增量 <strong>40 亿美元以上</strong>；2028 年约 17 万块，对应约 <strong>60 亿美元</strong>；合计 100 亿，且<strong>不需要追加任何资本开支</strong>。</li>
+    <li><strong>英伟达关系被重构，这是全篇最容易被误读的一段。</strong> 英伟达仍是技术基石、持股不到 10%；但 2025 年那份约 60 亿美元的<strong>可中断容量合同已被全部中断并分配给其他客户</strong>，且<strong>新数据中心已无任何英伟达兜底安排</strong>，全部靠 CoreWeave 自身资产负债表融资。</li>
+    <li><strong>Forge 让获客路径反转。</strong> 过去是「买基础设施→再买软件」，现在很多企业<strong>先用 Forge 软件层，再买基础设施</strong>；上季度新增基础设施客户中 <strong>70% 此前已是 Forge 客户</strong>。托管推理签约 ARR 已超 <strong>2.5 亿美元</strong>。</li>
+    <li><strong>折旧之外还有两次「阶跃」。</strong> GPU 折旧年限 6 年，但部分老一代产品已续签到<strong>第 7 年</strong>。第一次阶跃在现金流（对应债务已还清或即将还清），第二次在损益（合同期超出折旧年限）。</li>
+    <li><strong>政治与地域风险被主动分散。</strong> 2027 年上线容量<strong>不受许可审批延迟影响</strong>；4.6 GW 中 <strong>1.3 GW 在美国以外</strong>（印尼已宣布、印度即将落地），这是刻意的组合分散而非偶然。</li>
+  </ol>
+
+  <div class="call r">
+    <div class="h">一句话总结</div>
+    <p>这份对谈的真正价值不在「需求很好」——那是共识；而在于它给出了<strong>三个可被证伪的量化锚</strong>：10 倍的需求覆盖倍数、SOFR+300 的融资成本、100 亿美元的零 capex ARR 增量。三者中任何一个在未来 4–6 个季度走坏，整个多头逻辑都会松动。</p>
+  </div>
+</section>
+
+<!-- ============ 01 融资 ============ -->
+<section id="s01">
+  <h2><span class="num">01</span>融资公告与母公司资金安排</h2>
+
+  <h3>问题背景</h3>
+  <p>分析师 Adam Wood 开门见山：过去 24 小时公司动作很多。宏观层面，市场对 AI 基础设施建设存在大量争论；公司层面，Q3 营业利润率提前一个季度达到两位数、签约电力超 4.6 GW、积压订单超 1,300 亿美元，昨天又宣布了一系列融资安排。<strong>他想知道：昨天到底发生了什么？这些交易具体是什么？以及，在如此强劲的经营表现背后，投资者可能低估了什么？</strong></p>
+
+  <h3>CFO 的回答：三笔交易，一个闭环</h3>
+  <p>CFO 给出的框架非常清晰——<strong>这些交易合起来，能够为直到 2027 年的积压订单提供资金，并覆盖与这些订单相关的全部母公司资本需求</strong>。</p>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>交易</th><th>类型</th><th>金额</th><th>关键细节</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Jane Street 安排</strong></td><td class="l">股权融资安排</td><td>30 亿美元</td><td class="l">与 Jane Street 达成的股权融资安排</td></tr>
+        <tr><td><strong>ATM 市价发行</strong></td><td class="l">股权</td><td>6.5 亿美元</td><td class="l">通过股权市价发行（ATM）募集</td></tr>
+        <tr><td><strong>新客户预付款</strong></td><td class="l">客户预付</td><td>15 亿美元</td><td class="l">预计从一位新客户收到</td></tr>
+        <tr><td><strong>DDTL 4.5</strong></td><td class="l">资产支持融资</td><td>上周完成定价</td><td class="l">最初 SOFR+325 → 超额认购 → <strong>SOFR+300</strong>；底层为 <strong>Meta 支持的合同</strong></td></tr>
+        <tr><td colspan="2"><strong>合计覆盖</strong></td><td><strong>51.5 亿美元</strong></td><td class="l">对应约 50 亿美元的增量母公司资本需求</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <div class="ct">资金缺口弥合：约 50 亿美元需求 vs 51.5 亿美元供给</div>
+    <div class="cs">单位：亿美元。三笔交易合计略高于测算缺口，形成小额缓冲。</div>
+    <svg viewBox="0 0 900 210" role="img" aria-label="资金缺口弥合图">
+      <text x="30" y="26" font-size="12" fill="#6b7480">资金需求（测算）</text>
+      <rect x="30" y="38" width="816" height="46" rx="6" fill="#15181d"/>
+      <text x="438" y="67" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">约 50 亿美元 · 增量母公司资本</text>
+
+      <text x="30" y="126" font-size="12" fill="#6b7480">资金来源（已落实）</text>
+      <rect x="30" y="138" width="489" height="46" rx="0" fill="#1f6feb"/>
+      <rect x="519" y="138" width="106" height="46" fill="#5b93f0"/>
+      <rect x="625" y="138" width="245" height="46" rx="0" fill="#a8c4f8"/>
+      <text x="274" y="167" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Jane Street 30</text>
+      <text x="572" y="167" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ATM 6.5</text>
+      <text x="747" y="167" font-size="12" font-weight="700" fill="#15181d" text-anchor="middle">新客户预付 15</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>Jane Street 股权安排 30 亿</span>
+      <span><i style="background:#5b93f0"></i>ATM 市价发行 6.5 亿</span>
+      <span><i style="background:#a8c4f8"></i>新客户预付款 15 亿</span>
+    </div>
+    <div class="note">注：缺口金额为 CFO 明确给出的口径；三笔交易金额合计 51.5 亿，与缺口之间的差额为表述取整。</div>
+  </div>
+
+  <h3>CFO 强调的三件事</h3>
+  <ul>
+    <li><strong>资本来源多元化已被验证。</strong> 「市场上能看到的是，我们有能力继续通过多元化的资本来源为积压订单融资，而且这类融资的需求依然极为旺盛。」</li>
+    <li><strong>执行层面被低估。</strong> 「现在噪音很多，各种头条满天飞。客户选择 CoreWeave 的原因并没有发生根本变化，依然是我们平台所具备的根本性技术差异化。」</li>
+    <li><strong>DDTL 定价收窄是硬证据。</strong> 从 SOFR+325 到 SOFR+300，25 个基点的收窄在信用市场里意味着认购倍数与投资者结构的实质改善。</li>
+  </ul>
+
+  <blockquote>
+    「随着昨天刚完成的母公司层面交易，直到 2027 年的积压订单所需母公司资本已经落实。」
+    <span class="who">—— Nitin Agrawal，CoreWeave CFO</span>
+  </blockquote>
+</section>
+
+<!-- ============ 02 技术/执行/盈利 ============ -->
+<section id="s02">
+  <h2><span class="num">02</span>技术优势、执行能力与盈利改善</h2>
+
+  <p>CFO 把「市场低估的东西」拆成四层，并明确说了一句定调的话：<strong>「抛开你在市场上看到的那些头条，我们的业务势头从未如此强劲。」</strong></p>
+
+  <h3>第一层：技术差异化 —— 最快把最强算力推向市场</h3>
+  <ul>
+    <li>率先把最新、最强的技术推向市场，并拿出<strong>业内性能最好的基准测试表现</strong>。</li>
+    <li>最近发布的 <strong>MLPerf</strong> 结果：在 <strong>NVL72 GB300 的 MLPerf 推理成绩上领先所有超大规模云厂商</strong>。这句话的对手盘是 AWS、Azure、GCP——不是其他 neocloud。</li>
+    <li>推出 <strong>CoreWeave 云平台 Forge</strong>：开发者可在同一平台上同时进行<strong>部署、训练、推理、评估</strong>，并把模型重新部署到生产环境，服务于全部智能体（agent）工作负载。AI 原生公司与传统企业都在广泛采用。</li>
+  </ul>
+
+  <h3>第二层：执行能力 —— 把积压订单变成现金流</h3>
+  <p>这是 CFO 认为「确实被低估」的部分。他的量化方式很直接：</p>
+  <div class="grid3">
+    <div class="card"><div class="ch">签约电力</div><div class="cb"><b>4.6 GW</b>，其中 <b>1.7 GW 已启用</b></div></div>
+    <div class="card"><div class="ch">启用速度</div><div class="cb">较去年底<b>增加近 1 倍</b>——今年 9 个月里启用容量翻了一番</div></div>
+    <div class="card"><div class="ch">转化链路</div><div class="cb">积压订单 → <b>营收</b> → <b>经营现金流</b>，已跑通</div></div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">电力容量：签约 4.6 GW，已启用 1.7 GW</div>
+    <div class="cs">9 个月内启用容量接近翻倍；剩余 2.9 GW 为在建与待交付。</div>
+    <svg viewBox="0 0 900 118" role="img" aria-label="电力容量结构">
+      <rect x="0" y="30" width="333" height="40" rx="5" fill="#0e9f8a"/>
+      <rect x="333" y="30" width="567" height="40" fill="#dfe6ee"/>
+      <rect x="900" y="30" width="0" height="40" rx="5" fill="#dfe6ee"/>
+      <text x="166" y="56" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">已启用 1.7 GW</text>
+      <text x="616" y="56" font-size="13" font-weight="700" fill="#5b6472" text-anchor="middle">在建 / 待交付 2.9 GW</text>
+      <text x="0" y="18" font-size="11.5" fill="#6b7480">签约总量 4.6 GW</text>
+      <text x="333" y="96" font-size="11" fill="#6b7480" text-anchor="middle">37%</text>
+      <text x="616" y="96" font-size="11" fill="#6b7480" text-anchor="middle">63%</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#0e9f8a"></i>已启用（产生营收）</span>
+      <span><i style="background:#dfe6ee"></i>在建 / 待交付（资本开支阶段）</span>
+    </div>
+  </div>
+
+  <h3>第三层：经济性持续改善 —— 利润率拐点</h3>
+  <p>CFO 主动回顾了此前的「坏消息」：今年早些时候公司就提示过，<strong>随着大块新增容量陆续上线，成本会跑在营收前面，从而压制利润率</strong>。年初给的利润率目标是「低两位数」。结果是：</p>
+
+  <div class="chart">
+    <div class="ct">营业利润率路径：从「低两位数目标」到提前达标，再到软件层加价</div>
+    <div class="cs">单位：%。Q3 实际 10%，Q4 指引「十几个百分点的低段至中段」；软件层相较核心基础设施可再叠加 5–15 个百分点增量利润率。</div>
+    <div class="bars">
+      <div class="brow">
+        <div class="bl">年初目标</div>
+        <div class="bt"><div class="bf" style="width:56%;background:#b6c2d4"></div></div>
+        <div class="bv" style="color:#6b7480">低两位数</div>
+      </div>
+      <div class="brow">
+        <div class="bl">Q3 实际</div>
+        <div class="bt"><div class="bf" style="width:50%;background:#1f6feb"></div></div>
+        <div class="bv" style="color:#1f6feb">10%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">Q4 指引</div>
+        <div class="bt"><div class="bf" style="width:72%;background:#6d4aff"></div></div>
+        <div class="bv" style="color:#6d4aff">11–15%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">软件层增量</div>
+        <div class="bt"><div class="bf" style="width:88%;background:#0e9f8a"></div></div>
+        <div class="bv" style="color:#0e9f8a">+5–15pct</div>
+      </div>
+    </div>
+    <div class="note">Q4 指引为 CFO 原话「百分之十几的低段至中段」的区间化表达；软件层为「相对于核心基础设施基准利润率的增量」，非绝对利润率。</div>
+  </div>
+
+  <p>CFO 把改善归因于<strong>两个叠加的力量</strong>：<strong>业务在内生地变强</strong>（执行效率、规模效应）+ <strong>定价环境在改善</strong>（供需失衡）。「两者叠加，让业务的经济性出现实质性提升。」</p>
+
+  <h3>第四层：资本配置纪律 —— 不做投机性资本开支</h3>
+  <div class="call">
+    <div class="h">全篇最重要的原则性表述</div>
+    <p>「我们在资本配置上非常有纪律，并不追求不计代价的增长。<strong>只有当我们能清楚看到明确为正的 ROI 和长期照付不议（take-or-pay）客户合同时，才会投入资本。</strong>我们的资本开支从根本上是以订单落地为前提的。」</p>
+  </div>
+  <p>这段话的实际含义是：<strong>CoreWeave 把自己定义为「订单驱动型」而非「产能赌注型」运营商</strong>。这也解释了为什么在市场环境更艰难时它仍能执行——因为手里握着签约积压订单，融资方愿意为「已签约现金流」而不是「产能故事」放款。</p>
+</section>
+
+<!-- ============ 03 需求与定价 ============ -->
+<section id="s03">
+  <h2><span class="num">03</span>需求远超供给，定价走强</h2>
+
+  <h3>供需失衡的量化：10 倍</h3>
+  <p>CFO 给了一个可以直接拿去建模的参照：</p>
+  <ul>
+    <li><strong>2027 年：</strong>尚未分配的容量已经有限，而针对这部分 2027 年容量的<strong>合格潜在订单需求是它的 10 倍</strong>。</li>
+    <li><strong>2028 年：</strong>针对可用 2028 年容量的需求也是「<strong>数倍</strong>」。</li>
+    <li>「需求继续数倍于供给，而且我们看到需求随着时间推移还在<strong>增强</strong>。」</li>
+  </ul>
+
+  <div class="chart">
+    <div class="ct">可用容量 vs 合格需求：2027 年覆盖倍数约 10×</div>
+    <div class="cs">示意：以「未分配可用容量 = 1 单位」为基准，2027 年合格潜在需求约 10 单位；2028 年为「数倍」（未给具体倍数）。</div>
+    <svg viewBox="0 0 900 150" role="img" aria-label="供需覆盖倍数">
+      <text x="0" y="24" font-size="12" fill="#6b7480">2027 可用容量</text>
+      <rect x="0" y="34" width="60" height="30" rx="4" fill="#b6c2d4"/>
+      <text x="70" y="55" font-size="12" font-weight="700" fill="#6b7480">1×</text>
+
+      <text x="0" y="92" font-size="12" fill="#6b7480">2027 合格需求</text>
+      <rect x="0" y="102" width="600" height="30" rx="4" fill="#1f6feb"/>
+      <text x="610" y="123" font-size="13" font-weight="800" fill="#1f6feb">10×</text>
+
+      <text x="700" y="24" font-size="11.5" fill="#6b7480">2028</text>
+      <rect x="700" y="34" width="60" height="30" rx="4" fill="#b6c2d4"/>
+      <text x="700" y="92" font-size="11.5" fill="#6b7480">2028 需求</text>
+      <rect x="700" y="102" width="180" height="30" rx="4" fill="#a8c4f8"/>
+      <text x="890" y="123" font-size="12" font-weight="700" fill="#5b93f0" text-anchor="end">数倍</text>
+    </svg>
+    <div class="note">2028 年条形长度为定性示意，不代表具体倍数。</div>
+  </div>
+
+  <h3>需求为什么能持续：ROI 的正反馈</h3>
+  <p>CFO 给出的因果链是：<strong>客户愿意投入算力 → 从投资中获得可观 ROI → 转化为更高的产品与服务需求 → 为公司带来更好的经济性</strong>。这是一个自我强化的循环，也是他认为「需求随时间增强」的底层原因。</p>
+
+  <h3>老一代基础设施在涨价：环比 +30%–50%</h3>
+  <div class="call a">
+    <div class="h">最反直觉的数据点</div>
+    <p>「我们机群中 <strong>Ampere 和 Hopper 的价格环比上涨了 30% 至 50%</strong>。需求同时覆盖最新一代和上一代技术。」</p>
+  </div>
+  <p>这句话的重要性被严重低估。市场的主流假设是：新一代（Blackwell / Rubin）上线后，旧卡租金会崩塌、残值归零、折旧假设失效。而实际观测是<strong>旧卡在涨价</strong>。它同时支撑了三件事：现有资产的残值假设、到期重签的经济性、以及「折旧年限 6 年偏保守」的论点。</p>
+
+  <h3>需求来源的结构性扩散</h3>
+  <p>CFO 用了五个维度证明「需求不再只来自一两家大型 AI 实验室」：</p>
+
+  <div class="chart">
+    <div class="ct">客户结构：从「少数 AI 实验室」到「全行业」</div>
+    <div class="cs">四个可量化维度，全部为 CFO 在本次对谈中给出的口径。</div>
+    <div class="bars">
+      <div class="brow">
+        <div class="bl">《财富》500 强<br><span style="font-size:11px;color:#9aa3af">客户占比</span></div>
+        <div class="bt"><div class="bf" style="width:10%;background:#1f6feb"></div></div>
+        <div class="bv" style="color:#1f6feb">10%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">新增客户中<br><span style="font-size:11px;color:#9aa3af">非 AI / 科技占比</span></div>
+        <div class="bt"><div class="bf" style="width:52%;background:#6d4aff"></div></div>
+        <div class="bv" style="color:#6d4aff">&gt;50%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">金融服务<br><span style="font-size:11px;color:#9aa3af">占积压订单</span></div>
+        <div class="bt"><div class="bf" style="width:10%;background:#0e9f8a"></div></div>
+        <div class="bv" style="color:#0e9f8a">≈10%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">TCV &gt; 1 亿美元<br><span style="font-size:11px;color:#9aa3af">订单同比</span></div>
+        <div class="bt"><div class="bf" style="width:100%;background:#b8730a"></div></div>
+        <div class="bv" style="color:#b8730a">≈2.5×</div>
+      </div>
+    </div>
+    <div class="note">前三条为占总体的百分比，最后一条为同比增长倍数，刻度不具可比性，仅作并列展示。</div>
+  </div>
+
+  <p>CFO 的原话是：<strong>「从这些维度可以很清楚地看到，需求广泛来自整个行业，来源并不单一。」</strong>变化不仅体现在客户数量上，也体现在<strong>单客户签约规模</strong>上——TCV 超 1 亿美元的订单同比约 2.5 倍，是「量价齐升」的直接证据。</p>
+</section>
+
+<!-- ============ 04 单位电力营收 ============ -->
+<section id="s04">
+  <h2><span class="num">04</span>单位电力营收与到期 GPU 重签</h2>
+
+  <h3>每 MW 变现：长约 vs 短约</h3>
+  <p>分析师问的是「按每 MW 营收的框架，短期合同与 4–5 年期合同的收益走势如何」。CFO 的答案非常具体：</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>合同类型</th><th>期限</th><th>每 MW 变现</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>长期客户需求</strong></td><td>4–5 年</td><td>2,000–2,500 万美元</td><td class="l">正在「迈向」该区间；对融资最友好</td></tr>
+        <tr><td><strong>短期订单</strong></td><td>3–6 个月</td><td>接近 4,000 万美元</td><td class="l">现货定价，约为长约定价的 1.6–2 倍</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <div class="ct">单位电力营收：短约为长约的 1.6–2 倍</div>
+    <div class="cs">单位：万美元 / MW。长约为区间值（2,000–2,500），短约为「接近 4,000」。</div>
+    <svg viewBox="0 0 900 160" role="img" aria-label="单位电力营收对比">
+      <line x1="150" y1="20" x2="150" y2="140" stroke="#e4e7ed" stroke-width="1"/>
+      <line x1="150" y1="140" x2="860" y2="140" stroke="#e4e7ed" stroke-width="1"/>
+
+      <text x="140" y="50" font-size="12.5" fill="#3c434e" text-anchor="end">4–5 年长约</text>
+      <rect x="150" y="36" width="280" height="26" rx="4" fill="#c9d8f6"/>
+      <rect x="430" y="36" width="70" height="26" rx="4" fill="#1f6feb"/>
+      <text x="512" y="55" font-size="12.5" font-weight="700" fill="#1f6feb">2,000–2,500</text>
+
+      <text x="140" y="105" font-size="12.5" fill="#3c434e" text-anchor="end">3–6 月短约</text>
+      <rect x="150" y="91" width="560" height="26" rx="4" fill="#d9534f"/>
+      <text x="722" y="110" font-size="12.5" font-weight="700" fill="#d92b2b">≈4,000</text>
+
+      <text x="150" y="158" font-size="11" fill="#9aa3af">0</text>
+      <text x="430" y="158" font-size="11" fill="#9aa3af" text-anchor="middle">2,000</text>
+      <text x="710" y="158" font-size="11" fill="#9aa3af" text-anchor="middle">4,000</text>
+      <text x="860" y="158" font-size="11" fill="#9aa3af" text-anchor="end">万美元/MW</text>
+    </svg>
+    <div class="note">长约为浅色区间 + 深色上沿的组合表达；刻度按 4,000 万美元线性换算。</div>
+  </div>
+
+  <div class="call r">
+    <div class="h">定价权的直接证据</div>
+    <p>「<strong>定价正在上行，即便把各类组件涨价算进去也是如此，因为我们现在签的订单，利润率比过去签的高出 5% 至 10%。</strong>」</p>
+    <p>这句话同时否证了两件事：一、涨价不是靠压低成本换来的；二、组件（GPU、内存、电力设备）通胀已被定价完全覆盖并有余。</p>
+  </div>
+
+  <h3>到期重签：100 亿美元 ARR 机会的构成</h3>
+  <p>分析师追问的是<strong>合同组合的期限结构</strong>：目前有多少可以转向 3–6 个月短约？2027、2028 年有多少合同到期，让公司能吃到更高价格？CFO 的回答给出了全篇最关键的量化拆解：</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>到期年份</th><th>GPU 数量</th><th>按 1 年期价格的 ARR 增量</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2027 年</strong></td><td>约 13 万块</td><td>40 亿美元以上</td><td class="l">两三年前签下的首批 GPU</td></tr>
+        <tr><td><strong>2028 年</strong></td><td>约 17 万块</td><td>约 60 亿美元</td><td class="l">「下线、合约到期」那批</td></tr>
+        <tr><td><strong>合计</strong></td><td><strong>约 30 万块</strong></td><td><strong>100 亿美元</strong></td><td class="l">零新增 capex 的纯增量</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <div class="ct">30 万块 GPU 到期时间表与 ARR 增量</div>
+    <div class="cs">上：GPU 数量（万块）；下：对应 ARR 增量（亿美元）。</div>
+    <svg viewBox="0 0 900 250" role="img" aria-label="GPU 到期时间表">
+      <!-- GPU count -->
+      <text x="0" y="18" font-size="11.5" fill="#6b7480" font-weight="700">GPU 数量（万块）</text>
+      <text x="120" y="48" font-size="12.5" fill="#3c434e" text-anchor="end">2027</text>
+      <rect x="130" y="34" width="260" height="22" rx="4" fill="#6d4aff"/>
+      <text x="400" y="50" font-size="12" font-weight="700" fill="#6d4aff">13 万块</text>
+      <text x="120" y="82" font-size="12.5" fill="#3c434e" text-anchor="end">2028</text>
+      <rect x="130" y="68" width="340" height="22" rx="4" fill="#9b86ff"/>
+      <text x="480" y="84" font-size="12" font-weight="700" fill="#6d4aff">17 万块</text>
+
+      <!-- ARR -->
+      <text x="0" y="130" font-size="11.5" fill="#6b7480" font-weight="700">ARR 增量（亿美元）</text>
+      <text x="120" y="160" font-size="12.5" fill="#3c434e" text-anchor="end">2027</text>
+      <rect x="130" y="146" width="400" height="22" rx="4" fill="#1f6feb"/>
+      <text x="540" y="162" font-size="12" font-weight="700" fill="#1f6feb">40 亿+</text>
+      <text x="120" y="194" font-size="12.5" fill="#3c434e" text-anchor="end">2028</text>
+      <rect x="130" y="180" width="600" height="22" rx="4" fill="#5b93f0"/>
+      <text x="740" y="196" font-size="12" font-weight="700" fill="#1f6feb">60 亿</text>
+
+      <!-- total -->
+      <line x1="0" y1="216" x2="860" y2="216" stroke="#e4e7ed"/>
+      <text x="0" y="240" font-size="13" font-weight="800" fill="#15181d">合计</text>
+      <text x="130" y="240" font-size="13" font-weight="800" fill="#15181d">30 万块 GPU 到期 → 100 亿美元 ARR 机会（不追加任何 capex）</text>
+    </svg>
+    <div class="note">数量与金额为两条独立刻度，分别按各自最大值归一化；2027 年 ARR 为「40 亿美元以上」的下限表达。</div>
+  </div>
+
+  <h3>老一代需求从哪来？CFO 给了两个具体场景</h3>
+  <p>分析师的问题很尖锐：「最新一代技术需求旺盛可以理解，但<strong>老一代技术的需求来自哪里</strong>？」CFO 的回答没有停留在「价格便宜」这种泛泛之词上：</p>
+  <ul>
+    <li><strong>物理 AI（Physical AI）。</strong> 「大多数部署仍在 Hopper 上，客户从这些算力投资中实现了可观的 ROI，因此<strong>继续留在该平台</strong>。」</li>
+    <li><strong>较小的语言模型。</strong> 「它们仍在这几代产品上部署，这给了我们持续变现的绝佳机会。」</li>
+  </ul>
+  <p>这两类需求有一个共同特征：<strong>对算力代际不敏感，但对「已装好、能跑、单位成本低」高度敏感</strong>。这正是老卡的护城河。</p>
+
+  <h3>容量怎么分配？三个维度</h3>
+  <p>CFO 明确说不会「谁出价高给谁」，而是多维考量：</p>
+  <ol>
+    <li><strong>客户本身</strong>——「我们希望引入平台的是哪类客户，而且我们期望该客户能成为<strong>长期客户</strong>」。</li>
+    <li><strong>经济效益</strong>——能从该客户订单中获得的回报。</li>
+    <li><strong>预付款</strong>——「客户不仅愿意为新增容量预付款，也愿意为<strong>机群中已经部署、合约到期后重新签约的存量容量预付款</strong>。」</li>
+  </ol>
+  <div class="call t">
+    <div class="h">为什么这是「免费的钱」</div>
+    <p>「这部分<strong>不需要我们追加任何资本开支</strong>。从业务角度看，这对现金流的增厚极大，我们从相关投资中获得了可观的 ROI。」</p>
+    <p>换句话说：这些 GPU 的资本开支早在 2022–2023 年就已花掉，折旧也已计提大半，重签带来的收入几乎全部落到现金流和毛利上——这是<strong>资产周转率的重估</strong>，而不是新增投资的回报。</p>
+  </div>
+</section>
+
+<!-- ============ 05 capex 与资金缺口 ============ -->
+<section id="s05">
+  <h2><span class="num">05</span>2027 年资本开支与资金缺口</h2>
+
+  <p>分析师说这是「投资者问我最多的问题」——<strong>如何填补 2027 年的融资需求</strong>。CFO 用一个完整的框架回答了它。</p>
+
+  <h3>第一步：先定 capex 的量级</h3>
+  <div class="call">
+    <div class="h">方法论前提</div>
+    <p>「我们的业务从根本上建立在<strong>以订单落地为前提的资本开支</strong>之上。我们不做大规模投机性资本开支。只有当我们能清楚看到可签下的承诺客户需求时，才会投入资本开支。」</p>
+  </div>
+  <p>在这个前提下，CFO 给出了口径：<strong>如果只聚焦现有积压订单（1,325 亿美元），2027 年资本开支将大致与 2026 年持平，即上下约 400 亿美元。</strong></p>
+
+  <h3>第二步：拆解 400 亿的资金来源</h3>
+  <div class="chart">
+    <div class="ct">400 亿美元资本开支的资金拼图</div>
+    <div class="cs">单位：亿美元。前四项为 CFO 明确给出的口径，最后一项为倒算余额。</div>
+    <svg viewBox="0 0 900 190" role="img" aria-label="资本开支资金来源">
+      <text x="0" y="20" font-size="11.5" fill="#6b7480">资本开支总盘子 ≈ 400 亿美元</text>
+      <rect x="0" y="34" width="203" height="52" fill="#1f6feb"/>
+      <rect x="203" y="34" width="112" height="52" fill="#3d80ee"/>
+      <rect x="315" y="34" width="203" height="52" fill="#5b93f0"/>
+      <rect x="518" y="34" width="270" height="52" fill="#a8c4f8"/>
+      <rect x="788" y="34" width="112" height="52" fill="#f0b429"/>
+      <text x="101" y="66" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">90</text>
+      <text x="259" y="66" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">50</text>
+      <text x="416" y="66" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">90</text>
+      <text x="653" y="66" font-size="12.5" font-weight="700" fill="#1f4a9e" text-anchor="middle">≈120</text>
+      <text x="844" y="66" font-size="12.5" font-weight="700" fill="#5c4200" text-anchor="middle">50</text>
+
+      <text x="101" y="106" font-size="10.5" fill="#6b7480" text-anchor="middle">在建工程</text>
+      <text x="259" y="106" font-size="10.5" fill="#6b7480" text-anchor="middle">DDTL 未提取</text>
+      <text x="416" y="106" font-size="10.5" fill="#6b7480" text-anchor="middle">客户预付款</text>
+      <text x="653" y="106" font-size="10.5" fill="#6b7480" text-anchor="middle">经营现金流等</text>
+      <text x="844" y="106" font-size="10.5" fill="#6b7480" text-anchor="middle">增量母公司资本</text>
+
+      <line x1="788" y1="120" x2="788" y2="140" stroke="#f0b429" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="788" y="158" font-size="11.5" font-weight="700" fill="#b8730a" text-anchor="middle">需要弥合的缺口</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>在建工程 90 亿（已计入 400 亿）</span>
+      <span><i style="background:#3d80ee"></i>DDTL 未提取额度 50 亿</span>
+      <span><i style="background:#5b93f0"></i>客户预付款 90 亿（Q3 末口径）</span>
+      <span><i style="background:#a8c4f8"></i>增量经营现金流等（倒算）</span>
+      <span><i style="background:#f0b429"></i>增量母公司资本 50 亿</span>
+    </div>
+    <div class="note">CFO 原文：「把这些加在一起，为直到 2027 年的积压订单提供资金所需的增量母公司资本约为 50 亿美元。」「经营现金流等」一项为总额减其余各项的倒算余额，非公司披露数字。</div>
+  </div>
+
+  <h3>第三步：缺口用股权 + 预付款补齐</h3>
+  <p>如 01 节所示，三笔交易（30 + 6.5 + 15 = 51.5 亿）覆盖了约 50 亿缺口。CFO 的结论是：「<strong>从母公司层面看，直到 2027 年已经足额落实。</strong>」他同时强调会继续募集资产支持融资工具，用于陆续上线的不同合同——即<strong>项目层融资与母公司层融资分离</strong>，这是理解 CoreWeave 资产负债表的关键结构。</p>
+
+  <h3>第四步：剩下的积压订单质量如何？</h3>
+  <p>分析师问「积压订单里还有多少可以拿来做 DDTL？是否还有相当数量的 Meta 类型合同？」CFO 的回答是两条硬数据：</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch">2027 年尚待融资的积压订单</div>
+      <div class="cb"><b>四分之三</b>与企业客户和投资级公司相关</div>
+    </div>
+    <div class="card">
+      <div class="ch">其中对应投资级交易对手</div>
+      <div class="cb">该金额的<b>四分之三</b>（即整体约 <b>56%</b>）为投资级</div>
+    </div>
+  </div>
+  <p>这两个「四分之三」的叠加，意味着<strong>2027 年待融资盘子里有约 56% 的对手方是投资级主体</strong>——这正是 DDTL 能以 SOFR+300 定价、并获得超额认购的根本原因。</p>
+
+  <div class="call a">
+    <div class="h">市场正在发生分层</div>
+    <p>「现在市场确实在<strong>区分哪些运营商能够真正把营收积压订单转化出来</strong>，为业务带来现金流和营收。所以当我们把这类融资工具推向市场时，需求非常旺盛。」</p>
+    <p>这句话是整个 AI 基础设施信用市场的判词：<strong>融资不再是「行业 Beta」，而是「执行力 Alpha」</strong>。能交付的拿 SOFR+300，不能交付的拿不到钱。</p>
+  </div>
+</section>
+
+<!-- ============ 06 英伟达 ============ -->
+<section id="s06">
+  <h2><span class="num">06</span>英伟达合作关系与定制芯片</h2>
+
+  <p>这是全篇最需要精确阅读的一段。CFO 开场就说：「这一点我想讲得非常准确，因为<strong>相关噪音很多</strong>。」</p>
+
+  <h3>关系的准确定义：三层结构</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>层次</th><th>内容</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><strong>技术合作</strong></td><td class="l">两家公司在<b>工程层面深度协作</b>，使 CoreWeave 能以最快、性能最优的方式把英伟达算力推向市场</td><td class="l">基石，<b>未改变</b></td></tr>
+        <tr><td><strong>股权投资</strong></td><td class="l">英伟达是 CoreWeave 的投资者，持股<b>不到 10%</b>；投资基于技术关系与业务经济性、基本面</td><td class="l">持续</td></tr>
+        <tr><td><strong>商业兜底</strong></td><td class="l">2025 年约 <b>60 亿美元可中断容量合同</b>；现已<b>全部被中断并分配给其他客户</b>；<b>新数据中心无任何兜底安排</b></td><td class="l"><b>已终止</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call r">
+    <div class="h">必须逐字读的两句话</div>
+    <p>「2025 年我们与英伟达签过一份约 60 亿美元的<strong>可中断容量合同</strong>。此后，这部分容量<strong>已经全部被中断并分配给其他客户</strong>，这正是该容量池的初衷。」</p>
+    <p>「如今，我们与英伟达之间<strong>没有任何数据中心兜底安排</strong>。我们正在上线的数据中心<strong>全部通过 CoreWeave 的资产负债表融资</strong>，依托的是我们凭客户合同募集资本的能力。」</p>
+  </div>
+
+  <h3>这段话到底意味着什么？</h3>
+  <p>市场普遍把「英伟达兜底消失」读成 CoreWeave 的利空。但 CFO 的表述里其实包含了<strong>一个利多和一个利空，且量级不同</strong>：</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><span class="tag core">利多</span> 60 亿可中断容量被迅速吸收</div>
+      <div class="cb">「可中断容量」是产业链里<b>优先级最低、最容易被踢掉</b>的算力。这部分容量能在短时间内被「全部中断并分配给其他客户」，说明<b>连最低优先级的算力都有排队买家</b>——这是需求强度的极强验证。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">利空</span> 空置风险回到自己表内</div>
+      <div class="cb">过去新数据中心有英伟达「兜底」（即算力租不出去时由英伟达承接），风险部分外包；现在<b>全部靠自身资产负债表融资</b>。一旦需求转弱，<b>空置损失 100% 由 CoreWeave 承担</b>，且对应债务仍在表内。</div>
+    </div>
+  </div>
+  <p>CFO 也留了口子：「今后如果经济性和商业条款对双方都合适，我们仍有机会就某个希望引入平台的未来客户与英伟达合作。机会依然存在，但<strong>商业架构必须对两家公司都合适</strong>。」——这句话的潜台词是：<strong>兜底不是消失了，而是变贵了</strong>。</p>
+
+  <h3>定制芯片（ASIC）：平台无关，但客户选择英伟达</h3>
+  <p>分析师问的是「从 GPU 转向定制芯片，像你们这样的公司把定制芯片引入数据中心的能力」。CFO 的回答建立在两条原则上：</p>
+  <ul>
+    <li><strong>原则一：AI 优先的平台。</strong> 平台生来为支持 AI 工作负载而建。</li>
+    <li><strong>原则二：围绕客户需求构建。</strong> 「我们建什么、在哪里建、怎么建，很大程度上由这种<strong>客户主导的模式</strong>决定。」</li>
+  </ul>
+  <p>由此推出三个判断：</p>
+  <ol>
+    <li><strong>当前建的是英伟达。</strong>「目前市场上<strong>压倒性的需求与英伟达相关</strong>，所以我们就建这个。」</li>
+    <li><strong>平台本身与芯片无关。</strong>「我们的平台在<strong>软件层面与所搭配的芯片无关</strong>。如果有需要、有客户需求，平台可以接纳任何其他芯片形态。」机群中已有其他 CPU 与其他公司的部件，但 GPU 绝大部分是英伟达。</li>
+    <li><strong>供给仍是瓶颈。</strong>「我们几乎供应不过来，因为<strong>现有需求是我们能够上线容量的数倍</strong>。」</li>
+  </ol>
+  <p>CFO 还主动承认了一个可能的偏差来源：「这可能有<strong>自我选择</strong>的因素，因为我们非常擅长英伟达技术，客户正是为此而来。但这就是我们在市场上看到的情况。」——这种自我限定在管理层访谈里并不常见，反而增强了其他数据的可信度。</p>
+</section>
+
+<!-- ============ 07 许可/地域 ============ -->
+<section id="s07">
+  <h2><span class="num">07</span>许可审批、地域布局与客户服务</h2>
+
+  <h3>中期选举后的许可风险：2027 年安全，2028 年看情况</h3>
+  <p>分析师把话题引向政治：美国中期选举带来很大变化，各州州长更替、政治格局改变，公司在这些州的敞口有多大？影响会落在 2027–2028 年，还是要到 2029–2030 年？</p>
+  <p>CFO 引用联席 CEO Mike 在财报电话会上的说法，给出三层回应：</p>
+  <ul>
+    <li><strong>2027 年：不受影响。</strong> 「就我们计划上线的容量而言，我们认为 2027 年<strong>不会受到任何许可审批延迟的影响</strong>。根据相关合同的建设和审批时间表，我们对各个项目所处的状态看得非常清楚，<strong>没有发现任何重大问题</strong>。」</li>
+    <li><strong>2028 年：看影响出现在哪里。</strong> 未给出确定性判断，保留弹性。</li>
+    <li><strong>结构性对冲：组合分散。</strong> 「我们在业务中还有意识地做了一件事，就是<strong>全面分散数据中心组合</strong>，既分布在多个州，也布局到国际市场。」</li>
+  </ul>
+
+  <div class="chart">
+    <div class="ct">地域分布：4.6 GW 中 1.3 GW 在美国以外</div>
+    <div class="cs">海外占比约 28%，CFO 明确表示这是「为分散布局而做出的主动决定」，并非偶然。</div>
+    <svg viewBox="0 0 900 96" role="img" aria-label="地域分布">
+      <rect x="0" y="26" width="646" height="40" rx="5" fill="#1f6feb"/>
+      <rect x="646" y="26" width="254" height="40" rx="0" fill="#0e9f8a"/>
+      <rect x="894" y="26" width="0" height="40" rx="5" fill="#0e9f8a"/>
+      <text x="323" y="52" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">美国 3.3 GW</text>
+      <text x="773" y="52" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">海外 1.3 GW</text>
+      <text x="0" y="16" font-size="11.5" fill="#6b7480">签约电力 4.6 GW</text>
+      <text x="646" y="88" font-size="11" fill="#6b7480" text-anchor="middle">72%</text>
+      <text x="773" y="88" font-size="11" fill="#6b7480" text-anchor="middle">28%</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>美国境内 3.3 GW</span>
+      <span><i style="background:#0e9f8a"></i>美国以外 1.3 GW</span>
+    </div>
+  </div>
+
+  <h3>东南亚扩张：印尼已宣布，印度即将落地</h3>
+  <p>「我们已经宣布在东南亚有几处设施，一处在<strong>印度尼西亚</strong>，另一处<strong>即将在印度</strong>落地，我们对建成它们非常有信心。有些地区的<strong>监管仍在演变</strong>，我们会弄清情况，并就如何在当地建设与政府合作。」</p>
+
+  <h3>客户服务的政治风险：没有</h3>
+  <p>分析师直接问：「平台上有没有哪些客户，让你们今天在政治层面担心能否继续为其提供服务？」CFO 的回答干脆：<strong>「没有。我们对继续为现有客户提供服务的能力非常有信心。」</strong></p>
+</section>
+
+<!-- ============ 08 Forge ============ -->
+<section id="s08">
+  <h2><span class="num">08</span>Forge 平台与软件层变现</h2>
+
+  <h3>获客路径的彻底反转</h3>
+  <p>CFO 先复述了旧模式：「过去我们业务的所谓销售路径是，<strong>客户为基础设施而来，然后我们再和他们谈其他周边服务</strong>，无论是 CPU、存储，还是我们的托管推理产品或软件产品。」</p>
+  <p>然后是 Forge 带来的变化：</p>
+  <div class="call p">
+    <div class="h">Land-and-expand 的方向反了</div>
+    <p>「很多企业客户现在实际上是通过 Forge 平台开始使用我们的产品和服务，也就是说，他们<strong>先进来使用我们的软件层，然后再购买我们的基础设施</strong>。上季度新增的基础设施客户中，<strong>70% 此前已经是 Forge 客户</strong>。这是企业采用 CoreWeave 的方式以及我们向技术栈上层迈进方面的一个非常根本的转变。」</p>
+  </div>
+
+  <div class="chart">
+    <div class="ct">上季度新增基础设施客户：70% 来自 Forge 存量</div>
+    <div class="cs">意味着软件层已成为基础设施的获客前端，而非附加销售。</div>
+    <svg viewBox="0 0 900 92" role="img" aria-label="Forge 获客占比">
+      <rect x="0" y="24" width="630" height="40" rx="5" fill="#6d4aff"/>
+      <rect x="630" y="24" width="270" height="40" fill="#dcd6ff"/>
+      <text x="315" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">此前已是 Forge 客户 70%</text>
+      <text x="765" y="50" font-size="12.5" font-weight="700" fill="#5b48c9" text-anchor="middle">新客 30%</text>
+    </svg>
+    <div class="note">「新增基础设施客户中 70% 此前已是 Forge 客户」——分母为当季新增基础设施客户。</div>
+  </div>
+
+  <h3>托管推理：签约 ARR 已超 2.5 亿美元</h3>
+  <ul>
+    <li>产品几个月前才推出，当时指引「今年底 ARR 突破 2.5 亿美元」。</li>
+    <li>上季度财报电话会宣布：<strong>已签约 ARR 已经超过 2.5 亿美元</strong>——提前达标。</li>
+    <li>关键约束：「目前它的增长<strong>只受限于我们能分配给它的容量</strong>。」</li>
+    <li>与 04 节联动：2027、2028 年到期的 GPU，公司有两个选择——<strong>要么以较短期限的客户合同变现，要么分配给自己做托管推理</strong>。这实际上给了公司一个<strong>内部套利期权</strong>。</li>
+  </ul>
+
+  <h3>软件层的利润率溢价：+5 至 15 个百分点</h3>
+  <div class="call t">
+    <div class="h">单位经济的关键公式</div>
+    <p>「只要向技术栈上层走，<strong>同样投入的资本基本上就能积累更多利润率</strong>。一般而言，向上走时，相对于核心基础设施，视所运营的平台层级不同，可以<strong>多获得 5 至 15 个百分点的利润率</strong>。」</p>
+  </div>
+  <p>这句话把 CoreWeave 的长期估值框架从「按 MW 计价的资产租赁」推向「按工作负载计价的平台服务」。对估值倍数的意义远大于对当期利润的意义。</p>
+
+  <h3>企业客户：F500 中 10% 已在客户名单</h3>
+  <p>CFO 强调企业客户拓展「非常重要」，并再次回到那个数字：「目前《财富》500 强中<strong>有 10% 在 CoreWeave 的客户群里</strong>，我们对前方的机会非常兴奋。」</p>
+</section>
+
+<!-- ============ 09 折旧 ============ -->
+<section id="s09">
+  <h2><span class="num">09</span>老款 GPU 续约与折旧年限</h2>
+
+  <p>分析师说这是「投资者经常问我的另一个大问题」：<strong>这些订单开始到期续约时，续约情况会怎样？老几代芯片的这种需求，说明你们的续约能力如何？</strong>（折旧年限：GPU 为 6 年。）</p>
+
+  <h3>两次「阶跃」</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><span class="tag core">第一次阶跃</span> 现金流层面</div>
+      <div class="cb">发生在<b>首次重新签约</b>时。到那时，与这些 GPU 相关的<b>债务要么已经全部还清，要么即将还清</b>。从现金流角度看，这对业务有<b>实质性的增量贡献</b>——重签收入几乎不再需要被利息和本金侵蚀。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag pur">第二次阶跃</span> 损益层面</div>
+      <div class="cb">发生在<b>合同期超出使用年限</b>时。「部分老一代产品现在已经签到<b>第 7 年</b>，超过了 GPU 的可折旧使用年限。到那时，对<b>损益表的利润率也有极大的增厚</b>」——因为折旧已计提完毕，收入近乎纯毛利。</div>
+    </div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">GPU 生命周期与收入—折旧的时间错配</div>
+    <div class="cs">折旧年限 6 年；部分合同已签至第 7 年，形成「折旧结束但收入继续」的窗口。</div>
+    <svg viewBox="0 0 900 190" role="img" aria-label="GPU 折旧与续约时间轴">
+      <!-- axis -->
+      <line x1="90" y1="150" x2="870" y2="150" stroke="#c9d0da" stroke-width="1"/>
+      <g font-size="11" fill="#9aa3af" text-anchor="middle">
+        <text x="90" y="170">0</text>
+        <text x="200" y="170">1</text>
+        <text x="310" y="170">2</text>
+        <text x="420" y="170">3</text>
+        <text x="530" y="170">4</text>
+        <text x="640" y="170">5</text>
+        <text x="750" y="170">6</text>
+        <text x="860" y="170">7</text>
+      </g>
+      <text x="880" y="170" font-size="11" fill="#9aa3af">年</text>
+
+      <!-- depreciation bar -->
+      <text x="80" y="46" font-size="12" fill="#3c434e" text-anchor="end">折旧期</text>
+      <rect x="90" y="32" width="660" height="26" rx="4" fill="#1f6feb" opacity="0.85"/>
+      <text x="420" y="50" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">6 年折旧</text>
+
+      <!-- first contract -->
+      <text x="80" y="92" font-size="12" fill="#3c434e" text-anchor="end">首签合约</text>
+      <rect x="310" y="78" width="330" height="26" rx="4" fill="#b6c2d4"/>
+      <text x="475" y="96" font-size="11" fill="#3c434e" text-anchor="middle">约 3 年期</text>
+
+      <!-- renewal -->
+      <text x="80" y="132" font-size="12" fill="#3c434e" text-anchor="end">续约</text>
+      <rect x="640" y="118" width="110" height="26" rx="0" fill="#0e9f8a"/>
+      <rect x="750" y="118" width="110" height="26" rx="0" fill="#f0b429"/>
+      <rect x="640" y="118" width="220" height="26" rx="4" fill="none" stroke="#0e9f8a" stroke-width="1.5"/>
+      <text x="695" y="136" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">重签</text>
+      <text x="805" y="136" font-size="10.5" font-weight="700" fill="#5c4200" text-anchor="middle">第 7 年</text>
+
+      <line x1="750" y1="24" x2="750" y2="150" stroke="#d92b2b" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="750" y="18" font-size="10.5" fill="#d92b2b" text-anchor="middle">折旧终点（第 6 年）</text>
+      <text x="805" y="176" font-size="10.5" fill="#b8730a" text-anchor="middle">超出年限 = 纯毛利</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>折旧计提期（6 年）</span>
+      <span><i style="background:#b6c2d4"></i>首签合约（约 3 年）</span>
+      <span><i style="background:#0e9f8a"></i>首次重签（债务已还清）</span>
+      <span><i style="background:#f0b429"></i>第 7 年（折旧已完毕）</span>
+    </div>
+    <div class="note">示意：首签合约为 2–3 年期，2027–2028 年到期后续签，部分已延至第 7 年。第 7 年因折旧已计提完毕，收入近乎纯毛利。</div>
+  </div>
+
+  <blockquote>
+    「我们看到老一代产品的一些续约实际上已经延续到 GPU 使用年限之后，进入合同的第 7 年。这种选择权让我们极为兴奋，因为 GPU 重新签约会带来两次阶跃。……对这两个机会，以及平台上连老一代 GPU 都有的需求，我们都极为兴奋。」
+    <span class="who">—— Nitin Agrawal</span>
+  </blockquote>
+
+  <div class="call a">
+    <div class="h">但这里也埋着全篇最大的会计争议</div>
+    <p>「签到第 7 年」在多头看来是资产寿命被低估的证据；在空头看来则是<strong>用会计假设延长资产寿命、从而美化折旧与利润</strong>。判断真伪的唯一办法，是看<strong>第 7 年的实际签约价格</strong>——如果价格显著低于原合约，那只是「以价换量」；如果价格持平甚至更高（如 Ampere/Hopper 环比 +30%–50% 所暗示），才是真正的资产寿命重估。</p>
+  </div>
+</section>
+
+<!-- ============ 10 投资映射 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span>美股与 ETF 投资映射</h2>
+
+  <div class="call r">
+    <div class="h">阅读前提</div>
+    <p>以下为<strong>基于本文信息推导的分析框架</strong>，不是投资建议，也不代表原文作者立场。所有「看多 / 中性 / 谨慎」标签是<strong>相对强弱判断</strong>，不含目标价与时点。文中 A 股/中概以外标的均为美股，代码为交易代码。</p>
+  </div>
+
+  <h3>10.1 直接标的：三个必须分开看的角色</h3>
+
+  <div class="stock up">
+    <div class="sh"><span class="tk">CRWV</span><span class="nm">CoreWeave</span><span class="tag long">偏多 · 事件驱动</span></div>
+    <div class="sb">
+      <b>核心逻辑：</b>本次对谈把估值的锚从「能不能融到钱」切换到「单位经济与重签价格」。融资桥已搭好（到 2027 年母公司资本足额）、利润率拐点确认（10% → 十几低中段）、100 亿美元零 capex 的 ARR 增量是「已经买下的期权」。市场此前给的折价（高杠杆、客户集中、折旧假设）并未消失，但<b>三个折价因子里有两个被本次数据部分证伪</b>（融资成本 SOFR+300 证明信用可用；Ampere/Hopper 涨价 30%–50% 证明残值假设偏保守）。<br>
+      <b>需要警惕：</b>股价对「Q4 利润率是否落在十几的低中段」高度敏感，这是一个季度就能证伪的硬指标；同时 30 万块 GPU 的重签是 2027–2028 年的事，<b>当期财报看不到，容易变成「永远的未来」</b>。<br>
+      <b>仓位思路：</b>适合作为 AI 基础设施的<b>卫星仓</b>而非核心仓，用「事件驱动 + 严格止损」而非「长期持有」的框架。
+    </div>
+  </div>
+
+  <div class="stock mid">
+    <div class="sh"><span class="tk">NVDA</span><span class="nm">英伟达</span><span class="tag neu">中性偏多 · 需求验证 &gt; 关系变化</span></div>
+    <div class="sb">
+      <b>市场误读：</b>多数解读把「英伟达不再兜底新数据中心」当成 NVDA 的利空。但本文提供的是<b>相反的证据</b>：那份约 60 亿美元的<b>可中断容量</b>（产业链里优先级最低的算力）被「全部中断并分配给其他客户」——如果连最低优先级的算力都能被瞬间消化，说明<b>需求强度足以吸收任何层级的供给</b>。这对 NVDA 是需求侧的强验证。<br>
+      <b>真正的变化：</b>NVDA 把「新数据中心的去化风险」从自己表上移出去了。这对 NVDA 是<b>风险出表（利好资产负债表质量）</b>，对 CRWV 等运营商是<b>风险入表</b>。产业链的风险位置发生了转移，而不是消失了。<br>
+      <b>操作含义：</b>NVDA 的持有逻辑不需要因为这篇文章改变；但<b>不应再把「英伟达生态兜底」当作 neocloud 类标的的安全垫</b>。
+    </div>
+  </div>
+
+  <div class="stock up">
+    <div class="sh"><span class="tk">META</span><span class="nm">Meta Platforms</span><span class="tag long">偏多 · 但需盯 capex ROI</span></div>
+    <div class="sb">
+      <b>本文的直接证据：</b>DDTL 4.5 这笔资产支持融资「<b>以一份由 Meta 支持的合同为基础</b>」，定价 SOFR+300。这说明 Meta 不仅是 CoreWeave 的客户，而且是<b>能够支撑起投资级资产证券化的交易对手</b>——这是买方信用质量的背书。<br>
+      <b>投资含义：</b>Meta 同时扮演三个角色——自建算力（capex 巨大）、外购算力（CoreWeave 客户）、模型需求方。它的 capex 强度是 2027 年整个 AI 叙事的关键变量。<b>偏多的前提是 capex 转化为可货币化的推理收入</b>，而非纯粹的军备竞赛。
+    </div>
+  </div>
+
+  <div class="stock mid">
+    <div class="sh"><span class="tk">ORCL</span><span class="nm">Oracle</span><span class="tag neu">中性 · 同类故事，缺少「老卡期权」</span></div>
+    <div class="sb">
+      <b>对比逻辑：</b>Oracle 与 CoreWeave 有相似的结构——高 RPO（剩余履约义务）+ 重资本开支 + 依赖债务融资。但本文揭示了 CRWV 独有的两个优势：<b>①</b> 机群中已有大量<b>已折旧完毕的老卡</b>可以零 capex 重签（100 亿美元 ARR 机会）；<b>②</b> 资产支持融资已被验证能以 SOFR+300 定价。<br>
+      <b>结论：</b>在「AI 资本开支分化」的主题下，ORCL 的相对吸引力弱于 CRWV，但绝对风险也低于二线 neocloud。
+    </div>
+  </div>
+
+  <h3>10.2 超大规模云厂商：短期受益方，长期挤压方</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>标的</th><th>本文相关信息</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AMZN / MSFT / GOOGL</strong></td><td class="l">MLPerf 中 NVL72 GB300 推理成绩被 CRWV「领先所有超大规模云厂商」；三家的自研芯片（Trainium / Maia / TPU）是定制芯片叙事的主体</td><td class="l"><span class="tag neu">中性</span> 短期承接溢出需求，长期以自研芯片+自建挤压 neocloud 的毛利空间</td></tr>
+        <tr><td><strong>AMD</strong></td><td class="l">CFO 明确「GPU 绝大部分都是英伟达」「需求压倒性集中于英伟达」，但「平台与芯片无关」</td><td class="l"><span class="tag short">观察</span> 平台无关性给了 AMD 长期入场券，但 2026–2027 难以证伪 NVDA 的主导地位</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>10.3 二阶传导：「卖铲子」的三条链</h3>
+  <p>本文最有价值的二阶信息是<strong>物理约束的刚性</strong>：4.6 GW 签约电力、1.3 GW 在海外、2027 年不受许可延迟影响。这直接指向三条确定性高于算力本身的产业链。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="ch">电力与电网 <span class="tag long">偏多</span></div>
+      <div class="cb">
+        <b>GEV</b>（燃气轮机/电网设备）、<b>CEG</b>（核电）、<b>VST</b>、<b>TLN</b>（独立发电）、<b>ETN</b>（电气设备）、<b>VRT</b>（数据中心温控/配电）、<b>PWR</b>（电网施工）。<br>
+        <b>逻辑：</b>4.6 GW 是硬约束，1.3 GW 海外扩张意味着<b>全球电力设备同时紧缺</b>。这一链条的订单能见度高于 GPU 租赁。
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch">网络与存储 <span class="tag long">偏多</span></div>
+      <div class="cb">
+        <b>ANET</b>、<b>CRDO</b>、<b>MRVL</b>、<b>PSTG</b>、<b>SMCI</b>、<b>DELL</b>。<br>
+        <b>逻辑：</b>每 MW 短约能卖到 4,000 万美元，说明客户愿为<b>整体性能</b>而非裸算力付溢价；而性能瓶颈正从 GPU 转向网络与存储。
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch">数据中心 REIT <span class="tag neu">双刃</span></div>
+      <div class="cb">
+        <b>DLR</b>、<b>EQIX</b>。<br>
+        <b>逻辑：</b>AI 批发租赁受益，但本文明确 CRWV 是「<b>全部通过自身资产负债表融资</b>」自建——这<b>绕开了第三方批发数据中心</b>，对 REIT 是结构性竞争而非纯利好。
+      </div>
+    </div>
+  </div>
+
+  <h3>10.4 二线 neocloud：本文最重要的「反向结论」</h3>
+  <div class="call t">
+    <div class="h">融资成本差就是护城河</div>
+    <p>本文最容易被忽略的一句话是：市场「正在<strong>区分哪些运营商能够真正把营收积压订单转化出来</strong>」。CRWV 能拿到 <strong>SOFR+300</strong> 且超额认购；这个价格背后是 1,325 亿积压订单 + 56% 投资级对手方 + 已交付记录。</p>
+    <p><strong>二线 neocloud（NBIS、IREN、APLD、WULF 等）拿不到这个价格。</strong>在同一个需求爆发的行业里，融资成本的差距会随时间被放大成产能差距、再放大成客户差距。这篇文章表面在讲 CRWV 有多好，实质在讲<strong>行业即将分层</strong>。</p>
+  </div>
+
+  <h3>10.5 ETF 映射：核心 + 卫星的分层配置</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>层级</th><th>ETF</th><th>覆盖</th><th>与本文的关联</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3"><strong>核心</strong></td><td><strong>SMH</strong> / <strong>SOXX</strong></td><td class="l">半导体</td><td class="l">NVDA 权重高，直接承接「需求数倍于供给」的判断</td></tr>
+        <tr><td><strong>XLU</strong> / <strong>GRID</strong></td><td class="l">公用事业 / 电网基建</td><td class="l">对应 4.6 GW 电力约束，是本文最被低估的传导链</td></tr>
+        <tr><td><strong>IGV</strong> / <strong>SKYY</strong></td><td class="l">软件 / 云计算</td><td class="l">对应 Forge 软件层「+5–15pct 增量利润率」的叙事</td></tr>
+        <tr><td rowspan="3"><strong>卫星</strong></td><td><strong>AIQ</strong> / <strong>BOTZ</strong> / <strong>IRBO</strong></td><td class="l">AI 与机器人主题</td><td class="l">覆盖 AI 原生公司与企业侧采用，但成分股分散、纯度低</td></tr>
+        <tr><td><strong>SRVR</strong> / <strong>DTCR</strong></td><td class="l">数据中心与数字基建 REIT</td><td class="l">受益 AI 但需注意 CRWV 式自建的替代效应</td></tr>
+        <tr><td><strong>CLOU</strong> / <strong>WCLD</strong></td><td class="l">云计算</td><td class="l">纯度低于 SKYY，但含 neocloud 相关标的</td></tr>
+        <tr><td><strong>回避</strong></td><td><strong>TQQQ</strong> / <strong>SOXL</strong> 等杠杆 ETF</td><td class="l">—</td><td class="l">本文逻辑的核心变量（重签价格、DDTL spread）是<b>季度级、事件驱动</b>的，杠杆损耗会吃掉方向收益</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <div class="ct">示意性配置框架（非建议比例）</div>
+    <div class="cs">按「确定性递减、弹性递增」的原则分层；现金/短债部分用于应对本文所述「噪音多、头条满天飞」的高波动环境。</div>
+    <div class="bars">
+      <div class="brow">
+        <div class="bl">半导体（SMH/SOXX）</div>
+        <div class="bt"><div class="bf" style="width:25%;background:#1f6feb"></div></div>
+        <div class="bv" style="color:#1f6feb">25%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">电力电网（XLU/GRID）</div>
+        <div class="bt"><div class="bf" style="width:20%;background:#0e9f8a"></div></div>
+        <div class="bv" style="color:#0e9f8a">20%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">软件/云（IGV/SKYY）</div>
+        <div class="bt"><div class="bf" style="width:15%;background:#6d4aff"></div></div>
+        <div class="bv" style="color:#6d4aff">15%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">数据中心 REIT（SRVR）</div>
+        <div class="bt"><div class="bf" style="width:10%;background:#b8730a"></div></div>
+        <div class="bv" style="color:#b8730a">10%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">个股卫星（CRWV 等）</div>
+        <div class="bt"><div class="bf" style="width:8%;background:#d92b2b"></div></div>
+        <div class="bv" style="color:#d92b2b">5–8%</div>
+      </div>
+      <div class="brow">
+        <div class="bl">现金 / 短债</div>
+        <div class="bt"><div class="bf" style="width:30%;background:#b6c2d4"></div></div>
+        <div class="bv" style="color:#6b7480">30%</div>
+      </div>
+    </div>
+    <div class="note">仅为框架示意，用于说明「分层」而非具体权重；不构成任何配置建议。</div>
+  </div>
+
+  <h3>10.6 三种情景下的应对</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>情景</th><th>触发信号</th><th>受益</th><th>受损</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>多头兑现</strong></td>
+          <td class="l">Q4 利润率落十几中段；2027 重签价格持平或更高；DDTL spread 继续收窄</td>
+          <td class="l">CRWV、NVDA、电力链、SMH</td>
+          <td class="l">—（空头被迫回补）</td>
+        </tr>
+        <tr>
+          <td><strong>中性震荡</strong></td>
+          <td class="l">需求仍强但融资成本走阔；重签价格小幅下滑但量能补足</td>
+          <td class="l">电力链、网络存储（订单能见度高）</td>
+          <td class="l">二线 neocloud、高杠杆运营商</td>
+        </tr>
+        <tr>
+          <td><strong>空头兑现</strong></td>
+          <td class="l">Rubin 上线后 Ampere/Hopper 租金转跌；DDTL spread 回到 +400 以上；客户预付款缩减</td>
+          <td class="l">现金、短债、防御性公用事业</td>
+          <td class="l">CRWV、neocloud 全体、AI 主题 ETF</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 11 风险 ============ -->
+<section id="s11">
+  <h2><span class="num">11</span>风险清单：八个反证</h2>
+  <p>以下八条是对 CFO 叙事最有力的反证方向，按杀伤力排序。<strong>它们不是「可能不会发生」，而是「如果发生，多快能被看到」。</strong></p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><span class="tag short">① 最高</span> 折旧年限与残值假设</div>
+      <div class="cb">「签到第 7 年」既可以是资产寿命被低估，也可以是<b>用会计假设延长寿命</b>。若第 7 年价格显著低于原合约，则 100 亿美元 ARR 机会将被大幅打折，同时 6 年折旧假设面临<b>减值测试</b>。这是唯一能同时冲击利润表与资产负债表的因子。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">② 高</span> 英伟达兜底消失后的空置风险</div>
+      <div class="cb">新数据中心「全部通过 CoreWeave 资产负债表融资」，意味着<b>空置损失 100% 自担</b>。在 4.6 GW 签约、2.9 GW 在建的规模下，任何一笔大客户违约或延期都会直接转化为折旧 + 利息双重压力。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">③ 高</span> 技术代际跳跃（Rubin 及之后）</div>
+      <div class="cb">本文的「老卡涨价」是<b>当下</b>的观测。若 Rubin 在能效上出现非线性跃升，Ampere/Hopper 的「物理 AI 与中小模型」需求可能在一个季度内消失。CFO 未给出任何跨代需求的量化敏感性。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">④ 中高</span> 利率与再融资</div>
+      <div class="cb">DDTL 定价 SOFR+300，且公司明确「会继续募集资产支持融资工具」。这意味着<b>负债成本与 SOFR 直接挂钩</b>。若利率上行 100bp，对 400 亿美元级 capex 的融资成本影响是数十亿美元量级。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">⑤ 中</span> 客户集中度</div>
+      <div class="cb">F500 中 10% 是客户、新增客户过半非科技——这些是<b>分散化的证据</b>；但积压订单 1,325 亿的构成未披露集中度。DDTL 4.5 单笔即以<b>一份 Meta 合同</b>为基础，提示大客户权重仍高。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">⑥ 中</span> 政治与许可的时滞</div>
+      <div class="cb">CFO 只对 <b>2027 年</b>给出「不受影响」的判断，2028 年明确「要看影响出现在哪里」。中期选举后的州级政策变化对数据中心的影响，可能在 2028–2029 年集中显现，而那时的产能已经开工。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">⑦ 中</span> 自我选择偏差</div>
+      <div class="cb">CFO 自己承认：「这可能有<b>自我选择</b>的因素，因为我们非常擅长英伟达技术，客户正是为此而来。」即：需求集中在英伟达，可能部分是因为<b>平台只擅长英伟达</b>，而非客户真的别无所选。这削弱了「平台与芯片无关」这一说法的当下有效性。</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="tag short">⑧ 结构性</span> 循环融资质疑</div>
+      <div class="cb">英伟达持股不到 10% 且曾是客户（60 亿可中断合同）、Meta 既是客户又是 DDTL 底层合同方、Jane Street 提供 30 亿股权安排——<b>供应商、客户、融资方高度重叠</b>。这是 AI 基础设施最经典的「循环性」质疑，本文未正面回应。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 跟踪抓手 ============ -->
+<section id="s12">
+  <h2><span class="num">12</span>跟踪抓手：九个验证指标</h2>
+  <p>以下九项为从原文逻辑中提炼的<strong>可跟踪、可证伪</strong>的指标，用于后续季度验证本文判断，<strong>不代表新增观点</strong>。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>指标</th><th>本文基准值</th><th>看多需满足</th><th>频率</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="l"><strong>Q4 营业利润率</strong></td><td>Q3 为 10%，Q4 指引十几低中段</td><td class="l">落在 11%–15% 区间中上部</td><td>季度</td></tr>
+        <tr><td>2</td><td class="l"><strong>DDTL 定价 spread</strong></td><td>SOFR+300（自 +325 收窄）</td><td class="l">新发不低于 +300</td><td>每次发行</td></tr>
+        <tr><td>3</td><td class="l"><strong>Ampere / Hopper 租金</strong></td><td>环比 +30%–50%</td><td class="l">环比不再转负</td><td>季度</td></tr>
+        <tr><td>4</td><td class="l"><strong>启用电力 GW</strong></td><td>1.7 GW（9 个月翻倍）</td><td class="l">年化新增 ≥1.5 GW</td><td>季度</td></tr>
+        <tr><td>5</td><td class="l"><strong>积压订单 / TCV&gt;1 亿订单数</strong></td><td>1,325 亿；同比 2.5×</td><td class="l">TCV 增速不低于 2×</td><td>季度</td></tr>
+        <tr><td>6</td><td class="l"><strong>2027 年 13 万块 GPU 重签落地率</strong></td><td>ARR 增量 40 亿+</td><td class="l">已签比例逐季上升</td><td>季度</td></tr>
+        <tr><td>7</td><td class="l"><strong>客户预付款余额</strong></td><td>Q3 末约 90 亿 + 新增 15 亿</td><td class="l">不出现环比下降</td><td>季度</td></tr>
+        <tr><td>8</td><td class="l"><strong>Forge 来源客户占比</strong></td><td>新增基础设施客户中 70%</td><td class="l">维持 60% 以上</td><td>季度</td></tr>
+        <tr><td>9</td><td class="l"><strong>托管推理签约 ARR</strong></td><td>已超 2.5 亿美元</td><td class="l">季度环比 ≥30%</td><td>季度</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call">
+    <div class="h">优先级</div>
+    <p>九项中只有 <strong>#1（利润率）</strong> 与 <strong>#2（DDTL spread）</strong> 是「一个季度就能证伪」的硬指标；其余多为趋势性指标，需要 2–4 个季度才能形成判断。<strong>如果只能盯两个，就盯这两个。</strong></p>
+  </div>
+</section>
+
+<!-- ============ 13 数据速查 ============ -->
+<section id="s13">
+  <h2><span class="num">13</span>数据速查表</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>类别</th><th>指标</th><th>数值</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>规模</strong></td><td class="l">营收积压订单</td><td>1,325 亿美元</td></tr>
+        <tr><td class="l">签约电力</td><td>4.6 GW</td></tr>
+        <tr><td class="l">已启用电力</td><td>1.7 GW（9 个月翻倍）</td></tr>
+        <tr><td class="l">海外电力</td><td>1.3 GW（占 28%）</td></tr>
+
+        <tr><td rowspan="4"><strong>融资</strong></td><td class="l">Jane Street 股权融资安排</td><td>30 亿美元</td></tr>
+        <tr><td class="l">ATM 市价发行</td><td>6.5 亿美元</td></tr>
+        <tr><td class="l">新客户预付款</td><td>15 亿美元</td></tr>
+        <tr><td class="l">DDTL 4.5 定价</td><td>SOFR+300（自 +325 收窄）</td></tr>
+
+        <tr><td rowspan="5"><strong>2027 资本开支</strong></td><td class="l">资本开支总额</td><td>约 400 亿美元（上下）</td></tr>
+        <tr><td class="l">在建工程</td><td>约 90 亿美元</td></tr>
+        <tr><td class="l">DDTL 未提取额度</td><td>约 50 亿美元</td></tr>
+        <tr><td class="l">客户预付款（Q3 末）</td><td>90 亿美元</td></tr>
+        <tr><td class="l">增量母公司资本缺口</td><td>约 50 亿美元</td></tr>
+
+        <tr><td rowspan="3"><strong>盈利</strong></td><td class="l">Q3 营业利润率</td><td>10%（提前一季度）</td></tr>
+        <tr><td class="l">Q4 指引</td><td>十几的低段至中段</td></tr>
+        <tr><td class="l">软件层增量利润率</td><td>+5 至 15 个百分点</td></tr>
+
+        <tr><td rowspan="4"><strong>定价</strong></td><td class="l">4–5 年长约（每 MW）</td><td>2,000–2,500 万美元</td></tr>
+        <tr><td class="l">3–6 月短约（每 MW）</td><td>接近 4,000 万美元</td></tr>
+        <tr><td class="l">新签 vs 历史合同利润率</td><td>高 5–10 个百分点</td></tr>
+        <tr><td class="l">Ampere / Hopper 租金</td><td>环比 +30%–50%</td></tr>
+
+        <tr><td rowspan="3"><strong>需求</strong></td><td class="l">2027 未分配容量覆盖倍数</td><td>合格需求 ≈ 10×</td></tr>
+        <tr><td class="l">2028 可用容量覆盖倍数</td><td>数倍</td></tr>
+        <tr><td class="l">F500 客户占比</td><td>10%</td></tr>
+
+        <tr><td rowspan="4"><strong>客户结构</strong></td><td class="l">新增客户中非 AI/科技占比</td><td>超过一半</td></tr>
+        <tr><td class="l">TCV &gt; 1 亿美元订单同比</td><td>约 2.5 倍</td></tr>
+        <tr><td class="l">金融服务占积压订单</td><td>约 10%</td></tr>
+        <tr><td class="l">新增基础设施客户中 Forge 存量占比</td><td>70%</td></tr>
+
+        <tr><td rowspan="4"><strong>到期重签</strong></td><td class="l">2027 到期 GPU</td><td>约 13 万块 → ARR 40 亿+</td></tr>
+        <tr><td class="l">2028 到期 GPU</td><td>约 17 万块 → ARR 约 60 亿</td></tr>
+        <tr><td class="l">合计</td><td>30 万块 → 100 亿美元</td></tr>
+        <tr><td class="l">GPU 折旧年限</td><td>6 年（部分已签至第 7 年）</td></tr>
+
+        <tr><td rowspan="3"><strong>其他</strong></td><td class="l">英伟达持股</td><td>不到 10%</td></tr>
+        <tr><td class="l">英伟达可中断容量合同</td><td>约 60 亿美元（已全部中断并再分配）</td></tr>
+        <tr><td class="l">托管推理签约 ARR</td><td>超过 2.5 亿美元</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call a">
+    <div class="h">数据口径提示</div>
+    <p>本表所有数字均来自 CFO 在本次对谈中的口头表述，属<strong>管理层口径</strong>，未经审计。其中「400 亿美元资本开支」「约 50 亿美元缺口」为近似表述；「经营现金流」一项为倒算余额，文中已标注。</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>本文说明</b>　本文为对微信公众号「404K」2026 年 12 月 8 日发布之《CoreWeave CFO：30 万张 GPU 合约将到期，ARR 看到 100 亿美元，旧款 GPU 租价环比涨 30%–50%，新数据中心已无英伟达兜底》一文的完整内容提炼与结构化整理，保留原文全部九大议题与 CFO 表述，无观点删减。</p>
+  <p><b>投资部分</b>　第 10 至 12 章为基于原文信息的延伸推导，<b>不代表原文作者立场，亦不构成任何投资建议</b>。所有标的代码为美股交易代码，仅作逻辑映射之用。市场有风险，决策需独立判断。</p>
+  <p><b>图表说明</b>　本文件所有图形均以 SVG / CSS 代码绘制，不依赖任何外部图片、字体或脚本，单文件可离线完整浏览。原文版权归原作者所有。</p>
+</footer>
+
+</div>
+</body>
+</html>
