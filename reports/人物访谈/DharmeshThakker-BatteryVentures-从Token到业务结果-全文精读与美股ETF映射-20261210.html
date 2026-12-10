@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thakker：模型要靠结果收费，算力竞争仍未定局 · 全文精读与美股ETF映射</title>
+<meta name="report-title" content="Thakker：结果定价与算力竞争">
+<meta name="report-date" content="2026-12-10">
+<meta name="report-category" content="人物访谈">
+<meta name="description" content="完整还原开放模型、结果定价、编程之后的应用与GPU供需，区分嘉宾口述规模、主持人报道和仍待验证的利润传导。">
+<meta name="report-cover" content="AI">
+<meta name="report-tags" content="AI · 企业应用 · 算力">
+<meta name="source-video-id" content="YlUSYdrQTbY">
+<meta name="source-title" content="What Comes After Coding? AI&#x27;s Next Big Market">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --ink-2:#3d4450; --ink-3:#6b7280;
+    --line:#e4e7ec; --blue:#1f5fbf; --blue-soft:#eaf1fc; --red:#c0392b; --red-soft:#fdeeec;
+    --green:#1e7a4b; --green-soft:#eaf6ef; --amber:#a86400; --amber-soft:#fdf3e3;
+    --purple:#5b3fa8; --purple-soft:#f1ecfb; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px 90px}
+
+  /* ---------- 页头 ---------- */
+  header.top{padding:54px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .kicker{font-size:12.5px;letter-spacing:.14em;color:var(--blue);font-weight:600;margin-bottom:14px}
+  h1{font-size:31px;line-height:1.3;margin:0 0 12px;letter-spacing:-.015em;font-weight:700}
+  .sub{font-size:16.5px;color:var(--ink-2);margin:0 0 16px;line-height:1.65}
+  .meta{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 20px}
+  .meta a{color:var(--blue);text-decoration:none;border-bottom:1px solid #cfdff7}
+  .meta a:hover{border-bottom-color:var(--blue)}
+
+  /* ---------- 标题层级 ---------- */
+  h2{font-size:22px;margin:52px 0 10px;padding-top:20px;border-top:1px solid var(--line);font-weight:700;letter-spacing:-.01em}
+  h2 .num{color:var(--blue);font-weight:600;margin-right:9px}
+  h3{font-size:17.5px;margin:30px 0 8px;font-weight:650}
+  h3 .ch{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--ink-2);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px;letter-spacing:.03em}
+  h4{font-size:14.5px;margin:20px 0 6px;font-weight:650;color:var(--ink-2)}
+  p{margin:9px 0} ul,ol{margin:9px 0;padding-left:22px} li{margin:5px 0} strong{font-weight:650}
+  code{background:#eef0f3;border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+
+  /* ---------- KPI 速览 ---------- */
+  .tldr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .kpi .lab{font-size:12px;color:var(--ink-3);margin-bottom:6px;line-height:1.4}
+  .kpi .val{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+  .kpi .note{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+  .kpi.neg .val{color:var(--red)} .kpi.pos .val{color:var(--green)} .kpi.blue .val{color:var(--blue)}
+
+  /* ---------- 提示块 ---------- */
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+  .box.blue{background:var(--blue-soft);border-color:#cfdff7} .box.red{background:var(--red-soft);border-color:#f6d5d0}
+  .box.amber{background:var(--amber-soft);border-color:#f0dfbe} .box.green{background:var(--green-soft);border-color:#cfe8d9}
+  .box.purple{background:var(--purple-soft);border-color:#ddd2f5}
+  .box h4{margin-top:0} .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;background:var(--card)}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f2f5;font-weight:650;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  table.tight th,table.tight td{padding:7px 10px}
+  .tbl-note{font-size:12px;color:var(--ink-3);margin:-6px 0 16px;line-height:1.6}
+  .ledger td:first-child{white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:12.5px}
+  .up{color:var(--red);font-weight:600} .down{color:var(--green);font-weight:600} .mute{color:var(--ink-3)}
+  .src{font-size:12px;color:var(--ink-3)}
+
+  /* ---------- 标签 ---------- */
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;line-height:1.7;white-space:nowrap}
+  .tag.bull,.tag.t-bull{background:var(--red-soft);color:var(--red)}
+  .tag.bear,.tag.t-bear{background:var(--green-soft);color:var(--green)}
+  .tag.neu,.tag.t-mid,.tag.t-gray{background:#eef0f3;color:var(--ink-2)}
+  .tag.warn{background:var(--amber-soft);color:var(--amber)}
+  .tag.info,.tag.t-blue{background:var(--blue-soft);color:var(--blue)}
+  .tag.core{background:#16181d;color:#fff}
+
+  /* ---------- 引语 ---------- */
+  .quote{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:14px 0;color:var(--ink-2);font-size:14.5px}
+  .quote .src{display:block;margin-top:6px}
+  .who{font-size:12px;color:var(--ink-3);margin-top:6px}
+
+  /* ---------- 目录 ---------- */
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:6px 0 10px;font-size:13.5px}
+  .toc ol{margin:6px 0 0;padding-left:20px} .toc li{margin:3px 0}
+  .toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted #c3c8d1}
+  .toc a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+
+  /* ---------- 布局 ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .card h4{margin-top:0}
+
+  /* ---------- 观点 / 盲区块 ---------- */
+  .pt{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:12px 16px;margin:10px 0}
+  .pt .h{font-size:14px;font-weight:650;margin-bottom:2px}
+  .pt .b{font-size:13.8px;color:var(--ink-2)}
+
+  /* ---------- 传导链 ---------- */
+  .chain{display:flex;align-items:stretch;gap:0;margin:20px 0;flex-wrap:wrap}
+  .chain .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 13px;min-width:112px}
+  .chain .node .n{font-size:10.5px;letter-spacing:.08em;color:var(--blue);font-weight:700;margin-bottom:3px}
+  .chain .node .t{font-size:13px;line-height:1.5}
+  .chain .arrow{align-self:center;color:var(--ink-3);padding:0 8px;font-size:14px}
+
+  /* ---------- 图表容器 [可选] ---------- */
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 10px;margin:18px 0}
+  .chart-card .ct{font-size:14px;font-weight:650;margin-bottom:2px}
+  .chart-card .cs{font-size:12px;color:var(--ink-3);margin-bottom:6px;line-height:1.6}
+  figure.fig{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 10px}
+  figure.fig svg{display:block;width:100%;height:auto}
+  figure.fig figcaption{font-size:12px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.6}
+
+  /* ---------- 页脚 ---------- */
+  .foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+  .foot p{margin:5px 0}
+  .disclaimer{background:#f0f2f5;border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-top:24px;font-size:13px;color:var(--ink-2)}
+
+  @media(max-width:820px){
+    .tldr{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr}
+    h1{font-size:25px}
+  }
+
+.table-scroll{overflow-x:auto} .interview-detail{margin:14px 0} .stamp{color:var(--blue);font-size:12px} a{color:var(--blue)}</style></head><body><div class="wrap">
+<header class="top"><div class="kicker">播客与访谈精读 · 用户多选 · 2026年12月10日</div><h1>Thakker：模型要靠结果收费，算力竞争仍未定局</h1><p class="sub">完整还原开放模型、结果定价、编程之后的应用与GPU供需，区分嘉宾口述规模、主持人报道和仍待验证的利润传导。</p><div class="meta"><span>Dharmesh Thakker｜Battery Ventures普通合伙人</span><span>Yahoo Finance · 12:32 · 北京时间发布 2026-12-10 08:48</span><a href="https://www.youtube.com/watch?v=YlUSYdrQTbY">原视频 ↗</a></div></header>
+<div class="tldr">
+<div class="kpi blue"><div class="lab">云商资本开支 / 经营现金流</div><div class="val">&gt;100%</div><div class="note">主持人00:00引报告；2026—2028年预测</div></div>
+<div class="kpi blue"><div class="lab">编程机会展望</div><div class="val">12—18个月</div><div class="note">嘉宾03:55；不是收入或增长指引</div></div>
+<div class="kpi blue"><div class="lab">H100租金指数变化</div><div class="val">约+10%</div><div class="note">主持人06:27；以Anthropic上市文件为基点</div></div>
+<div class="kpi blue"><div class="lab">开发者席位收费变化</div><div class="val">约5—10倍</div><div class="note">嘉宾09:10口述；未披露对比基期</div></div>
+</div><div class="box blue"><h4>核心判断</h4><p><strong>采用先行，付费取决于结果；算力需求与股东收益仍须分开验证。</strong></p></div>
+<div class="toc"><strong>本文目录</strong><ol><li><a href="#s1">访谈坐标与文本状况</a></li><li><a href="#s2">采用率不等于收入，结果定价仍要定义成功</a></li><li><a href="#s3">编程之外，企业的流程与数据决定新市场</a></li><li><a href="#s4">算力紧缺、训练竞争与替代芯片同时存在</a></li><li><a href="#s5">观点台账：逐项定位</a></li><li><a href="#s6">分层投资映射</a></li><li><a href="#s7">批判性视角</a></li><li><a href="#s8">跟踪清单与一页纸总结</a></li></ol></div>
+<h2 id="s1"><span class="num">01</span>访谈坐标与文本状况</h2>
+<div class="table-scroll"><table class="tight"><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>节目</td><td>Yahoo Finance电视访谈；录制地点与精确时间原视频未披露。</td></tr><tr><td>对话者</td><td>Dharmesh Thakker，Battery Ventures普通合伙人；Deirdre Bosa主持。姓名据发布方简介与Battery官方履历核对。</td></tr><tr><td>形态</td><td>12分32秒；访谈包含主持人的Silicon Data算力价格环节。</td></tr><tr><td>文字边界</td><td>YouTube英文自动字幕2718词，最后字幕约12:32；合并时间为段首，不是逐句精度。金额口径不清处保留限制，未听音。</td></tr></tbody></table></div>
+<p class="tbl-note">专名存在误识；姓名按官网与节目简介核实。金额与市场规模均保留说话人、时点及未披露口径，不独立认证预测。</p>
+<h2 id="s2"><span class="num">02</span>采用率不等于收入，结果定价仍要定义成功</h2>
+<h3>为什么采用量与模型收入并不同步？</h3>
+<p class="interview-detail" id="detail-01" data-claim-ids="P001 P002"><span class="stamp">【00:00】</span> Deirdre Bosa先把债务融资问题放到桌上：她援引Battery Ventures新报告，称超大规模云商在2026至2028年预计会把超过经营现金流的金额用于资本开支。这是主持人介绍的报告预测，而非三年已经发生的支出。她随后追问：开放模型采用率上升，为什么付费仍流向前沿模型？嘉宾不是将两者当作胜负已定的替代关系，而是先问具体任务需要什么能力。</p>
+<p class="interview-detail" id="detail-02" data-claim-ids="P003 P004"><span class="stamp">【00:40】</span> Thakker用两组工作区分需求：给大型银行写代码、为药企发现药物，他认为应使用Claude、Codex或最强的前沿模型；销售代表与客户的谈话摘要、季度财务摘要，则可以由能力适配的开放模型完成。字幕将模型专名识别得不准确，本文不据此增加具体产品结论。他口中的“超级智能”是任务能力分类的表达，并不意味着上述产品已经达到某种统一认证的超级智能标准。</p>
+<p class="interview-detail" id="detail-03" data-claim-ids="P005 P006"><span class="stamp">【01:18】</span> 他的解释落在任务数量和单位价值的差别：普通任务远多于高难度任务，所以开放权重模型可以先赢得广泛采用；但每个普通任务的付费价值，未必等于产生一段有效代码的价值。他预计开放模型的合计商业价值会在采用之后三至六个月追上来，同时仍需要前沿能力；这是对商业兑现节奏的判断，而非已经公布的收入统计。他看到的是整体市场扩大，而不是一方获胜后另一方消失。</p>
+<h3>按结果付费之前，还隔着什么？</h3>
+<p class="interview-detail" id="detail-04" data-claim-ids="P007 P008"><span class="stamp">【01:54】</span> 主持人问，衡量方式从每个token的成本走向每个业务结果的成本，是否更有利于前沿模型。Thakker的回答同时有肯定和保留：企业很难为自己得到的价值、或者一个“好结果”赋予明确标准。token与结果之间还有“任务”这一层。生成能够运行的软件程序是完成任务，但程序运行并不自动代表客户已经取得希望的商业结果；从任务到结果的定义仍在早期。</p>
+<p class="interview-detail" id="detail-05" data-claim-ids="P009 P010 P011"><span class="stamp">【01:54】</span> 他举Sierra和Battery投资组合公司Gong为例说明定价边界：客服通话完成并带来正面的净推荐值，可以被定义为好结果；销售通话最终形成采购订单，也是可付费的结果。应用企业若能用AI替代部分人工工作，就不必仅按消耗token收费。客户愿意为成功完成业务付更多钱，甚至不关心背后用了多少token。这里的机会在于定义、交付并衡量结果，不能直接推导为每个应用都已实现结果定价。</p>
+<p class="interview-detail" id="detail-06" data-claim-ids="P012 P013"><span class="stamp">【02:37】</span> Thakker称前沿模型在编程上已经较好地证明价值，因此开发者席位收费可以提高；不过字幕中的具体美元金额断句不稳，且没有交代支付周期，本文不据此换算年费或收入。他紧接着指出，嵌入客服与销售的开放权重模型也在做同样的事。因而“按结果付费”并非只属于前沿模型的利好；能够把token转化为结果的企业，才是他认为更有机会获得付费的主体。</p>
+<div class="quote">the companies who win are the ones who can translate tokens to outcomes<span class="src">— Dharmesh Thakker，03:17</span></div>
+<h2 id="s3"><span class="num">03</span>编程之外，企业的流程与数据决定新市场</h2>
+<h3>编程已经商品化了吗，下一站在哪里？</h3>
+<p class="interview-detail" id="detail-07" data-claim-ids="P014 P015"><span class="stamp">【03:17】</span> 主持人把竞争问题转向编程：这一年进步很快，是否已经开始商品化？Thakker认为，编程仍是最明确的突破场景。他用过去开发者软件难赚钱、GitHub每席位收费较低的情况作对比，随后口述编程为Anthropic带来约800亿美元收入，并引用约3000亿美元市场估计。两项数字的时点与收入确认口径均未在对话中说明，因此只能作为他的规模论证，不能改写为经核实的当年财报。</p>
+<p class="interview-detail" id="detail-08" data-claim-ids="P016 P017 P018"><span class="stamp">【03:55】</span> 他继续用约3000万开发者、约3万亿美元人工支出论证软件预算潜力，并口述约5000亿美元的可支付软件规模。这是基于人工任务自动化的容量推演，不是现成订单。他判断编程还有约两至三倍空间、仍可发展十二至十八个月，但市场会继续问下一个场景是什么。候选既有尚难定义的药物发现等高难度任务，也有会计、金融、销售和客服等白领工作；他没有断言这些单一市场一定都与编程同样大。</p>
+<p class="interview-detail" id="detail-09" data-claim-ids="P019"><span class="stamp">【04:35】</span> Bosa替公开市场提出更具体的质疑：企业想要的应当不止是帮忙起草邮件，AI回报也不能永远只停留在工程师与开发者部门。她引用企业经营者的观察，追问收益何时才能扩展到真正的传统企业，并将网络安全作为可能已经出现大量支出的场景。这一段是主持人的回报验证问题，不应写成Thakker保证其他部门的投资回报即将兑现。</p>
+<p class="interview-detail" id="detail-10" data-claim-ids="P020 P021 P022"><span class="stamp">【05:10】</span> Thakker认为搜索和网络安全是更接近商业兑现的方向，点名Palo Alto与CrowdStrike，称漏洞积压带来需求。他仍把编码、网络安全、药物发现放在高难度能力一侧；相较之下，大部分白领支出对应的是更普通的任务。他援引约40万亿美元白领人工支出的口述规模，但没有交代严格统计分母，因此不能把该数字直接当作AI软件的可实现收入。</p>
+<p class="interview-detail" id="detail-11" data-claim-ids="P023 P024 P025"><span class="stamp">【05:10】</span> 企业部署的难点不只在模型。他认同Databricks相关人士的判断：大型企业自动化任务需要协调，涉及数据、人类流程和变革管理；把这些要素一起组织好，AI才可能真正进入企业。销售、客服、会计已经有早期参与者。他希望未来三至五年出现其他约1000亿至5000亿美元级的市场，但保留了“希望”的表达。主持人称其为“无聊的一面”，两人都认为它虽然不炫目，却可能很关键、也有很大商业价值。</p>
+<h2 id="s4"><span class="num">04</span>算力紧缺、训练竞争与替代芯片同时存在</h2>
+<h3>OpenAI增长放慢，为什么GPU租金仍在上升？</h3>
+<p class="interview-detail" id="detail-12" data-claim-ids="P026 P027 P028"><span class="stamp">【06:27】</span> 节目插入由Silicon Data呈现的算力价格图。Bosa转述媒体称OpenAI收入运行率自九月以来停留在约500亿美元附近，同时承担大量算力合同；图示H100租金自Anthropic提交上市文件后上涨约10%，较新的Blackwell约涨15%。她马上补充限制：OpenAI没有释放容量，仍可用芯片训练模型。如果收入停滞持续，租赁价格可能先反映变化。这里的运行率、租金指数和模型公司收入是不同口径，不能相互替代。</p>
+<p class="interview-detail" id="detail-13" data-claim-ids="P029 P030 P031"><span class="stamp">【07:13】</span> Thakker承认当下算力不足，现货和预留价格都在提高，但不认为有算力就等于模型企业已经获胜。他把竞争拆成三组条件：资金与算力、模型智能、客户市场。他口述Anthropic约有2000亿美元现金、OpenAI有数百亿美元资金，以此判断前者短期锁定长期算力合同更有利。节目没有给资金证明、日期或限制用途，本文因此保留嘉宾归属，不用它计算资产负债表或融资能力。</p>
+<p class="interview-detail" id="detail-14" data-claim-ids="P032 P033"><span class="stamp">【07:49】</span> 在模型能力上，他认为Anthropic还没有最终赢下比赛：Codex不久前表现突出，谷歌也会带来新的编程模型。客户触达方面，OpenAI从搜索进入更多消费者产品，可能覆盖比单一编程更广的市场；字幕对其中产品名识别不清，本文不猜补。他欢迎谷歌、OpenAI与Anthropic持续竞争，因为客户受益。现金充裕有助于在资本成本和担保成本上升时预订算力，但不构成模型质量或终局市场份额的保证。</p>
+<h3>推理应该接棒了，训练为什么还在加码？</h3>
+<p class="interview-detail" id="detail-15" data-claim-ids="P034 P035"><span class="stamp">【08:31】</span> 主持人指出，市场曾以为GPU使用会更快转向推理，但训练支出仍很大。领先位置随时可能被新模型夺走，所以即使看似领先，实验室也不愿放弃训练下一代模型。她还提出推理效率不足、部分计算可能移到终端设备的讨论，进而追问究竟什么会压低GPU远期价格。终端迁移是主持人提出的可能路径，嘉宾并未在本片给出明确迁移比例或时间表。</p>
+<p class="interview-detail" id="detail-16" data-claim-ids="P036 P037 P038"><span class="stamp">【09:10】</span> Thakker先解释训练动机：前沿能力让模型企业取得更高客户预算，他称Anthropic每开发者席位收费已经提高约五至十倍。只要更强能力能交付更值钱的结果，实验室便有理由继续训练。另一面，推理与内核优化可以从同一模型挤出更多token，降低成本。他提到一家投资组合企业，但该处名称字幕含混，本文只保留优化能力，不凭语音猜是哪家公司。这是价格、价值和成本同时变化的故事，不等于训练支出天然都有合理回报。</p>
+<p class="interview-detail" id="detail-17" data-claim-ids="P039 P040"><span class="stamp">【09:52】</span> 他进一步说，开放权重模型与前沿模型的差距正在缩小，最好的开放模型可能仅落后三至六个月，所以实验室也承担“不继续训练就可能失去优势”的压力。他提到递归改进来加速训练循环，同时利用推理降本。字幕写作recursive self intelligence，本文按上下文概括为递归改进，不把它当成已经验证的技术路线或突破，也不把三至六个月解释为所有任务上的统一能力差距。</p>
+<h3>竞争、出口与内核改写，如何影响GPU成本？</h3>
+<p class="interview-detail" id="detail-18" data-claim-ids="P041 P042 P043"><span class="stamp">【10:32】</span> 谈到GPU降价，Thakker点名Google TPU、Cerebras、其投资组合公司SambaNova以及AMD等替代方案；他用英伟达约50%以上营业利润率说明竞争可能瞄准的利润空间。其看法是，部分无法流向中国的芯片供给，加上替代硅平台，可能在未来两三年形成价格压力，让GPU使用更经济。这是嘉宾的供需推演，不是本文对芯片现货、公司利润率或未来价格的独立预测。</p>
+<p class="interview-detail" id="detail-19" data-claim-ids="P044 P045"><span class="stamp">【11:15】</span> 他用数据中心成本拆分强调敏感度：口述每兆瓦总成本约1200万至1300万美元，其中约1000万美元流向GPU；若GPU部分下降10%或20%，可能影响GPU租价、token价格和模型利润率。原话把这一口径称为“运行数据中心的成本”，却没有明确是建设投资、设备投入还是哪段运营期，因此本文不将其擅改为年度运维费或统一建造成本，也不据此建立每兆瓦回报模型。</p>
+<p class="interview-detail" id="detail-20" data-claim-ids="P046 P047 P048"><span class="stamp">【11:15】</span> 主持人追问英伟达相关风波是否确实帮了竞争者。他回答，过去英伟达靠领先芯片、生态投入和CUDA占据重要位置，最近三十至六十天替代平台受到更多关注；AMD、谷歌及模型企业改写内核，可能削弱软件锁定，让其他芯片进入客户选择。嘉宾将CUDA称作open source，本文保留其生态论点，但不认可这一许可分类：CUDA SDK受英伟达许可协议约束。主持人最后补充出口管制压力，双方约定下次再谈未展开的独角兽图表；本篇不从该收尾补造新观点。</p>
+<div class="quote">I don&#x27;t think the the winner&#x27;s been declared quite yet<span class="src">— Dharmesh Thakker，07:49</span></div>
+<h2 id="s5"><span class="num">05</span>观点台账：逐项定位</h2><p>按原稿合并段起点定位；主持人问题、嘉宾回答与条件限制分别归属，台账不替代前文还原。</p><div class="table-scroll"><table class="ledger"><thead><tr><th>时间</th><th>层级</th><th>观点及归属</th><th>连续定位短摘</th></tr></thead><tbody>
+<tr data-claim-ids="P001"><td>00:00</td><td>资本</td><td>主持人：主持人援引2026—2028年资本开支超过经营现金流的预测</td><td>expected to spend more than 100% of operating cash flow on CAPEX from 2026 to 2028</td></tr>
+<tr data-claim-ids="P002"><td>00:40</td><td>应用</td><td>嘉宾：开放模型和前沿模型并非只能二选一</td><td>I don&#x27;t think it&#x27;s either or</td></tr>
+<tr data-claim-ids="P003"><td>00:40</td><td>应用</td><td>嘉宾：高价值代码与药物发现需要更强的前沿能力</td><td>producing code for a large bank, you will use Claude or Codex</td></tr>
+<tr data-claim-ids="P004"><td>00:40</td><td>应用</td><td>嘉宾：常见摘要任务可以采用适配的开放模型</td><td>summarize a conversation between a sales rep and a customer</td></tr>
+<tr data-claim-ids="P005"><td>01:18</td><td>应用</td><td>嘉宾：采用数量不能直接换算为相同收入</td><td>each of those tasks are not worth as much as producing a line of code</td></tr>
+<tr data-claim-ids="P006"><td>01:18</td><td>应用</td><td>嘉宾：预计开放模型商业价值滞后采用三至六个月兑现</td><td>three to six months after adoption</td></tr>
+<tr data-claim-ids="P007"><td>01:54</td><td>应用</td><td>嘉宾：token与业务结果之间还有可完成任务这一层</td><td>There&#x27;s an intermediate step. It&#x27;s very hard for companies to understand the value they</td></tr>
+<tr data-claim-ids="P008"><td>01:54</td><td>应用</td><td>嘉宾：企业仍难定义任务如何转化为业务结果</td><td>We&#x27;re still very early in defining</td></tr>
+<tr data-claim-ids="P009"><td>01:54</td><td>应用</td><td>嘉宾：Sierra与其投资组合公司Gong探索定义结果</td><td>some companies like Sierra and led by Bret Taylor or Gong</td></tr>
+<tr data-claim-ids="P010"><td>02:37</td><td>应用</td><td>嘉宾：采购订单和客服满意度是结果的具体例子</td><td>Completing a sales call that translates to a purchase order</td></tr>
+<tr data-claim-ids="P011"><td>02:37</td><td>应用</td><td>嘉宾：客户为业务价值付费，未必关心token消耗</td><td>they almost don&#x27;t care how many tokens</td></tr>
+<tr data-claim-ids="P012"><td>02:37</td><td>应用</td><td>嘉宾：编程价值支撑更高席位收费，但字幕金额口径不稳</td><td>frontier models have done a great job with that with coding</td></tr>
+<tr data-claim-ids="P013"><td>03:17</td><td>应用</td><td>嘉宾：前沿和开放模型可分别受益，关键是交付结果</td><td>the companies who win are the ones who can translate tokens to outcomes</td></tr>
+<tr data-claim-ids="P014"><td>03:17</td><td>应用</td><td>嘉宾：编程仍是最明确的AI商业场景</td><td>coding has been the killer use case</td></tr>
+<tr data-claim-ids="P015"><td>03:17</td><td>资本</td><td>嘉宾：口述Anthropic约800亿美元及市场3000亿美元，期间口径未明</td><td>coding is driving 80 billion in revenue for Anthropic</td></tr>
+<tr data-claim-ids="P016"><td>03:55</td><td>资本</td><td>嘉宾：以开发者人数、人工支出推演可支付软件规模</td><td>30 million developers that spend about 3 trillion in labor</td></tr>
+<tr data-claim-ids="P017"><td>03:55</td><td>应用</td><td>嘉宾：判断编程仍有两至三倍空间</td><td>another two to three X headroom in coding</td></tr>
+<tr data-claim-ids="P018"><td>03:55</td><td>应用</td><td>嘉宾：十二至十八个月为嘉宾对编程机会的展望</td><td>another 12 to 18 months</td></tr>
+<tr data-claim-ids="P019"><td>04:35</td><td>应用</td><td>主持人：主持人追问AI能否超越邮件和开发部门</td><td>companies are still looking for AI to do more than like draft an email</td></tr>
+<tr data-claim-ids="P020"><td>05:10</td><td>应用</td><td>嘉宾：搜索和网络安全被列为临近机会</td><td>search and cyber security are imminent</td></tr>
+<tr data-claim-ids="P021"><td>05:10</td><td>应用</td><td>嘉宾：以安全企业和漏洞积压说明需求</td><td>Palo Alto and CrowdStrike, there&#x27;s a lot of pent up demand for the number</td></tr>
+<tr data-claim-ids="P022"><td>05:10</td><td>资本</td><td>嘉宾：白领人工支出是潜在替代参照，非软件收入</td><td>40 trillion in white collar spend</td></tr>
+<tr data-claim-ids="P023"><td>05:10</td><td>应用</td><td>嘉宾：数据、组织协调和变革管理决定企业落地</td><td>human process and change management</td></tr>
+<tr data-claim-ids="P024"><td>05:50</td><td>应用</td><td>嘉宾：销售、客服、会计是早期应用方向</td><td>sales, customer service, accounting, that we are seeing some early entrance. And so I</td></tr>
+<tr data-claim-ids="P025"><td>05:50</td><td>资本</td><td>嘉宾：三至五年市场规模是期望，不是订单或收入指引</td><td>other 100 to $500 billion markets</td></tr>
+<tr data-claim-ids="P026"><td>06:27</td><td>资本</td><td>主持人：主持人转述OpenAI运行率报道，非公司确认收入</td><td>OpenAI&#x27;s run rate has reportedly stalled near $50 billion since September</td></tr>
+<tr data-claim-ids="P027"><td>06:27</td><td>算力</td><td>主持人：主持人展示H100及Blackwell租金变化</td><td>H100s are up 10% since Anthropic&#x27;s IPO filing, and Nvidia&#x27;s newest Blackwell chips about</td></tr>
+<tr data-claim-ids="P028"><td>06:27</td><td>算力</td><td>主持人：尚未释放容量，训练仍可吸收算力</td><td>OpenAI hasn&#x27;t given up any capacity</td></tr>
+<tr data-claim-ids="P029"><td>07:13</td><td>算力</td><td>嘉宾：当下现货与预留算力价格均受紧缺支撑</td><td>spot prices go up and even the reserve prices go up</td></tr>
+<tr data-claim-ids="P030"><td>07:13</td><td>资本</td><td>嘉宾：资金算力只是成功条件之一</td><td>need access to capital and compute</td></tr>
+<tr data-claim-ids="P031"><td>07:13</td><td>资本</td><td>嘉宾：现金优势为嘉宾口述，缺具体核验材料</td><td>200 billion in the bank</td></tr>
+<tr data-claim-ids="P032"><td>07:49</td><td>应用</td><td>嘉宾：模型胜负未定，客户市场覆盖同样重要</td><td>I don&#x27;t think the the winner&#x27;s been declared quite yet</td></tr>
+<tr data-claim-ids="P033"><td>07:49</td><td>资本</td><td>嘉宾：资本与担保成本上升凸显资金能力</td><td>cost of capital is going up</td></tr>
+<tr data-claim-ids="P034"><td>08:31</td><td>算力</td><td>主持人：主持人追问训练支出为何持续</td><td>how much GPUs are being used for training</td></tr>
+<tr data-claim-ids="P035"><td>08:31</td><td>算力</td><td>主持人：端侧迁移是主持人的设问，并非嘉宾承诺</td><td>Could move on device. Um like what eventually knocks these GPU forward</td></tr>
+<tr data-claim-ids="P036"><td>09:10</td><td>资本</td><td>嘉宾：席位价值提高被用于解释继续训练的动机</td><td>cost per developer seat has gone up almost 5 to 10x</td></tr>
+<tr data-claim-ids="P037"><td>09:10</td><td>算力</td><td>嘉宾：推理和内核优化可降低单位产出成本</td><td>inferencing and kernel optimization is showing that you can squeeze a lot more tokens</td></tr>
+<tr data-claim-ids="P038"><td>09:52</td><td>应用</td><td>嘉宾：把token转为客户价值才可能支撑溢价</td><td>translating these tokens to value</td></tr>
+<tr data-claim-ids="P039"><td>09:52</td><td>应用</td><td>嘉宾：开放模型追近，形成持续训练的竞争压力</td><td>best open weight models are only perhaps three to six months behind</td></tr>
+<tr data-claim-ids="P040"><td>09:52</td><td>算力</td><td>嘉宾：递归改进作为训练加速方向被提及，未展示验证结果</td><td>accelerating the training loops while taking advantage of</td></tr>
+<tr data-claim-ids="P041"><td>10:32</td><td>芯片</td><td>嘉宾：嘉宾列出替代平台并披露SambaNova投资关系</td><td>Google TPUs, Cerebras, our portfolio company, SambaNova, AMD</td></tr>
+<tr data-claim-ids="P042"><td>10:32</td><td>芯片</td><td>嘉宾：出口去向与替代供给可能形成价格压力</td><td>glut of silicon from not going to China and alternate providers</td></tr>
+<tr data-claim-ids="P043"><td>10:32</td><td>芯片</td><td>嘉宾：降本影响的讨论期限为未来两三年</td><td>next two, three year period</td></tr>
+<tr data-claim-ids="P044"><td>11:15</td><td>算力</td><td>嘉宾：每兆瓦1200万—1300万美元为口述，成本期间和定义未清</td><td>12 to 13 million per megawatt</td></tr>
+<tr data-claim-ids="P045"><td>11:15</td><td>算力</td><td>嘉宾：GPU约1000万美元及降10%—20%为敏感度例子</td><td>about 10 million goes to GPUs</td></tr>
+<tr data-claim-ids="P046"><td>11:15</td><td>芯片</td><td>嘉宾：嘉宾强调CUDA生态，但其开源表述需与实际许可区分</td><td>CUDA, which is an open source platform for models</td></tr>
+<tr data-claim-ids="P047"><td>11:55</td><td>芯片</td><td>嘉宾：内核改写被视为替代平台进入市场的条件</td><td>frontier models rewrite kernels. And so when you can rewrite kernels and you can</td></tr>
+<tr data-claim-ids="P048"><td>11:55</td><td>芯片</td><td>主持人：主持人补充出口管制压力</td><td>you put the export controls on top of that</td></tr>
+</tbody></table></div><h2 id="s6"><span class="num">06</span>分层投资映射</h2><div class="box amber"><h4>原文与作者观点分开</h4><p><span class="tag info">原文点名</span>只代表对话提及；<span class="tag neu">逻辑推导</span>为作者条件式研究；<span class="tag warn">关联边界</span>不等于嘉宾推荐。以下不含目标价、涨跌预测或买卖指令。</p></div>
+<h3><span class="ch">L1</span>芯片 / 半导体</h3>
+<div class="table-scroll"><table class="tight"><thead><tr><th>公司或工具</th><th>代码</th><th>条件式连接点</th><th>来源</th><th>验证指标</th></tr></thead><tbody><tr><td>NVIDIA</td><td>NVDA</td><td>原文讨论GPU租价与CUDA。若替代平台扩大，需检验其价格、份额与生态是否仍能维持利润。</td><td><span class="tag info">原文点名</span></td><td>营业利润率、客户部署、软件支持</td></tr><tr><td>AMD</td><td>AMD</td><td>原文点名替代平台；可用内核与稳定交付才可能把关注转成需求，不能将曝光等同订单。</td><td><span class="tag info">原文点名</span></td><td>数据中心业务、软件适配与客户部署</td></tr></tbody></table></div>
+<p><strong>ETF映射：</strong><a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">SMH</a>跟踪MVIS美国上市半导体25指数，覆盖生产与设备；它表达行业敞口，不能复制某家替代芯片的胜出。</p>
+<h3><span class="ch">L2</span>存储 / 服务器 / 网络</h3>
+<p>本期访谈未涉及具体内存、服务器或网络设备投资路线，不列股票或ETF。</p>
+<h3><span class="ch">L3</span>电力 / 能源 / 基建</h3>
+<p>本期访谈未涉及独立电力项目、电网设备或电价机制，不从“数据中心”一词硬推公用事业ETF。</p>
+<h3><span class="ch">L4</span>算力 / 数据中心</h3>
+<p>本层有讨论，但无足够依据列具体标的。原文讨论GPU成本与租金，未列独立机房运营商或REIT；不把经营现金流预测映射成某只地产ETF。</p>
+<h3><span class="ch">L5</span>应用 / 模型 / 机器人</h3>
+<div class="table-scroll"><table class="tight"><thead><tr><th>公司或工具</th><th>代码</th><th>条件式连接点</th><th>来源</th><th>验证指标</th></tr></thead><tbody><tr><td>网络安全行业工具</td><td>CIBR</td><td>Palo Alto与CrowdStrike是原文案例；作者以基金表达行业观察，须验证AI漏洞需求能否转为合同、续费和现金流。</td><td><span class="tag neu">逻辑推导</span></td><td>合同及留存、AI功能收入、经营现金流</td></tr></tbody></table></div>
+<p><strong>ETF映射：</strong><a href="https://www.ftportfolios.com/retail/etf/etfsummary.aspx?Ticker=CIBR">CIBR</a>跟踪Nasdaq CTA Cybersecurity指数；发行人资料显示覆盖Palo Alto与CrowdStrike等，持仓会变化。它既含潜在受益者，也承担竞争与价格压力。<br>官方核验：<a href="https://investor.nvidia.com/home/default.aspx">NVIDIA投资者关系</a>、<a href="https://ir.amd.com/">AMD投资者关系</a>、<a href="https://www.battery.com/people/dharmesh-thakker/">Dharmesh Thakker履历</a>、<a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA许可</a>。</p>
+<p class="tbl-note">原文未点名的公司已另标推导，不代表嘉宾推荐。官方页面只用于核实身份、产品或基金范围，不把当前行情倒灌为访谈数据。</p>
+<h2 id="s7"><span class="num">07</span>批判性视角</h2>
+<div class="pt"><div class="h">盲区1：任务价值不等于可兑现市场</div><div class="b">人工支出、软件容量、运行率与财报收入分母不同；三至六个月或三至五年也只是嘉宾判断。</div></div>
+<div class="pt"><div class="h">盲区2：降价传导未必归股东</div><div class="b">GPU成本下降可被客户议价、竞争、折旧和应用获客费用吸收；缺乏完整单位经济。</div></div>
+<div class="pt"><div class="h">盲区3：投资人有持仓视角</div><div class="b">嘉宾披露Gong及SambaNova投资关系；用个案说明趋势，不能替代独立样本或技术比较。</div></div>
+<div class="box red"><h4>访谈没有回答的问题</h4><ul><li>Sierra和Gong按结果定价时，结果归因、失败责任和毛利怎样计量？</li><li>GPU每兆瓦成本的期间、设备结构、利用率与融资口径分别是什么？</li><li>开放模型增加采用后，收入最终留给模型、云还是应用？</li></ul></div><h2 id="s8"><span class="num">08</span>跟踪清单与一页纸总结</h2>
+<div class="table-scroll"><table class="tight"><thead><tr><th>验证指标</th><th>为什么重要</th><th>验证时点</th></tr></thead><tbody><tr><td>业务结果定价</td><td>看成功率、付费口径与续费，而非token单价</td><td>应用企业下一次公开运营披露</td></tr><tr><td>编程向其他职能扩散</td><td>验证销售、客服、会计能否出现可重复结果</td><td>未来三至五年分阶段观察</td></tr><tr><td>GPU现货与预留租金</td><td>将供给释放与使用率对照，不能只看指数</td><td>后续月度租赁数据</td></tr><tr><td>替代平台部署</td><td>验证内核适配是否成为真实负载</td><td>下一次客户及季度业绩披露，日期未定</td></tr></tbody></table></div>
+<div class="box green"><h4>如果只记四件事</h4><ol><li>开放模型与前沿模型服务的任务和单位价值不同。</li><li>按结果收费要先定义成功，并能实际交付。</li><li>编程仍有空间，其他职能还要跨越流程与数据门槛。</li><li>GPU竞争可降低成本，但传导与终局未定。</li></ol></div><h3>投资上的四个判断</h3><div class="grid2">
+<div class="card"><h4>芯片看兑现</h4><p>NVDA与AMD观察部署、软件支持及利润，不用替代叙事直接推买卖。</p></div>
+<div class="card"><h4>应用看结果</h4><p>CIBR是行业暴露；AI需求必须落实为订单、续费和现金回收。</p></div>
+<div class="card"><h4>费用看口径</h4><p>人工TAM和每兆瓦成本不能直接塞进估值模型。</p></div>
+<div class="card"><h4>供需看动态</h4><p>训练会吸收容量；收入减速不自动等于马上退租。</p></div>
+</div><div class="foot"><p>原稿：完整YouTube英文自动字幕；抓取时间：2026-12-10 19:15（北京时间）。专名存在误识；姓名按官网与节目简介核实。金额与市场规模均保留说话人、时点及未披露口径，不独立认证预测。</p><p>频道：Yahoo Finance · <a href="https://www.youtube.com/watch?v=YlUSYdrQTbY">原视频</a>。英文短引语按字幕保留；未逐秒听音，全文观点按对话归属，不将口述数字当作独立审计结果。</p><div class="disclaimer">本文为公开访谈内容整理与条件式产业研究，不构成任何投资建议。证券与ETF仅用于说明传导关系，决策需独立判断。</div></div></div></body></html>
