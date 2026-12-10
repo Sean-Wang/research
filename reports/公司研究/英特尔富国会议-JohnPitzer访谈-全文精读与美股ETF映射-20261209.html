@@ -34,7 +34,6 @@
   }
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px 100px;}
 
-  /* ---------- header ---------- */
   header.top{padding:52px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px;}
   .kicker{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:14px;text-transform:uppercase;}
   h1{font-size:33px;line-height:1.28;margin:0 0 14px;letter-spacing:-.02em;font-weight:700;}
@@ -43,7 +42,6 @@
   .meta b{color:var(--ink2);font-weight:600;}
   .srcline{margin-top:14px;font-size:12px;color:var(--ink3);word-break:break-all;}
 
-  /* ---------- headings ---------- */
   h2{font-size:22px;margin:56px 0 12px;padding-top:22px;border-top:1px solid var(--line);font-weight:700;letter-spacing:-.01em;}
   h2 .num{color:var(--gold);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums;}
   h3{font-size:17.5px;margin:32px 0 8px;font-weight:650;line-height:1.5;}
@@ -54,21 +52,15 @@
   li{margin:5px 0;}
   strong{font-weight:650;}
   em{font-style:normal;background:linear-gradient(transparent 62%,#fbe9b8 62%);padding:0 1px;}
-  .up{color:var(--red);font-weight:650;}
-  .down{color:var(--green);font-weight:650;}
 
-  /* ---------- KPI ---------- */
   .tldr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px;}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 15px 13px;}
   .kpi .lab{font-size:11.5px;color:var(--ink3);margin-bottom:6px;line-height:1.4;}
-  .kpi .val{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .kpi .val{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--blue);}
   .kpi .note{font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5;}
-  .kpi.neg .val{color:var(--red);}
-  .kpi.pos .val{color:var(--green);}
   .kpi.warn .val{color:var(--amber);}
   .kpi.blue .val{color:var(--blue);}
 
-  /* ---------- boxes ---------- */
   .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;}
   .box.blue{background:var(--blue-soft);border-color:#d3e0f2;}
   .box.red{background:var(--red-soft);border-color:#f6d5d0;}
@@ -78,8 +70,8 @@
   .box h4{margin-top:0;}
   .box p:last-child{margin-bottom:0;}
   .box ul:last-child{margin-bottom:0;}
+  .box ol:last-child{margin-bottom:0;}
 
-  /* ---------- quote ---------- */
   .quote{
     border-left:3px solid var(--gold);background:#fcfaf4;
     padding:12px 18px;margin:14px 0;border-radius:0 6px 6px 0;
@@ -87,7 +79,6 @@
   }
   .quote .who{display:block;font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:4px;}
 
-  /* ---------- implication ---------- */
   .impl{
     display:flex;gap:10px;align-items:flex-start;
     background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;
@@ -95,7 +86,6 @@
   }
   .impl .tag{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:2px 7px;margin-top:2px;letter-spacing:.04em;}
 
-  /* ---------- table ---------- */
   .tbl-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);}
   table{width:100%;border-collapse:collapse;font-size:13.5px;}
   th{background:#f0f2f5;text-align:left;padding:10px 12px;font-weight:650;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px;}
@@ -109,7 +99,6 @@
   .pill.neu{background:#eef0f3;color:var(--ink3);}
   .pill.watch{background:var(--amber-soft);color:var(--amber);}
 
-  /* ---------- chart ---------- */
   figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 12px;}
   figure svg{display:block;width:100%;height:auto;}
   figcaption{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.6;}
@@ -117,7 +106,6 @@
   .fig-t{font-size:14px;font-weight:650;margin-bottom:2px;color:var(--ink);}
   .fig-s{font-size:12px;color:var(--ink3);margin-bottom:10px;}
 
-  /* ---------- timeline ---------- */
   .tl{position:relative;margin:22px 0 8px;padding-left:4px;}
   .tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#d9c08c,#cbd5e1);}
   .tl-item{position:relative;padding:0 0 20px 38px;}
@@ -127,7 +115,6 @@
   .tl-item .t{font-size:14.5px;font-weight:650;margin:1px 0 3px;}
   .tl-item .c{font-size:13.5px;color:var(--ink2);line-height:1.7;}
 
-  /* ---------- formula ---------- */
   .formula{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;gap:6px;margin:20px 0;}
   .fcard{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 12px;text-align:center;}
   .fcard .fl{font-size:11.5px;color:var(--ink3);margin-bottom:5px;}
@@ -135,17 +122,15 @@
   .fcard .fn{font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5;}
   .fop{text-align:center;font-size:20px;color:var(--ink3);font-weight:300;}
 
-  /* ---------- funnel ---------- */
   .funnel{margin:18px 0;}
   .frow{display:flex;align-items:stretch;gap:10px;margin-bottom:8px;}
   .fbar{border-radius:7px;padding:11px 14px;color:#fff;font-size:13px;font-weight:600;line-height:1.5;display:flex;flex-direction:column;justify-content:center;}
-  .fbar small{font-weight:400;opacity:.9;font-size:11.5px;display:block;margin-top:2px;}
+  .fbar small{font-weight:400;opacity:.92;font-size:11.5px;display:block;margin-top:2px;}
   .f1{background:linear-gradient(90deg,#1f4f8f,#2f6fc4);}
   .f2{background:linear-gradient(90deg,#3b6ea8,#5a8fc7);}
   .f3{background:linear-gradient(90deg,#6f8f6a,#8aa87f);}
   .f4{background:linear-gradient(90deg,#a8813a,#c8a45c);}
 
-  /* ---------- lines ---------- */
   .lines{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0;}
   .line-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;}
   .line-card .no{position:absolute;top:12px;right:16px;font-size:26px;font-weight:800;color:#eef1f5;line-height:1;letter-spacing:-.03em;}
@@ -154,7 +139,6 @@
   .line-card .tk{font-size:12px;color:var(--ink3);}
   .line-card .tk b{color:var(--blue);font-weight:650;}
 
-  /* ---------- nav ---------- */
   nav.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:22px 0 4px;font-size:13px;}
   nav.toc b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:8px;font-weight:700;}
   nav.toc a{display:inline-block;color:var(--ink2);text-decoration:none;margin:3px 14px 3px 0;border-bottom:1px solid transparent;}
@@ -182,7 +166,7 @@
 <div class="wrap">
 
 <header class="top">
-  <div class="kicker">Wells Fargo TMT Conference · Transcript Deep Read</div>
+  <div class="kicker">Wells Fargo Conference · Transcript Deep Read</div>
   <h1>英特尔：2027 年 PC 再降 10%、服务器 CPU 增 30%<br>从 18A 良率到 14A 进展的完整逻辑链</h1>
   <p class="sub">富国银行半导体分析师 Joe Quatrochi 对话英特尔投资者关系与全球资金管理负责人 John Pitzer。这是陈立武上任 18 个月后，英特尔管理层对「PC 触底、服务器缺货、代工爬坡、毛利率被新业务稀释」四条主线最完整的一次公开交底。</p>
   <div class="meta">
@@ -224,7 +208,7 @@
   <div class="kpi warn">
     <div class="lab">Q4 毛利率指引</div>
     <div class="val">−600bps</div>
-    <div class="note">事故/销量/组合各 200bps</div>
+    <div class="note">事故 / 销量 / 组合各 200bps</div>
   </div>
   <div class="kpi">
     <div class="lab">外部晶圆营收目标</div>
@@ -241,12 +225,13 @@
 <nav class="toc">
   <b>目录</b>
   <a href="#s0">导读：一句话看懂这场访谈</a>
-  <a href="#s1">16 个议题逐条精读</a>
+  <a href="#s1">15 个议题逐条精读</a>
   <a href="#s2">关键数字总表</a>
   <a href="#s3">美股与 ETF 投资映射</a>
   <a href="#s4">五条投资主线</a>
   <a href="#s5">多空分歧与待验证假设</a>
   <a href="#s6">跟踪日历</a>
+  <a href="#s7">总结一下</a>
 </nav>
 
 <h2 id="s0"><span class="num">00</span>导读：一句话看懂这场访谈</h2>
@@ -263,14 +248,14 @@
   </ul>
 </div>
 
-<h2 id="s1"><span class="num">01</span>16 个议题逐条精读</h2>
-<p style="font-size:13.5px;color:var(--ink3);margin-top:-2px;">按原文顺序完整还原，不合并、不省略。原文后半段编号重置为「二、三」，本报告统一编为议题 14–16。</p>
+<h2 id="s1"><span class="num">01</span>15 个议题逐条精读</h2>
+<p style="font-size:13.5px;color:var(--ink3);margin-top:-2px;">按原文顺序完整还原，不省略任何观点。原文后半段编号重置为「二、三」，其中「新增长业务与毛利率变量」是毛利率话题的直接延续，已并入议题 14，故全文合并为 15 个议题。</p>
 
 <h3><span class="ch">议题 01</span>开场与前瞻性声明</h3>
 <ul>
   <li>主持人 <strong>Joe Quatrochi</strong>（富国银行半导体分析师），受访人 <strong>John Pitzer</strong>（英特尔投资者关系与全球资金管理负责人）。</li>
   <li>标准披露声明：讨论可能包含受风险与不确定性影响的<strong>前瞻性陈述</strong>，并可能提及<strong>非 GAAP 财务指标</strong>。</li>
-  <li>风险因素与 non-GAAP 与 GAAP 的<strong>调节表</strong>，参见英特尔最新财报新闻稿、<strong>10-K 年报</strong>及向 SEC 提交的其他文件。</li>
+  <li>风险因素与 non-GAAP 对 GAAP 的<strong>调节表</strong>，参见英特尔最新财报新闻稿、<strong>10-K 年报</strong>及向 SEC 提交的其他文件。</li>
 </ul>
 
 <h3><span class="ch">议题 02</span>Q3 的「冰火两重天」与 Q4 指引</h3>
@@ -296,27 +281,27 @@
     <line x1="602.7" y1="42" x2="602.7" y2="222" stroke="#eef0f3" stroke-width="1"/>
 
     <text x="120" y="71" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">数据中心与 AI</text>
-    <rect x="224.5" y="52" width="368.7" height="30" rx="3" fill="#c0392b"/>
-    <text x="601" y="72" font-size="13" fill="#c0392b" font-weight="700">+78%</text>
+    <rect x="224.5" y="52" width="368.7" height="30" rx="3" fill="#1f4f8f"/>
+    <text x="600" y="72" font-size="13" fill="#1f4f8f" font-weight="700">+78%</text>
 
     <text x="120" y="116" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">晶圆代工</text>
-    <rect x="224.5" y="97" width="274.2" height="30" rx="3" fill="#c0392b" opacity=".82"/>
-    <text x="507" y="117" font-size="13" fill="#c0392b" font-weight="700">+58%</text>
+    <rect x="224.5" y="97" width="274.2" height="30" rx="3" fill="#3b6ea8"/>
+    <text x="507" y="117" font-size="13" fill="#3b6ea8" font-weight="700">+58%</text>
 
     <text x="120" y="161" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">公司整体</text>
-    <rect x="224.5" y="142" width="99.3" height="30" rx="3" fill="#c0392b" opacity=".62"/>
-    <text x="332" y="162" font-size="13" fill="#c0392b" font-weight="700">+21%</text>
+    <rect x="224.5" y="142" width="99.3" height="30" rx="3" fill="#7fa3cc"/>
+    <text x="332" y="162" font-size="13" fill="#5b7fa8" font-weight="700">+21%</text>
 
     <text x="120" y="206" text-anchor="end" font-size="13" fill="#3c424e" font-weight="600">客户端计算（PC）</text>
-    <rect x="200.9" y="187" width="23.6" height="30" rx="3" fill="#1e7a4b"/>
-    <text x="192" y="207" text-anchor="end" font-size="13" fill="#1e7a4b" font-weight="700">−5%</text>
+    <rect x="200.9" y="187" width="23.6" height="30" rx="3" fill="#7d8899"/>
+    <text x="192" y="207" text-anchor="end" font-size="13" fill="#5f6a7a" font-weight="700">−5%</text>
 
     <text x="224.5" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">0</text>
     <text x="319.1" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+20</text>
     <text x="413.6" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+40</text>
     <text x="508.2" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+60</text>
     <text x="602.7" y="242" text-anchor="middle" font-size="11.5" fill="#6c7480">+80</text>
-    <text x="60" y="262" font-size="11" fill="#9aa3af">配色约定：红涨绿跌</text>
+    <text x="130" y="262" font-size="11" fill="#9aa3af">深色 = 增长为正　·　灰色 = 负增长</text>
   </svg>
   <figcaption><b>读法：</b>营收 165.13 亿美元同比 +21%，但增长完全由数据中心（+78%，15 年来最强）与代工（+58%）贡献，PC 端（−5%）在拖后腿。这也是「PC 表态影响一致预期、数据中心供应表态影响股价」这句自嘲的由来。</figcaption>
 </figure>
@@ -336,34 +321,34 @@
 </ul>
 
 <figure>
-  <div class="fig-t">PC 终端消费量的两年下滑与 2027 年季度节奏</div>
-  <div class="fig-s">单位：%　｜　左：年度同比　右：管理层给出的季度相对强弱（定性）</div>
+  <div class="fig-t">PC 终端消费量的两年下滑，与 2027 年的季度节奏</div>
+  <div class="fig-s">左：年度同比 %　｜　右：管理层给出的出货相对终端消费的覆盖度（定性示意）</div>
   <svg viewBox="0 0 680 250" role="img" aria-label="PC 终端消费量年度下滑与季度节奏">
     <text x="20" y="22" font-size="12" fill="#6c7480" font-weight="600">年度终端消费量同比</text>
     <line x1="20" y1="58" x2="330" y2="58" stroke="#9aa3af" stroke-width="1.5"/>
-    <rect x="60" y="58" width="86" height="144" rx="3" fill="#1e7a4b" opacity=".85"/>
-    <text x="103" y="222" text-anchor="middle" font-size="14" fill="#1e7a4b" font-weight="700">−12%</text>
+    <rect x="60" y="58" width="86" height="144" rx="3" fill="#7d8899"/>
+    <text x="103" y="222" text-anchor="middle" font-size="14" fill="#5f6a7a" font-weight="700">−12%</text>
     <text x="103" y="240" text-anchor="middle" font-size="11.5" fill="#6c7480">2026</text>
-    <rect x="196" y="58" width="86" height="120" rx="3" fill="#1e7a4b" opacity=".65"/>
-    <text x="239" y="198" text-anchor="middle" font-size="14" fill="#1e7a4b" font-weight="700">−10%</text>
+    <rect x="196" y="58" width="86" height="120" rx="3" fill="#a6aeb9"/>
+    <text x="239" y="198" text-anchor="middle" font-size="14" fill="#5f6a7a" font-weight="700">−10%</text>
     <text x="239" y="240" text-anchor="middle" font-size="11.5" fill="#6c7480">2027E</text>
 
-    <line x1="368" y1="34" x2="368" y2="232" stroke="#e3e6eb" stroke-width="1"/>
+    <line x1="356" y1="30" x2="356" y2="236" stroke="#e3e6eb" stroke-width="1"/>
 
-    <text x="392" y="22" font-size="12" fill="#6c7480" font-weight="600">2027 年出货 vs 终端消费</text>
-    <text x="392" y="52" font-size="12.5" fill="#3c424e">Q4'26　出货 <tspan fill="#1e7a4b" font-weight="700">远低于</tspan> 消费</text>
-    <rect x="392" y="60" width="240" height="8" rx="4" fill="#eef0f3"/>
-    <rect x="392" y="60" width="72" height="8" rx="4" fill="#1e7a4b"/>
-    <text x="392" y="98" font-size="12.5" fill="#3c424e">Q1'27　出货 <tspan fill="#1e7a4b" font-weight="700">仍低于</tspan> 消费</text>
-    <rect x="392" y="106" width="240" height="8" rx="4" fill="#eef0f3"/>
-    <rect x="392" y="106" width="120" height="8" rx="4" fill="#1e7a4b" opacity=".7"/>
-    <text x="392" y="144" font-size="12.5" fill="#3c424e">Q2'27　出货 <tspan fill="#1e7a4b" font-weight="700">仍低于</tspan> 消费</text>
-    <rect x="392" y="152" width="240" height="8" rx="4" fill="#eef0f3"/>
-    <rect x="392" y="152" width="168" height="8" rx="4" fill="#1e7a4b" opacity=".5"/>
-    <text x="392" y="190" font-size="12.5" fill="#3c424e">H2'27　出货 <tspan fill="#c0392b" font-weight="700">贴近</tspan> 消费，现环比增长</text>
-    <rect x="392" y="198" width="240" height="8" rx="4" fill="#eef0f3"/>
-    <rect x="392" y="198" width="238" height="8" rx="4" fill="#c0392b" opacity=".75"/>
-    <text x="392" y="228" font-size="11" fill="#9aa3af">深色条 = 出货相对终端消费的覆盖度</text>
+    <text x="380" y="22" font-size="12" fill="#6c7480" font-weight="600">2027 年出货 vs 终端消费</text>
+    <text x="380" y="52" font-size="12.5" fill="#3c424e">Q4'26　出货 <tspan fill="#5f6a7a" font-weight="700">远低于</tspan> 消费</text>
+    <rect x="380" y="60" width="248" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="380" y="60" width="74" height="8" rx="4" fill="#7d8899"/>
+    <text x="380" y="98" font-size="12.5" fill="#3c424e">Q1'27　出货 <tspan fill="#5f6a7a" font-weight="700">仍低于</tspan> 消费</text>
+    <rect x="380" y="106" width="248" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="380" y="106" width="124" height="8" rx="4" fill="#96a2b2"/>
+    <text x="380" y="144" font-size="12.5" fill="#3c424e">Q2'27　出货 <tspan fill="#5f6a7a" font-weight="700">仍低于</tspan> 消费</text>
+    <rect x="380" y="152" width="248" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="380" y="152" width="174" height="8" rx="4" fill="#a9b6c6"/>
+    <text x="380" y="190" font-size="12.5" fill="#3c424e">H2'27　出货 <tspan fill="#1f4f8f" font-weight="700">贴近</tspan> 消费，转为半年环比增长</text>
+    <rect x="380" y="198" width="248" height="8" rx="4" fill="#eef0f3"/>
+    <rect x="380" y="198" width="246" height="8" rx="4" fill="#1f4f8f"/>
+    <text x="380" y="228" font-size="11" fill="#9aa3af">色块长度 = 出货相对终端消费的覆盖度</text>
   </svg>
   <figcaption><b>读法：</b>PC 的「底部」不在 2026Q4，也不在 2027Q1，而在 <b>2027 年年中</b>——管理层明确说库存要到年中才改善、出货才贴近消费。这是整篇访谈里对 PC 链条最有价值的时间锚点。</figcaption>
 </figure>
@@ -417,7 +402,7 @@
 
 <figure>
   <div class="fig-t">管理层对长期服务器市场结构的判断</div>
-  <div class="fig-s">口径：长期结构占比（管理层定性判断）　｜　非当期营收占比</div>
+  <div class="fig-s">口径：长期结构占比（管理层定性判断），非当期营收占比</div>
   <svg viewBox="0 0 680 196" role="img" aria-label="服务器市场结构占比堆叠图">
     <text x="40" y="34" font-size="12" fill="#6c7480">长期结构：头节点 25%　·　传统服务器 25%　·　智能体 50%</text>
     <rect x="40" y="52" width="150" height="60" fill="#1f4f8f"/>
@@ -429,7 +414,7 @@
     <text x="265" y="99" text-anchor="middle" font-size="11.5" fill="#dbe6f5">传统服务器</text>
     <text x="490" y="80" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">50%</text>
     <text x="490" y="99" text-anchor="middle" font-size="11.5" fill="#f3e6cd">智能体（Agentic）</text>
-    <text x="40" y="136" font-size="12" fill="#3c424e">英特尔份额走势：<tspan fill="#1e7a4b" font-weight="700">头节点 ↓（Vera Rubin 等竞争）</tspan>　·　<tspan fill="#c0392b" font-weight="700">智能体与企业市场 ↑（真正的机会）</tspan></text>
+    <text x="40" y="136" font-size="12" fill="#3c424e">英特尔份额走势：<tspan fill="#5f6a7a" font-weight="700">头节点 ↓（Vera Rubin 等竞争）</tspan>　·　<tspan fill="#1f4f8f" font-weight="700">智能体与企业市场 ↑（真正的机会）</tspan></text>
     <text x="40" y="160" font-size="11.5" fill="#9aa3af">注：份额短期由「谁能拿到更多晶圆」决定，路线图竞争力影响相对较小</text>
     <text x="40" y="180" font-size="11.5" fill="#9aa3af">2030 年服务器 CPU 芯片 TAM 预计超过 2000 亿美元</text>
   </svg>
@@ -449,20 +434,20 @@
 <div class="formula">
   <div class="fcard">
     <div class="fl">核心数增长</div>
-    <div class="fv" style="color:#c0392b;">30–40%</div>
+    <div class="fv" style="color:#1f4f8f;">30–40%</div>
     <div class="fn">2027E（2026 年 40–50%）</div>
   </div>
   <div class="fop">×</div>
   <div class="fcard">
     <div class="fl">每核心 ASP 变化</div>
     <div class="fv">0%</div>
-    <div class="fn">持平；历史为 −10%~−15%/年</div>
+    <div class="fn">持平；历史为 −10%~−15% / 年</div>
   </div>
   <div class="fop">=</div>
   <div class="fcard">
     <div class="fl">服务器营收增速</div>
-    <div class="fv" style="color:#c0392b;">≫ 出货量</div>
-    <div class="fn">增长的主要来源是「核心数」而非「颗数」</div>
+    <div class="fv" style="color:#1f4f8f;">≫ 出货量</div>
+    <div class="fn">增长来源是「核心数」而非「颗数」</div>
   </div>
 </div>
 
@@ -573,7 +558,7 @@
 
 <div class="impl">
   <span class="tag">投资含义</span>
-  <div><strong>基板份额要从 20% 出头翻倍</strong>——这是全篇最容易被忽略的硬指标。它同时意味着两件事：<strong>上游基板/载板供应商的订单能见度极高</strong>，以及<strong>封装环节可能成为 2027–2028 年英特尔营收超预期的隐藏变量</strong>。</div>
+  <div><strong>基板份额要从 20% 出头翻倍</strong>——这是全篇最容易被忽略的硬指标。它同时意味着两件事：<strong>上游基板与载板供应商的订单能见度极高</strong>，以及<strong>封装环节可能成为 2027–2028 年英特尔营收超预期的隐藏变量</strong>。</div>
 </div>
 
 <h3><span class="ch">议题 12</span>代工良率与外部客户进展</h3>
@@ -628,38 +613,39 @@
   <svg viewBox="0 0 680 330" role="img" aria-label="毛利率瀑布图">
     <line x1="40" y1="92" x2="650" y2="92" stroke="#eef0f3" stroke-width="1"/>
     <line x1="40" y1="172" x2="650" y2="172" stroke="#eef0f3" stroke-width="1"/>
-    <line x1="40" y1="252" x2="650" y2="252" stroke="#eef0f3" stroke-width="1"/>
+    <line x1="40" y1="252" x2="650" y2="252" stroke="#c9cfd8" stroke-width="1"/>
     <text x="34" y="96" text-anchor="end" font-size="11" fill="#9aa3af">45%</text>
     <text x="34" y="176" text-anchor="end" font-size="11" fill="#9aa3af">40%</text>
     <text x="34" y="256" text-anchor="end" font-size="11" fill="#9aa3af">35%</text>
 
-    <rect x="60" y="92" width="72" height="168" rx="3" fill="#1f4f8f"/>
-    <text x="96" y="84" text-anchor="middle" font-size="13" fill="#1f4f8f" font-weight="700">43.0%</text>
+    <rect x="60" y="124" width="72" height="128" rx="3" fill="#1f4f8f"/>
+    <text x="96" y="116" text-anchor="middle" font-size="13" fill="#1f4f8f" font-weight="700">43.0%</text>
     <text x="96" y="278" text-anchor="middle" font-size="11.5" fill="#6c7480">Q3 实际</text>
 
-    <line x1="132" y1="92" x2="160" y2="92" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
-    <rect x="160" y="92" width="72" height="32" rx="3" fill="#c0392b"/>
-    <text x="196" y="84" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <line x1="132" y1="124" x2="160" y2="124" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="160" y="124" width="72" height="32" rx="3" fill="#7d8899"/>
+    <text x="196" y="116" text-anchor="middle" font-size="12" fill="#5f6a7a" font-weight="700">−2.0</text>
     <text x="196" y="278" text-anchor="middle" font-size="11" fill="#6c7480">以色列事故</text>
 
-    <line x1="232" y1="124" x2="260" y2="124" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
-    <rect x="260" y="124" width="72" height="32" rx="3" fill="#c0392b" opacity=".82"/>
-    <text x="296" y="116" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <line x1="232" y1="156" x2="260" y2="156" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="260" y="156" width="72" height="32" rx="3" fill="#96a2b2"/>
+    <text x="296" y="148" text-anchor="middle" font-size="12" fill="#5f6a7a" font-weight="700">−2.0</text>
     <text x="296" y="278" text-anchor="middle" font-size="11" fill="#6c7480">销量</text>
 
-    <line x1="332" y1="156" x2="360" y2="156" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
-    <rect x="360" y="156" width="72" height="32" rx="3" fill="#c0392b" opacity=".64"/>
-    <text x="396" y="148" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">−2.0</text>
+    <line x1="332" y1="188" x2="360" y2="188" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="360" y="188" width="72" height="32" rx="3" fill="#a9b6c6"/>
+    <text x="396" y="180" text-anchor="middle" font-size="12" fill="#5f6a7a" font-weight="700">−2.0</text>
     <text x="396" y="278" text-anchor="middle" font-size="11" fill="#6c7480">产品组合</text>
 
-    <line x1="432" y1="188" x2="460" y2="188" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
-    <rect x="460" y="188" width="72" height="72" rx="3" fill="#3b6ea8"/>
-    <text x="496" y="180" text-anchor="middle" font-size="13" fill="#3b6ea8" font-weight="700">37.0%</text>
+    <line x1="432" y1="220" x2="460" y2="220" stroke="#b8c0cc" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="460" y="220" width="72" height="32" rx="3" fill="#3b6ea8"/>
+    <text x="496" y="212" text-anchor="middle" font-size="13" fill="#3b6ea8" font-weight="700">37.0%</text>
     <text x="496" y="278" text-anchor="middle" font-size="11.5" fill="#6c7480">Q4 指引</text>
 
-    <text x="560" y="96" font-size="11.5" fill="#6c7480">事故部分<tspan fill="#3c424e" font-weight="600">不应重演</tspan></text>
-    <text x="560" y="128" font-size="11.5" fill="#6c7480">组合下滑最大驱动<tspan fill="#3c424e" font-weight="600">= PBS</tspan></text>
-    <text x="60" y="312" font-size="11" fill="#9aa3af">注：Q4 指引较 Q3 实际低约 600bps，三项各贡献约 200bps</text>
+    <text x="556" y="120" font-size="11.5" fill="#6c7480">事故部分 <tspan fill="#3c424e" font-weight="600">不应重演</tspan></text>
+    <text x="556" y="176" font-size="11.5" fill="#6c7480">组合下滑最大驱动</text>
+    <text x="556" y="196" font-size="11.5" fill="#3c424e" font-weight="600">＝ PBS 业务</text>
+    <text x="60" y="312" font-size="11" fill="#9aa3af">注：Q4 指引较 Q3 实际低约 600bps，三项各贡献约 200bps；纵轴为 GAAP 毛利率</text>
   </svg>
   <figcaption><b>读法：</b>600bps 里有 200bps 是一次性事故（以色列），另外 400bps 是结构性的（销量 + 组合）。真正需要担心的是<b>产品组合那 200bps</b>——它的最大驱动是专用芯片业务，而这项业务正是公司最想加速的。</figcaption>
 </figure>
@@ -680,7 +666,7 @@
 
 <div class="impl">
   <span class="tag">投资含义</span>
-  <div>这是一个<strong>反向的估值陷阱</strong>：英特尔最被看好的新业务（ASIC/先进封装），恰恰是<strong>毛利率的最大杀手</strong>。因此「PBS 拿到大客户」这条利好，在<strong>短期报表上会表现为毛利率下滑</strong>。看到毛利率走低就卖、看到毛利率走高就买，很可能完全做反。</div>
+  <div>这是一个<strong>反向的估值陷阱</strong>：英特尔最被看好的新业务（ASIC / 先进封装），恰恰是<strong>毛利率的最大杀手</strong>。因此「PBS 拿到大客户」这条利好，在<strong>短期报表上会表现为毛利率下滑</strong>。看到毛利率走低就卖、看到毛利率走高就买，很可能完全做反。</div>
 </div>
 
 <h3><span class="ch">议题 15</span>两大机会与收尾</h3>
@@ -699,31 +685,31 @@
     <tr><th>维度</th><th>口径 / 数值</th><th>时间</th><th>性质</th></tr>
   </thead>
   <tbody>
-    <tr><td>PC 终端消费量</td><td class="n">−12%</td><td>2026</td><td>实际/接近实际</td></tr>
+    <tr><td>PC 终端消费量</td><td class="n">−12%</td><td>2026</td><td>实际 / 接近实际</td></tr>
     <tr><td>PC 终端消费量</td><td class="n">−10%</td><td>2027E</td><td>指引</td></tr>
     <tr><td>PC 业务环比</td><td class="n">−8%</td><td>2026Q3</td><td>实际（指引为持平）</td></tr>
     <tr><td>PC 业务环比</td><td class="n">≥ −20%</td><td>2026Q4</td><td>指引</td></tr>
     <tr><td>数据中心环比</td><td class="n">+17%</td><td>2026Q3</td><td>实际（指引 +3%~5%）</td></tr>
-    <tr><td>服务器 CPU TAM</td><td class="n">+30%+</td><td>2027E</td><td>行业判断</td></tr>
+    <tr><td>服务器 CPU TAM</td><td class="n">+30% 以上</td><td>2027E</td><td>行业判断</td></tr>
     <tr><td>Granite 出货增速</td><td class="n">30% 的数倍</td><td>2027E</td><td>公司判断</td></tr>
     <tr><td>核心数增长</td><td class="n">40%–50%</td><td>2026</td><td>实际</td></tr>
     <tr><td>核心数增长</td><td class="n">30%–40%</td><td>2027E</td><td>判断（更高基数）</td></tr>
     <tr><td>每核心 ASP</td><td class="n">大致持平</td><td>未来</td><td>指引（历史 −10%~−15%）</td></tr>
     <tr><td>资本开支</td><td class="n">200 亿美元</td><td>2026</td><td>按计划达成</td></tr>
     <tr><td>Q4 资本支出 / Q3</td><td class="n">约 2 倍</td><td>2026Q4</td><td>节奏</td></tr>
-    <tr><td>资本开支</td><td class="n">显著增加（无数字）</td><td>2027</td><td>指引</td></tr>
+    <tr><td>资本开支</td><td class="n">显著增加（无具体数字）</td><td>2027</td><td>指引</td></tr>
     <tr><td>爱尔兰晶圆投片量</td><td class="n">同比 +100%</td><td>2027E</td><td>判断</td></tr>
     <tr><td>爱尔兰设备装配率</td><td class="n">略高于 50%</td><td>当前</td><td>现状</td></tr>
     <tr><td>投片 → 产出周期</td><td class="n">约 6 个月</td><td>—</td><td>生产周期</td></tr>
     <tr><td>Intel 7 资本效率</td><td class="n">1 美元有形净值 → 6–8 美元 FCF</td><td>当前</td><td>实际</td></tr>
     <tr><td>增量毛利率</td><td class="n">40%–60%</td><td>2027</td><td>经验法则</td></tr>
-    <tr><td>Q4 毛利率</td><td class="n">−600bps（200/200/200）</td><td>2026Q4</td><td>指引</td></tr>
-    <tr><td>Clearwater Forest 需求/供应</td><td class="n">2.5 倍</td><td>当前</td><td>实际</td></tr>
+    <tr><td>Q4 毛利率</td><td class="n">−600bps（200 / 200 / 200）</td><td>2026Q4</td><td>指引</td></tr>
+    <tr><td>Clearwater Forest 需求 / 供应</td><td class="n">2.5 倍</td><td>当前</td><td>实际</td></tr>
     <tr><td>基板市场份额</td><td class="n">20% 出头</td><td>当前</td><td>实际</td></tr>
     <tr><td>基板份额目标</td><td class="n">未来几年翻倍</td><td>2028 前后</td><td>目标</td></tr>
     <tr><td>外部晶圆营收目标</td><td class="n">2028 年末 → 更可能 2029</td><td>—</td><td>目标（已后移）</td></tr>
     <tr><td>PBS 业务规模</td><td class="n">2 亿 → 数十亿美元（年化）</td><td>18 个月</td><td>实际</td></tr>
-    <tr><td>2030 服务器 CPU TAM</td><td class="n">＞2000 亿美元</td><td>2030E</td><td>行业判断</td></tr>
+    <tr><td>2030 服务器 CPU TAM</td><td class="n">超过 2000 亿美元</td><td>2030E</td><td>行业判断</td></tr>
     <tr><td>长期服务器结构</td><td class="n">头节点 25 / 传统 25 / 智能体 50</td><td>长期</td><td>判断</td></tr>
   </tbody>
 </table>
@@ -737,14 +723,14 @@
 
 <figure>
   <div class="fig-t">INTC 的 52 周价格位置</div>
-  <div class="fig-s">单位：美元　｜　截至 2026-12-08 前后公开市场数据，非实时报价</div>
+  <div class="fig-s">单位：美元　｜　2026-12-08 前后公开市场数据，非实时报价</div>
   <svg viewBox="0 0 680 168" role="img" aria-label="INTC 52 周价格区间">
     <line x1="60" y1="86" x2="620" y2="86" stroke="#eef0f3" stroke-width="10" stroke-linecap="round"/>
-    <line x1="83.1" y1="86" x2="193" y2="86" stroke="#1e7a4b" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-    <line x1="193" y1="86" x2="584.3" y2="86" stroke="#c0392b" stroke-width="10" stroke-linecap="round" opacity=".22"/>
+    <line x1="83.1" y1="86" x2="584.3" y2="86" stroke="#dde3ea" stroke-width="10" stroke-linecap="round"/>
+    <line x1="83.1" y1="86" x2="193" y2="86" stroke="#c3cedb" stroke-width="10" stroke-linecap="round"/>
 
-    <circle cx="83.1" cy="86" r="6" fill="#fff" stroke="#1e7a4b" stroke-width="3"/>
-    <text x="83.1" y="66" text-anchor="middle" font-size="12" fill="#1e7a4b" font-weight="700">34.95</text>
+    <circle cx="83.1" cy="86" r="6" fill="#fff" stroke="#7d8899" stroke-width="3"/>
+    <text x="83.1" y="66" text-anchor="middle" font-size="12" fill="#5f6a7a" font-weight="700">34.95</text>
     <text x="83.1" y="112" text-anchor="middle" font-size="10.5" fill="#6c7480">52 周低</text>
 
     <circle cx="193" cy="86" r="7" fill="#1f4f8f" stroke="#fff" stroke-width="2.5"/>
@@ -759,7 +745,7 @@
     <text x="584.3" y="66" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">142.35</text>
     <text x="584.3" y="112" text-anchor="middle" font-size="10.5" fill="#6c7480">52 周高</text>
 
-    <text x="60" y="146" font-size="11" fill="#9aa3af">当前价距 52 周高点回撤约 59%；距 52 周低点上涨约 67%；市值约 3100 亿美元</text>
+    <text x="60" y="146" font-size="11" fill="#9aa3af">当前价距 52 周高点回撤约 59%，距 52 周低点上涨约 67%；市值约 3100 亿美元</text>
   </svg>
   <figcaption><b>读法：</b>股价在 Q3 财报后单日盘后一度跌超两成，此后持续在 55–62 美元区间震荡。<b>现价距分析师均价目标仍有约 70% 空间</b>，但距 52 周高点已回撤近六成——这个组合本身就是「预期被打掉、但逻辑没被推翻」的典型形态。</figcaption>
 </figure>
@@ -783,7 +769,7 @@
   <tbody>
     <tr>
       <td><strong>英特尔</strong></td><td>INTC</td>
-      <td>访谈主体。四条主线（服务器缺货、18A/14A 良率、先进封装、PBS）全部指向 2027H2 之后的营收结构改善；但 2027H1 被 PC 与库存双杀。</td>
+      <td>访谈主体。四条主线（服务器缺货、18A / 14A 良率、先进封装、PBS）全部指向 2027H2 之后的营收结构改善；但 2027H1 被 PC 与库存双杀。</td>
       <td><span class="pill bull">偏多（中长期）</span></td>
       <td>PBS 占比上升反而压低毛利率；外部晶圆营收已后移到 2029</td>
     </tr>
@@ -802,7 +788,7 @@
     <tr>
       <td><strong>微软</strong></td><td>MSFT</td>
       <td>已<strong>签约成为英特尔 EMIB 先进封装客户</strong>（TomorrowX 联合新闻稿）。同时是端侧 AI / Copilot+ PC 的主要推手，Nova Lake 与「本地智能体主机」叙事与其战略同向。</td>
-      <td><span class="pill bull">偏多（边际利好）</span></td>
+      <td><span class="pill bull">偏多（边际）</span></td>
       <td>封装订单体量相对微软总营收极小，对股价影响有限</td>
     </tr>
     <tr>
@@ -855,7 +841,7 @@
     </tr>
     <tr>
       <td><strong>惠普</strong></td><td>HPQ</td>
-      <td>PC 链条受损方：<strong>2026 −12%、2027 −10% 的终端量下滑 + 内存成本上升</strong>，量价双杀，且公司明确说「完全没有降配」意味着<strong>成本无法通过降规格转嫁</strong>。</td>
+      <td>PC 链条受损方：<strong>2026 −12%、2027 −10% 的终端量下滑 + 内存成本上升</strong>，量价双杀；且「完全没有降配」意味着<strong>成本无法通过降规格转嫁</strong>。</td>
       <td><span class="pill bear">偏空</span></td>
       <td>若内存价格在 2027H2 回落，毛利率有修复弹性</td>
     </tr>
@@ -887,7 +873,7 @@
       <td><strong>VanEck 半导体</strong></td><td>SMH</td>
       <td>覆盖 NVDA、AVGO、MU、AMAT、LRCX、KLAC、AMD 等本文几乎所有受益标的，是「服务器 CPU + 内存涨价 + 资本开支」三条线的一篮子表达。</td>
       <td><span class="pill bull">偏多</span></td>
-      <td>权重高度集中于 NVDA/TSM，英特尔权重相对低，对本文的纯度不如 SOXX</td>
+      <td>权重高度集中于 NVDA / TSM，英特尔权重相对低，对本文的纯度不如 SOXX</td>
     </tr>
     <tr>
       <td><strong>iShares 半导体</strong></td><td>SOXX</td>
@@ -899,7 +885,7 @@
       <td><strong>SPDR 标普半导体（等权）</strong></td><td>XSD</td>
       <td>等权结构，<strong>单一个股（含英特尔）的影响力被放大</strong>，适合表达「中小市值半导体 + 英特尔修复」的组合观点。</td>
       <td><span class="pill bull">偏多</span></td>
-      <td>流动性弱于 SMH/SOXX；等权也意味着不享受龙头溢价</td>
+      <td>流动性弱于 SMH / SOXX；等权也意味着不享受龙头溢价</td>
     </tr>
     <tr>
       <td><strong>First Trust 纳斯达克半导体</strong></td><td>FTXL</td>
@@ -1022,11 +1008,11 @@
 </table>
 </div>
 
-<h2><span class="num">07</span>总结一下</h2>
+<h2 id="s7"><span class="num">07</span>总结一下</h2>
 
 <div class="box green">
   <p><strong>这场访谈真正的信息不是「英特尔好不好」，而是「英特尔把问题定义清楚了」。</strong></p>
-  <p>它承认了三件难看的事：PC 要经历史上最差的两年、服务器供不上货、毛利率会被自己最看好的新业务拖低。同时它也给出了三条可验证的路径：Intel 3 产能、18A/14A 良率、先进封装与 PBS 的一站式模式。</p>
+  <p>它承认了三件难看的事：PC 要经历史上最差的两年、服务器供不上货、毛利率会被自己最看好的新业务拖低。同时它也给出了三条可验证的路径：Intel 3 产能、18A / 14A 良率、先进封装与 PBS 的一站式模式。</p>
   <p>对投资者而言，最有价值的三句话是：</p>
   <ul>
     <li><strong>PC 的底在 2027 年年中</strong>，不是 2026Q4，也不是 2027Q1——库存改善与出货贴近消费量都发生在下半年。</li>
