@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博通 FY2026 Q4 财报：AI 大单看着香，但客户真付得起吗？</title>
+<meta name="description" content="博通 FY2026 Q4 财报与电话会全文精读：AI 收入 223 亿美元同比 +245%，FY27 指引上调至 1250 亿，FY28 的 2300 亿目标未被重申。">
+<meta name="report-tags" content="AVGO, 博通, 财报解读, AI 芯片, XPU, 残值担保">
+<meta name="report-cover" content="AVGO">
+<style>
+:root{
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --ink:#16212b;
+  --ink2:#39454f;
+  --muted:#6b7681;
+  --line:#e4ded3;
+  --line2:#efeae1;
+  --red:#b3352c;
+  --red-soft:#f6e7e5;
+  --green:#2f7d5d;
+  --green-soft:#e6f2ec;
+  --blue:#1f4e79;
+  --blue-soft:#e8eef5;
+  --gold:#a97c14;
+  --gold-soft:#f8f0dc;
+  --teal:#0f766e;
+  --teal-soft:#e2f0ee;
+  --shadow:0 1px 2px rgba(22,33,43,.04),0 8px 24px -12px rgba(22,33,43,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15.5px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 100px}
+
+/* ---------- Header ---------- */
+header{
+  background:linear-gradient(160deg,#12222f 0%,#1b3346 55%,#243f52 100%);
+  color:#eef2f5;
+  padding:64px 24px 54px;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 130px rgba(255,255,255,.02);
+}
+.hd-inner{max-width:1080px;margin:0 auto;position:relative;z-index:2}
+.tagrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tag{
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 11px;border:1px solid rgba(255,255,255,.28);
+  border-radius:2px;color:#c8d4dd;
+}
+h1{
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+  font-size:40px;line-height:1.28;font-weight:700;letter-spacing:-.01em;
+  margin-bottom:14px;
+}
+h1 .accent{color:#e8b96a}
+.sub{
+  font-size:16px;color:#a9bac6;max-width:760px;line-height:1.7;
+}
+.meta{
+  margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;gap:34px;flex-wrap:wrap;font-size:13px;color:#93a6b4;
+}
+.meta b{display:block;color:#dbe5ec;font-weight:600;font-size:14.5px;margin-top:2px}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,244,239,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;padding:0 24px;
+  display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+nav a{
+  flex:none;padding:13px 13px;font-size:13px;color:var(--muted);
+  text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:.18s;
+}
+nav a:hover{color:var(--ink);border-bottom-color:var(--line)}
+nav a.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+
+/* ---------- Sections ---------- */
+section{padding-top:56px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{
+  font-family:Georgia,serif;font-size:13px;color:var(--gold);
+  letter-spacing:.14em;font-weight:700;
+}
+h2{
+  font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+  font-size:27px;font-weight:700;letter-spacing:-.005em;line-height:1.4;
+}
+h2 + .lead{color:var(--muted);font-size:14.5px;margin:6px 0 26px;max-width:820px}
+h3{
+  font-size:17px;font-weight:700;margin:34px 0 12px;
+  padding-left:12px;border-left:3px solid var(--blue);line-height:1.5;
+}
+h4{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink2)}
+p{margin-bottom:14px;color:var(--ink2)}
+p strong{color:var(--ink);font-weight:600}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;color:var(--ink2)}
+li strong{color:var(--ink)}
+.hl{background:linear-gradient(transparent 62%,rgba(232,185,106,.45) 62%);padding:0 1px}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:4px;padding:24px 26px;box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+.card.tight{padding:18px 20px}
+
+/* ---------- KPI grid ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:16px 16px 14px;position:relative;overflow:hidden;
+}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.kpi.r::before{background:var(--red)}
+.kpi.g::before{background:var(--green)}
+.kpi.t::before{background:var(--teal)}
+.kpi .k-lab{font-size:12px;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.kpi .k-val{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.kpi .k-val small{font-size:14px;font-weight:600;margin-left:2px}
+.kpi .k-sub{font-size:12px;margin-top:5px;color:var(--muted)}
+.up{color:var(--red)}
+.down{color:var(--green)}
+
+/* ---------- Table ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:560px}
+thead th{
+  background:#f2efe8;text-align:left;padding:11px 14px;font-weight:600;
+  font-size:12.5px;color:var(--ink);letter-spacing:.02em;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#faf8f4}
+td.num,th.num{text-align:right;font-family:Georgia,serif;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num .u{font-family:-apple-system,"PingFang SC",sans-serif;font-size:12.5px;color:var(--muted);margin-left:1px}
+td.name{font-weight:600;color:var(--ink)}
+tfoot td{padding:10px 14px;background:#f2efe8;font-weight:600;font-size:13.5px;border-top:1px solid var(--line)}
+
+/* ---------- Callouts ---------- */
+.callout{
+  border-left:3px solid var(--gold);background:var(--gold-soft);
+  padding:16px 20px;margin:20px 0;border-radius:0 3px 3px 0;font-size:14.5px;
+}
+.callout.blue{border-left-color:var(--blue);background:var(--blue-soft)}
+.callout.red{border-left-color:var(--red);background:var(--red-soft)}
+.callout.teal{border-left-color:var(--teal);background:var(--teal-soft)}
+.callout .ct{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:var(--ink)}
+.callout p:last-child{margin-bottom:0}
+
+/* ---------- Chart ---------- */
+.chart-box{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:22px 24px 16px;margin:22px 0;
+}
+.chart-title{font-size:14px;font-weight:700;margin-bottom:2px}
+.chart-note{font-size:12px;color:var(--muted);margin-bottom:14px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{stroke:#d8d2c7;stroke-width:1}
+.grid{stroke:#eee9e0;stroke-width:1;stroke-dasharray:3 3}
+.tick{font-size:11px;fill:#8b959e;font-family:-apple-system,sans-serif}
+.val{font-size:12.5px;fill:#16212b;font-weight:700;font-family:Georgia,serif}
+.lbl{font-size:11.5px;fill:#5f6b76;font-family:-apple-system,sans-serif}
+
+/* ---------- Donut ---------- */
+.donut-row{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.donut{
+  width:186px;height:186px;border-radius:50%;flex:none;position:relative;
+  background:conic-gradient(var(--blue) 0 75%,var(--teal) 75% 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.donut::after{
+  content:"";position:absolute;inset:32px;background:var(--card);border-radius:50%;
+}
+.donut .d-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;z-index:2;
+}
+.donut .d-center b{font-family:Georgia,serif;font-size:24px;line-height:1.1}
+.donut .d-center span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.legend{display:flex;flex-direction:column;gap:12px;flex:1;min-width:200px}
+.legend .lg{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.legend .dot{width:10px;height:10px;border-radius:2px;flex:none}
+.legend .lg .nm{color:var(--ink2)}
+.legend .lg .vv{margin-left:auto;font-family:Georgia,serif;font-weight:700}
+
+/* ---------- Timeline ---------- */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:26px 0 8px;position:relative}
+.tl::before{
+  content:"";position:absolute;left:8%;right:8%;top:26px;height:2px;background:var(--line);
+}
+.tl-item{position:relative;text-align:center;padding-top:0}
+.tl-dot{
+  width:54px;height:54px;border-radius:50%;background:var(--card);
+  border:2px solid var(--line);margin:0 auto 12px;position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,serif;font-weight:700;font-size:16px;color:var(--blue);
+}
+.tl-item.done .tl-dot{border-color:var(--blue);background:var(--blue);color:#fff}
+.tl-item.next .tl-dot{border-color:var(--gold);color:var(--gold);border-style:dashed}
+.tl-yr{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:3px}
+.tl-txt{font-size:12.5px;color:var(--ink2);line-height:1.5;padding:0 4px}
+
+/* ---------- Q&A ---------- */
+.qa{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  margin-bottom:14px;overflow:hidden;
+}
+.qa-h{
+  display:flex;gap:14px;padding:16px 20px;background:#faf8f4;
+  border-bottom:1px solid var(--line2);align-items:flex-start;
+}
+.qa-who{
+  flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;
+  color:var(--blue);background:var(--blue-soft);
+  padding:3px 8px;border-radius:2px;margin-top:3px;white-space:nowrap;
+}
+.qa-q{font-size:14.2px;font-weight:600;color:var(--ink);line-height:1.6}
+.qa-b{padding:16px 20px 18px}
+.qa-b p{font-size:14.2px;margin-bottom:10px}
+.qa-b p:last-child{margin-bottom:0}
+.qa-b .a-tag{
+  font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold);
+  display:block;margin-bottom:6px;
+}
+
+/* ---------- Compare ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 22px;
+}
+.panel .pt{
+  font-size:13px;font-weight:700;letter-spacing:.05em;margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--line2);
+}
+.panel.bull .pt{color:var(--red)}
+.panel.bear .pt{color:var(--green)}
+.panel ul{padding-left:18px;margin-bottom:0}
+.panel li{font-size:13.8px;margin-bottom:7px}
+
+/* ---------- Bar rows (CSS) ---------- */
+.bars{margin:18px 0 6px}
+.bar-row{margin-bottom:16px}
+.bar-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar-top .bl{color:var(--ink2)}
+.bar-top .bv{font-family:Georgia,serif;font-weight:700}
+.bar-track{height:9px;background:#ece7de;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px}
+
+/* ---------- Footnote ---------- */
+.foot{
+  margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12.3px;color:var(--muted);line-height:1.75;
+}
+.foot b{color:var(--ink2)}
+
+@media (max-width:820px){
+  h1{font-size:29px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr;gap:18px}
+  .tl::before{display:none}
+  .tl-item{display:flex;gap:14px;text-align:left;align-items:center}
+  .tl-dot{margin:0;flex:none;width:44px;height:44px;font-size:14px}
+  .sec-head{flex-direction:column;gap:4px}
+  h2{font-size:22px}
+  .wrap{padding:0 16px 70px}
+  header{padding:44px 16px 40px}
+}
+@media print{
+  nav{display:none}
+  body{background:#fff}
+  .card,.chart-box,.kpi,.qa,.panel,.tbl-wrap{box-shadow:none;break-inside:avoid}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-inner">
+    <div class="tagrow">
+      <span class="tag">深度研究</span>
+      <span class="tag">AVGO · Broadcom</span>
+      <span class="tag">FY2026 Q4</span>
+      <span class="tag">财报 + 电话会</span>
+    </div>
+    <h1>博通：AI 大单看着香，<br>但客户真付得起吗？</h1>
+    <p class="sub">FY2026 第四季度（截至 2026 年 10 月）业绩与电话会全记录整理。收入、利润、AI 收入全面超预期，FY27 AI 指引从 1,150 亿美元上调至 1,250 亿美元；但 FY28 约 2,300 亿美元目标被两次追问后拒绝重申——这份报告把"能兑现的部分"和"需要打折扣的部分"分开算清楚。</p>
+    <div class="meta">
+      <div>财报发布<b>2026 年 12 月 10 日（北京时间凌晨，美股盘后）</b></div>
+      <div>研究机构<b>海豚研究 · 海豚君</b></div>
+      <div>电话会记录<b>404K（2026-12-10 07:15）</b></div>
+      <div>下次财报<b>2027 年 3 月 3 日（美股盘后）</b></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#summary">核心结论</a>
+    <a href="#q4">Q4 业绩</a>
+    <a href="#ai">AI 业务</a>
+    <a href="#seg">分部拆解</a>
+    <a href="#margin">利润率</a>
+    <a href="#cash">现金流回报</a>
+    <a href="#guide">指引</a>
+    <a href="#cust">客户与资本开支</a>
+    <a href="#comp">芯片竞争</a>
+    <a href="#fin">融资与残值</a>
+    <a href="#dc">数据中心延期</a>
+    <a href="#val">估值测算</a>
+    <a href="#qa">电话会问答</a>
+    <a href="#risk">风险与结论</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 1. 核心结论 ================= -->
+<section id="summary">
+  <div class="sec-head"><span class="sec-num">01</span><h2>核心结论：明年指引稳住股价，后年指引"只定性、不定量"</h2></div>
+  <p class="lead">海豚君对本次财报的总体判断：整体好于预期，但结构性问题（毛利率）与远期兑现问题（FY28）没有解决。</p>
+
+  <div class="kpis">
+    <div class="kpi r"><div class="k-lab">Q4 营收</div><div class="k-val">354.4<small>亿</small></div><div class="k-sub up">同比 +97%｜预期 349 亿</div></div>
+    <div class="kpi r"><div class="k-lab">Q4 AI 收入</div><div class="k-val">223<small>亿</small></div><div class="k-sub up">同比 +245%｜环比 +34%</div></div>
+    <div class="kpi t"><div class="k-lab">Q4 基础设施软件</div><div class="k-val">89.1<small>亿</small></div><div class="k-sub up">同比 +28%｜预期 87 亿</div></div>
+    <div class="kpi"><div class="k-lab">FY27 AI 指引</div><div class="k-val">1,250<small>亿</small></div><div class="k-sub up">由 1,150 亿上调</div></div>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">海豚君整体观点（原文要点，逐条保留）</h4>
+    <ul>
+      <li><strong>财报整体好于预期。</strong>收入、利润和 AI 收入都超过市场预期，下季度指引也不错，公司还上调了下一财年的 AI 收入目标。</li>
+      <li><strong>瑕疵在毛利率。</strong>定制芯片本身毛利率偏低，里面打包的 HBM 又越来越多，<span class="hl">这部分几乎不赚钱</span>，所以毛利率还在往下走。</li>
+      <li><strong>利润能涨靠的是摊薄。</strong>靠收入做大以后把费用摊薄；后面能不能守住利润率，就看收入能不能继续高增长。</li>
+      <li><strong>最关键的是再往后一年的目标。</strong>管理层这次没给具体数字，<span class="hl">两次追问都没正面回答</span>。</li>
+      <li><strong>结论：</strong>上调明年目标能先稳住股价，但后面的增量主要靠 Anthropic、OpenAI 这类要融资付款的 AI 实验室；长期目标只给定性说法，市场还是很难放心。</li>
+    </ul>
+  </div>
+
+  <div class="callout red">
+    <div class="ct">一句话抓重点</div>
+    <p>FY27 的 1,250 亿美元是"看得见的"，FY28 的 2,300 亿美元是"说不出口的"。Hock Tan 被两次追问是否重申 2,300 亿：第一次答"势头强劲，看起来不错"，第二次直接拒绝回答（"这个问题我不回答……你这真是在吹毛求疵"）。</p>
+  </div>
+</section>
+
+<!-- ================= 2. Q4 业绩 ================= -->
+<section id="q4">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Q4 业绩：收入、营业利润、EPS 三项创历史新高</h2></div>
+  <p class="lead">营收 354 亿美元、同比 +97%，高于公司自身 348 亿美元的指引；增长几乎全部由 AI 半导体驱动。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>指标（Q4 FY2026）</th><th class="num">数值</th><th class="num">同比</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">合并营收</td><td class="num">354.4 亿美元</td><td class="num up">+97%</td><td>指引 348 亿，市场预期 349 亿；环比 +58.5 亿</td></tr>
+        <tr><td class="name">半导体解决方案</td><td class="num">265.3 亿美元</td><td class="num up">+140%</td><td>占总收入 75%；环比 +57 亿，几乎全部来自 AI</td></tr>
+        <tr><td class="name">其中：AI 半导体</td><td class="num">223 亿美元</td><td class="num up">+245%</td><td>占总收入 63%；市场预期 217 亿</td></tr>
+        <tr><td class="name">其中：XPU（定制加速器）</td><td class="num">约 167 亿美元</td><td class="num up">+270%</td><td>约占 AI 收入 75%</td></tr>
+        <tr><td class="name">其中：AI 网络</td><td class="num">约 56 亿美元</td><td class="num">—</td><td>约占 AI 收入 25%</td></tr>
+        <tr><td class="name">其中：非 AI 半导体</td><td class="num">43 亿美元</td><td class="num down">−6%</td><td>环比 +3%；服务器存储、企业网络增长被无线与宽带下滑抵消</td></tr>
+        <tr><td class="name">基础设施软件</td><td class="num">89.1 亿美元</td><td class="num up">+28%</td><td>占总收入 25%；指引 87 亿；ARR 同比两位数增长</td></tr>
+        <tr><td class="name">毛利率（GAAP）</td><td class="num">67.7%</td><td class="num down">环比 −1.5pct</td><td>—</td></tr>
+        <tr><td class="name">毛利率（Adjusted／实际经营面）</td><td class="num">72.0%</td><td class="num down">环比 −2.3pct</td><td>剔除收购摊销与重组费用</td></tr>
+        <tr><td class="name">营业利润（non-GAAP）</td><td class="num">236 亿美元</td><td class="num up">+98%</td><td>营业利润率 66.4%，同比 +20bp</td></tr>
+        <tr><td class="name">核心经营利润（海豚君口径）</td><td class="num">215.1 亿美元</td><td class="num up">+121%</td><td>利润率 60.7%，环比 −0.4pct</td></tr>
+        <tr><td class="name">核心经营费用（研发+销管）</td><td class="num">39.9 亿美元</td><td class="num">环比 +1.0 亿</td><td>费用率降至约 11.3%</td></tr>
+        <tr><td class="name">非 GAAP 每股收益</td><td class="num">3.91 美元</td><td class="num up">+100%</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:6px">口径说明：236 亿美元营业利润为公司 non-GAAP 口径（不含股权激励等）；215.1 亿美元为海豚君"核心经营利润"口径（= Adjusted 毛利 − 研发与销管费用，含 SBC）。两者差异约 20 亿美元主要来自股权激励。</p>
+
+  <div class="chart-box">
+    <div class="chart-title">收入环比增量几乎 100% 来自 AI</div>
+    <div class="chart-note">Q4 环比增加 58.5 亿美元，其中 AI 业务贡献 56 亿美元</div>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">AI 半导体（环比 +56 亿）</span><span class="bv up">56.0 亿</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:95.7%;background:var(--red)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">非 AI 半导体 + 基础设施软件（合计环比 +2.5 亿）</span><span class="bv">2.5 亿</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:4.3%;background:var(--blue)"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. AI 业务 ================= -->
+<section id="ai">
+  <div class="sec-head"><span class="sec-num">03</span><h2>AI 业务：单季 223 亿，下季指引 260 亿，全年目标 1,250 亿</h2></div>
+  <p class="lead">AI 已成为公司最核心的增量来源，占总收入 63%。管理层明确表示：前沿模型客户对 XPU 和网络的需求仍超过公司的供给能力。</p>
+
+  <div class="chart-box">
+    <div class="chart-title">AI 半导体收入轨迹（亿美元）</div>
+    <div class="chart-note">FY26Q4 同比 +245%、环比 +34%；FY27Q1 指引 260 亿，同比 +209%、环比 +17%</div>
+    <svg viewBox="0 0 640 270" role="img" aria-label="AI 收入柱状图">
+      <!-- grid -->
+      <line class="grid" x1="60" y1="210" x2="620" y2="210"/>
+      <line class="grid" x1="60" y1="167.5" x2="620" y2="167.5"/>
+      <line class="grid" x1="60" y1="125" x2="620" y2="125"/>
+      <line class="grid" x1="60" y1="82.5" x2="620" y2="82.5"/>
+      <line class="grid" x1="60" y1="40" x2="620" y2="40"/>
+      <line class="ax" x1="60" y1="210" x2="620" y2="210"/>
+      <text class="tick" x="52" y="214" text-anchor="end">0</text>
+      <text class="tick" x="52" y="171" text-anchor="end">65</text>
+      <text class="tick" x="52" y="129" text-anchor="end">130</text>
+      <text class="tick" x="52" y="86" text-anchor="end">195</text>
+      <text class="tick" x="52" y="44" text-anchor="end">260</text>
+      <!-- bars -->
+      <rect x="70" y="167.8" width="76" height="42.2" fill="#9fb0c0" rx="1"/>
+      <text class="val" x="108" y="160" text-anchor="middle">64.6</text>
+      <text class="lbl" x="108" y="230" text-anchor="middle">FY25 Q4</text>
+
+      <rect x="215" y="100.8" width="76" height="109.2" fill="#4a7ba7" rx="1"/>
+      <text class="val" x="253" y="93" text-anchor="middle">167</text>
+      <text class="lbl" x="253" y="230" text-anchor="middle">FY26 Q3</text>
+
+      <rect x="360" y="64.2" width="76" height="145.8" fill="#1f4e79" rx="1"/>
+      <text class="val" x="398" y="56" text-anchor="middle">223</text>
+      <text class="lbl" x="398" y="230" text-anchor="middle">FY26 Q4</text>
+
+      <rect x="505" y="40" width="76" height="170" fill="#b3352c" rx="1" opacity=".88"/>
+      <text class="val" x="543" y="32" text-anchor="middle">260</text>
+      <text class="lbl" x="543" y="230" text-anchor="middle">FY27 Q1E</text>
+
+      <!-- annotations -->
+      <text class="lbl" x="108" y="248" text-anchor="middle" style="fill:#a8b1b9">+245% YoY</text>
+      <text class="lbl" x="253" y="248" text-anchor="middle" style="fill:#a8b1b9">环比 +56 亿</text>
+      <text class="lbl" x="398" y="248" text-anchor="middle" style="fill:#a8b1b9">环比 +34%</text>
+      <text class="lbl" x="543" y="248" text-anchor="middle" style="fill:#a8b1b9">+209% YoY</text>
+    </svg>
+  </div>
+
+  <h3>AI 收入结构：XPU 占四分之三</h3>
+  <div class="card">
+    <div class="donut-row">
+      <div class="donut">
+        <div class="d-center"><b>223</b><span>亿美元</span></div>
+      </div>
+      <div class="legend">
+        <div class="lg"><span class="dot" style="background:var(--blue)"></span><span class="nm">定制 XPU（同比 +270%）</span><span class="vv">约 167 亿 · 75%</span></div>
+        <div class="lg"><span class="dot" style="background:var(--teal)"></span><span class="nm">AI 网络（交换/路由/互连）</span><span class="vv">约 56 亿 · 25%</span></div>
+        <div class="lg" style="border-top:1px solid var(--line2);padding-top:12px"><span class="nm" style="font-size:12.5px;color:var(--muted)">AI 收入占公司总营收</span><span class="vv up">63%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>AI 收入的三年路径</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>口径</th><th class="num">金额</th><th class="num">同比</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td class="name">FY2026 全年 AI 收入</td><td class="num">580 亿美元</td><td class="num up">+188%</td><td>驱动半导体全年收入 750 亿（+103%）</td></tr>
+        <tr><td class="name">FY2026 Q4</td><td class="num">223 亿美元</td><td class="num up">+245%</td><td>预期 217 亿</td></tr>
+        <tr><td class="name">FY2027 Q1 指引</td><td class="num">260 亿美元</td><td class="num up">+209%</td><td>高于市场预期 247 亿</td></tr>
+        <tr><td class="name">FY2027 全年指引</td><td class="num">1,250 亿美元</td><td class="num">—</td><td><strong>由 1,150 亿上调</strong>，上调幅度 100 亿</td></tr>
+        <tr><td class="name">FY2028 目标（此前）</td><td class="num">约 2,300 亿美元</td><td class="num">—</td><td><span class="down"><strong>本次未重申</strong></span>，仅称"强劲势头将延续，与此前展望一致"</td></tr>
+        <tr><td class="name">FY2028 目标（隐含增量）</td><td class="num">+1,050 亿美元</td><td class="num">—</td><td>较上调后的 FY27 再多出约 1,050 亿</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="ct">关键细节：只上调了明年，没确认后年</div>
+    <p>由于公司给出了 AI 收入的<strong>年度展望</strong>，季度指引的重要性相对"弱化"。管理层在财报后上调了 FY27 AI 收入指引，但对 FY28 只表示"强劲势头将延续，与此前给出的展望一致"，<span class="hl">没有再重复约 2,300 亿美元、约 20GW 的具体数字</span>。电话会中 Hock Tan 被两次追问是否重申 2,300 亿：先称"势头强劲，看起来不错"，第二次直接拒绝回答。</p>
+  </div>
+</section>
+
+<!-- ================= 4. 分部拆解 ================= -->
+<section id="seg">
+  <div class="sec-head"><span class="sec-num">04</span><h2>两大分部：半导体吃 AI 红利，软件靠 VMware 稳增长</h2></div>
+  <p class="lead">博通业务可分为半导体解决方案与基础设施软件两部分，本季收入占比 75% / 25%。</p>
+
+  <div class="two">
+    <div class="panel">
+      <div class="pt" style="color:var(--blue)">① 半导体解决方案 · 265.3 亿美元</div>
+      <ul>
+        <li>环比增加 <strong>57 亿美元</strong>，其中 AI 业务贡献主要增量。</li>
+        <li>AI 收入已占公司总收入的 <strong>63%</strong>。</li>
+        <li>非 AI 业务约 <strong>43 亿美元，同比下滑约 6%</strong>。</li>
+        <li>结构分化：<strong>服务器存储、企业网络同比增长</strong>，被<strong>无线和宽带的下滑</strong>所抵消。</li>
+        <li>分部毛利率（Adjusted）约 <strong>65%</strong>；营业利润率 61%，同比 +210bp；运营费用 12 亿（+13%）。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="pt" style="color:var(--teal)">② 基础设施软件 · 89.1 亿美元</div>
+      <ul>
+        <li>同比 <strong>+28%</strong>，好于市场预期（87 亿）。</li>
+        <li>ARR（年度经常性收入）<strong>同比仍保持两位数增长</strong>。</li>
+        <li>毛利率 94%（海豚君 Adjusted 口径约 93%）；营业利润率 <strong>83%</strong>。</li>
+        <li>VMware Cloud Foundation 定位为企业在本地运行<strong>"私有 AI"的软件底座</strong>：AI 可接入现有数据中心内的企业数据，无需大规模改造基础设施。</li>
+        <li>路径：在虚拟化集群上整合 AI 负载，<strong>小规模起步，一台服务器加一块 GPU 逐步扩展</strong>。</li>
+        <li>安全覆盖基础设施、软件供应链与应用本身，在软件栈中集成 AI 威胁拦截，保护虚拟机监控程序、工作负载和 API。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <div class="ct">管理层补充：私有 AI 仍处早期</div>
+    <p>部分大型企业正尝试把 AI 负载搬回本地，但<strong>仍处于早期</strong>。Ram Velaga 在问答中进一步说明：VMware 同一套虚拟机监控程序同时虚拟化 CPU 和 GPU，调度器会把传统企业负载分到 CPU、把 AI/容器负载分到 GPU；这被认为是企业本地部署 AI 的最佳方式之一，但各家公司仍在摸索最佳做法，SaaS 方式运行 AI 仍非常普遍。</p>
+  </div>
+</section>
+
+<!-- ================= 5. 利润率 ================= -->
+<section id="margin">
+  <div class="sec-head"><span class="sec-num">05</span><h2>利润率：毛利率结构性下行，靠收入规模守住营业利润率</h2></div>
+  <p class="lead">这是本次财报最需要理解的一条主线：毛利率在跌，营业利润率却没跌——因为费用被摊薄了。</p>
+
+  <div class="chart-box">
+    <div class="chart-title">毛利率持续回落（Adjusted／公司披露口径，%）</div>
+    <div class="chart-note">自 FY25Q2 约 79% 的高点起，已累计下降近 700 个基点</div>
+    <svg viewBox="0 0 640 240" role="img" aria-label="毛利率趋势折线图">
+      <line class="grid" x1="60" y1="40" x2="620" y2="40"/>
+      <line class="grid" x1="60" y1="82.5" x2="620" y2="82.5"/>
+      <line class="grid" x1="60" y1="125" x2="620" y2="125"/>
+      <line class="grid" x1="60" y1="167.5" x2="620" y2="167.5"/>
+      <line class="ax" x1="60" y1="210" x2="620" y2="210"/>
+      <text class="tick" x="52" y="44" text-anchor="end">80</text>
+      <text class="tick" x="52" y="86" text-anchor="end">77</text>
+      <text class="tick" x="52" y="129" text-anchor="end">74</text>
+      <text class="tick" x="52" y="171" text-anchor="end">71</text>
+      <text class="tick" x="52" y="214" text-anchor="end">68</text>
+
+      <polyline points="100,54.2 270,120.8 440,153.4 570,167.5"
+        fill="none" stroke="#b3352c" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="54.2" r="4.5" fill="#fff" stroke="#b3352c" stroke-width="2.5"/>
+      <circle cx="270" cy="120.8" r="4.5" fill="#fff" stroke="#b3352c" stroke-width="2.5"/>
+      <circle cx="440" cy="153.4" r="4.5" fill="#fff" stroke="#b3352c" stroke-width="2.5"/>
+      <circle cx="570" cy="167.5" r="4.5" fill="#fff" stroke="#b3352c" stroke-width="2.5" stroke-dasharray="2 2"/>
+
+      <text class="val" x="100" y="44" text-anchor="middle">79.0</text>
+      <text class="val" x="270" y="111" text-anchor="middle">74.3</text>
+      <text class="val" x="440" y="144" text-anchor="middle">72.0</text>
+      <text class="val" x="570" y="158" text-anchor="middle">71.0</text>
+
+      <text class="lbl" x="100" y="230" text-anchor="middle">FY25 Q2</text>
+      <text class="lbl" x="270" y="230" text-anchor="middle">FY26 Q3</text>
+      <text class="lbl" x="440" y="230" text-anchor="middle">FY26 Q4</text>
+      <text class="lbl" x="570" y="230" text-anchor="middle">FY27 Q1E</text>
+    </svg>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:-8px">注：FY25Q2 高点为电话会中分析师引用的公司历史披露水平；FY26Q3 由 Q4 的 72.0% 加回环比降幅 2.3pct 反推。</p>
+
+  <h3>毛利率为什么一直往下走</h3>
+  <div class="card">
+    <ul>
+      <li><strong>结构性原因：</strong>毛利率较低的定制 XPU 占比持续提升，且 XPU 里的<strong>存储（HBM）含量越来越高</strong>。</li>
+      <li><strong>程度：</strong>HBM 这部分<strong>几乎不赚钱</strong>；同时 XPU 本身的毛利率也低于公司平均水平。</li>
+      <li><strong>分部差异极大：</strong>半导体分部毛利率（Adjusted）约 65%，基础设施软件约 93%–94%。AI 占比越高，混合毛利率越低。</li>
+      <li><strong>Q1 指引：</strong>合并毛利率约 71%，低于一致预期 72.63%，环比再降 1pct。</li>
+      <li><strong>但营业利润率守住 66%：</strong>收入高增把费用摊薄——核心经营费用率已降至约 11.3%。</li>
+    </ul>
+  </div>
+
+  <div class="callout blue">
+    <div class="ct">Hock Tan 的原话逻辑（问答环节）</div>
+    <p>"不要假设毛利率是静态的，它不会是静态的。" 他强调三点：<strong>①</strong> 每一代新 XPU 性能提升 2–3 倍，需要多得多的技术，"<strong>我们不会免费交付我们的技术</strong>"；<strong>②</strong> 网络（Tomahawk 横向扩展、Jericho 跨数据中心、互连）也在增值；<strong>③</strong> ASP 在上升，因为核心芯片与封装高度定制、附加价值不断提高。他举例：<span class="hl">TFLOPS 两年内从 10,000 提升到 20,000 再到 30,000</span>——"你不觉得这些芯片的价值和 ASP 会随之改变吗？"</p>
+    <p>CFO 补充：公司历来在 OpEx 基本稳定的情况下实现规模扩张，"过去一年我们一直在这样做，我们计划今后继续这样做"，并明确表示<strong>"我们对维持营业利润率有信心"</strong>。</p>
+  </div>
+</section>
+
+<!-- ================= 6. 现金流 ================= -->
+<section id="cash">
+  <div class="sec-head"><span class="sec-num">06</span><h2>现金流、资产负债表与股东回报</h2></div>
+  <p class="lead">自由现金流 133 亿美元（占收入 38%）；股息政策发生实质变化——不再锚定"上一年自由现金流的 50%"，更多回报改走回购。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k-lab">现金及等价物</div><div class="k-val">286<small>亿</small></div><div class="k-sub up">环比 +46 亿</div></div>
+    <div class="kpi"><div class="k-lab">库存</div><div class="k-val">57<small>亿</small></div><div class="k-sub">环比 +12 亿｜57 天（上季 59 天）</div></div>
+    <div class="kpi"><div class="k-lab">自由现金流</div><div class="k-val">133<small>亿</small></div><div class="k-sub">占收入 38%｜Capex 9.45 亿</div></div>
+    <div class="kpi"><div class="k-lab">剩余固定利率债务</div><div class="k-val">588<small>亿</small></div><div class="k-sub">票面 4%｜剩余期限 7.3 年</div></div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <div class="pt" style="color:var(--blue)">Q4 现金流与资本动作</div>
+      <ul>
+        <li>自由现金流 <strong>133 亿美元</strong>，占收入 38%。</li>
+        <li>资本支出 9.45 亿美元。</li>
+        <li>偿还本季到期债务 <strong>23 亿美元</strong>。</li>
+        <li>支付现金股息 <strong>31 亿美元</strong>（每股 0.65 美元）。</li>
+        <li>回购 <strong>18 亿美元</strong>、580 万股。</li>
+        <li>库存增加 12 亿，用于支持强劲的 AI 半导体需求。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="pt" style="color:var(--gold)">资本回报政策变化</div>
+      <ul>
+        <li>季度股息提高至 <strong>每股 0.72 美元</strong>，环比 <strong>+11%</strong>。</li>
+        <li>FY27 年度股息 <strong>每股 2.88 美元</strong>，为 2011 财年派息以来<strong>连续第 16 次增长</strong>。</li>
+        <li>董事会新授权<strong>最高 200 亿美元回购</strong>（至 2027 年底）。</li>
+        <li>2027 年计划合计回报股东约 <strong>340 亿美元</strong>（含约 140 亿股息）。</li>
+        <li>股息<strong>不再按"上一年自由现金流的 50%"</strong> 来定，更多现金回报改走回购。</li>
+        <li>当前市值约 <strong>1.5 万亿美元</strong>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="ct">为什么股息增速"跟不上"现金流增速</div>
+    <p>CFO 的解释：股息每年确定一次，今年与董事会确定了同比稳健的增幅，反映了发展势头；<strong>返还其余资本的最佳方式是股票回购</strong>，这也是 200 亿美元回购授权的意义。她承认回报比例"也许不到 100%，但超过 50%"。同时，公司需要保留较高现金余额以灵活安排：供应预付款（晶圆、内存）、有纪律的供应商融资、2028/2029 年及以后到期债务偿还。</p>
+  </div>
+</section>
+
+<!-- ================= 7. 指引 ================= -->
+<section id="guide">
+  <div class="sec-head"><span class="sec-num">07</span><h2>FY2027 Q1 指引与 FY2026 全年回顾</h2></div>
+  <p class="lead">Q1 营收指引 387 亿美元（同比 +100%），高于市场预期 374.1 亿；营业利润率 66%，环比持平。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>FY2027 Q1 指引</th><th class="num">金额</th><th class="num">同比</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td class="name">合并营收</td><td class="num">387 亿美元</td><td class="num up">+100%</td><td>市场预期 374.1 亿</td></tr>
+        <tr><td class="name">— 半导体总收入</td><td class="num">301 亿美元</td><td class="num up">+140%</td><td>—</td></tr>
+        <tr><td class="name">　 其中 AI</td><td class="num">260 亿美元</td><td class="num up">+209%</td><td>市场预期 247 亿</td></tr>
+        <tr><td class="name">　 其中 非 AI</td><td class="num">41 亿美元</td><td class="num">持平</td><td>—</td></tr>
+        <tr><td class="name">— 基础设施软件</td><td class="num">86 亿美元</td><td class="num up">+27%</td><td>—</td></tr>
+        <tr><td class="name">毛利率（non-GAAP）</td><td class="num">约 71%</td><td class="num down">环比 −1pct</td><td><span class="down">低于一致预期 72.63%</span>；XPU 占比提升 + HBM 含量上升</td></tr>
+        <tr><td class="name">营业利润率（non-GAAP）</td><td class="num">约 66%</td><td class="num">同比/环比持平</td><td>收入增长 + 有纪律支出带来经营杠杆</td></tr>
+        <tr><td class="name">非 GAAP 税率</td><td class="num">16%</td><td class="num">持平</td><td>FY27 全年同为 16%</td></tr>
+        <tr><td class="name">非 GAAP 稀释股本</td><td class="num">约 49.3 亿股</td><td class="num">—</td><td>不含潜在回购影响</td></tr>
+        <tr><td class="name">资本支出</td><td class="num">14 亿美元</td><td class="num">—</td><td>用于投资半导体产能</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>FY2026 全年：收入 1,065 亿，增速加快至 +67%</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>FY2026 全年</th><th class="num">数值</th><th class="num">同比</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td class="name">合并收入</td><td class="num">1,065 亿美元</td><td class="num up">+67%</td><td>创纪录，增速加快</td></tr>
+        <tr><td class="name">半导体收入</td><td class="num">750 亿美元</td><td class="num up">+103%</td><td>由 AI 业务增长 188% 至 580 亿驱动</td></tr>
+        <tr><td class="name">基础设施软件收入</td><td class="num">约 320 亿美元</td><td class="num up">+17%</td><td>—</td></tr>
+        <tr><td class="name">非 GAAP 营业利润</td><td class="num">714 亿美元</td><td class="num">占收入 67%</td><td>—</td></tr>
+        <tr><td class="name">非 GAAP 每股收益</td><td class="num">11.72 美元</td><td class="num up">+72%</td><td>远高于 67% 的收入增速，体现经营杠杆</td></tr>
+        <tr><td class="name">自由现金流</td><td class="num">453 亿美元</td><td class="num up">+68%</td><td>—</td></tr>
+        <tr><td class="name">股东返还</td><td class="num">227 亿美元</td><td class="num">—</td><td>124 亿股息 + 103 亿回购</td></tr>
+        <tr><td class="name">偿还债务</td><td class="num">83 亿美元</td><td class="num">—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 8. 客户与资本开支 ================= -->
+<section id="cust">
+  <div class="sec-head"><span class="sec-num">08</span><h2>客户与资本开支：5 家客户、4 款 XPU、20GW 的算术题</h2></div>
+  <p class="lead">管理层这次换了一种口径描述客户：全球只有 5 家拥有顶级大模型的前沿模型厂商（均在美国，承担了超过 80% 的 AI 负载），博通与这 5 家都有合作。</p>
+
+  <h3>量产节奏：从 1 家 1 款到 4 家 5 款</h3>
+  <div class="tl">
+    <div class="tl-item done">
+      <div class="tl-dot">1/1</div>
+      <div><div class="tl-yr">FY2024</div><div class="tl-txt">1 家客户<br>量产 1 款 XPU</div></div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-dot">2/2</div>
+      <div><div class="tl-yr">FY2025</div><div class="tl-txt">2 家客户<br>量产 2 款 XPU</div></div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-dot">3/3</div>
+      <div><div class="tl-yr">FY2026</div><div class="tl-txt">3 家客户<br>量产 3 款 XPU</div></div>
+    </div>
+    <div class="tl-item next">
+      <div class="tl-dot">4/4</div>
+      <div><div class="tl-yr">FY2027</div><div class="tl-txt">4 家客户<br>量产 4 款 XPU</div></div>
+    </div>
+    <div class="tl-item next">
+      <div class="tl-dot">4/5+</div>
+      <div><div class="tl-yr">FY2028</div><div class="tl-txt">4 家客户<br>至少 5 款下一代 XPU</div></div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:14px">FY2024–FY2026，XPU 收入<strong style="color:var(--ink)">增长 5 倍</strong>。公司已在与全部 5 家前沿模型厂商规划 <strong style="color:var(--ink)">2029 年及以后</strong>的 XPU 路线图。电话会表述略有差异：CFO/CEO 准备稿称 2028 年为 4 家客户"至少 4 款"，问答中口径为"至少 5 款"——两处均按原文保留。</p>
+
+  <h3>订单拆分：FY27 约 10GW，FY28 约 20GW</h3>
+  <div class="chart-box">
+    <div class="chart-title">按客户拆分的算力部署（GW）</div>
+    <div class="chart-note">FY27 合计约 10GW；FY28 合计约 20GW，其中 AI 实验室（Anthropic + OpenAI）占比从 63% 升至 75%</div>
+    <svg viewBox="0 0 640 300" role="img" aria-label="GW 拆分堆叠柱状图">
+      <!-- y axis -->
+      <line class="ax" x1="90" y1="260" x2="600" y2="260"/>
+      <line class="grid" x1="90" y1="210" x2="600" y2="210"/>
+      <line class="grid" x1="90" y1="160" x2="600" y2="160"/>
+      <line class="grid" x1="90" y1="110" x2="600" y2="110"/>
+      <line class="grid" x1="90" y1="60" x2="600" y2="60"/>
+      <text class="tick" x="82" y="264" text-anchor="end">0</text>
+      <text class="tick" x="82" y="214" text-anchor="end">5</text>
+      <text class="tick" x="82" y="164" text-anchor="end">10</text>
+      <text class="tick" x="82" y="114" text-anchor="end">15</text>
+      <text class="tick" x="82" y="64" text-anchor="end">20</text>
+
+      <!-- FY27: total 100px from 260 to 160. order bottom: Meta1, OpenAI1.3, Anthropic5, Google2.7 -->
+      <rect x="150" y="250" width="110" height="10" fill="#c9a227"/>
+      <rect x="150" y="237" width="110" height="13" fill="#7a9ec0"/>
+      <rect x="150" y="187" width="110" height="50" fill="#1f4e79"/>
+      <rect x="150" y="160" width="110" height="27" fill="#3d6f9c"/>
+      <text class="val" x="205" y="150" text-anchor="middle">10 GW</text>
+      <text class="lbl" x="205" y="282" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#16212b">FY2027</text>
+
+      <!-- FY28: total 200 from 260 to 60. order bottom: Meta2, Google3, OpenAI5, Anthropic10 -->
+      <rect x="400" y="240" width="110" height="20" fill="#c9a227"/>
+      <rect x="400" y="210" width="110" height="30" fill="#3d6f9c"/>
+      <rect x="400" y="160" width="110" height="50" fill="#7a9ec0"/>
+      <rect x="400" y="60" width="110" height="100" fill="#1f4e79"/>
+      <text class="val" x="455" y="50" text-anchor="middle">20 GW</text>
+      <text class="lbl" x="455" y="282" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#16212b">FY2028</text>
+
+      <!-- in-bar labels -->
+      <text x="455" y="118" text-anchor="middle" style="font-size:12px;fill:#fff;font-weight:700">Anthropic 10</text>
+      <text x="455" y="190" text-anchor="middle" style="font-size:11.5px;fill:#fff;font-weight:600">OpenAI 5</text>
+      <text x="455" y="230" text-anchor="middle" style="font-size:11px;fill:#fff;font-weight:600">Google 3</text>
+      <text x="455" y="254" text-anchor="middle" style="font-size:11px;fill:#1b2a36;font-weight:600">Meta 2</text>
+
+      <text x="205" y="215" text-anchor="middle" style="font-size:11.5px;fill:#fff;font-weight:600">Anthropic 5</text>
+      <text x="205" y="245" text-anchor="middle" style="font-size:10.5px;fill:#fff;font-weight:600">OAI 1.3</text>
+      <text x="205" y="178" text-anchor="middle" style="font-size:10.5px;fill:#fff;font-weight:600">Goog 2.7</text>
+    </svg>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>客户（GW）</th><th class="num">FY2027 约 10GW</th><th class="num">FY2028 约 20GW</th><th>付款能力</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Anthropic</td><td class="num">约 5.0</td><td class="num">约 10</td><td>已 IPO，融资能力显著改善；主要风险是能否如期提货</td></tr>
+        <tr><td class="name">OpenAI</td><td class="num">约 1.3</td><td class="num">约 5</td><td><span class="down">最大风险点</span>：ARR 停滞，付款能力存疑</td></tr>
+        <tr><td class="name">Google</td><td class="num">约 2.7</td><td class="num">约 3</td><td>自有现金流，确定性较高</td></tr>
+        <tr><td class="name">Meta</td><td class="num">约 1.0</td><td class="num">约 2</td><td>自有现金流，确定性较高</td></tr>
+      </tbody>
+      <tfoot><tr><td>合计</td><td class="num">约 10 GW</td><td class="num">约 20 GW</td><td>AI 实验室占比 63% → 75%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3>云厂商资本开支：2027 是大年，2028 增速骤降</h3>
+  <div class="card">
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">CY2027 五大云厂商资本开支（谷歌、亚马逊、Meta、微软、甲骨文）</span><span class="bv up">约 1.25 万亿美元 · +40%以上</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">CY2028 增速（海豚君预估）</span><span class="bv down">大幅回落至 +10%–15%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--green)"></div></div>
+      </div>
+    </div>
+    <p style="margin:14px 0 0;font-size:14px">问题就在 2028 年：在巨头资本开支增速大幅回落的情况下，博通指引中 FY28 的 AI 收入（此前给的 2,300 亿）要比 FY27 再多出约 <strong>1,050 亿美元</strong>。<span class="hl">这部分只能靠公司在 AI 芯片市场的份额提升，和五大云厂商以外的买家（主要是 AI 实验室）来完成。</span></p>
+  </div>
+</section>
+
+<!-- ================= 9. 芯片竞争 ================= -->
+<section id="comp">
+  <div class="sec-head"><span class="sec-num">09</span><h2>AI 芯片竞争：英伟达仍绝对领先，联发科进谷歌 TPU 已成定局</h2></div>
+  <p class="lead">博通在 AI 芯片市场依然扮演"追赶者/竞争者"角色。上季提到的"后院起火"还在延续。</p>
+
+  <div class="card">
+    <ul>
+      <li><strong>竞争格局：</strong>英伟达仍处于绝对领先位置；博通是追赶者。</li>
+      <li><strong>后院起火：</strong><span class="hl">联发科进入谷歌 TPU 已成定局</span>。主因是谷歌的<strong>降本诉求</strong>。</li>
+      <li><strong>但联发科自己也不顺：</strong>市场把联发科 2028 年 v9 的量<strong>减半</strong>（主要因 Intel EMIB-T 基板良率相对较低），"<strong>联发科大幅取代博通</strong>"的时间表被<strong>推后</strong>。</li>
+      <li><strong>管理层未直接回应：</strong>本次电话会上，管理层没有直接回应谷歌 TPU 削减传闻和联发科竞争，只给出间接说法。</li>
+    </ul>
+  </div>
+
+  <div class="callout blue">
+    <div class="ct">管理层的间接回应（三点）</div>
+    <p><strong>①</strong> XPU 在 5 家前沿模型厂商中正<strong>快速替代通用 GPU</strong>；<strong>②</strong> 每一代 XPU 复杂度显著提升、<strong>性能提升 2–3 倍</strong>，ASP 随之上升；<strong>③</strong> 客户未来可能<strong>每一代开发不止一款 XPU</strong>（训练、推理分开）。</p>
+  </div>
+
+  <div class="callout">
+    <div class="ct">海豚君判断</div>
+    <p>FY27 AI 指引<strong>不降反升</strong>，至少说明 <strong>FY27 的 TPU 量没有被明显下修</strong>；但<strong>份额与定价压力会在 FY28 及以后体现</strong>。</p>
+  </div>
+</section>
+
+<!-- ================= 10. 融资 ================= -->
+<section id="fin">
+  <div class="sec-head"><span class="sec-num">10</span><h2>融资平台与残值担保：市场算的 720 亿，公司说 FY27 末 500 亿</h2></div>
+  <p class="lead">这是本次财报信息量最大、也最容易被忽略的一块：博通不只是卖芯片，还在为客户的数据中心"兜底"。</p>
+
+  <h3>市场此前按公司文件推算的两项安排</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>安排</th><th class="num">规模</th><th>结构</th></tr></thead>
+      <tbody>
+        <tr><td class="name">① AI XPV 平台</td><td class="num">首期 350 亿美元</td><td>Apollo、黑石参与；对应 <strong>Anthropic 约 1GW</strong></td></tr>
+        <tr><td class="name">② 10/26 新增 SPV</td><td class="num">630 亿美元</td><td>SPV 购买博通的 XPU 与网络设备、租给 Anthropic，<strong>2027 年起交付</strong>；美银、花旗、大摩提供<strong>一级留置贷款</strong>；博通的<strong>残值担保（RVS）等于一级留置金额，峰值约 430 亿美元</strong></td></tr>
+      </tbody>
+      <tfoot><tr><td>合计最大敞口（市场推算）</td><td class="num">约 720 亿美元</td><td>290 亿 + 430 亿</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3>管理层首次给出的口径</h3>
+  <div class="card">
+    <ul>
+      <li>博通只为 <strong>2 家客户</strong>提供了卖方融资，以<strong>残值担保（RVS）为主</strong>，另有<strong>少量直接贷款和租赁安排</strong>。</li>
+      <li>在这些交易中，<strong>博通既不是贷款方，也不是借款方</strong>；敞口<strong>纯属或有性质</strong>。</li>
+      <li>在触发之前还有<strong>多层保护</strong>：客户自身的财务状况、基于技术可替代性所体现的底层资产价值。</li>
+      <li>公司认为 RVS 只会在"不太可能出现的情形"下被触发，预计需要出手履约的金额<strong>微乎其微</strong>。</li>
+      <li>已签署 <strong>2 份</strong>含 RVS 的协议：随算力容量部署而生效，在 <strong>5 年基础租赁期内逐步递减</strong>；新增担保的同时，既有担保不断递减。</li>
+      <li><strong>截至 2026 年 11 月 1 日，风险敞口仅 15 亿美元；预计到 FY2027 末约 500 亿美元</strong>——低于市场此前按峰值估算的 720 亿。</li>
+    </ul>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">敞口对比（亿美元）</div>
+    <div class="chart-note">市场按文件峰值推算 720 亿；公司指引 FY27 末约 500 亿；当前（11/1）仅 15 亿</div>
+    <svg viewBox="0 0 640 190" role="img" aria-label="融资敞口横向对比">
+      <text class="lbl" x="0" y="30">市场峰值估算</text>
+      <rect x="150" y="18" width="400" height="20" fill="#9fb0c0" rx="2"/>
+      <text class="val" x="562" y="34" style="fill:#5f6b76">720</text>
+
+      <text class="lbl" x="0" y="80">FY27 末指引</text>
+      <rect x="150" y="68" width="277.8" height="20" fill="#1f4e79" rx="2"/>
+      <text class="val" x="440" y="84">500</text>
+
+      <text class="lbl" x="0" y="130">截至 11/1 实际</text>
+      <rect x="150" y="118" width="8.3" height="20" fill="#b3352c" rx="2"/>
+      <text class="val" x="170" y="134" style="fill:#b3352c">15</text>
+
+      <line class="ax" x1="150" y1="155" x2="550" y2="155"/>
+      <text class="tick" x="150" y="172" text-anchor="middle">0</text>
+      <text class="tick" x="261" y="172" text-anchor="middle">200</text>
+      <text class="tick" x="372" y="172" text-anchor="middle">400</text>
+      <text class="tick" x="483" y="172" text-anchor="middle">600</text>
+      <text class="tick" x="550" y="172" text-anchor="middle">720</text>
+    </svg>
+  </div>
+
+  <h3>客户付款能力：Anthropic 不是问题，OpenAI 才是</h3>
+  <div class="two">
+    <div class="panel">
+      <div class="pt" style="color:var(--red)">Anthropic · 风险在"提货"不在"付款"</div>
+      <ul>
+        <li>已 IPO，"我可以向你保证这是有帮助的"，且随着继续增长帮助会更大。</li>
+        <li>增长非常快、非常显著；随着越做越大，预计将<strong>不再依赖博通提供的支撑</strong>。</li>
+        <li>海豚君判断：<strong>付款能力不是问题，问题只是 FY28 的 10GW 是否真能如期提货</strong>。</li>
+      </ul>
+    </div>
+    <div class="panel bear">
+      <div class="pt">OpenAI · 真正的麻烦</div>
+      <ul>
+        <li>11 月底年化收入约 <strong>500 亿美元</strong>，与 9 月底<strong>基本持平</strong>——<strong>两个月没有增长</strong>。</li>
+        <li>比公司内部四季度目标<strong>低近 20%</strong>。</li>
+        <li>500 亿 ARR + 增长停滞的传闻，说明<strong>付款能力是个大问题，OAI 的单子需要打折</strong>。</li>
+        <li>它赚的钱除付给博通，还要分给英伟达、AMD、Cerebras 和谷歌 TPU。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">OpenAI 对博通的影响：拖累的是 FY28，不是 FY27</h4>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">FY27：约 1.3GW × 125 亿/GW ≈ 160 亿美元</span><span class="bv">占 FY27 目标 13%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--blue)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span class="bl">FY28：约 5GW × 125 亿/GW ≈ 600 亿美元</span><span class="bv up">占 FY28 目标 26%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--red)"></div></div>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;font-size:14px">换算基准约 <strong>125 亿美元/GW</strong>。FY27 影响相对有限（13%）；FY28 占 26%，<strong>这部分的付款能力取决于 OpenAI 收入能否重新加速</strong>。</p>
+  </div>
+</section>
+
+<!-- ================= 11. 数据中心 ================= -->
+<section id="dc">
+  <div class="sec-head"><span class="sec-num">11</span><h2>数据中心建设延期：2028 年 40 个站点，只按 60% 落地估算</h2></div>
+  <p class="lead">中期选举后，多地收紧数据中心审批。这条风险通过两条路径传导到博通的订单。</p>
+
+  <h3>审批收紧的三个事实</h3>
+  <div class="card">
+    <ul>
+      <li><strong>得克萨斯州：</strong>Hinojosa 当选州长，<strong>新数据中心许可的暂停至少延续到 2027 年立法会期</strong>。</li>
+      <li><strong>俄亥俄州：</strong>至少 <strong>14 个市镇</strong>通过禁令或限制。</li>
+      <li><strong>全国范围：</strong>Cleanview 统计显示，<strong>9 个州的州长已承诺或实施暂停</strong>。</li>
+    </ul>
+  </div>
+
+  <h3>两条传导路径</h3>
+  <div class="two">
+    <div class="panel bear">
+      <div class="pt">① AI 实验室站点更易延期</div>
+      <ul>
+        <li>AI 实验室的站点<strong>比超大厂自建更容易延期</strong>。</li>
+        <li>SemiAnalysis 已把 <strong>Anthropic 德州约 700MW 的 TPU 从 2027 年推到 2028 年</strong>。</li>
+      </ul>
+    </div>
+    <div class="panel bear">
+      <div class="pt">② 缺电时 ASIC 不如 GPU</div>
+      <ul>
+        <li>缺电时客户会<strong>优先部署每瓦 token 最高、最容易转租的芯片</strong>。</li>
+        <li>结论：<strong>ASIC 不如 GPU</strong>——这是博通模式的结构性劣势。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <div class="ct">管理层的回应（FY27 稳，FY28 有折扣）</div>
+    <p><strong>FY27：</strong>所需站点都已在建设中，可以支撑全年指引，"<strong>有一些延期，但规模不大</strong>"；公司有团队与每家客户密切合作、精确掌握每个站点进展，因为晶圆、内存、基板供应紧张而宝贵，不想浪费材料。</p>
+    <p><strong>FY28：</strong>客户涉及约 <strong>40 个站点</strong>，公司按<strong>约 60% 能按期部署</strong>来估算需求（"我们并不预期这 40 个站点都会在 2028 年部署……大概是 60%"），并要求客户<strong>就供给预付款项</strong>，同时<strong>独立于客户</strong>自行跟踪每个站点进度。<span class="hl">这说明 FY28 的执行风险仍然不小。</span></p>
+  </div>
+
+  <div class="callout red">
+    <div class="ct">更深一层的隐忧：抵押物的残值</div>
+    <p>虽然博通"只卖芯片"更干净，但<strong>博通模式的抵押物是为单一客户的单一模型架构定制的 XPU，对其他人而言用途有限</strong>（英伟达是通用 GPU）。一旦出现资产"<strong>零残值</strong>"，<strong>下一轮融资会直接消失</strong>。</p>
+    <p>随着 RVS 落地，<strong>这部分残值风险已经回到了博通自己的资产负债表上</strong>。眼下加速器因紧缺而值钱，FY27 还能稳住；但<strong>市场也可能会提前把它当成或有负债，来杀估值</strong>。</p>
+  </div>
+</section>
+
+<!-- ================= 12. 估值 ================= -->
+<section id="val">
+  <div class="sec-head"><span class="sec-num">12</span><h2>估值与情景测算：15 倍 PE 背后的"打折"逻辑</h2></div>
+  <p class="lead">结合当前市值，对应 FY2027 税后核心经营利润约 15 倍 PE（假定营收增速 +76%、实际经营面毛利率 68%、税率 15%）。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">估值假设（海豚君口径）</h4>
+    <div class="tbl-wrap" style="margin-top:10px">
+      <table>
+        <thead><tr><th>假设项</th><th class="num">取值</th></tr></thead>
+        <tbody>
+          <tr><td class="name">当前市值</td><td class="num">约 1.5 万亿美元</td></tr>
+          <tr><td class="name">FY2027 营收增速</td><td class="num">+76%</td></tr>
+          <tr><td class="name">实际经营面毛利率</td><td class="num">68%</td></tr>
+          <tr><td class="name">税率</td><td class="num">15%</td></tr>
+          <tr><td class="name">对应 FY2027 税后核心经营利润 PE</td><td class="num">约 15 倍</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>估值逻辑的变化</h3>
+  <div class="card">
+    <ul>
+      <li><strong>起点：</strong>最开始市场把博通看作<strong>向英伟达争取份额的竞争者</strong>，当时对公司的估值期待相对较高。</li>
+      <li><strong>现在：</strong>博通自己又面临<strong>联发科和 Marvell 的竞争</strong>、<strong>AI 实验室（Anthropic 和 OpenAI）订单不确定性</strong>的风险，<strong>估值已大幅回落</strong>。</li>
+      <li><strong>结论：</strong>公司估值<strong>已经反映了"竞争威胁"</strong>，而目前市场主要关注<strong>客户的兑现程度（"打几折"）</strong>。</li>
+      <li><strong>分层看付款确定性：</strong>谷歌、Meta 用自有现金流付款，确定性相对较高；<strong>AI 实验室（Anthropic 和 OpenAI）的兑现程度有较大风险</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <div class="ct">悲观情景测算（海豚君倾向采用）</div>
+    <p>在当前相对脆弱的市场中，海豚君更倾向于从相对悲观的情景来做测算：<strong>假定谷歌和 Meta 的订单基本能兑现，而 Anthropic（5GW）和 OpenAI（1.3GW）都仅兑现 5 折。</strong></p>
+  </div>
+
+  <div class="callout red">
+    <div class="ct">市场为什么脆弱</div>
+    <p>存储跌价、大模型收入不及预期、数据中心建设推迟、新云出问题——<strong>这类消息隔一段时间就会冒出来，给市场浇盆"冷水"</strong>。即便是公司管理层，也只上修了 FY27 的 AI 指引，对 FY28 的兑现程度也是"不确定"。在这样的情况下，海豚君更倾向于从悲观情况（将 AI 实验室的订单"打个折"）来看待公司，<strong>对当前价格保持谨慎</strong>。</p>
+  </div>
+</section>
+
+<!-- ================= 13. Q&A ================= -->
+<section id="qa">
+  <div class="sec-head"><span class="sec-num">13</span><h2>电话会问答精要（10 位分析师，逐条保留）</h2></div>
+  <p class="lead">参会管理层：CEO Hock Tan、CFO Amie Thuener、半导体解决方案事业部总裁 Charlie Kawwas、基础设施软件事业部总裁 Ram Velaga、IR 负责人 Ji Yoo。</p>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">Jefferies<br>Blayne Curtis</span><div class="qa-q">你说过对 4 家前沿模型客户有 5 倍的展望，是否意味着这 4 家都会用自己的芯片而不是买别人的？多代际演进如何融入明年？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p>就最前沿的模型而言，要继续保住位置并不断推进，作为模型构建者，你<strong>迟早都会希望拥有自己的 AI 算力加速器</strong>——原因不仅是掌控自己的命运，还希望设计并部署为运行这些模型而优化的加速器，无论训练还是推理，都能让模型跑得最有效、最高效。</p>
+      <p>模型几乎每年更新且变化剧烈，每一代前沿模型都带来指数级提升；博通每一代能把芯片性能<strong>提升 2–3 倍</strong>。客户既需要更多集群，也需要更好的芯片。</p>
+      <p>2024 年初只有 1 家大客户用 1 款大批量定制加速器；到今天已与 <strong>4 家客户、4 款在运行的 XPU</strong> 就位，由 4 家前沿模型客户大批量使用。这不是一夜之间做到的，花了好几年。2027 年将有 4 款 XPU 在 4 家客户中部署；正在与所有前沿模型客户合作，让他们都能扩大规模，最终在 2028、2029 年前后<strong>五家客户全部实现</strong>。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">Morgan Stanley<br>Joseph Moore</span><div class="qa-q">是什么让你对 2028 年这么有信心？存在政治风险、融资风险，以及土地、电力、机房壳体（LPS）的风险。</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p><strong>2027 年：</strong>LPS 站点很多基本已经锁定。虽然有一些延迟，但<strong>并不严重</strong>。公司有团队与每家客户密切合作，精确掌握每个站点进展——因为晶圆、内存、基板供应紧张而宝贵，不想浪费材料；甚至<strong>要求客户为此预付款</strong>，并独立于客户自行做尽职调查。</p>
+      <p><strong>2028 年：</strong>估计大约有 <strong>40 个站点</strong>要部署，会逐一审视。<strong>"我们并不预期这 40 个站点都会在 2028 年部署。我们的判断是，绝大多数会部署，准确地说，大概是 60%。"</strong>向市场说明需求与可交付规模时，是在非常审慎、非常周全的基础上进行的。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">Melius<br>Ben Reitzes</span><div class="qa-q">毛利率降至 71% 但营业利润率仍保持 66%。71% 之后是否继续下行？即便毛利率再降，是否仍有能力把营业利润率维持在 66%？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p>如果做简单比例推算，AI 收入增长强劲、其他收入不然，加上 XPU 架构放入越来越多存储——这些情况都可能出现。但<strong>必须记住这是一个动态的局面</strong>。</p>
+      <p>明年下半年（约一年后）部署的那款芯片会<strong>复杂得多</strong>。为了提升每颗芯片的性能和功能，一直把多个硅裸片放进同一个封装；客户会通盘思考工作负载如何运行（预填充、解码、推理），针对自己的前沿模型做优化——这带来定制化，也创造了很大价值。</p>
+      <p>ASP 在上升，抵消了"把一块商品化存储贴到芯片上就完事"的印象：<strong>核心芯片和封装都是高度定制的，附加价值不断提高</strong>。"不要假设毛利率是静态的，它不会是静态的。"目前只给第一季度指引，因为随着新一代 XPU 出现、互连方式变化，后续季度和年份都会不同。<strong>"我们谈论的是 TFLOPS 在两年内从 10,000 提升到 20,000 再到 30,000。你不觉得这些芯片的价值和 ASP 会随之改变吗？"</strong></p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">J.P. Morgan<br>Harlan Sur</span><div class="qa-q">Tomahawk 6 是史上爬坡最快的一代；纵向扩展（scale-up）会显著提升每机架价值。XPU 项目中有多少也采用博通以太网做纵向扩展？Tomahawk 7 流片回来了吗？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p><strong>横向扩展（scale-out）：</strong>目前很多网络收入来自这里，主要是 Tomahawk 交换机；<strong>跨数据中心扩展（scale across）</strong>使用 Jericho 产品，AI 数据中心的大部分交换和路由收入来自它。</p>
+      <p><strong>Tomahawk 7：</strong>下一代将在<strong>明年下半年</strong>推出，爬坡很可能<strong>比 Tomahawk 6 更快</strong>，因为更大规模集群的需求（尤其推理）以近乎指数速度增长。"我们将是第一家，而且未来几年可能是唯一一家做到这一点的公司。"</p>
+      <p><strong>纵向扩展（scale-up）：</strong>这是最有意思的部分，目前<strong>只看到很小的开端，仍以铜缆为主</strong>。但 XPU 与 XPU、加速器与加速器之间的连接数（<strong>radix</strong>）增长非常快，以至于需要交换机。新一代 Tomahawk（<strong>TU2、TU3</strong>）专为纵向扩展设计，具备普通以太网缺乏的<strong>无损和超低时延</strong>特性，<strong>2027 年开始越来越多部署</strong>，<strong>2028 年才会形成规模</strong>。</p>
+      <p><strong>拓扑变化：</strong>横向扩展时一台 Tomahawk 6 支持 <strong>15–20 个</strong> GPU/XPU；机架内纵向扩展时每台 TU2/TU3 支持 <strong>5–10 个</strong> XPU。按此比例，纵向扩展将成为进一步增长的现象。</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">BofA<br>Vivek Arya</span><div class="qa-q">是否仍对 FY2028 的 2,300 亿美元 AI 销售额和每股 30 美元收益有把握？对两家前沿模型实验室的敞口，对其 token 定价和 ARR 有多敏感？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p><strong>关于融资：</strong>只有两家客户，在决定通过 RVS 部分兜底之前一直是深思熟虑、谨慎而稳健的，因为<strong>他们仍处于相对早期阶段</strong>。其中 <strong>Anthropic 现在已经 IPO</strong>，"我可以向你保证这是有帮助的"，而且随着继续增长帮助会更大；随着越做越大，<strong>预计将不再依赖博通提供的这种支撑</strong>。其余客户都是自己出资、在 AI 数据中心大量投资的客户，博通很乐意支持。</p>
+      <p><strong>关于开源 vs 闭源：</strong>"如果你是一家大公司，想雇一个人担任运营负责人，你会找最好的人。你不会因为某个人愿意降薪 20%，就去雇一个没那么好的人。"——这是他对<strong>最先进闭源模型 vs 大量蒸馏出来的开源模型</strong>的回答。</p>
+      <p><strong>关于 2028 数字：</strong>"势头强劲，我们的情况看起来不错。"（未重申具体数字）</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">Bernstein<br>Stacy Rasgon</span><div class="qa-q">毛利率 2025Q2 见顶约 79%，已下降近 700bp，但营业利润率基本持平甚至上升约 100bp。隐含 Q1 的 OpEx 环比降约 10%，是否为了保住利润率？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p>"我们是一个动态的业务组织，这里没有什么是静态的，也许除了数学。"每一代新 XPU 性能提升 2–3 倍，需要多得多的技术，<strong>"我们不会免费交付我们的技术"</strong>。网络（Tomahawk 纵向/横向扩展、Jericho 跨数据中心）以及互连（有源连接方案，高带宽、长距离）也在增值。</p>
+      <p>"有很多变动的因素，其中最重要的是<strong>我们不断交付的价值，它正在大幅提升</strong>。如果你问走势，我认为现阶段不是一个好的讨论时机。"</p>
+      <span class="a-tag" style="margin-top:12px">AMIE THUENER</span>
+      <p>公司历来在获取经营杠杆方面做得非常出色，<strong>在 OpEx 保持相当稳定的情况下实现规模扩张</strong>；过去一年一直如此，计划今后继续。并明确回答：<strong>"我们对维持营业利润率有信心。"</strong></p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">BNP Paribas<br>Karl Ackerman</span><div class="qa-q">2028 财年的收入展望是否完全由已获融资、已获批许可的项目支撑？是否会增加直接融资支持？能否确保额外的基板和晶圆产能？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p>提供融资的方式<strong>非常谨慎、审慎</strong>，这一点会有变化。提到的那些站点是<strong>真实的站点</strong>，之所以跟踪，是因为有来自客户的承诺，也有<strong>双向的相互承诺</strong>——博通必须供货；希望确保产品一旦启动，就会交付到真正有人运行它们的地方。</p>
+      <p>最终要对自身位置做判断，而公司对这些事情的走向<strong>非常、非常有信心</strong>。这既来自供应链的综合情况，也来自正在部署其芯片的客户以及他们基于 LPS（数据中心站点）的部署能力——这些站点处于开发、建设和就绪的不同阶段。<strong>"基于这些，我们做出判断，打一个折扣，把数字下调到我们认为更现实、更可实现的水平。"</strong></p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">TD Cowen<br>Joshua Buchalter</span><div class="qa-q">准备发言中提到对通往 2028 年的势头充满信心，是否意在重申上次给出的 2,300 亿美元和吉瓦数字？还是说这些预测已经上调，而你们是在更高基数上翻倍？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">HOCK TAN</span>
+      <p><strong>"这个问题我不回答。我已经用很多种方式说过我想说的了。你还想让我用多少种方式再说一遍？你这真是在吹毛求疵。"</strong></p>
+      <p style="color:var(--muted);font-size:13px">（分析师回应："谢谢，Hock。谢谢你愿意尝试回答。"）</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">Truist<br>Will Stein</span><div class="qa-q">股息或派息比率的确定方法似乎变了——过去谈的是过去十二个月自由现金流的 50%。是什么促成了这一决定？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">AMIE THUENER</span>
+      <p>股息<strong>每年确定一次</strong>。今年看到公司的巨大增长，与董事会合作确定了一个同比稳健的增幅，反映发展势头。<strong>向股东返还其余资本的最佳方式是股票回购</strong>，这正是 200 亿美元回购授权的意义。</p>
+      <p>"我们认为，股息并不是向股东返还资本的唯一方式，而你们应该能够从我们财务状况和现金流的改善中获益。我们确实提高了对股东的回报。<strong>你说得对，也许不到 100%，但超过 50%。</strong>"</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="qa-h"><span class="qa-who">BMO<br>Harsh Kumar</span><div class="qa-q">模型构建者为什么必须拥有自己的 XPU？是否仅仅因为生成的 token 数量使经济性更好？另外，XPU 会带动网络，软件业务是否也受益？前四五大大客户中有多少是 VMware 用户？</div></div>
+    <div class="qa-b">
+      <span class="a-tag">RAM VELAGA（软件）</span>
+      <p>很多大型企业正<strong>非常认真地尝试在本地运行前沿模型</strong>。目前大多数人（包括博通自身）以 SaaS 方式在云端运行 AI 负载；即便是 Anthropic 或 OpenAI 的第一方交付，也是由它们运营数据中心、通过 API 和智能体交付，再通过一层 harness 引入公司运行。</p>
+      <p>VMware 提供数据中心虚拟化，其虚拟机监控程序<strong>不仅虚拟化 CPU，也虚拟化 GPU，而且是同一套软件栈</strong>无缝贯穿整个数据中心；调度器会把传统企业负载部署到 CPU、把 AI/容器负载部署到 GPU。对希望在本地运行 AI 的企业，这将是部署 VMware 的最佳方式之一。<strong>但仍处于早期</strong>，各公司仍在摸索最佳做法，SaaS 方式运行 AI 仍非常普遍。</p>
+      <span class="a-tag" style="margin-top:12px">HOCK TAN（XPU 必要性）</span>
+      <p>每一家模型构建者都有非常优秀的科学家和数学家，能写出出色的算法。模型类型决定训练方式：有的面向代码辅助（把模型朝编码方向调优），有的面向工程科学——<strong>工作负载是不同的</strong>。你可以用一刀切的方案（GPU 所做的），也可以打造定制化硬件更高效地运行。</p>
+      <p><strong>最典型的例子是混合专家模型（MoE）：</strong>涉及大量矩阵乘法，在芯片硬件上体现为晶体管里实实在在的物理乘法器。做 MoE 时这些乘法器里<strong>很多是零</strong>——"为什么还要费力去乘零呢？你要花时间，而且要耗能。"博通把芯片设计成具备<strong>稀疏核心</strong>：不是乘法器核心，而是通信捷径，<strong>遇到零就绕过</strong>。通用 GPU 做不到这一点——必须在软件内核中实现来绕过零，而硬件中是<strong>硬编码在晶体管里</strong>绕过，"你可以想象，这能省下多少时间、功耗和成本"。</p>
+      <p><strong>第二个例子是用于改善 KV cache 的 SRAM：</strong>可以放更多，但在 GPU 上无法一刀切地决定放多少 SRAM——这取决于模型类型以及希望保留多少 KV cache。这体现了 XPU 在硬件上的定制化，"几乎就像是把你的模型、以及模型在推理中所驱动的工作负载类型，与硬件相匹配"。</p>
+      <p><strong>未来趋势：</strong>目前大多数客户是每一代做一款 XPU。他预期随着客户越来越熟悉在自己的 XPU 上驱动硬件、向下深入到晶体管层面，<strong>会开始在每一代打造不止一款 XPU</strong>——也许一款用于训练、一款用于推理；即便推理，从解码到推理（reasoning）也可能各有一款。<strong>"XPU 的趋势实际上会加速并扩散，而不是停止。"</strong></p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="ct">结束语中的日程</div>
+    <p>博通于 <strong>12 月 10 日（周四）</strong>在巴克莱第 24 届全球科技大会演讲；计划于 <strong>2027 年 3 月 3 日（周三）</strong>美股收盘后公布 FY2027 第一季度财报，电话会太平洋时间下午 2:00。音频回放将在官网投资者板块保留一年。</p>
+  </div>
+</section>
+
+<!-- ================= 14. 风险与结论 ================= -->
+<section id="risk">
+  <div class="sec-head"><span class="sec-num">14</span><h2>多空对照与最终结论</h2></div>
+
+  <div class="two">
+    <div class="panel bull">
+      <div class="pt">支撑逻辑（多方）</div>
+      <ul>
+        <li>收入、利润、AI 收入全面超预期，Q1 指引 387 亿（+100%）强于预期。</li>
+        <li>FY27 AI 指引从 1,150 亿<strong>上调至 1,250 亿</strong>，说明 FY27 TPU 量未被明显下修。</li>
+        <li>XPU 从 1 家 1 款走到 4 家 4 款，FY24–FY26 收入增长 5 倍，路线图排到 2029 年以后。</li>
+        <li>5 家前沿模型厂商全部合作，覆盖 >80% 的 AI 负载。</li>
+        <li>网络三条曲线（Scale Across/Out/Up）同时打开，Tomahawk 7 明年下半年推出且爬坡更快。</li>
+        <li>营业利润率守住 66%，费用率降至 11.3%，经营杠杆真实存在。</li>
+        <li>RVS 敞口 FY27 末约 500 亿，<strong>低于市场按峰值估算的 720 亿</strong>；当前仅 15 亿。</li>
+        <li>Anthropic 已 IPO，付款能力改善，且未来将逐步不再依赖博通支撑。</li>
+        <li>估值已从"挑战英伟达"的高期待回落至 FY27 约 15 倍 PE，竞争威胁已反映。</li>
+      </ul>
+    </div>
+    <div class="panel bear">
+      <div class="pt">压制逻辑（空方）</div>
+      <ul>
+        <li><strong>毛利率结构性下行</strong>：XPU 占比升 + HBM 含量升，HBM 几乎不赚钱；Q1 指引 71%，低于预期 72.63%。</li>
+        <li><strong>FY28 只定性不定量</strong>，2,300 亿被两次追问后拒绝重申。</li>
+        <li>FY28 需比 FY27 多出 1,050 亿，而云厂商 capex 增速从 +40% 骤降至 +10–15%，只能靠份额提升与非超大规模客户。</li>
+        <li>联发科进谷歌 TPU 已成定局（降本驱动），份额与定价压力将在 FY28 及以后体现。</li>
+        <li>OpenAI ARR 约 500 亿、两个月零增长、低于内部目标近 20%，FY28 的 600 亿（占 26%）需打折。</li>
+        <li>数据中心审批收紧：得州暂停至 2027 立法会期、俄亥俄 14+ 市镇限制、9 州州长承诺或实施暂停。</li>
+        <li>FY28 约 40 个站点只按 60% 落地估算，执行风险不小。</li>
+        <li>缺电时 ASIC 不如 GPU（每瓦 token、可转租性），结构性劣势。</li>
+        <li>抵押物是单一客户单一架构的定制 XPU，残值风险已回到博通资产负债表，市场可能提前按或有负债杀估值。</li>
+        <li>股息增速跟不上现金流增速，回报更多依赖回购。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout red" style="margin-top:26px">
+    <div class="ct">最终结论（海豚君）</div>
+    <p>博通这次财报整体好于预期，收入、利润和 AI 收入都超过市场预期，下季度指引也不错，公司还上调了下一财年的 AI 收入目标。</p>
+    <p>有瑕疵的是，定制芯片本身毛利率偏低，里面打包的 HBM 又越来越多，这部分几乎不赚钱，所以毛利率还在往下走。利润能涨，靠的是收入做大以后把费用摊薄，后面能不能守住利润率，就看收入能不能继续高增长。</p>
+    <p>最关键的是再往后一年的目标。管理层这次没给具体数字，两次追问都没正面回答。<strong>上调明年目标能先稳住股价，但后面的增量主要靠 Anthropic、OpenAI 这类要融资付款的 AI 实验室，长期目标只给定性说法，市场还是很难放心。</strong></p>
+    <p>在当前相对脆弱的市场中，更倾向于从悲观情景（将 AI 实验室的订单"打个折"）来看待公司，<strong>对当前价格保持谨慎</strong>。</p>
+  </div>
+
+  <div class="foot">
+    <p><b>资料来源：</b>①海豚研究《博通：AI 大单看着香，但客户真付得起吗？》（原创 海豚君，2026 年 12 月 10 日 10:17）；②《博通 FY2026 Q4 业绩电话会｜AI 收入暴增 245%，全年 AI 指引上调至 1250 亿美元，自研 XPU 正从通用 GPU 手中快速抢份额》（404K，2026 年 12 月 10 日 07:15）。</p>
+    <p><b>口径提示：</b>文中"核心经营利润／核心经营费用"为海豚君口径（含股权激励），"营业利润／营业利润率"为公司 non-GAAP 口径（不含股权激励），二者不可直接混用。FY28 站点数量（约 40 个）与"至少 4 款／至少 5 款 XPU"在不同段落存在表述差异，已按原文分别标注。</p>
+    <p><b>免责声明：</b>本文件为公开资料的观点整理与数据汇总，不构成任何投资建议。所有前瞻性数字均为公司指引或第三方测算，实际结果可能存在重大差异。</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+// 滚动高亮导航
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    for (var i=0;i<secs.length;i++){
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

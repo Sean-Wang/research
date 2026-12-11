@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="report-title" content="Marvell×Lumentum：情绪与2028放量">
+<meta name="report-date" content="2026-12-10">
+<meta name="report-category" content="人物访谈">
+<meta name="description" content="两位 CEO 同台逐条回应「2028 年之问」：定制芯片明年翻倍、后年 3 倍，scale-up 光学从 0 到 10 亿美元年化，110 亿协同的三段式拆解，可插拔业务模式不变的承诺，以及停掉 U115 的真实原因。附美股与 ETF 映射、并购套利价差与三情景推演。">
+<meta name="report-cover" content="MRVL">
+<meta name="report-tags" content="Marvell,MRVL,Lumentum,LITE,光互连,CPO,NPO,OCS,XPU,并购套利">
+<meta name="source-title" content="Marvell 与 Lumentum CEO 同台：AI 基本面没变，变的只是情绪">
+<title>Marvell 与 Lumentum：AI 基本面没变，变的只是情绪</title>
+<style>
+  :root{
+    --ink:#12181f;
+    --ink-2:#3c4652;
+    --ink-3:#6d7885;
+    --ink-4:#96a0ab;
+    --line:#e4e8ed;
+    --line-2:#eef1f4;
+    --bg:#ffffff;
+    --bg-soft:#f7f8fa;
+    --bg-warm:#fbf9f6;
+    --accent:#0b6b5e;
+    --accent-soft:#e6f2ef;
+    --copper:#b0742f;
+    --copper-soft:#f8f0e4;
+    --up:#c0392b;
+    --down:#1e8449;
+    --blue:#2a5b8f;
+    --blue-soft:#eaf1f8;
+    --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.78;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent)}
+
+  /* ---------- progress ---------- */
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:76px 40px 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:22px;
+  }
+  .kicker span.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(28px,4.4vw,50px);
+    line-height:1.28;
+    font-weight:700;
+    letter-spacing:-.01em;
+    max-width:960px;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .deck{
+    margin-top:22px;max-width:820px;font-size:17px;color:var(--ink-2);line-height:1.85;
+  }
+  .metagrid{
+    margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .metagrid div{background:#fff;padding:16px 18px}
+  .metagrid dt{font-size:11px;letter-spacing:.1em;color:var(--ink-4);text-transform:uppercase;margin-bottom:5px}
+  .metagrid dd{font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5}
+
+  /* ---------- layout ---------- */
+  .layout{max-width:1180px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:210px 1fr;gap:56px;align-items:start}
+  aside.toc{
+    position:sticky;top:36px;padding:44px 0;font-size:12.5px;line-height:1.6;
+  }
+  aside.toc .toc-title{font-size:10.5px;letter-spacing:.16em;color:var(--ink-4);margin-bottom:14px;font-weight:600}
+  aside.toc a{
+    display:block;color:var(--ink-3);text-decoration:none;padding:5px 0 5px 12px;
+    border-left:1.5px solid var(--line-2);transition:.18s;
+  }
+  aside.toc a:hover{color:var(--accent);border-left-color:var(--accent-soft)}
+  aside.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  article{padding:44px 0 100px;min-width:0}
+
+  /* ---------- typography ---------- */
+  h2{
+    font-family:var(--serif);font-size:27px;line-height:1.4;font-weight:700;
+    margin:64px 0 8px;padding-top:8px;letter-spacing:-.005em;
+  }
+  h2:first-child{margin-top:0}
+  h2 .num{
+    display:inline-block;font-family:var(--mono);font-size:12px;color:var(--accent);
+    font-weight:600;letter-spacing:.08em;vertical-align:middle;
+    margin-right:12px;padding:2px 8px;border:1px solid var(--accent-soft);
+    background:var(--accent-soft);border-radius:2px;transform:translateY(-2px);
+  }
+  h3{
+    font-size:16.5px;font-weight:700;margin:32px 0 10px;color:var(--ink);
+    padding-left:11px;border-left:3px solid var(--copper);
+    line-height:1.5;
+  }
+  h4{font-size:14px;font-weight:700;margin:20px 0 6px;color:var(--ink-2)}
+  p{margin:13px 0;color:var(--ink-2)}
+  p strong{color:var(--ink);font-weight:600}
+  .lead{font-size:16.5px;color:var(--ink-2);line-height:1.9}
+  ul,ol{margin:13px 0 13px 2px;padding-left:20px;color:var(--ink-2)}
+  li{margin:7px 0;padding-left:3px}
+  li::marker{color:var(--ink-4)}
+  li strong{color:var(--ink);font-weight:600}
+  hr{border:0;border-top:1px solid var(--line-2);margin:40px 0}
+
+  /* ---------- pull quote ---------- */
+  blockquote{
+    margin:26px 0;padding:20px 26px;background:var(--bg-warm);
+    border-left:3px solid var(--copper);
+    font-family:var(--serif);font-size:18.5px;line-height:1.7;color:var(--ink);
+    font-weight:600;letter-spacing:.01em;
+  }
+  blockquote cite{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-4);font-style:normal;font-weight:500;margin-top:10px;letter-spacing:.06em}
+
+  /* ---------- data cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+  .card{background:#fff;padding:18px 18px 16px}
+  .card .k{font-size:11px;color:var(--ink-4);letter-spacing:.06em;margin-bottom:8px;line-height:1.4}
+  .card .v{font-size:25px;font-weight:700;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .card .v small{font-size:13px;font-weight:600;color:var(--ink-3);margin-left:2px}
+  .card .s{font-size:11.5px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+  .card.accent .v{color:var(--accent)}
+  .card.copper .v{color:var(--copper)}
+  .card.up .v{color:var(--up)}
+
+  /* ---------- callout ---------- */
+  .note{
+    background:var(--bg-soft);border:1px solid var(--line);padding:18px 22px;margin:24px 0;
+    font-size:14px;line-height:1.75;color:var(--ink-2);
+  }
+  .note .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:.12em;font-weight:700;
+    color:var(--accent);background:var(--accent-soft);padding:2px 8px;margin-bottom:9px;border-radius:2px;
+  }
+  .note.warn .tag{color:var(--up);background:#fbeceb}
+  .note.warn{border-left:3px solid var(--up)}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto;margin:26px 0;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+  th{
+    background:var(--bg-soft);text-align:left;padding:11px 14px;font-weight:600;
+    font-size:11.5px;letter-spacing:.05em;color:var(--ink-3);
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:12px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.65}
+  tr:last-child td{border-bottom:0}
+  td strong{color:var(--ink)}
+  .tick{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:2px;font-weight:600;white-space:nowrap}
+  .pill.bull{background:#fbeceb;color:var(--up)}
+  .pill.bear{background:#e9f5ee;color:var(--down)}
+  .pill.neu{background:var(--bg-soft);color:var(--ink-3)}
+  .pill.core{background:var(--accent-soft);color:var(--accent)}
+
+  /* ---------- figure ---------- */
+  figure{margin:30px 0}
+  .figbox{border:1px solid var(--line);background:#fff;padding:26px 22px 18px}
+  figcaption{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.65;padding-left:2px}
+  figcaption b{color:var(--ink-2);font-weight:600}
+  .figh{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:18px;letter-spacing:.02em}
+  .figh span{font-weight:500;color:var(--ink-4);font-size:11.5px;margin-left:8px;letter-spacing:0}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .lg{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+  .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;margin:30px 0;padding-left:0}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
+  .tl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tl-item{position:relative;padding-top:34px}
+  .tl-item::before{
+    content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);
+  }
+  .tl-item:nth-child(2)::before{border-color:var(--copper)}
+  .tl-item:nth-child(3)::before{background:var(--accent);border-color:var(--accent)}
+  .tl-y{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:4px}
+  .tl-item:nth-child(2) .tl-y{color:var(--copper)}
+  .tl-t{font-size:14px;font-weight:700;margin-bottom:8px}
+  .tl-item ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.7}
+  .tl-item li{margin:4px 0}
+
+  /* ---------- contrast ---------- */
+  .contrast{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+  .contrast>div{background:#fff;padding:20px 22px}
+  .contrast .ch{font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+  .contrast .mood .ch{color:var(--down)}
+  .contrast .fund .ch{color:var(--accent)}
+  .contrast ul{padding-left:17px;margin:0;font-size:13px}
+  .contrast li{margin:8px 0;line-height:1.65}
+
+  /* ---------- section divider ---------- */
+  .sec-note{font-size:12.5px;color:var(--ink-4);margin:-2px 0 18px;letter-spacing:.02em}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:44px 40px 60px}
+  .foot-in{max-width:1180px;margin:0 auto;font-size:12px;color:var(--ink-3);line-height:1.85}
+  .foot-in h5{font-size:12px;letter-spacing:.12em;color:var(--ink-2);margin-bottom:10px;font-weight:700}
+  .foot-in p{margin:8px 0;font-size:12px;color:var(--ink-3)}
+  .foot-in .src{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-4)}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding:0 22px}
+    aside.toc{display:none}
+    .hero{padding:52px 22px 32px}
+    .metagrid{grid-template-columns:1fr 1fr}
+    article{padding:32px 0 70px}
+    .contrast{grid-template-columns:1fr}
+    .tl-row{grid-template-columns:1fr;gap:8px}
+    .tl::before{display:none}
+    .tl-item{padding-top:18px}
+    .tl-item::before{top:24px}
+    h2{font-size:22px;margin-top:48px}
+    .figbox{padding:18px 12px 14px}
+    footer{padding:32px 22px 44px}
+  }
+  @media print{
+    aside.toc,#bar{display:none}
+    .layout{grid-template-columns:1fr}
+    h2{page-break-after:avoid}
+    figure{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="kicker"><span class="dot"></span>深度研读 · 巴克莱第24届全球科技大会</div>
+  <h1>Marvell 与 Lumentum CEO 同台：<br>AI 基本面没变，<em>变的只是情绪</em></h1>
+  <p class="deck">
+    这是一场被市场情绪反复误读的炉边谈话。两位 CEO 用同一套数字回答了同一个问题——「2028 年会不会崩」。
+    定制芯片明年翻倍、后年到 3 倍；scale-up 光学从 0 做到 10 亿美元年化，再走向数十亿；
+    两家公司一年内凭空多出 160 亿美元营收。而同期，两家公司的股价从高点回撤约四成。
+  </p>
+  <dl class="metagrid">
+    <div><dt>时间</dt><dd>2026 年 12 月 10 日发布<br>（对话发生于 12 月上旬）</dd></div>
+    <div><dt>场合</dt><dd>巴克莱第 24 届<br>全球科技大会 · 炉边谈话</dd></div>
+    <div><dt>对话人</dt><dd>Matt Murphy<br>Marvell 董事长兼 CEO</dd></div>
+    <div><dt>对话人</dt><dd>Michael Hurlston<br>Lumentum 总裁兼 CEO</dd></div>
+  </dl>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">目录</div>
+    <a href="#s0">导读：一句话结论</a>
+    <a href="#s1">一、AI 需求与 2028 之问</a>
+    <a href="#s2">二、交易逻辑：scale-up 与 scale-in</a>
+    <a href="#s3">三、光互连整合与交换机份额</a>
+    <a href="#s4">四、110 亿美元协同从哪来</a>
+    <a href="#s5">五、可插拔市场与光互连策略</a>
+    <a href="#s6">六、非数据中心与资本配置</a>
+    <a href="#s7">七、激光器不是周期性生意</a>
+    <a href="#s8">八、UAL 专用交换芯片为何停止</a>
+    <a href="#s9">核心数据总表</a>
+    <a href="#s10">投资映射：美股与 ETF</a>
+    <a href="#s11">三情景与仓位框架</a>
+    <a href="#s12">观察清单与风险</a>
+  </aside>
+
+  <article>
+
+    <!-- ============ 导读 ============ -->
+    <h2 id="s0"><span class="num">00</span>导读：这篇访谈真正的信息量在哪</h2>
+    <p class="lead">
+      表面上看，这是一场为 1150 亿美元并购辩护的公关对话。但剔除立场，两位 CEO 实际交付了三组可验证的硬信息：
+      <strong>指引（guidance）、项目储备（backlog of design wins）、技术路线（roadmap）</strong>。
+      三者指向同一个判断——2027 年的增长不是一次性冲高，2028 年才是规模真正放大的一年。
+    </p>
+
+    <div class="cards">
+      <div class="card accent"><div class="k">合并后营收指引</div><div class="v">330<small>亿美元</small></div><div class="s">Marvell 220 亿+ / Lumentum 105 亿</div></div>
+      <div class="card copper"><div class="k">2030 年增量营收协同</div><div class="v">110<small>亿美元</small></div><div class="s">毛利率 &gt;60%，约占合并营收 10%</div></div>
+      <div class="card"><div class="k">2030 年成本节约</div><div class="v">30<small>亿美元</small></div><div class="s">较最初公布的 10 亿上调 3 倍</div></div>
+      <div class="card"><div class="k">2030 年营业利润</div><div class="v">100<small>亿美元</small></div><div class="s">对应 EPS &gt; 5 美元</div></div>
+    </div>
+
+    <p>
+      这三组数字构成了整场对话的骨架。而对话真正锋利的地方，在于它对「市场在担心什么」的正面回击：
+      10 月中旬，投资人问的是「你们怎么跟得上这么多需求」；到了 11 月中旬、尤其是 12 月，
+      问题变成了「天哪，世界要崩塌了」。Hurlston 的回应只有一句——
+    </p>
+
+    <blockquote>
+      「从 10 月中旬股价远高于 1000 美元的时候到今天，业务本身没有任何变化。如果说有，那就是数字变得强得多了。」
+      <cite>MICHAEL HURLSTON · LUMENTUM CEO</cite>
+    </blockquote>
+
+    <div class="contrast">
+      <div class="mood">
+        <div class="ch">情绪面：10 月中 → 12 月</div>
+        <ul>
+          <li>提问从「怎么跟上需求」变成「世界要崩塌了」</li>
+          <li>Lumentum 股价自 1000 美元以上大幅回落</li>
+          <li>11 月美股因 AI 交易出现显著回调，标普 500 进入技术性调整</li>
+          <li>市场对 2028 年资本开支「空气袋」的担忧集中爆发</li>
+        </ul>
+      </div>
+      <div class="fund">
+        <div class="ch">基本面：同期实际发生的事</div>
+        <ul>
+          <li>Marvell 2027 年营收指引从 200 亿上调至 <strong>220 亿以上</strong></li>
+          <li>Lumentum S-4 文件显示营收预期 <strong>105 亿美元</strong>，远高于市场一致预期</li>
+          <li>scale-up 光学已<strong>开始向英伟达出货</strong>，延续至 2028 全年</li>
+          <li>1,520 个 XPU attach 项目，客户<strong>已支付可观 NRE 并作出部署承诺</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="tag">阅读提示</span>
+      本文严格按原对话的八个议题顺序展开，逐条保留全部数字、论据与比喻，不做观点合并。
+      第九节起为基于文章内容延伸的<strong>投资映射与情景分析</strong>，属于分析推演，非原文内容，已单独标注。
+    </div>
+
+    <!-- ============ 一 ============ -->
+    <h2 id="s1"><span class="num">01</span>AI 需求前景与「2028 年之问」</h2>
+    <p class="sec-note">原文议题：AI需求前景与2028年之问 ｜ 关键词：指引上调、翻倍到 3 倍、10 亿美元年化</p>
+
+    <p>
+      主持人 Tom O'Malley 开门见山：市场对 2027 年比较放心，真正的疑问在 2028 年——土地、电力、厂房（land / power / shell）这些物理约束会不会在 2028 年集中兑现，把需求曲线压平。
+    </p>
+
+    <h3>1.1 Marvell 侧：2027 不是一次性冲高</h3>
+    <p>
+      Murphy 给出的第一个事实是<strong>指引的连续上调</strong>：最新财报给出的 2027 年展望，「比投资者日时好得多，也比上一次财报时好得多」。
+      他明确表示，推动 2027 年增长的因素，<strong>会在 2028 年继续强劲延伸</strong>——这是对「2027 见顶论」最直接的反驳。
+    </p>
+    <p>随后他拆解了三条主线：</p>
+    <ul>
+      <li>
+        <strong>定制业务（XPU）：明年翻倍，后年增长到 3 倍。</strong>
+        结构上是「少数几个规模较大的 XPU 项目」+「1,520 个额外的 XPU attach 项目」。
+      </li>
+      <li>
+        <strong>这些项目不是意向，是已付费的承诺。</strong>
+        客户已经投入资金，支付了可观的 NRE（一次性工程费用），并承诺把这些器件部署进自己的机群。
+        替换对象通常是现有的通用产品与标准方案——即用定制方案替代商用现货。
+      </li>
+      <li>
+        <strong>XPU 侧还有一家新的旗舰客户即将上线</strong>，其自身前景同样非常乐观。
+        这些项目<strong>从 2027 年开始，但 2028 年才是规模大得多的一年</strong>。
+      </li>
+    </ul>
+
+    <h3>1.2 互连侧：scale-up 光学从 0 到 10 亿美元</h3>
+    <p>
+      这是全篇最硬的一个数据点。Murphy 说，单看 Marvell 自己的 scale-up 光学业务，
+      <strong>今年（2026）收入为 0 美元</strong>；而按上周开场陈述的说法，
+      <strong>到 2027 年某个时候，这块业务的年化收入将达到 10 亿美元</strong>。
+    </p>
+    <p>他紧接着补了一句方法论上的判断，这句话值得单独拎出来：</p>
+    <blockquote>
+      「业务不会从零做到 10 亿美元，然后又回落。通常不是这样运作的。我从没见过哪条产品线能在一年内从零做到 10 亿美元的年化收入。这块业务到 2028 年及以后会继续增长到数十亿美元。」
+      <cite>MATT MURPHY · MARVELL CEO</cite>
+    </blockquote>
+
+    <h3>1.3 一个被忽略的算术：即便资本开支放缓，也能达标</h3>
+    <p>
+      Murphy 提出了一个反直觉的论证：<strong>只要定制业务和 scale-up 这两条线成立，其余业务根本不需要增长太多</strong>。
+      因为<strong>市场当前的预期本身已经隐含了明显的增速放缓</strong>——换句话说，共识预测里已经装了一个「悲观假设」，
+      而定制与 scale-up 的增量足以把这个缺口填上。这意味着当前估值的容错空间比表面看起来更大。
+    </p>
+
+    <figure>
+      <div class="figbox">
+        <div class="figh">图 1 · 一年之内，两家公司的营收预期如何「凭空」翻倍<span>单位：十亿美元</span></div>
+        <svg viewBox="0 0 760 340" role="img" aria-label="Marvell与Lumentum营收预期对比柱状图">
+          <!-- grid -->
+          <g stroke="#eef1f4" stroke-width="1">
+            <line x1="80" y1="280" x2="720" y2="280"/>
+            <line x1="80" y1="244.7" x2="720" y2="244.7"/>
+            <line x1="80" y1="209.4" x2="720" y2="209.4"/>
+            <line x1="80" y1="174.1" x2="720" y2="174.1"/>
+            <line x1="80" y1="138.8" x2="720" y2="138.8"/>
+            <line x1="80" y1="103.5" x2="720" y2="103.5"/>
+            <line x1="80" y1="68.2" x2="720" y2="68.2"/>
+          </g>
+          <g font-size="10.5" fill="#96a0ab" font-family="-apple-system,sans-serif" text-anchor="end">
+            <text x="70" y="284">0</text>
+            <text x="70" y="248.7">50</text>
+            <text x="70" y="213.4">100</text>
+            <text x="70" y="178.1">150</text>
+            <text x="70" y="142.8">200</text>
+            <text x="70" y="107.5">250</text>
+            <text x="70" y="72.2">300</text>
+          </g>
+
+          <!-- MRVL -->
+          <rect x="138.7" y="188.2" width="44" height="91.8" fill="#d9dde3"/>
+          <rect x="190.7" y="124.7" width="44" height="155.3" fill="#0b6b5e"/>
+          <text x="160.7" y="181" font-size="11.5" fill="#6d7885" text-anchor="middle" font-family="-apple-system,sans-serif">130</text>
+          <text x="212.7" y="117" font-size="12.5" fill="#0b6b5e" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">220+</text>
+
+          <!-- LITE -->
+          <rect x="352" y="254.6" width="44" height="25.4" fill="#d9dde3"/>
+          <rect x="404" y="205.9" width="44" height="74.1" fill="#b0742f"/>
+          <text x="374" y="247" font-size="11.5" fill="#6d7885" text-anchor="middle" font-family="-apple-system,sans-serif">36</text>
+          <text x="426" y="198" font-size="12.5" fill="#b0742f" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">105</text>
+
+          <!-- 合计 -->
+          <rect x="565.3" y="163.5" width="44" height="116.5" fill="#d9dde3"/>
+          <rect x="617.3" y="50.6" width="44" height="229.4" fill="#2a5b8f"/>
+          <text x="587.3" y="156" font-size="11.5" fill="#6d7885" text-anchor="middle" font-family="-apple-system,sans-serif">165</text>
+          <text x="639.3" y="43" font-size="12.5" fill="#2a5b8f" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">325</text>
+
+          <!-- x labels -->
+          <g font-size="12" fill="#3c4652" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="600">
+            <text x="186.7" y="302">Marvell</text>
+            <text x="400" y="302">Lumentum</text>
+            <text x="613.3" y="302">合计</text>
+          </g>
+          <g font-size="10.5" fill="#96a0ab" text-anchor="middle" font-family="-apple-system,sans-serif">
+            <text x="186.7" y="320">FY2027</text>
+            <text x="400" y="320">FY2027</text>
+            <text x="613.3" y="320">2027 年</text>
+          </g>
+        </svg>
+        <div class="lg">
+          <span><i style="background:#d9dde3"></i>一年前市场一致预期</span>
+          <span><i style="background:#0b6b5e"></i>Marvell 最新指引</span>
+          <span><i style="background:#b0742f"></i>Lumentum S-4 披露</span>
+          <span><i style="background:#2a5b8f"></i>合计</span>
+        </div>
+      </div>
+      <figcaption>
+        <b>数据来源：</b>文中 Murphy 原话——「一年前，市场对 Marvell 2027 年的一致预期是 130 亿美元，对 Lumentum 是 36 亿美元，合计 165 亿；
+        现在合计是 33（即 330 亿量级），他的 S-4 是 10.5，我的是 22 以上。」<br>
+        <b>口径说明：</b>220+105=325，文中四舍五入表述为「33」（十亿）。<b>结论：</b>一年之内，160 亿美元的增量营收「就这么凭空出现了」。
+      </figcaption>
+    </figure>
+
+    <h3>1.4 Lumentum 侧：2028 年有两个额外引擎</h3>
+    <p>Hurlston 从光学视角补充了三条时间线：</p>
+    <ul>
+      <li>
+        <strong>2027 年下半年：</strong>刚刚开始向<strong>英伟达</strong>出货 scale-up 光学产品，这波出货会<strong>延续到 2028 年，覆盖整整一个日历年</strong>。
+      </li>
+      <li>
+        <strong>2028 年引擎一 —— scale-in：</strong>与 Murphy 团队合作，把 Marvell 定位成 <strong>scale-in 领域首屈一指的 EIC（电子集成电路）公司</strong>。
+      </li>
+      <li>
+        <strong>2028 年引擎二 —— OCS（光路交换）：</strong>一个「围绕 OCS 的独特机会，<strong>每个机架一台</strong>」。这是一个按机架数量线性放量的生意。
+      </li>
+    </ul>
+
+    <div class="note">
+      <span class="tag">关键判断</span>
+      两位 CEO 对 2028 年的回答不是「我们相信需求会好」，而是给出了<strong>三条已经在执行的物理管线</strong>：
+      英伟达的 scale-up 光学出货（已开始）、scale-in 的 EIC 方案（与 Marvell 联合）、OCS 的每机架一台（已在合作）。
+      这三条线都不依赖「AI 资本开支是否超预期」这个宏观变量，而依赖已经签下的项目。
+    </div>
+
+    <!-- ============ 二 ============ -->
+    <h2 id="s2"><span class="num">02</span>交易逻辑：为什么必须是 scale-up 与 scale-in</h2>
+    <p class="sec-note">原文议题：交易逻辑：scale-up 与 scale-in ｜ 关键词：终局整合、全栈方案、shoreline</p>
+
+    <p>
+      主持人把问题问得很准：这笔交易表面看是垂直整合，但本质更像是「把正变得越来越重要的激光技术，带入前端半导体设计」，
+      从而形成一个平台，去赢今天赢不到的市场——甚至很多情况下是今天还不存在的市场。到底是 scale-in 还是 scale-up？
+    </p>
+
+    <h3>2.1 Hurlston：这不是突然的决定，是把趋势推到终局</h3>
+    <p>他的第一反应是「对市场的反应有些惊讶，甚至有点摸不着头脑」，理由是这条路早已有人走：</p>
+    <ul>
+      <li>Marvell 收购了 <strong>Celestial AI</strong>（被他评价为「一笔非常好的收购」）</li>
+      <li><strong>Credo</strong> 收购了 <strong>DustPhotonics</strong></li>
+      <li><strong>Astera Labs</strong> 一直在市场上收购光学资产</li>
+      <li>「我们只是把它推向了终局：<strong>两个行业第一</strong>——一个是光学领域的半导体第一，一个是光学前端方案第一。」</li>
+    </ul>
+    <p>
+      他的判断是：这个趋势「一直存在，已经暗流涌动相当长时间」，而这笔交易把它推到了极致。
+    </p>
+
+    <h3>2.2 为什么是「方案」而不是「器件」——英伟达是唯一的例外</h3>
+    <p>这是理解整笔交易的技术钥匙。Hurlston 说得很直白：</p>
+    <ul>
+      <li>
+        <strong>英伟达是一家独特的公司</strong>——因为它有出色的光学团队，<strong>不需要「解决方案式销售」</strong>，
+        自己就能把光学集成进去。
+      </li>
+      <li>
+        <strong>但第二家客户（11 月财报电话会上宣布、尚未点名）需要的是整体解决方案。</strong>
+        「我们必须推出完整的方案」，而 Marvell 也在这个机会里。
+      </li>
+      <li>
+        Marvell 团队的价值在于：<strong>让光学方案适配他们的交换机，以及他们的部分 TIA 和驱动器</strong>。
+        这是「光学公司自己做不到、芯片公司自己也做不到」的交叉地带。
+      </li>
+    </ul>
+
+    <h3>2.3 scale-in 的技术逻辑：省下 shoreline 与 SerDes 空间</h3>
+    <p>
+      scale-in 的机会被 Hurlston 称为「规模巨大，是一个庞大的机会」。技术路径是：
+      <strong>Lumentum 的激光器 → Marvell 的封装、TIA 和驱动器 → 完整方案</strong>。
+    </p>
+    <p>为什么必须是完整方案？他给出了两个具体的物理约束：</p>
+    <ul>
+      <li><strong>节省芯片边缘空间（shoreline）</strong>——光学接口占用的芯片边缘是稀缺资源</li>
+      <li><strong>节省原本要占用半导体内部的 SerDes 空间</strong>——把电 SerDes 换成光 I/O，释放出来的面积可以还给计算或存储</li>
+    </ul>
+    <p>
+      这「真正为 scale-in，也就是<strong>光学芯片间互连</strong>，打开了一种全新的上市方式」。
+      注意这里的措辞：不是「更好的产品」，而是「<strong>全新的上市方式（go-to-market）</strong>」——
+      意味着这类产品无法按传统光模块的方式卖，必须由同时掌握电与光的一方来交付。
+    </p>
+
+    <!-- ============ 三 ============ -->
+    <h2 id="s3"><span class="num">03</span>光互连整合的战略价值，与交换机份额的三个「会」</h2>
+    <p class="sec-note">原文议题：光互连整合的战略价值与交换机份额 ｜ 关键词：客户全垒打、SerDes 让位、新 TAM</p>
+
+    <h3>3.1 四个场景的分层：哪些是存量，哪些是全新</h3>
+    <p>Murphy 先做了一个重要的边界划分，避免市场把「所有互连」混为一谈：</p>
+    <ul>
+      <li>
+        <strong>scale-out 与 scale-across 是「今天已经身处的市场」。</strong>
+        他不会说它们成熟——「因为对我们双方来说都在疯狂增长」——但<strong>生态已经建立起来了</strong>：
+        有模块化交付，围绕它有一个生态，双方都提供同类最佳的组件。「这会继续下去。」
+      </li>
+      <li>
+        <strong>真正的增量在 scale-up 与 scale-in。</strong>「我认为最大的就是这两块。」
+      </li>
+    </ul>
+
+    <figure>
+      <div class="figbox">
+        <div class="figh">图 2 · 四个互连场景：存量守成 vs 全新 TAM</div>
+        <div class="tw" style="margin:0;border:0">
+          <table style="min-width:640px">
+            <thead>
+              <tr><th style="width:14%">场景</th><th style="width:26%">物理范围</th><th style="width:20%">光学渗透阶段</th><th style="width:22%">交付形态</th><th style="width:18%">合并后定位</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>scale-up</strong></td>
+                <td>机架内 / 超节点内加速器互连</td>
+                <td><span class="pill bull">刚起步</span> NPO / CPO 导入期</td>
+                <td>板级、托盘级设计，光与交换架构一体</td>
+                <td><span class="pill core">主战场</span></td>
+              </tr>
+              <tr>
+                <td><strong>scale-in</strong></td>
+                <td>芯片间 / 封装内光 I/O</td>
+                <td><span class="pill bull">极早期</span> 全新品类</td>
+                <td>EIC + TIA + Driver + 激光器整体方案</td>
+                <td><span class="pill core">主战场</span></td>
+              </tr>
+              <tr>
+                <td><strong>scale-out</strong></td>
+                <td>机架间 / 集群内</td>
+                <td><span class="pill neu">成熟</span> 200G/lane → 3.2T</td>
+                <td>可插拔光模块，模块化交付</td>
+                <td><span class="pill neu">守成不变</span></td>
+              </tr>
+              <tr>
+                <td><strong>scale-across</strong></td>
+                <td>数据中心之间 / 长距</td>
+                <td><span class="pill neu">成熟</span> 相干光</td>
+                <td>相干 DSP + OCS</td>
+                <td><span class="pill neu">守成 + OCS 增量</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption><b>依据：</b>文中 Murphy 对「scale out / scale across 是今天已身处的市场」与「scale-up / scale-in 是全新 TAM」的明确区分，以及第五节对可插拔「业务模式不变」的表述。</figcaption>
+    </figure>
+
+    <h3>3.2 成本协同不是交易理由，只是「让交易落地的手段」</h3>
+    <p>
+      Murphy 主动澄清了一个容易被误读的点：这笔交易的逻辑之一确实是双方紧密合作能带来<strong>成本协同</strong>，
+      但「<strong>我们做这笔交易并非为此</strong>，成本协同只是帮助交易落地的手段」。
+      真正的理由是整合带来的战略价值。
+    </p>
+
+    <h3>3.3 客户反馈：一个「全垒打」信号</h3>
+    <blockquote>
+      「把这一切整合起来的战略价值，我得告诉你，客户们理解得非常透彻。每一家都说：『这太显而易见了，奇怪你们怎么没早点做。』」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+    <p>
+      他补充了背景：半导体公司和光学公司一直在市场上试图<strong>拼凑</strong>出各种不同的方案——这句话点出了行业此前的状态是「拼接」而非「共设计」。
+      而 Hurlston 从另一个角度给了同一个结论：
+    </p>
+    <blockquote>
+      「竞争对手不喜欢这笔交易，对吧？这也是个很好的信号。」<br>
+      「他们都给你打过电话了。」<br>
+      「非常好的信号。」
+      <cite>MICHAEL HURLSTON / MATT MURPHY 对话片段</cite>
+    </blockquote>
+
+    <h3>3.4 交换机份额：会、会、也会</h3>
+    <p>
+      主持人问：光学产品组合与整合方案，能否把客户带入交换平台？随着 AI TAM 扩大，能否在后端看到交换机份额提升？
+      Murphy 连答三个「会」，然后给出了机制解释：
+    </p>
+    <ul>
+      <li>
+        <strong>在 scale-up 里，光与交换架构的整合是方案的内在要求，你必须做到。</strong>
+        因为这里「你要直接做到<strong>板级和托盘级设计</strong>」，而不是交付一个即插即用的盒子。
+      </li>
+      <li>
+        <strong>在 scale-out 里则是模块化的</strong>：做一个非常好的光模块，交给超大规模云厂商，即插即用，就完成了。
+        两种模式的组织能力完全不同。
+      </li>
+    </ul>
+
+    <h3>3.5 全篇最重要的一句行业判断：SerDes 让位于光</h3>
+    <blockquote>
+      「过去 20 年里，电学 SerDes 的性能与交付一直是网络芯片成功的关键差异化因素。我们看到，未来 10 多年这一点会转变，光整合将成为这种成功的绝对关键。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+    <p>
+      这句话的分量在于：它把一笔并购，上升为一次<strong>技术护城河的迁移</strong>。
+      如果「光整合」取代「SerDes」成为网络芯片的核心竞争力，那么不掌握激光器的芯片公司，将在这个新标准下系统性落后。
+      这也是为什么 Credo、Astera 都在抢光学资产——大家看到的是同一个拐点。
+    </p>
+    <p>
+      至于交换机本身，Murphy 强调这是「<strong>一个新市场，一个正在形成的新 TAM</strong>」。
+      scale-out 一侧 Marvell 也参与、做得不错，但更成熟，且「到目前为止，出于我们谈过的种种原因，它还没有太多光学直接集成到交换机芯片上，
+      <strong>可插拔光模块可能仍然占据最大的一部分</strong>」。而在 scale-up 一侧，「把光学和交换结合起来有着巨大的战略逻辑」。
+    </p>
+
+    <!-- ============ 四 ============ -->
+    <h2 id="s4"><span class="num">04</span>110 亿美元协同效应：来源、算术与底气</h2>
+    <p class="sec-note">原文议题：110亿美元协同效应的来源与依据 ｜ 关键词：三大来源、10% 营收占比、大数定律</p>
+
+    <p>
+      主持人的质疑很合理：一笔大额交易（原文此处表述为「250 亿美元」，与公开披露的 1,150 亿美元企业价值口径不一致，
+      疑为口误或语音转写错误），其中 110 亿美元是协同效应，这个数字很大。
+      市场普遍认为 110 亿<strong>太高</strong>。
+    </p>
+
+    <h3>4.1 先厘清口径</h3>
+    <p>
+      Murphy 的第一句回应是纠正口径：这是<strong>合并口径</strong>，「委托书会显示，合并后，当时不含是 104，含是 115」。
+      即交易对价<strong>不含债务约 1,040 亿美元，含债务（企业价值）约 1,150 亿美元</strong>。
+      这一点很关键——110 亿协同对应的分母是 1,150 亿企业价值，而非 250 亿。
+    </p>
+
+    <h3>4.2 底气从哪来：一年内凭空多出 160 亿美元</h3>
+    <p>他没有直接辩护 110 亿，而是先给了一个「感受势头」的数据点：</p>
+    <ul>
+      <li>一年前，市场对 Marvell 2027 年的一致预期是 <strong>130 亿美元</strong></li>
+      <li>一年前，市场对 Lumentum 的一致预期是 <strong>36 亿美元</strong></li>
+      <li>合计 <strong>165 亿美元</strong></li>
+      <li>现在：Marvell <strong>220 亿以上</strong>，Lumentum S-4 显示 <strong>105 亿</strong></li>
+      <li>「也就是说，<strong>160 亿美元的增量就这么出现了。凭空出现了。</strong>」</li>
+    </ul>
+    <p>
+      他的结论是：「我认为两家公司当时的预测都偏保守。市场起来了。我认为 scale-up 已经起飞。
+      原因都在那里，但一年里，33 当中就多出了 160 亿美元。」
+    </p>
+
+    <h3>4.3 110 亿的三个来源</h3>
+    <p>Murphy 承认「目前还无法精确量化」，但给出了类别与排序：</p>
+    <ol>
+      <li><strong>scale-up</strong>——「我认为 scale-up 最大」</li>
+      <li><strong>scale-in</strong></li>
+      <li><strong>OCS</strong>——「再加上一定程度的 OCS，具体要看实际情况」</li>
+    </ol>
+    <p>
+      支撑这些类别的，是一个已经发生的商业信号：双方<strong>已经在 OCS 上合作</strong>，
+      用的是 Marvell 的 DSP 和 TIA 驱动技术加上 Lumentum 的光学。
+      新进入的 OCS 客户并不具备现有玩家那样的全部专业能力，「这对他们是新技术」。
+      客户的原话是：「这太好了。如果你们能<strong>一起来找我们</strong>，帮我们把它落地，
+      我们会比……得去和一堆不同的合作伙伴合作那种方式更愿意考虑。」
+    </p>
+
+    <h3>4.4 110 亿的拆解：从营收协同到 EPS 5 美元</h3>
+    <p>
+      Hurlston 补了一个非常实用的参照系：「Matt 昨天提过一点，就是每股 30 美元升到 35 美元。
+      如果他自己最终做到 35 美元，那加上 Lumentum 他就会做到 40 美元。」
+      而公开披露的口径更保守：<strong>合并后 EPS 有望超过 5 美元</strong>。
+    </p>
+
+    <figure>
+      <div class="figbox">
+        <div class="figh">图 3 · 110 亿美元协同如何变成 100 亿美元营业利润<span>2030 年口径，单位：十亿美元</span></div>
+        <svg viewBox="0 0 760 360" role="img" aria-label="协同效应瀑布图">
+          <g stroke="#eef1f4" stroke-width="1">
+            <line x1="60" y1="300" x2="720" y2="300"/>
+            <line x1="60" y1="256.7" x2="720" y2="256.7"/>
+            <line x1="60" y1="213.3" x2="720" y2="213.3"/>
+            <line x1="60" y1="170" x2="720" y2="170"/>
+            <line x1="60" y1="126.7" x2="720" y2="126.7"/>
+            <line x1="60" y1="83.3" x2="720" y2="83.3"/>
+            <line x1="60" y1="40" x2="720" y2="40"/>
+          </g>
+          <g font-size="10.5" fill="#96a0ab" text-anchor="end" font-family="-apple-system,sans-serif">
+            <text x="50" y="304">0</text>
+            <text x="50" y="260.7">20</text>
+            <text x="50" y="217.3">40</text>
+            <text x="50" y="174">60</text>
+            <text x="50" y="130.7">80</text>
+            <text x="50" y="87.3">100</text>
+            <text x="50" y="44">120</text>
+          </g>
+
+          <!-- connectors -->
+          <g stroke="#c8ced6" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="190" y1="61.7" x2="250" y2="61.7"/>
+            <line x1="350" y1="157" x2="410" y2="157"/>
+            <line x1="510" y1="92" x2="570" y2="92"/>
+          </g>
+
+          <!-- bars -->
+          <rect x="90" y="61.7" width="100" height="238.3" fill="#0b6b5e"/>
+          <text x="140" y="52" font-size="13" font-weight="700" fill="#0b6b5e" text-anchor="middle" font-family="-apple-system,sans-serif">+110</text>
+          <text x="140" y="322" font-size="11" fill="#3c4652" text-anchor="middle" font-family="-apple-system,sans-serif">增量营收协同</text>
+          <text x="140" y="338" font-size="10" fill="#96a0ab" text-anchor="middle" font-family="-apple-system,sans-serif">scale-up 最大</text>
+
+          <rect x="250" y="61.7" width="100" height="95.3" fill="#c9b8a3"/>
+          <text x="300" y="52" font-size="13" font-weight="700" fill="#8a7256" text-anchor="middle" font-family="-apple-system,sans-serif">−44</text>
+          <text x="300" y="322" font-size="11" fill="#3c4652" text-anchor="middle" font-family="-apple-system,sans-serif">对应成本</text>
+          <text x="300" y="338" font-size="10" fill="#96a0ab" text-anchor="middle" font-family="-apple-system,sans-serif">毛利率 60%</text>
+
+          <rect x="410" y="92" width="100" height="65" fill="#b0742f"/>
+          <text x="460" y="82" font-size="13" font-weight="700" fill="#b0742f" text-anchor="middle" font-family="-apple-system,sans-serif">+30</text>
+          <text x="460" y="322" font-size="11" fill="#3c4652" text-anchor="middle" font-family="-apple-system,sans-serif">成本节约</text>
+          <text x="460" y="338" font-size="10" fill="#96a0ab" text-anchor="middle" font-family="-apple-system,sans-serif">原为 10，上调 3 倍</text>
+
+          <rect x="570" y="92" width="100" height="208" fill="#2a5b8f"/>
+          <text x="620" y="82" font-size="13" font-weight="700" fill="#2a5b8f" text-anchor="middle" font-family="-apple-system,sans-serif">96 ≈ 100</text>
+          <text x="620" y="322" font-size="11" fill="#3c4652" text-anchor="middle" font-family="-apple-system,sans-serif">营业利润</text>
+          <text x="620" y="338" font-size="10" fill="#96a0ab" text-anchor="middle" font-family="-apple-system,sans-serif">对应 EPS &gt; 5 美元</text>
+        </svg>
+      </div>
+      <figcaption>
+        <b>算式：</b>110 亿 × 60% 毛利率 = 66 亿毛利；66 亿 + 30 亿成本节约 = 96 亿 ≈ 文中「100 亿美元营业利润」。
+        文中同时说明：110 亿增量营收的毛利率<strong>有望超过 60%</strong>，成本节约规模到 2030 年<strong>增至 30 亿美元</strong>（高于最初公布的 10 亿美元）。
+      </figcaption>
+    </figure>
+
+    <h3>4.5 Hurlston 的三段式拆解</h3>
+    <p>他把 110 亿落到具体的技术接口上，这三段值得逐字理解：</p>
+    <ol>
+      <li>
+        <strong>OCS：</strong>数据中心内部正越来越多地转向<strong>相干光</strong>。Marvell 拥有「毫无疑问最好的相干光 DSP」。
+        <strong>把 DSP 调校到适配 OCS，是关键的技术问题</strong>——因为「要让相干光在数据中心内部跑起来本身就很难」。
+        但对几家领先客户，「你必须有一个 OCS 的附加方案，而理解这两部分如何相互作用，至关重要」。
+      </li>
+      <li>
+        <strong>scale-in：</strong>Marvell 的 EIC 输出到 TIA 和驱动器，再送入激光器前端。
+        「<strong>理解 TIA 和驱动器的特性，对我们让激光器在 scale-in 所讨论的这种慢而宽的格式下表现良好，是根本性的。</strong>」
+      </li>
+      <li>
+        <strong>scale-up：</strong>他与 Murphy 前一天刚就一家关键客户通过电话。这家客户「不像英伟达那样具备光学专业能力，他们在寻找 <strong>NPO 方案</strong>」。
+        「坦率说，我们联手可以把它交付给客户，因为他们自己没有这个能力。
+        我们可以<strong>把激光器调校到 Matt 提供的 TIA 和驱动器上</strong>，由此为客户带来<strong>性能优势和上市时间优势</strong>。」
+      </li>
+    </ol>
+    <p>最后他回到估值层面：</p>
+    <blockquote>
+      「有很多被低估的收益。110 亿美元这个数字，它占合并后总营收的 10%。因此，这里涉及的是<strong>大数定律</strong>：两家各自状态极佳的公司合并在一起。」
+      <cite>MICHAEL HURLSTON</cite>
+    </blockquote>
+
+    <!-- ============ 五 ============ -->
+    <h2 id="s5"><span class="num">05</span>交易之后：可插拔市场怎么办</h2>
+    <p class="sec-note">原文议题：交易后的可插拔市场与光互连策略 ｜ 关键词：业务模式不变、模块是手段、CloudLight 先例</p>
+
+    <p>
+      主持人抛出了一个尖锐的现实问题：垂直整合会让合并后的公司立刻成为<strong>成本领先者</strong>，
+      那它在可插拔市场的策略是什么？可插拔仍会是短距互连的主流，还是 NPO / CPO 会在短期内接过这一角色？
+    </p>
+
+    <h3>5.1 两条明确的判断</h3>
+    <p>Murphy 强调「我们的看法在交易前后非常一致」：</p>
+    <ol>
+      <li>
+        <strong>CPO、NPO 和光互连普及带来的 TAM 扩张，将主要出现在 scale-up 一侧，并且占主导，这些都是全新的 TAM。</strong>
+      </li>
+      <li>
+        <strong>在 scale-out 一侧，可插拔仍将是主流。</strong>
+        「过去 5 年里各种争论和问题已经证明，scale-out 可插拔在<strong>每通道 200G、每通道 400G 直至 3.2T</strong> 阶段仍会是主流技术。」
+        当然也有新方案，比如除 PAM 之外，<strong>相干光也在进入</strong>；但「<strong>超过 3.2T 之后会走到哪里，谁也说不准</strong>」。
+        可预见的未来，可插拔都会继续存在。
+      </li>
+    </ol>
+
+    <h3>5.2 不改变业务模式——这是本次访谈中最强的「反垄断叙事」</h3>
+    <p>
+      市场最担心的其实是：Marvell 合并后会不会变成自己客户的竞争对手，把模块厂和云厂商的蛋糕抢走。
+      Murphy 的回答是明确的「不会」，而且给出了三条理由：
+    </p>
+    <ul>
+      <li>
+        <strong>现有模式运转得很好。</strong>两家公司今天都在推动 AI 连接生态——提供一流组件（DSP、TIA driver、SiPhO）与一流激光器技术，供应给市场。
+        「我们想继续这样做。」
+      </li>
+      <li>
+        <strong>模块只是「达成目的的手段」。</strong>「我们两家在那里都有模块业务，但在我们看来，
+        模块只是达成目的的手段，是<strong>这些组件的交付机制</strong>。」
+      </li>
+      <li>
+        <strong>不想进入资本密集、低毛利的生意。</strong>「我们不想在模块上过度投入，也不想转入另一种业务，
+        因为那种业务<strong>资本密集、利润率更低</strong>等等。」
+      </li>
+    </ul>
+    <blockquote>
+      「目前客户很喜欢与 Marvell 和 Lumentum 合作，我们为什么要改变呢？」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+    <p>
+      他把战略优先级说得很清楚：<strong>最大的目标是 scale-up 和 scale-in</strong>；
+      对 scale-out 与 scale-across，则是「守住现有市场，做好执行，搭上持续的增长」。
+    </p>
+
+    <h3>5.3 Hurlston 的补充：占有一席之地有价值，但不会让它失控</h3>
+    <p>
+      他完全同意「模块是实现目的的手段」这个说法，并补充了两层：
+    </p>
+    <ul>
+      <li>
+        <strong>约束是刻意的：</strong>「我们对它一直有所约束，我认为在 Marvell 的领导下也会一样。
+        出于 Murphy 说过的那些原因，包括<strong>利润率压力和资本密集度</strong>，我们不打算让这项业务失控。」
+      </li>
+      <li>
+        <strong>但席位有价值：</strong>「不过我确实认为，在这张桌子上占有一席之地很有价值。」
+        最终如何运营由 Murphy 决定，「但不会有实质变化」。
+      </li>
+    </ul>
+
+    <h3>5.4 最有力的一段辩护：CloudLight 先例</h3>
+    <p>
+      Murphy 讲了一个可以<strong>用数据验证</strong>的历史案例，这是整场对话里说服力最强的部分之一：
+    </p>
+    <ul>
+      <li>宣布交易后征求客户反馈，结果「令我们惊喜」——客户群体的强烈反馈是：<strong>「我们希望你们保留它。」</strong></li>
+      <li>他承认这看起来可能矛盾：「既然 Marvell 和 Lumentum 合在一起了，Marvell 就要和自己的客户竞争了。」</li>
+      <li>
+        但 Lumentum 已经经历过一次：<strong>原本是纯组件供应商，后来收购了 CloudLight</strong>。
+        他们与客户群体沟通、让大家放心、并<strong>兑现了承诺</strong>。
+      </li>
+      <li>
+        结果：「我们对他<strong>每一家客户</strong>都做了查看，<strong>从收购 CloudLight 之前到之后，客户在 Lumentum 的支出都增加了</strong>。」
+      </li>
+    </ul>
+    <blockquote>
+      「我直接听到的反馈是：『保持现状，我们来想办法一起做更多业务。』我认为这才是制胜的方案。我们不需要在那里改变任何东西。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+
+    <!-- ============ 六 ============ -->
+    <h2 id="s6"><span class="num">06</span>非数据中心业务与资本配置</h2>
+    <p class="sec-note">原文议题：非数据中心业务与资本配置 ｜ 关键词：汽车业务的取舍、Face ID 是练兵场、工程师转岗</p>
+
+    <p>
+      主持人问：两家都有非数据中心业务，有没有考虑剥离，还是对现有组合满意？这段对话罕见地暴露了两位 CEO 的<strong>资本配置哲学</strong>。
+    </p>
+
+    <h3>6.1 Murphy：资本配置是我的第一优先事项</h3>
+    <blockquote>
+      「我对自己职责的理解，从上任第一天起就是<strong>资本配置是我的第一优先事项</strong>。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+    <p>他给出的原则与案例：</p>
+    <ul>
+      <li><strong>原则：</strong>「我们会不断重新评估所有业务的盈利能力和与公司整体的契合度。」</li>
+      <li>
+        <strong>案例（汽车）：</strong>「我也愿意舍弃一些我个人很看重的资产，比如汽车业务，
+        曾经就像<strong>我的孩子</strong>一样，是我一手做起来的。10 年前，我是整个公司里<strong>唯一懂汽车业务的员工</strong>。
+        我们把它做成了相当大的业务，但我们<strong>拿到了合适的估值，为它找到了很好的归宿</strong>，然后在数据中心上加倍投入。」
+      </li>
+      <li>
+        <strong>当下的结论：</strong>「我们一直在这样做，但<strong>目前看不到这方面有任何变化</strong>。
+        我们的通信和企业业务盈利能力很强，有客户真正依赖我们，所以我们会继续支持这些业务。
+        事实上，我们在<strong>交换、处理器、PHY</strong> 等企业级和运营商级产品上，仍拥有最现代化的产品阵容，我们仍在这些领域投入。」
+      </li>
+    </ul>
+
+    <h3>6.2 Hurlston：两项被讨论很多的业务，各有各的用法</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:22%">业务</th><th>定位与处置</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>苹果 Face ID 业务</strong></td>
+            <td>
+              被定位为「为 scale-in 提供了<strong>极好的练兵场</strong>」。
+              「如果没有苹果这项业务，我们今天在 scale-in 上就不会处于现在的位置。」
+              两者技术类似——<strong>都是多发射器阵列、VCSEL 阵列</strong>——
+              「我们打算<strong>沿用同一条供应链</strong>来充分利用，并且已经把更多资源转到 scale-in 的机会上。」
+            </td>
+          </tr>
+          <tr>
+            <td><strong>工业激光器</strong></td>
+            <td>
+              「和 Matt 一样，我们也在做这些资本和资源配置的梳理，并且<strong>已经把大部分工程师转到 scale-across 上</strong>。
+              这项业务我们仍然保留，<strong>不需要太多精力和投入就能服务好</strong>。」
+              最终由 Murphy 决定如何运营。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      他的收尾判断是：数据中心上的工作，与其中一些「看似不太一致」的其他业务之间，「存在很好的协同」。
+      这句话暗示了并购后的整合思路——不是砍掉非核心，而是<strong>把非核心业务的技术资产（VCSEL 阵列、化合物半导体工艺）迁移到核心战场</strong>。
+    </p>
+
+    <!-- ============ 七 ============ -->
+    <h2 id="s7"><span class="num">07</span>「激光器不是周期性生意」——一段罕见的公开驳斥</h2>
+    <p class="sec-note">原文议题：激光器业务并非周期性生意 ｜ 关键词：三重反驳、价值定价、稀缺性沿功率分布</p>
+
+    <p>
+      Murphy 主动插话，说这是投资者问过很多次、但「我们还没有公开平台来回应」的问题。
+      他要在台上一次性讲清楚。这个问题的原貌是：
+    </p>
+    <div class="note">
+      <span class="tag">市场质疑</span>
+      「你们投资的是电信、运营商之类的传统业务，大家都知道这些业务历史上起伏很大、波动很剧烈。」
+    </div>
+    <p>他的回应是「<strong>与事实相去甚远</strong>」，并给出三重反驳：</p>
+
+    <h3>反驳一：周期性来自「市场」，不来自「产品」</h3>
+    <p>
+      「Lumentum 业务整体的周期性，回头看是由其所处的<strong>市场</strong>决定的。」他把周期性的来源分成两类：
+    </p>
+    <ul>
+      <li><strong>来自产品</strong>——比如产品是大宗商品、<strong>按现货定价</strong></li>
+      <li><strong>来自终端市场</strong>——比如消费、运营商等市场本身就有波动</li>
+    </ul>
+    <p>
+      「在数据中心机会出现之前，你们就身处那些市场，<strong>那不是什么好待的地方</strong>。
+      Marvell 当年也在这些市场里，后来我们转向了数据中心，并持续增长。」
+      潜台词很清楚：<strong>不是激光器周期，是运营商周期</strong>；客户换了，周期性就换了。
+    </p>
+
+    <h3>反驳二：定价范式变了，管理层换了</h3>
+    <p>
+      「现在运营这些光学公司的是<strong>另一批高管</strong>，他们<strong>出身半导体行业</strong>，
+      对<strong>基于价值的定价、确保价值被捕获</strong>有些不同的看法，同时市场需求强劲。」
+    </p>
+    <p>
+      他进一步指出这不是自动发生的：「这是正常的，就是把业务管好。我们一直在这么做，
+      但<strong>这不是默认状态</strong>，作为高管、作为 CEO，你必须有这种意识，
+      我认为 <strong>Michael 把这一点带了进来</strong>。」
+      这段话实际上是在给 Hurlston 的管理能力背书——并购里最容易被忽略的变量是「谁来定价」。
+    </p>
+
+    <h3>反驳三：稀缺性沿功率分布，定价跟着走</h3>
+    <p>
+      「在激光器业务内部，既有<strong>低功率、更便宜、ASP 更低、价值更低</strong>的激光器，
+      也有<strong>价值很高的高功率激光器</strong>。稀缺价值沿着这条线分布，定价也会沿着这条线走。」
+    </p>
+    <p>综合三点，他的结论是：</p>
+    <blockquote>
+      「这就是一门正常的业务，不是什么在市场上有现货价格的周期性业务。这些产品与长期重要的基础应用紧密相连，而这些应用会持续增长。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+
+    <h3>并购后的粘性：一路调校到电路层与晶圆工艺</h3>
+    <p>
+      「我认为我们合并之后<strong>粘性会更强</strong>，因为我们会把<strong>模拟宽带技术、TIA 和驱动器一路调校到电路层面</strong>，
+      必要时与合作伙伴一起<strong>调整晶圆厂工艺</strong>。
+      你们的激光器设计师可以与我们的模拟团队合作，<strong>调校他们现有的化合物半导体工艺</strong>。
+      粘性只会越来越强。」
+    </p>
+    <p>
+      这句话的技术含义值得展开：所谓「调校到电路层面」，意味着两家的产品不再是可替换的标准件，
+      而是<strong>共同设计、共同调参</strong>的耦合体。对客户而言，切换成本会显著上升；对竞争者而言，追赶难度也会上升。
+      他最后直说：「我想把这个问题放到一边，我真的不理解这种论点。如果我说错了，你可以补充，因为我是从外部进来的，我看不出这个逻辑。」
+    </p>
+
+    <h3>Hurlston 的回应：这是最好的广告</h3>
+    <blockquote>
+      「我应该付钱给你，而不是你付钱给我，这是最好的广告。」
+      <cite>MICHAEL HURLSTON</cite>
+    </blockquote>
+    <p>他补充了两个事实层面的差异：</p>
+    <ul>
+      <li>
+        <strong>客户群变了。</strong>「在电信时代，业务的阶段性要强得多。Matt 当年与三星有业务，还有 5G 和 4G，
+        业务有很强的<strong>阶段性和项目制特征</strong>，现在这些都已经消失了。客户不同，市场不同，完全是另一回事。」
+      </li>
+      <li>
+        <strong>业务占比变了。</strong>「回看三四年前，激光器在我们的产品组合里并不是很大的一部分，占比相对较小，
+        没有现在这样受关注，原因还是<strong>客户和业务不同了</strong>。」
+      </li>
+    </ul>
+    <p>（原文此处有一处转写错漏——Murphy 纠正「正如 Mark 所说」，Hurlston 接「没错，正如 Matt 所说，市场已经发生了根本变化」。）</p>
+
+    <!-- ============ 八 ============ -->
+    <h2 id="s8"><span class="num">08</span>为什么停掉 UAL 专用交换芯片</h2>
+    <p class="sec-note">原文议题：UAL 专用交换芯片为何停止 ｜ 关键词：U115、150 名工程师、以太网胜出</p>
+
+    <p>
+      这是全篇最技术、也最能体现「管理层诚实度」的一段。主持人先做了一个概念区分：
+      把 UAL 当作<strong>协议</strong>，与把 UAL 当作<strong>交换机</strong>，是两件不同的事，各家公司会采取不同路径。
+    </p>
+
+    <h3>8.1 先厘清战场：三种协议 + 一类芯片</h3>
+    <ul>
+      <li><strong>scale-up 协议：</strong>NVLink、UAL、ESUN（以太网体系）</li>
+      <li><strong>scale-up 交换芯片：</strong>大型复杂的交换 ASIC</li>
+    </ul>
+
+    <figure>
+      <div class="figbox">
+        <div class="figh">图 4 · 三条 scale-up 协议路线与 Marvell 的取舍</div>
+        <div class="tw" style="margin:0;border:0">
+          <table style="min-width:620px">
+            <thead><tr><th style="width:16%">路线</th><th style="width:20%">物理层</th><th style="width:20%">交换芯片</th><th style="width:22%">生态地位</th><th style="width:22%">Marvell 动作</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>NVLink</strong></td>
+                <td>200G / lane</td>
+                <td>NVSwitch（英伟达自研）</td>
+                <td><span class="pill bull">黄金标准</span> 全栈封闭</td>
+                <td>参与供应，不做交换</td>
+              </tr>
+              <tr>
+                <td><strong>ESUN / 以太网</strong></td>
+                <td>200G / lane</td>
+                <td>以太网交换芯片</td>
+                <td><span class="pill core">行业标准</span> 互操作性强</td>
+                <td>主推方向</td>
+              </tr>
+              <tr>
+                <td><strong>UAL 原生</strong></td>
+                <td>PCIe Gen6 64G → 128G</td>
+                <td>U115（115T，200G IO）</td>
+                <td><span class="pill bear">IO 层面脱轨</span></td>
+                <td><span class="pill bear">已停止</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption><b>依据：</b>文中对 NVLink / NVSwitch「业内黄金标准」、以太网运行在 ESUN 之上同为每通道 200G「这就是标准」、以及 UAL 走 PCIe 后「在 IO 层面就与行业不一致」的三段表述。</figcaption>
+    </figure>
+
+    <h3>8.2 为什么以太网赢了：200G/lane 是共同语言</h3>
+    <ul>
+      <li>
+        <strong>NVLink：</strong>「今天，NVLink 运行在 NVSwitch 上，全部由英伟达完成，那是业内的黄金标准。
+        英伟达有自己的协议，到交换机的物理层，也有自己的 NVSwitch，
+        <strong>交换机上的所有接口、物理 IO 都在向每通道 200G 迁移，因为这是网络领域的黄金标准</strong>。」
+      </li>
+      <li>
+        <strong>以太网：</strong>「以太网也一样，以太网运行在 ESUN 之上，同样是每通道 200G，
+        你需要它来满足 <strong>IO 带宽和所有互操作性要求</strong>，这就是标准。」
+      </li>
+      <li>
+        <strong>UAL：</strong>「UAL 是自己的协议，当时有一些公司在为原生 UAL 打造专用交换芯片。」
+      </li>
+    </ul>
+
+    <h3>8.3 U115：一颗被停掉的 115T 芯片</h3>
+    <p>Marvell 曾经是这条路上的主力之一：</p>
+    <ul>
+      <li>芯片型号 <strong>U115</strong>，<strong>每秒 115T</strong> 的交换芯片，带 <strong>200G IO</strong></li>
+      <li>在 <strong>Investor Day 的路线图上公开展示过</strong>，后面还有 <strong>U230</strong> 等等</li>
+      <li>「我们当时在做，也有客户感兴趣，<strong>有多家公司在做这件事</strong>」</li>
+      <li>「我们本来要送样，有完整的计划，有 <strong>150 名工程师</strong>在做，花了<strong>数千万美元</strong>」</li>
+    </ul>
+    <p>然后他给出了停止的核心理由：</p>
+    <blockquote>
+      「我们看不到原生 UAL 交换芯片未来的市场。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+
+    <h3>8.4 但要说得非常清楚：UAL 协议不会死</h3>
+    <p>他特意做了切割，避免市场误读：</p>
+    <ul>
+      <li><strong>「UAL 作为协议可以运行在以太网上，也可以运行在 PCIe 上，这都没问题，UAL 标准对此有规定，并且向后兼容。」</strong></li>
+      <li>
+        真正的问题在于物理层：<strong>「当你离开以太网转到 PCIe 时，比如 Gen 6，你是 64 通道速率，对吧？然后再到 128G。
+        你在 IO 层面就与行业不一致了，这正是 UAL 交换芯片被创造出来的原因。」</strong>
+      </li>
+      <li>
+        「从客户角度看，大家想落地 scale-up 网络，并且想用这种物理层，
+        而<strong>我们认为以太网是最佳方案</strong>。我们没有看到 UAL 专用交换芯片的需求。」
+      </li>
+    </ul>
+
+    <h3>8.5 为什么要主动披露？—— 一次教科书级的预期管理</h3>
+    <p>他给出了两个原因，都指向「不让沉默被误读」：</p>
+    <ol>
+      <li>「它在我们的路线图上，<strong>每个季度都有人问</strong>」</li>
+      <li>
+        「如果我们停掉了项目却不说，我不希望有人误解成『<strong>Marvell 在这个项目上没成功，丢了这个机会</strong>』。
+        这与事实相去甚远。」
+      </li>
+    </ol>
+    <blockquote>
+      「我们只是在对市场和客户做出反应，仅此而已。」
+      <cite>MATT MURPHY</cite>
+    </blockquote>
+    <div class="note">
+      <span class="tag">投资含义</span>
+      主动砍掉一颗已投入 150 名工程师、数千万美元的旗舰芯片，同时公开说明原因，
+      在半导体行业里是<strong>资本纪律</strong>的正面信号；但它同时确认了一件事——
+      <strong>scale-up 的物理层标准之争，以太网阵营已经赢了</strong>。
+      这对押注非以太网路线（含部分定制 ASIC 方案）的标的构成实质利空。
+    </div>
+
+    <!-- ============ 九 ============ -->
+    <h2 id="s9"><span class="num">09</span>核心数据总表（原文全量）</h2>
+    <p class="sec-note">下表汇总访谈中出现的所有可量化信息，便于交叉核对，无遗漏。</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:26%">指标</th><th style="width:20%">数值</th><th style="width:54%">原文口径与说明</th></tr></thead>
+        <tbody>
+          <tr><td>Marvell FY2027 营收指引</td><td><strong>220 亿美元以上</strong></td><td>此前为 200 亿；「比投资者日时好得多，也比上一次财报时好得多」</td></tr>
+          <tr><td>Lumentum 营收预期</td><td><strong>105 亿美元</strong></td><td>来自 S-4 文件，「远高于市场预期」</td></tr>
+          <tr><td>合并后营收</td><td><strong>约 330 亿美元</strong></td><td>220+105=325，文中四舍五入称「33」（十亿）</td></tr>
+          <tr><td>一年前市场一致预期（合计）</td><td><strong>165 亿美元</strong></td><td>Marvell 130 亿 + Lumentum 36 亿</td></tr>
+          <tr><td>一年内新增营收</td><td><strong>160 亿美元</strong></td><td>「凭空出现了」</td></tr>
+          <tr><td>定制（XPU）业务增速</td><td><strong>明年 2 倍，后年 3 倍</strong></td><td>以当前为基数</td></tr>
+          <tr><td>XPU attach 项目数</td><td><strong>1,520 个</strong></td><td>「额外的」项目；客户已付可观 NRE 并承诺部署</td></tr>
+          <tr><td>scale-up 光学收入（2026）</td><td><strong>0 美元</strong></td><td>Marvell 自身口径</td></tr>
+          <tr><td>scale-up 光学年化（2027）</td><td><strong>10 亿美元</strong></td><td>「到 2027 年的某个时候」；2028 及以后到「数十亿美元」</td></tr>
+          <tr><td>2030 年增量营收协同</td><td><strong>110 亿美元</strong></td><td>占合并营收约 10%；毛利率 &gt;60%</td></tr>
+          <tr><td>2030 年成本节约</td><td><strong>30 亿美元</strong></td><td>最初公布为 10 亿，上调至 30 亿</td></tr>
+          <tr><td>2030 年营业利润</td><td><strong>约 100 亿美元</strong></td><td>66 亿毛利 + 30 亿节约 ≈ 96 亿</td></tr>
+          <tr><td>合并后 EPS</td><td><strong>&gt; 5 美元</strong></td><td>Murphy 私下口径：30 → 35 美元，加 Lumentum 到 40 美元</td></tr>
+          <tr><td>交易对价（不含债务 / 含债务）</td><td><strong>1,040 亿 / 1,150 亿美元</strong></td><td>「委托书会显示，合并后，当时不含是 104，含是 115」</td></tr>
+          <tr><td>可插拔技术节点</td><td><strong>200G/lane → 400G/lane → 3.2T</strong></td><td>「超过 3.2T 之后会走到哪里，谁也说不准」</td></tr>
+          <tr><td>UAL 交换芯片</td><td><strong>U115：115T，200G IO</strong></td><td>后续规划 U230；已停止</td></tr>
+          <tr><td>停止项目的沉没投入</td><td><strong>150 名工程师 / 数千万美元</strong></td><td>已到送样阶段，完整计划</td></tr>
+          <tr><td>OCS 部署密度</td><td><strong>每个机架一台</strong></td><td>「一个围绕 OCS 的独特机会」</td></tr>
+          <tr><td>scale-out 光学集成现状</td><td><strong>可插拔仍占最大部分</strong></td><td>「还没有太多光学直接集成到交换机芯片上」</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ 十 ============ -->
+    <h2 id="s10"><span class="num">10</span>投资映射：这篇文章对应哪些美股与 ETF</h2>
+    <p class="sec-note">本节为基于文章内容的延伸分析，非原文观点。所有价格与估值数据需以实时行情为准。</p>
+
+    <div class="note warn">
+      <span class="tag">重要前提</span>
+      这篇文章的核心主张是「基本面没变、变的只是情绪」。<strong>这个主张本身就是一笔交易</strong>：
+      如果 2028 年真的出现资本开支断层，那么两位 CEO 说的每一句话都会被事后重新解读为「周期顶部的乐观」。
+      因此下面的框架不是「买入建议」，而是<strong>把文章观点翻译成可验证、可下注、可止损的结构</strong>。
+    </div>
+
+    <h3>10.1 先看交易结构：一个被很多人忽略的定价事实</h3>
+    <p>
+      这笔交易是<strong>全股票、固定换股比例、无价格上下限（no collar）</strong>：每 1 股 Lumentum 换 4.5 股 Marvell。
+      这意味着一个非常关键的推论：
+    </p>
+    <div class="note">
+      <span class="tag">结构推论</span>
+      <strong>LITE 已经不再是「纯光学标的」，而是「4.5 倍杠杆化的 MRVL + 一个并购套利价差」。</strong>
+      Marvell 每下跌 10%，Lumentum 的换股价值就同步下跌 10%，没有任何缓冲。
+      想表达「看好光学」的观点，通过 LITE 实现的其实是「看好 MRVL 并承担交易失败风险」。
+    </div>
+
+    <figure>
+      <div class="figbox">
+        <div class="figh">图 5 · 换股价值 vs 实际股价：套利价差的来源<span>参考价：2026 年 12 月 9 日收盘</span></div>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Lumentum换股价值与实际股价对比">
+          <!-- baseline -->
+          <line x1="200" y1="200" x2="700" y2="200" stroke="#e4e8ed"/>
+
+          <!-- bar A: 换股价值 -->
+          <rect x="200" y="46" width="400" height="44" fill="#0b6b5e" opacity="0.13"/>
+          <rect x="200" y="46" width="400" height="44" fill="none" stroke="#0b6b5e" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="212" y="74" font-size="16" font-weight="700" fill="#0b6b5e" font-family="-apple-system,sans-serif">$692.5</text>
+          <text x="310" y="74" font-size="11.5" fill="#4b8579" font-family="-apple-system,sans-serif">= 4.5 × MRVL $153.88</text>
+
+          <!-- bar B: LITE 实际 -->
+          <rect x="200" y="116" width="336.5" height="44" fill="#b0742f"/>
+          <text x="212" y="144" font-size="16" font-weight="700" fill="#ffffff" font-family="-apple-system,sans-serif">$582.6</text>
+          <text x="548" y="144" font-size="11.5" fill="#3d4753" font-family="-apple-system,sans-serif">LITE 实际成交价</text>
+
+          <!-- gap bracket -->
+          <line x1="182" y1="46" x2="182" y2="160" stroke="#c0392b" stroke-width="1"/>
+          <line x1="182" y1="46" x2="192" y2="46" stroke="#c0392b" stroke-width="1"/>
+          <line x1="182" y1="160" x2="192" y2="160" stroke="#c0392b" stroke-width="1"/>
+          <text x="168" y="96" font-size="11.5" fill="#c0392b" font-weight="700" text-anchor="end" font-family="-apple-system,sans-serif">折价</text>
+          <text x="168" y="116" font-size="15" fill="#c0392b" font-weight="700" text-anchor="end" font-family="-apple-system,sans-serif">15.9%</text>
+
+          <!-- note -->
+          <text x="200" y="220" font-size="11.5" fill="#6d7885" font-family="-apple-system,sans-serif">折价 = 市场给「交易失败 / 延期」定的价。若按 2027 年底交割测算，年化空间约 18%。</text>
+          <text x="200" y="240" font-size="11" fill="#96a0ab" font-family="-apple-system,sans-serif">注：换股比例固定为 4.5:1，无价格调整机制（no collar），MRVL 下跌会 1:4.5 完整传导至 LITE。</text>
+        </svg>
+      </div>
+      <figcaption>
+        <b>计算：</b>4.5 × 153.88 = 692.46 美元；LITE 实际 582.62 美元；折价率 = (692.46−582.62)/692.46 = 15.9%。
+        <b>风险提示：</b>该价差反映的是监管（中国 SAMR 审查）与交割时间的不确定性，不是「无风险套利」；且股价为参考值，请以实时行情重算。
+      </figcaption>
+    </figure>
+
+    <h3>10.2 标的映射表</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th style="width:16%">标的</th><th style="width:9%">代码</th><th style="width:26%">与文章的关系</th><th style="width:26%">文章隐含的判断</th><th style="width:23%">倾向</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Marvell</strong><br><span style="font-size:11px;color:#96a0ab">迈威尔科技</span></td>
+            <td class="tick">MRVL</td>
+            <td>收购方，全股票支付，承担约 33% 股本稀释</td>
+            <td>2027 营收 220 亿+、定制翻倍、scale-up 光学 0→10 亿、2028 更大</td>
+            <td><span class="pill core">核心多头</span><br><span style="font-size:11.5px">但须容忍摊薄与整合执行风险</span></td>
+          </tr>
+          <tr>
+            <td><strong>Lumentum</strong><br><span style="font-size:11px;color:#96a0ab">朗美通</span></td>
+            <td class="tick">LITE</td>
+            <td>被收购方，4.5:1 固定换股</td>
+            <td>S-4 显示 105 亿营收、scale-up 光学已向英伟达出货、OCS 每机架一台</td>
+            <td><span class="pill neu">套利 / 杠杆化 MRVL</span><br><span style="font-size:11.5px">方向性资金不如直接买 MRVL</span></td>
+          </tr>
+          <tr>
+            <td><strong>Nvidia</strong></td>
+            <td class="tick">NVDA</td>
+            <td>客户 + 标准制定者。文中称其为「黄金标准」，且「有出色的光学团队，不需要解决方案式销售」</td>
+            <td>生态主导权仍在英伟达；Marvell/Lumentum 的 scale-up 故事是「跟随者受益」，不是「挑战者替代」</td>
+            <td><span class="pill bull">生态锚</span><br><span style="font-size:11.5px">非本交易直接受益，但是前提</span></td>
+          </tr>
+          <tr>
+            <td><strong>Credo</strong></td>
+            <td class="tick">CRDO</td>
+            <td>文中点名：收购 DustPhotonics，是「电公司补光」浪潮的一员</td>
+            <td>验证「光整合成为核心竞争力」这一判断；但面临 Marvell+Lumentum 这个终局整合者的竞争</td>
+            <td><span class="pill neu">主题跟随</span><br><span style="font-size:11.5px">弹性大，竞争风险同步上升</span></td>
+          </tr>
+          <tr>
+            <td><strong>Astera Labs</strong></td>
+            <td class="tick">ALAB</td>
+            <td>文中点名：一直在市场上收购光学资产</td>
+            <td>同上；scale-up 连接是其主场，但光学能力靠外购</td>
+            <td><span class="pill neu">主题跟随</span><br><span style="font-size:11.5px">关注其光学收购的整合进度</span></td>
+          </tr>
+          <tr>
+            <td><strong>半导体 ETF</strong></td>
+            <td class="tick">SMH / SOXX</td>
+            <td>打包持有 MRVL、NVDA、AVGO 等，规避单一交易风险</td>
+            <td>分散掉「并购成败」这一非系统性风险，但同时也稀释掉 110 亿协同的 alpha</td>
+            <td><span class="pill core">打底仓</span><br><span style="font-size:11.5px">适合不想做个股判断的资金</span></td>
+          </tr>
+          <tr>
+            <td><strong>科技宽基 ETF</strong></td>
+            <td class="tick">XLK / IGM</td>
+            <td>更宽的科技敞口，半导体权重低于 SMH</td>
+            <td>作为「AI 资本开支延续」的beta表达，波动小于纯半导体</td>
+            <td><span class="pill neu">稳健替代</span><br><span style="font-size:11.5px">进攻性弱于 SMH</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>10.3 三条具体的操作思路</h3>
+
+    <h4>思路一：把 MRVL 当作「2028 年看涨期权」而非「当期业绩股」</h4>
+    <p>
+      文章的逻辑链是：<strong>2027 指引 → 2028 放量 → 2030 年 EPS 5 美元</strong>。
+      如果 2030 年 EPS 真能到 5 美元，那么当前 150 美元附近的价格对应的其实是<strong>不到 30 倍的 2030 年市盈率</strong>——
+      对于一家营收 330 亿、增速仍在两位数以上的平台型公司，这个估值并不昂贵。
+    </p>
+    <p>
+      但代价是：<strong>未来两年你要忍受约 50% 的股本摊薄、中个位数的 FY2028 EPS 摊薄、以及整合期的执行噪音</strong>。
+      所以这笔投资的本质是「用时间换 EPS」，而不是「用估值换弹性」。适合能持有到 2028 年之后的资金。
+    </p>
+
+    <h4>思路二：把 LITE 当作套利工具，而不是成长股</h4>
+    <p>
+      因为换股比例固定且无 collar，LITE 的价格 = 4.5 × MRVL − 折价。<strong>折价就是市场给「交易可能不成」定的价</strong>。
+      按当前约 16% 的折价、2027 年底交割测算，年化空间约 18%。
+    </p>
+    <p>但这个 18% 不是免费的，它对应三类风险：</p>
+    <ul>
+      <li><strong>监管风险：</strong>两家公司体量均远超中国经营者集中申报门槛，交割须获市场监管总局批准，这是时间表上最大的不确定项</li>
+      <li><strong>市场风险：</strong>若 MRVL 因 AI 情绪继续下跌，LITE 会 1:4.5 同步下跌，套利价差可能被亏损完全吞没</li>
+      <li><strong>机会成本：</strong>资金被锁定至交割日，期间无法参与其他机会</li>
+    </ul>
+    <div class="note">
+      <span class="tag">实操建议</span>
+      如果目的是<strong>表达对基本面的看法</strong>，直接买 MRVL 更干净——你不需要为「交易能否通过」这个与基本面无关的变量付费。
+      如果目的是<strong>赚取价差收敛</strong>，LITE 才是工具，但必须接受它是「MRVL 的多头 + 监管的期权空头」这个复合头寸。
+    </div>
+
+    <h4>思路三：用 ETF 表达「主题」而非「交易」</h4>
+    <p>
+      这篇文章真正的主题不是某家公司，而是<strong>「光互连取代电 SerDes 成为网络芯片的核心竞争力」</strong>。
+      这是一个 10 年维度的产业迁移，单一公司的成败（包括这笔 1,150 亿美元的并购）都只是其中的一个事件。
+    </p>
+    <p>
+      如果认同这个主题但不愿承担并购风险，<strong>SMH / SOXX 是更合适的载体</strong>：
+      它们同时持有 Marvell、英伟达、博通等，无论这笔交易成与不成，都能分享 AI 互连的 TAM 扩张。
+      代价是无法获得「110 亿协同兑现」带来的超额收益，也无法规避整个板块的估值回调。
+    </p>
+
+    <!-- ============ 十一 ============ -->
+    <h2 id="s11"><span class="num">11</span>三情景推演与仓位框架</h2>
+    <p class="sec-note">概率为主观判断，仅用于构建决策树，非精确预测。</p>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th style="width:12%">情景</th><th style="width:10%">主观概率</th><th style="width:34%">触发条件</th><th style="width:22%">MRVL</th><th style="width:22%">LITE</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>乐观</strong><br><span style="font-size:11px;color:#c0392b">基本面兑现</span></td>
+            <td><strong>30%</strong></td>
+            <td>2027 年底顺利交割；scale-up 光学年化确实到 10 亿美元；1,520 个 XPU attach 项目高比例转化；2028 年 scale-in 与 OCS 同步放量</td>
+            <td>估值向 2030 年 EPS 5 美元重估，重回历史高位区间</td>
+            <td>价差收敛至 0，获得换股价值 + 折价双重收益</td>
+          </tr>
+          <tr>
+            <td><strong>中性</strong><br><span style="font-size:11px;color:#b0742f">时间换空间</span></td>
+            <td><strong>50%</strong></td>
+            <td>交割延后至 2028 年；FY2028 出现中个位数 EPS 摊薄；2028 上半年光模块需求增速放缓引发二次杀估值</td>
+            <td>区间震荡，等待 2028 下半年 scale-in 数据验证</td>
+            <td>折价维持在 10–20%，年化收益被时间成本侵蚀</td>
+          </tr>
+          <tr>
+            <td><strong>悲观</strong><br><span style="font-size:11px;color:#1e8449">交易受阻</span></td>
+            <td><strong>20%</strong></td>
+            <td>中国监管未通过或长期悬置；或 2028 年 AI 资本开支出现断层，交易在交割前失去战略意义</td>
+            <td>免除摊薄，但失去光学能力，需重估长期竞争力</td>
+            <td>回落至独立估值，折价一次性实现为亏损</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">仓位思路</span>
+      <strong>保守型：</strong>SMH / SOXX 打底，等交易交割明确后再考虑个股。<br>
+      <strong>平衡型：</strong>MRVL 作为核心持仓（建议不超过组合的 5%），SMH 作为行业敞口，不碰 LITE。<br>
+      <strong>进取型：</strong>MRVL 为主，LITE 仅在明确理解「1:4.5 传导 + 监管期权」的前提下小仓位参与套利。<br>
+      <strong>共同纪律：</strong>把「2027 年 scale-up 光学是否达到 10 亿美元年化」设为<strong>唯一的核心验证指标</strong>——这是文章里最可被证伪、也最领先的一个数字。
+    </div>
+
+    <!-- ============ 十二 ============ -->
+    <h2 id="s12"><span class="num">12</span>观察清单与风险清单</h2>
+
+    <h3>12.1 时间表：什么时候该看什么</h3>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-item">
+          <div class="tl-y">2026 Q4 – 2027 H1</div>
+          <div class="tl-t">交易推进期</div>
+          <ul>
+            <li>双方股东大会投票</li>
+            <li>中国 SAMR 经营者集中申报与审查进度</li>
+            <li>委托书（proxy）披露的合并口径细节</li>
+            <li>新旗舰 XPU 客户是否如期上线</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-y">2027</div>
+          <div class="tl-t">验证期（最关键）</div>
+          <ul>
+            <li><strong>scale-up 光学年化是否达 10 亿美元</strong></li>
+            <li>1,520 个 XPU attach 项目的转化率</li>
+            <li>2027 H2 向英伟达 scale-up 光学出货放量</li>
+            <li>OCS 客户从「试点」走向「批量」</li>
+            <li>目标：2027 年底完成交割</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-y">2028 – 2030</div>
+          <div class="tl-t">兑现期</div>
+          <ul>
+            <li>定制芯片达 3 倍规模</li>
+            <li>scale-in 放量（EIC + 激光器整体方案）</li>
+            <li>OCS 按「每机架一台」铺开</li>
+            <li>110 亿增量营收 + 30 亿成本节约落地</li>
+            <li>EPS 向 5 美元靠拢</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>12.2 八个必须盯住的风险</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:6%">#</th><th style="width:24%">风险</th><th style="width:70%">文章中的证据 / 反证</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>文章核心假设本身就是错的</td>
+            <td>「变的只是情绪」是一个<strong>不可证伪的强主张</strong>。如果 2028 年真出现资本开支断层，同一批数据会被重读为「周期顶部的乐观」。这是所有推论的第一性风险。</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>光模块产能过剩</td>
+            <td>文中未提，但这是市场最实质的质疑：对 2027 年光收发器市场规模的预测存在巨大分歧，若 2028 年需求增速放缓，Lumentum 较高的<strong>经营杠杆会反向放大利润下滑</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>股本摊薄</td>
+            <td>全股票交易，Lumentum 股东取得合并后约 33% 股份，Marvell 需发行大量新股。文中只谈 EPS 增厚，<strong>未谈摊薄路径</strong>——这是叙述中最大的缺口。</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>估值透支</td>
+            <td>交易对价对应 Lumentum 未来 12 个月核心营业利润的约 33 倍，显著高于同业中位数；且 Lumentum 在消息披露前 12 个月股价已上涨超过四倍，是<strong>在高位出手</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>监管审批</td>
+            <td>两家公司体量均远超中国经营者集中申报门槛，交割须获市场监管总局批准。文中完全未涉及监管话题，这是访谈的<strong>盲区</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>客户利益冲突</td>
+            <td>两家在部分 AI 数据中心与光通信客户上存在交集。文中用 CloudLight 先例辩护，但那是<strong>组件商收购模块商</strong>，与<strong>芯片商收购组件商</strong>的冲突量级不同。</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>技术路线未定</td>
+            <td>文中承认「超过 3.2T 之后会走到哪里，谁也说不准」；CPO / NPO / 可插拔 / 相干光四种路线并存。UAL 停摆恰恰证明<strong>标准之争的失败代价是数千万美元与 150 名工程师</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>固定换股无 collar</td>
+            <td>4.5:1 固定比例意味着 MRVL 下跌会完整传导至 LITE。对 LITE 持有人而言，<strong>没有下行保护</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>12.3 一句话收尾</h3>
+    <p class="lead">
+      这篇文章最有价值的地方，不是它给出的乐观结论，而是它<strong>把乐观拆成了可以被逐个证伪的数字</strong>：
+      10 亿美元的年化、1,520 个项目、每个机架一台 OCS、110 亿增量营收、30 亿成本节约、5 美元 EPS。
+      认同或不认同这篇访谈，都可以落到这些数字上——这比争论「AI 是不是泡沫」要有用得多。
+    </p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <h5>数据与口径说明</h5>
+    <p>
+      本报告主体内容依据微信公众号文章《Marvell 与 Lumentum CEO 同台：AI 基本面没变，变的只是情绪，定制芯片业务明年翻倍、后年到 3 倍，2028 年是规模更大的一年》
+      （2026 年 12 月 10 日发布）整理，对话场合为巴克莱第 24 届全球科技大会炉边谈话，主持人为巴克莱分析师 Thomas James O'Malley。
+      原文为语音转写稿，存在个别语句不完整与转写错漏，本报告已在相应位置标注。
+    </p>
+    <p>
+      第九节之后的分析、标的映射、情景概率与仓位框架，均为基于文章内容的延伸推演，不代表原文观点。
+      文中涉及的股价参考值取自 2026 年 12 月 9 日公开行情，仅用于演示换股价值与套利价差的计算方法，<strong>请以实时行情重新核算</strong>。
+      关于交易对价（1,040 亿 / 1,150 亿美元）、股东持股比例（67% / 33%）、换股比例（4.5:1）、交割时间预期等背景信息，
+      来自公开报道与公司披露，用于补足访谈中未展开的口径。
+    </p>
+    <h5 style="margin-top:26px">免责声明</h5>
+    <p>
+      本报告为信息整理与研究分析，<strong>不构成任何证券买卖要约、投资建议或收益承诺</strong>。
+      文中提及的所有公司、证券与 ETF 仅用于说明产业逻辑，不代表推荐。
+      半导体与 AI 基础设施板块波动剧烈，个股可能因并购失败、监管否决、技术路线变化、客户流失等因素出现重大回撤。
+      投资者应结合自身风险承受能力独立决策，并自行承担全部投资风险。
+    </p>
+    <div class="src">
+      报告生成时间：2026 年 12 月 10 日 ｜ 单文件 HTML，全部图表以 SVG / CSS 内联实现，无外部资源依赖
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var links = Array.prototype.slice.call(document.querySelectorAll('aside.toc a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+
+    var y = h.scrollTop + 140;
+    var idx = -1;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].offsetTop <= y) idx = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
