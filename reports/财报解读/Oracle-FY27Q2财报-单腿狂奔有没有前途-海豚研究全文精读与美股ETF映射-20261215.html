@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甲骨文：“单腿”狂奔，到底有没有前途？｜海豚研究财报深度拆解</title>
+<meta name="description" content="甲骨文 FY27 Q2 财报全文精读：OCI 收入 100 亿美元同比 +146%，但 Capex 308 亿、自由现金流 -244 亿、RPO 首次环比下降；含估值测算、美股与 ETF 观点映射。">
+<meta name="report-tags" content="ORCL, 甲骨文, 财报解读, OCI, AI云, 资本开支">
+<meta name="report-cover" content="ORCL">
+<style>
+:root{
+  --ink:#0b1f3a; --ink2:#1e293b; --body:#334155; --muted:#64748b; --faint:#94a3b8;
+  --line:#e3e9f2; --line2:#eef2f8; --bg:#f4f7fb; --card:#ffffff;
+  --brand:#1d4ed8; --brand2:#2f80ed; --sky:#38bdf8; --lightblue:#a9c9f5;
+  --amber:#d97706; --up:#d92d20; --down:#0e9f6e;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--body);background:var(--bg);line-height:1.78;-webkit-font-smoothing:antialiased;font-size:15px}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#e6eefb;padding:20px 0 58px;
+  background:
+   radial-gradient(900px 480px at 88% 8%,rgba(47,128,237,.38),transparent 62%),
+   radial-gradient(680px 380px at 0% 100%,rgba(56,189,248,.16),transparent 60%),
+   linear-gradient(160deg,#07162b 0%,#0b2142 55%,#0d2a52 100%);}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 88%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 88%);}
+.hero .container{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9fb6d6;letter-spacing:.06em}
+.topbar .brand{display:flex;align-items:center;gap:8px;font-weight:700;color:#dbe9ff;letter-spacing:.12em}
+.dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center;padding-top:34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#7dd3fc;text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:#7dd3fc}
+h1{font-size:clamp(30px,4.3vw,50px);line-height:1.22;margin:14px 0 16px;color:#fff;font-weight:800;letter-spacing:-.6px}
+h1 em{font-style:normal;color:#7dd3fc;position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;background:rgba(56,189,248,.22);border-radius:3px;z-index:-1}
+.hero-sub{font-size:16.5px;line-height:1.85;color:#b9cbe6;max-width:760px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:#8fa8c9}
+.hero-meta b{color:#dbe9ff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:6px 13px;border-radius:999px;font-size:12.5px;color:#c7d8ef}
+.chip b{color:#fff;font-weight:700}
+.chip.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1);color:#fde68a}
+.chip.warn b{color:#fff7d6}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:360px;height:auto}
+
+/* ---------- TOC ---------- */
+.toc{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toc-inner{display:flex;gap:4px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-size:13px;color:#475569;text-decoration:none;padding:6px 13px;border-radius:999px;transition:.15s;white-space:nowrap}
+.toc a:hover{background:#eef4ff;color:var(--brand)}
+
+/* ---------- Layout ---------- */
+.section{padding:54px 0 6px;scroll-margin-top:64px}
+.eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand2);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--ink);margin:8px 0 12px;line-height:1.32;letter-spacing:-.3px}
+.lead{font-size:16.5px;color:#475569;max-width:900px;margin:0 0 24px}
+
+/* ---------- Verdict ---------- */
+.verdict{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a1e3b 0%,#12376a 100%);color:#e8f1ff;border-radius:20px;padding:30px 34px;box-shadow:0 18px 40px rgba(11,31,58,.18)}
+.verdict::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.28),transparent 65%)}
+.verdict .vt{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;font-weight:800;color:#7dd3fc;text-transform:uppercase}
+.verdict p{position:relative;z-index:1;font-size:18px;line-height:1.9;margin:12px 0 0;color:#dbe8fb}
+.verdict strong{color:#fff;font-weight:700;border-bottom:2px solid rgba(125,211,252,.5);padding-bottom:1px}
+.verdict .sig{margin-top:16px;font-size:12.5px;color:#8fa8c9}
+
+/* ---------- Takeaway cards ---------- */
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.tk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative}
+.tk .no{font-size:12px;font-weight:800;color:#b6c8e4;letter-spacing:.08em}
+.tk h4{margin:6px 0 6px;font-size:15.5px;color:var(--ink);line-height:1.45}
+.tk p{margin:0;font-size:13.2px;line-height:1.72;color:#526071}
+.tk.good{border-top:3px solid #2f80ed}
+.tk.bad{border-top:3px solid #f59e0b}
+.tk.risk{border-top:3px solid #d92d20}
+.tk.end{border-top:3px solid #0f172a;background:linear-gradient(180deg,#f8fbff,#fff)}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 15px 13px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.kpi .k{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.kpi .k span{font-size:10.5px;color:#b6c2d3}
+.kpi .v{font-size:25px;font-weight:800;color:var(--ink);line-height:1.3;margin-top:4px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:600;color:#64748b;margin-left:2px}
+.kpi .d{font-size:12px;margin-top:4px;color:var(--muted);line-height:1.5}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.flag{color:var(--amber);font-weight:700}
+
+/* ---------- Chapter ---------- */
+.chapter{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px 26px;margin:0 0 20px;box-shadow:var(--shadow);scroll-margin-top:64px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.ch-num{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:#eef4ff;color:var(--brand);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;border:1px solid #dbe7ff}
+.ch-head h3{flex:1 1 320px;margin:0;font-size:21px;line-height:1.5;color:var(--ink);letter-spacing:-.2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+.pill{font-size:11.5px;padding:3px 10px;border-radius:999px;background:#eef4ff;color:#1d4ed8;border:1px solid #dbe7ff;white-space:nowrap}
+.pill.warn{background:#fff6e8;color:#b45309;border-color:#fde3bd}
+.pill.bad{background:#fef1f0;color:#b42318;border-color:#fbd5d2}
+.pill.good{background:#ecfdf5;color:#047857;border-color:#c7f0dd}
+.pill.grey{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
+.chapter > p{margin:14px 0 0;font-size:15.5px;color:#334155}
+.chapter > p b{color:var(--ink)}
+.pts{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:7px}
+.pts li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.78;color:#3b4a5e}
+.pts li::before{content:"";position:absolute;left:2px;top:.74em;width:6px;height:6px;border-radius:2px;background:#2f80ed}
+.pts li b{color:var(--ink)}
+.insight{margin:18px 0 2px;padding:15px 18px;background:#f7faff;border-left:3px solid #2f80ed;border-radius:0 12px 12px 0}
+.insight.warn{background:#fffbf3;border-left-color:#f59e0b}
+.insight .lb{display:block;font-size:11.5px;font-weight:800;color:#1d4ed8;letter-spacing:.1em;margin-bottom:3px}
+.insight.warn .lb{color:#b45309}
+.insight p{margin:0;font-size:14.2px;line-height:1.8;color:#3b4a5e}
+
+/* ---------- Chart ---------- */
+.chart{background:#fcfdff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px;margin:16px 0}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chart-h h4{margin:0;font-size:14.5px;color:var(--ink);font-weight:700}
+.chart-h .unit{font-size:11.5px;color:var(--faint)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 2px;font-size:12px;color:#526071}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.legend i.bar{width:14px;height:10px;border-radius:3px}
+.legend i.line{width:18px;height:0;border-top:2.5px solid;position:relative;top:-2px}
+.legend i.line::after{content:"";position:absolute;left:6px;top:-5px;width:7px;height:7px;border-radius:50%;background:#fff;border:2.5px solid currentColor}
+.chart svg{display:block;width:100%;height:auto;font-family:inherit}
+.chart .src{font-size:11px;color:#9aa8ba;margin:4px 0 4px;line-height:1.5}
+.chart .fn{font-size:11px;color:#9aa8ba;margin:0 0 4px;line-height:1.5}
+
+/* ---------- Concerns ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.cc .st{align-self:flex-start;font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:700}
+.st.neutral{background:#f1f5f9;color:#475569}
+.st.good{background:#ecfdf5;color:#047857}
+.st.warn{background:#fff6e8;color:#b45309}
+.st.bad{background:#fef1f0;color:#b42318}
+.cc .q{font-size:17px;font-weight:800;color:var(--ink);margin-top:2px}
+.cc p{margin:0;font-size:13.8px;color:#526071;line-height:1.75}
+.cc .verdict-line{font-size:12.8px;color:#1d4ed8;background:#f4f8ff;border-radius:9px;padding:8px 10px;margin-top:auto;line-height:1.65}
+
+/* ---------- Flow / valuation ---------- */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.fbox{flex:1 1 180px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.fbox .ft{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.fbox .fv{font-size:19px;font-weight:800;color:var(--ink);margin-top:2px;line-height:1.4}
+.fbox .fd{font-size:12px;color:#64748b;margin-top:2px;line-height:1.6}
+.fbox.zero{background:#fbfcfe;border-style:dashed}
+.fbox.zero .fv{color:#94a3b8}
+.fbox.res{background:linear-gradient(135deg,#0a1e3b,#15406f);border:none}
+.fbox.res .ft{color:#8fb3de}.fbox.res .fv{color:#fff}.fbox.res .fd{color:#a9c4e4}
+.farrow{display:flex;align-items:center;color:#b6c4d6;font-size:20px;flex:0 0 auto}
+
+/* ---------- Tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:14px 0 4px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+table.tbl{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums;line-height:1.55}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;vertical-align:middle}
+.tbl th{background:#f1f6fd;color:#334155;font-weight:700;position:sticky;top:0;z-index:1}
+.tbl td:first-child,.tbl th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 var(--line2)}
+.tbl thead th:first-child{background:#f1f6fd;z-index:3}
+.tbl tbody tr:hover td{background:#f8fbff}
+.tbl tbody tr:hover td:first-child{background:#f8fbff}
+.tbl tr.grp td{background:#e9f1fe!important;color:#1e3a8a;font-weight:800;text-align:left;font-size:12px;letter-spacing:.02em}
+.tbl tr.sub td:first-child{padding-left:22px;color:#526071}
+.tbl td.neg{color:#b42318}
+.tbl td.pos{color:#047857}
+.tbl.txt td,.tbl.txt th{text-align:left;white-space:normal;vertical-align:top}
+.tbl.txt td:first-child{white-space:nowrap}
+.tbl .em{font-weight:700;color:var(--ink)}
+.tbl-note{font-size:11.5px;color:#8b99ab;margin:6px 2px 0;line-height:1.6}
+.tbl-title{font-size:14px;font-weight:700;color:var(--ink);margin:22px 0 0}
+
+/* ---------- Invest ---------- */
+.callout{border-radius:16px;padding:18px 20px;margin:14px 0;border:1px solid var(--line);background:#fff;display:flex;gap:14px;align-items:flex-start}
+.callout .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#eef4ff;color:#1d4ed8}
+.callout h5{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.callout p{margin:0;font-size:13.8px;color:#526071;line-height:1.75}
+.callout.amber{background:#fffbf3;border-color:#fde7c3}
+.callout.amber .ic{background:#fef3c7;color:#b45309}
+.callout.dark{background:#0b1f3a;border-color:#0b1f3a}
+.callout.dark h5{color:#fff}.callout.dark p{color:#b9cbe6}
+.callout.dark .ic{background:rgba(255,255,255,.1);color:#7dd3fc}
+.legend-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:1px;font-weight:700}
+.lt-src{background:#eef4ff;color:#1d4ed8}
+.lt-ext{background:#fff4e5;color:#b45309}
+
+/* ---------- Misc ---------- */
+.divider{height:1px;background:linear-gradient(90deg,transparent,#d7e1ee,transparent);margin:36px 0 6px}
+footer{margin-top:56px;background:#081a33;color:#8fa8c9;padding:34px 0 40px;font-size:12.5px;line-height:1.85}
+footer b{color:#dbe9ff}
+footer .fnote{max-width:900px}
+.backtop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;background:#0b1f3a;color:#fff;border:none;font-size:16px;cursor:pointer;opacity:.75;z-index:80;box-shadow:0 6px 18px rgba(11,31,58,.3)}
+.backtop:hover{opacity:1}
+
+@media (max-width:1020px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{display:none}
+}
+@media (max-width:760px){
+  .container{padding:0 16px}
+  .chapter{padding:22px 18px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .verdict{padding:24px 20px}
+  .verdict p{font-size:16px}
+  .farrow{display:none}
+  .fbox{flex:1 1 100%}
+  .chart{padding:12px 10px 8px}
+}
+@media print{
+  .toc,.backtop{display:none}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .chapter{box-shadow:none;break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span>海豚研究 · 财报深度拆解</div>
+      <div>ORACLE (NYSE: ORCL) · FY27 Q2</div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Depth Research · 2026.12.15</div>
+        <h1>甲骨文：“<em>单腿</em>”狂奔，<br>到底有没有前途？</h1>
+        <p class="hero-sub">一份把“超预期”与“失血”同时摆上桌面的财报：OCI 收入同比狂飙 146%、环比净增创历史新高，总营收与利润双双超预期；但代价是单季 Capex 308 亿美元、自由现金流 -244 亿美元、RPO 首次环比下滑，以及越来越贵的融资成本。</p>
+        <div class="hero-meta">
+          <div>原文作者：<b>海豚君</b>（海豚研究）</div>
+          <div>发布时间：<b>2026 年 12 月 15 日</b></div>
+          <div>财报区间：<b>截至 2026 年 11 月底的 FY27 Q2</b></div>
+        </div>
+        <div class="chips">
+          <div class="chip">业绩成色 <b>割裂</b></div>
+          <div class="chip">OCI <b>超预期 11%</b></div>
+          <div class="chip warn">自由现金流 <b>-244 亿美元</b></div>
+          <div class="chip warn">RPO <b>首次环比下降</b></div>
+          <div class="chip">估值 <b>不贵，但无买入理由</b></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 360 260" role="img" aria-label="单腿狂奔示意：OCI 一根柱子高速增长，软件、硬件、服务三根柱子收缩">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="hg2" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#3b5b80"/>
+            </linearGradient>
+          </defs>
+          <line x1="16" y1="216" x2="344" y2="216" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+          <rect x="34" y="168" width="44" height="48" rx="6" fill="url(#hg2)" opacity=".9"/>
+          <rect x="98" y="180" width="44" height="36" rx="6" fill="url(#hg2)" opacity=".75"/>
+          <rect x="162" y="174" width="44" height="42" rx="6" fill="url(#hg2)" opacity=".82"/>
+          <rect x="238" y="46" width="66" height="170" rx="8" fill="url(#hg)"/>
+          <rect x="238" y="46" width="66" height="170" rx="8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+          <path d="M271 34 l10 14 h-20 z" fill="#7dd3fc"/>
+          <text x="271" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">+146.1%</text>
+          <text x="56" y="236" text-anchor="middle" font-size="11" fill="#9fb6d6">软件</text>
+          <text x="56" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#7f9bbd">-4%</text>
+          <text x="120" y="236" text-anchor="middle" font-size="11" fill="#9fb6d6">硬件</text>
+          <text x="120" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#7f9bbd">-7%</text>
+          <text x="184" y="236" text-anchor="middle" font-size="11" fill="#9fb6d6">服务</text>
+          <text x="184" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#7f9bbd">-2%</text>
+          <text x="271" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">OCI</text>
+          <text x="271" y="252" text-anchor="middle" font-size="11" fill="#7dd3fc">100.4 亿美元</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container toc-inner">
+    <a href="#summary">核心结论</a>
+    <a href="#ch01">01 OCI 狂飙</a>
+    <a href="#ch02">02 RPO 下降</a>
+    <a href="#ch03">03 Capex 与现金流</a>
+    <a href="#ch04">04 融资与自造血</a>
+    <a href="#ch05">05 整体业绩</a>
+    <a href="#ch06">06 毛利率</a>
+    <a href="#ch07">07 利润与控费</a>
+    <a href="#ch08">08 付息压力</a>
+    <a href="#ch09">09 业绩展望</a>
+    <a href="#concerns">三大担忧</a>
+    <a href="#funding">资金缺口</a>
+    <a href="#valuation">估值测算</a>
+    <a href="#invest">投资观点</a>
+    <a href="#tracking">跟踪清单</a>
+    <a href="#appendix">数据附录</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ============ 核心结论 ============ -->
+<section class="section" id="summary">
+  <div class="eyebrow">Executive Summary</div>
+  <h2>核心结论：一条腿跑得很快，但另外三条腿在流血</h2>
+  <p class="lead">原文把这份财报定性为“相当割裂”：好的地方是 OCI 收入大超预期、环比净增创新高，带动总收入和利润都超预期；坏的地方是云之外的传统业务全面负增长，且 OCI 超预期的代价是 Capex 前置、单季自由现金流约 -244 亿美元、RPO 首次环比下降。</p>
+
+  <div class="verdict">
+    <div class="vt">一句话总结</div>
+    <p>甲骨文这份财报是典型的<strong>“单腿狂奔”</strong>：OCI 一条腿跑到 146% 的增速，把总营收（+38%）和利润（经营利润 +57%）都拉过了市场预期；但软件、硬件、服务三条腿<strong>全面负增长</strong>，而这条快腿是靠单季 308 亿美元 Capex、-244 亿美元自由现金流和越来越贵的融资撑起来的。海豚君的结论很直接：<strong>现在估值确实不贵，但没有足够坚实的理由吸引资金入场。</strong></p>
+    <div class="sig">—— 海豚君｜海豚研究｜2026-12-15</div>
+  </div>
+
+  <div class="tk-grid">
+    <div class="tk good">
+      <div class="no">01 / 好的一极</div>
+      <h4>OCI 收入狂飙，交付能力超量释放</h4>
+      <p>OCI 营收略超 100 亿美元、同比 +146%、超一致预期约 11%；环比净增约 26.5 亿美元（上季 16 亿），创历史新高。本季交付 7 个国家 77 个数据中心项目（上季 38 个），大部分 GPU 比计划提前至少 6 周，通电到产生收入平均不到 35 天。</p>
+    </div>
+    <div class="tk bad">
+      <div class="no">02 / 坏的一极</div>
+      <h4>传统业务全面负增长，毛利率结构性走低</h4>
+      <p>软件 -4%、硬件 -7%、服务 -2%，三项收入占比降至约 35%；总营收增量几乎全部来自 OCI。毛利率 58.7%、环比 -1.3pt，折旧摊销占收入比环比 +2.6pct，重资产 OCI 对毛利率的拖累“仍未见顶”。</p>
+    </div>
+    <div class="tk risk">
+      <div class="no">03 / 代价</div>
+      <h4>Capex 308 亿、FCF -244 亿、RPO 首次下降</h4>
+      <p>Capex 308 亿美元、超预期约 52%、创单季新高；自由现金流 -244 亿，远超上季的 -54 亿，而单季收入才 221 亿。RPO 6380 亿、环比 -260 亿，公司归因于美商务部远程芯片使用规则导致部分合约失效。</p>
+    </div>
+    <div class="tk bad">
+      <div class="no">04 / 融资</div>
+      <h4>200 亿融资到账，但缺口还有 2000 亿</h4>
+      <p>100 亿股票（8620 万股 @116 美元）+ 100 亿优先票据（7%–8.65%）完成，公司称 27–30 财年资金已全部到位。但到 FY28 还有约 6GW 待建、总 Capex 约 2200 亿；扣除 200 亿后缺口 2000 亿，其中 900 亿要靠经营现金流——海豚君测算仍有 100–200 亿缺口。</p>
+    </div>
+    <div class="tk end">
+      <div class="no">05 / 结论</div>
+      <h4>不贵，但安全垫也不厚</h4>
+      <p>保守情形（AI 数据中心价值归零、负债照背）下，只算传统业务价值，扣除净负债后对应的安全边际价位低于现价：现价没给 OCI 高增长多少溢价，但下方安全垫也不厚。长期更看好 AWS、Google 等云巨头；甲骨文等新云“增长更快，但差异化不强、长期确定性偏低”。</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k">总营收 <span>FY27 Q2</span></div><div class="v">221<small>亿美元</small></div><div class="d"><span class="up">+37.6%</span> 同比 · 超预期 3.6%</div></div>
+    <div class="kpi"><div class="k">OCI 云基础设施 <span>IaaS/PaaS</span></div><div class="v">100.4<small>亿美元</small></div><div class="d"><span class="up">+146.1%</span> 同比 · 超预期约 11%</div></div>
+    <div class="kpi"><div class="k">OCA 云应用 <span>SaaS</span></div><div class="v">42.9<small>亿美元</small></div><div class="d"><span class="up">+10.1%</span> 同比 · 与预期持平</div></div>
+    <div class="kpi"><div class="k">RPO 剩余履约义务 <span>季末</span></div><div class="v">6380<small>亿美元</small></div><div class="d"><span class="up">+22.0%</span> 同比 · <span class="down">-260 亿</span> 环比</div></div>
+    <div class="kpi"><div class="k">资本开支 <span>Capex</span></div><div class="v">308.3<small>亿美元</small></div><div class="d"><span class="up">+156.2%</span> 同比 · <span class="flag">超预期 52%</span></div></div>
+    <div class="kpi"><div class="k">自由现金流 <span>FCF</span></div><div class="v" style="color:#b42318">-244.2<small>亿美元</small></div><div class="d">上季约 -54 亿 · FCF/收入 -111%</div></div>
+    <div class="kpi"><div class="k">毛利率 <span>GAAP</span></div><div class="v">58.7<small>%</small></div><div class="d"><span class="down">-1.3pt</span> 环比 · <span class="down">-7.8pt</span> 同比</div></div>
+    <div class="kpi"><div class="k">经营利润 <span>Operating Profit</span></div><div class="v">74.3<small>亿美元</small></div><div class="d"><span class="up">+57.0%</span> 同比 · 利润率 33.6%</div></div>
+    <div class="kpi"><div class="k">利息支出 <span>Interest Expense</span></div><div class="v">15.3<small>亿美元</small></div><div class="d"><span class="up">+44.8%</span> 同比 · 实际付息利率 6.5%</div></div>
+    <div class="kpi"><div class="k">Non-GAAP EPS <span>摊薄</span></div><div class="v">2.04<small>美元</small></div><div class="d"><span class="down">-9.6%</span> 同比 · 超预期 8.0%</div></div>
+  </div>
+  <p class="tbl-note">数据来源：Oracle 公司财报、彭博一致预期、海豚研究（原文图表及“业绩核心信息一览”表）。EPS 同比为负主要因去年同期基数较高（2Q26 为 2.26 美元）；相对一致预期（1.89 美元）仍超 8.0%。</p>
+</section>
+
+<div class="divider"></div>
+<!-- ============ 01 OCI ============ -->
+<section class="section" id="ch01">
+  <div class="eyebrow">Chapter 01 · Cloud Infrastructure</div>
+  <h2>财报九大要点</h2>
+  <p class="lead">原文按“OCI → RPO → Capex/现金流 → 融资 → 整体业绩 → 毛利率 → 利润/控费 → 付息压力 → 业绩展望”的顺序拆解这份财报。以下逐条完整还原，并把原文的核心图表用代码重绘（为便于阅读，部分“柱+线”组合图拆为两张）。</p>
+
+  <article class="chapter">
+    <div class="ch-head">
+      <div class="ch-num">01</div>
+      <h3>OCI：收入狂飙，核心驱动是“算力超量交付”</h3>
+      <div class="pills"><span class="pill good">超预期</span><span class="pill">同比 +146.1%</span><span class="pill">环比净增新高</span></div>
+    </div>
+    <p>本季云收入的核心——<b>OCI（Oracle Cloud Infrastructure）仍在狂飙</b>：营收略超 100 亿美元，同比增 146%，比一致预期高约 11%。环比净增额约 26.5 亿美元，比上季的 16 亿显著提升，创历史新高。</p>
+    <ul class="pts">
+      <li><b>收入体量：</b>OCI 营收 100.37 亿美元（+146.1% YoY），一致预期 90.62 亿美元，超预期约 10.8%；环比净增 26.49 亿美元（上季 16.01 亿）。</li>
+      <li><b>核心驱动是算力超量交付：</b>本季交付了 7 个国家的 77 个数据中心项目，上季为 38 个；大部分 GPU 比计划提前至少 6 周交付；从数据中心通电到产生收入平均不到 35 天。</li>
+      <li><b>云应用 SaaS（OCA）：</b>营收约 43 亿美元（42.91 亿），同比 +10.1%，与一致预期持平，表现平稳。</li>
+      <li><b>云业务合计：</b>143.28 亿美元；按“云服务”口径同比 +79.6%，高于一致预期 67.9%（+11.7pct）。</li>
+      <li><b>汇率影响：</b>按固定汇率（yoy cc）OCI 同比 +146%，与本币口径基本一致，说明增长并非汇率贡献。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>OCI 的增长不是靠“卖软件”，而是靠“交付算力”：项目交付数量从 38 个翻倍到 77 个、GPU 提前到货、通电到确认收入不足 35 天——这是典型的“重资产、快周转”AI 算力租赁模型。它的另一面，正是第 3 节要讲的 Capex 与第 6 节要讲的毛利率：增长越快，资本开支和折旧就越重。</p>
+    </div>
+    <div class="chart" id="chart-cloud"></div>
+    <div class="chart" id="chart-cloud-yoy"></div>
+  </article>
+
+  <!-- ============ 02 RPO ============ -->
+  <article class="chapter" id="ch02">
+    <div class="ch-head">
+      <div class="ch-num">02</div>
+      <h3>监管拖累，RPO 绝对值首次下降</h3>
+      <div class="pills"><span class="pill warn">首次环比收缩</span><span class="pill">新签 420 亿</span><span class="pill grey">监管原因</span></div>
+    </div>
+    <p>季末 <b>RPO（剩余履约义务）约 6380 亿美元，首次出现环比收缩，下滑 260 亿美元</b>。公司解释，是美国商务部“远程芯片使用规则”导致 RPO 中的部分合约失效；不过多数已按更好的价格重签，剩余部分在 12 月头几周补齐。</p>
+    <ul class="pts">
+      <li><b>RPO：</b>6380 亿美元，环比 -260 亿（-3.9%），同比 +22.0%；上一季度为 6640 亿、同比 +45.9%，增速明显放缓。</li>
+      <li><b>本季实际新签 OCI 合同约 420 亿美元：</b>结构上来自 3600 多家客户，其中大部分带预付款，包括 <b>Google 和 Meta</b> 两个重要客户。</li>
+      <li><b>监管变量：</b>美商务部远程芯片使用规则导致部分合约失效；公司称多数已按更好价格重签，剩余部分在 12 月头几周补齐。</li>
+      <li><b>历史对比：</b>RPO 曾在 1Q26 单季跳增 3170 亿美元（同比 +358%），随后环比净增逐季回落至 30–85 亿量级；本季是首次转负。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>RPO 因监管问题的下降“<b>不算是大问题</b>”，而且被砍单的容量也已经基本找好了新买家。真正值得跟踪的是两点：一是本季 420 亿美元新签合同能否持续；二是 12 月头几周是否如期把剩余合约补齐。若补齐，则这次下降只是“技术性回撤”；若补不齐，才是需求侧的真实信号。</p>
+    </div>
+    <div class="chart" id="chart-rpo"></div>
+    <div class="chart" id="chart-rpo-yoy"></div>
+    <div class="chart" id="chart-rpo-add"></div>
+  </article>
+
+  <!-- ============ 03 Capex ============ -->
+  <article class="chapter" id="ch03">
+    <div class="ch-head">
+      <div class="ch-num">03</div>
+      <h3>Capex 猛飙：单季现金亏空比收入还多</h3>
+      <div class="pills"><span class="pill bad">FCF -244 亿</span><span class="pill warn">Capex 超预期 52%</span><span class="pill grey">错期问题</span></div>
+    </div>
+    <p>OCI 超量增长背后是超量 Capex：<b>308 亿美元，比一致预期高约 52%，创单季新高</b>；自由现金流约 <b>-244 亿美元</b>，远超上季的约 -54 亿——而公司单季收入也才 221 亿。</p>
+    <ul class="pts">
+      <li><b>Capex：</b>308.25 亿美元（+156.2% YoY），一致预期 202 亿；Capex 占收入比升至 139.5%（原图以负值表示现金流出）。</li>
+      <li><b>自由现金流：</b>-244.18 亿美元，FCF/收入 -111%；经营现金流仅 64.07 亿美元，上季为 231.03 亿。</li>
+      <li><b>公司解释①——交付提前：</b>导致 Capex 前置到本季确认，下半年不再有类似影响。</li>
+      <li><b>公司解释②——客户预付大幅减少：</b>上季收到超过 110 亿美元，而本季几乎没有（约 5 亿美元）。</li>
+      <li><b>前瞻指引：</b>公司重申全年 Capex 900~950 亿美元、净现金支出约 700 亿美元。这意味着<b>下半年季均 Capex 约 150~180 亿美元</b>，大约是本季的一半；预计下半年两个季度合计自由现金流约 -50 亿美元。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>现金流和 Capex 本质是<b>算力交付能力提前</b>的表现，“不应该作为惩罚”；本季现金流和 Capex 大增，更多是错期问题。但有两个细节不能忽略：其一，公司是在用资产负债表换增长表；其二，客户预付款从 110 亿骤降到 5 亿，说明客户不再愿意为扩产提前买单——这是后续需要盯住的信号。</p>
+    </div>
+    <div class="chart" id="chart-capex"></div>
+    <div class="chart" id="chart-cash"></div>
+  </article>
+
+  <!-- ============ 04 融资 ============ -->
+  <article class="chapter" id="ch04">
+    <div class="ch-head">
+      <div class="ch-num">04</div>
+      <h3>融资：号称 FY30 钱已全部到位，但自造血真能补上窟窿吗？</h3>
+      <div class="pills"><span class="pill">200 亿融资完成</span><span class="pill warn">缺口 2000 亿</span><span class="pill bad">自造血存疑</span></div>
+    </div>
+    <p>本季已完成约 <b>100 亿美元股票</b>（8620 万股，每股 116 美元）和 <b>100 亿美元优先票据</b>（票息 7%–8.65%，比 2 月发债高 2.1–2.5 个百分点），投资日提到的 200 亿美元融资全部完成，公司表示 <b>27~30 财年投资周期的资金已全部到位</b>。</p>
+    <ul class="pts">
+      <li><b>股权融资：</b>约 100 亿美元，8620 万股，发行价 116 美元/股。</li>
+      <li><b>债权融资：</b>100 亿美元优先票据，票息 7.00%–8.65%；10 年期票息 8.00%，较 2024 年 9 月的 4.70% 高出 330bp，其中信用利差从 +95bp 扩大到 +310bp。</li>
+      <li><b>剩余资金缺口：</b>到 28 财年还有约 <b>6GW</b> 的产能需要建设，对应总 Capex 约 <b>2200 亿美元</b>；融到 200 亿后，缺口 <b>2000 亿美元</b>。</li>
+      <li><b>缺口怎么补：</b>约一半（约 1000 亿）通过经营占款——预付款、客户自带硬件（BYOH）、供应商融资实现；剩余 <b>900 亿美元</b>由公司经营现金流承担。</li>
+      <li><b>海豚君估算自造血不容易：</b>28 财年需要拿出约 <b>720~820 亿美元“不含预付”的经营现金流</b>，是 26 财年（约 270 亿）的近 3 倍。</li>
+      <li><b>市场预期的缺口：</b>按市场预期 FY28 的 EBITDA 约 755 亿美元，扣息税后经营现金流大约只有 600~650 亿美元，仍有约 <b>100~200 亿美元</b>的资金缺口——即公司估算的利润率远高于当前市场预期。</li>
+    </ul>
+    <div class="insight warn">
+      <span class="lb">海豚君解读 · 关键风险</span>
+      <p>“钱到位”不等于“风险解除”。200 亿融资只覆盖 2200 亿 Capex 的不到 10%；剩下的 2000 亿里，约 1000 亿要靠产业链垫资、900 亿要靠自己造血。海豚君的结论是自造血能力“<b>非常悬乎</b>”：甲骨文必须按期交付算力、大客户按时付款，同时继续提高项目利润率——要自造血填资金坑，对经营的要求过于苛刻。</p>
+    </div>
+    <div class="chart" id="chart-bridge"></div>
+    <div class="chart" id="chart-selffund"></div>
+    <div class="chart" id="chart-bond"></div>
+    <div class="chart" id="chart-bond10"></div>
+
+    <div class="tbl-title">表｜2026 年两轮发债票息与利差对比</div>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>期限</th><th>2026 年 2 月票息</th><th>2026 年 11 月票息</th><th>票息变化</th><th>2 月利差</th><th>11 月利差</th></tr></thead>
+        <tbody>
+          <tr><td>3Y</td><td>4.55%</td><td>7.00%</td><td>+245bp</td><td>+95bp</td><td>+240bp</td></tr>
+          <tr><td>5Y</td><td>4.95%</td><td>7.45%</td><td>+250bp</td><td>+150bp</td><td>+275bp</td></tr>
+          <tr><td>7Y</td><td>5.35%</td><td>7.85%</td><td>+250bp</td><td>+130bp</td><td>+300bp</td></tr>
+          <tr><td>10Y</td><td>5.70%</td><td>8.00%</td><td>+230bp</td><td>+145bp</td><td>+310bp</td></tr>
+          <tr><td>20Y</td><td>6.55%</td><td>8.65%</td><td>+210bp</td><td>+170bp</td><td>+335bp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">数据来源：Dolphin Research、Oracle SEC filings（bond pricing term sheets）。原文结论：票息比 2 月发债高 2.1–2.5 个百分点；10 年期利差从 +95bp（2024 年 9 月）扩大到 +310bp（2026 年 11 月）。</p>
+  </article>
+
+  <!-- ============ 05 整体业绩 ============ -->
+  <article class="chapter" id="ch05">
+    <div class="ch-head">
+      <div class="ch-num">05</div>
+      <h3>整体业绩：靠云租赁，“单腿”狂飙</h3>
+      <div class="pills"><span class="pill good">营收超预期 3.6%</span><span class="pill bad">非云全面负增长</span><span class="pill grey">非云占比 35%</span></div>
+    </div>
+    <p>在强劲的 OCI 业务带动下，虽然传统业务增长不佳，<b>总营收约 221 亿美元，仍同比增 38%，比一致预期高约 3.6%，增量几乎全部来自 OCI</b>。</p>
+    <ul class="pts">
+      <li><b>总营收：</b>220.89 亿美元（+37.6% YoY），一致预期 213.25 亿美元，超预期 3.6%。</li>
+      <li><b>非云收入基本已废：</b>客户云端迁移还在持续——软件营收约 56.4 亿美元（-4.1%）、硬件收入 -6.8%、服务收入 -1.9%。</li>
+      <li><b>结构：</b>三项非云收入贡献占比本季降到约 <b>35%</b>（35.1%），上季为 40.0%、去年同期为 50.3%，收入结构持续向云倾斜。</li>
+      <li><b>分板块：</b>云 143.28 亿、软件 56.37 亿、服务 14.01 亿、硬件 7.23 亿美元（四项合计 220.89 亿）。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>“单腿狂奔”的真正含义是：<b>增量几乎全部来自 OCI，其他三条腿都在缩</b>。这种结构在 OCI 高增长时没有问题，但一旦 OCI 增速回落（公司指引下季隐含 129%–140%，已小幅回落），总营收增速会迅速失速——这正是海豚君推算四季度收入增速可能骤降到 28%–31% 的原因。</p>
+    </div>
+    <div class="chart" id="chart-seg"></div>
+    <div class="chart" id="chart-seg-yoy"></div>
+    <div class="chart" id="chart-noncloud"></div>
+  </article>
+
+<div class="divider"></div>
+<!-- ============ 06 毛利率 ============ -->
+  <article class="chapter" id="ch06">
+    <div class="ch-head">
+      <div class="ch-num">06</div>
+      <h3>毛利率还在结构性走低，折旧摊销“吃掉”收入</h3>
+      <div class="pills"><span class="pill warn">毛利率 58.7%</span><span class="pill">环比 -1.3pt</span><span class="pill bad">拖累未见顶</span></div>
+    </div>
+    <p>本季<b>毛利率约 58.7%，比上季低约 1.3pt</b>。显然，重资产的 OCI 业务对毛利率的拖累仍未见顶，其中<b>折旧摊销占总收入的比例环比增加了约 2.6pct</b>。</p>
+    <ul class="pts">
+      <li><b>整体毛利率：</b>58.7%（2Q27）→ 60.0%（1Q27）→ 66.5%（2Q26），环比 -1.3pt、同比 -7.8pt；过去两年从 70.9% 一路下行。</li>
+      <li><b>折旧摊销（D&amp;A）：</b>41.69 亿美元，占收入 18.9%（1Q27 为 16.3%，2Q26 为 10.6%，2Q25 仅 6.5%）；绝对额同比增长约 145%。</li>
+      <li><b>分部毛利率：</b>云与软件由 2Q25 的约 76% 降至 2Q27 的约 61%；硬件约 65%；服务（右轴）由 12.3% 升至 22.7%。</li>
+      <li><b>公司提示：</b>三、四季度 <b>Shackelford 园区</b>开始爬坡，经营利润率可能会进一步承压。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>毛利率下行是“<b>结构性</b>”的，不是季节性波动。随着更多 AI 数据中心投产，折旧摊销会继续吃掉毛利率——这是“卖算力”这门生意的固有代价。海豚君明确把 OCI 对毛利率的拖累视为“<b>仍未见顶</b>”，并把 Shackelford 园区爬坡列为下一阶段利润率的主要压力源。</p>
+    </div>
+    <div class="chart" id="chart-gm"></div>
+    <div class="chart" id="chart-da"></div>
+    <div class="chart" id="chart-da-pct"></div>
+  </article>
+
+  <!-- ============ 07 利润 ============ -->
+  <article class="chapter" id="ch07">
+    <div class="ch-head">
+      <div class="ch-num">07</div>
+      <h3>收入飙涨、疯狂控费，拉起账面利润</h3>
+      <div class="pills"><span class="pill good">经营利润 +57%</span><span class="pill">三费 -6.8%</span><span class="pill grey">连续三季负增长</span></div>
+    </div>
+    <p><b>经营利润约 74 亿美元，经营利润率 33.6%</b>，主要受毛利率结构性走低拖累。而且公司提示，三、四季度 Shackelford 园区开始爬坡，经营利润率可能会进一步承压。但利润本身表现不错：营收大超预期下，虽毛利率下滑，毛利润仍比预期多约 4 亿；同时“疯狂控费”下，销售、研发、管理三费比一致预期少花约 3 亿。</p>
+    <ul class="pts">
+      <li><b>经营利润：</b>74.30 亿美元（+57.0% YoY），经营利润率 33.6%（同比 +4.1pt，环比 -1.2pt）；调整后经营利润 93.37 亿美元，Adj. OPM 42.3%。</li>
+      <li><b>毛利润：</b>129.69 亿美元，比一致预期 125.65 亿多约 4.04 亿美元——毛利率虽降，但收入体量够大，毛利额仍超预期。</li>
+      <li><b>三费（销售+研发+管理）：</b>47.72 亿美元，同比降约 7%（-6.8%），<b>已连续三个季度负增长</b>；比一致预期 50.98 亿少花约 3.26 亿美元。</li>
+      <li><b>分项：</b>销售费用 18.23 亿（同比 -15.2%，降幅最大）；研发费用 25.24 亿（同比 -1.4%）；管理费用 4.25 亿。</li>
+      <li><b>费用率：</b>三费占收入比从 2Q25 的 35.9% 降至 2Q27 的 21.6%，两年下降约 14.3pt。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>利润超预期来自“<b>毛利额超预期 + 费用低于预期</b>”的双击。但这两项都有边界：毛利率会被新园区爬坡继续拖累；费用已经连续三个季度负增长、销售费用 -15%，继续压缩的空间有限。换言之，这一季的利润弹性，很大程度来自“省出来的”，而不是“赚出来的”。</p>
+    </div>
+    <div class="chart" id="chart-op"></div>
+    <div class="chart" id="chart-op-lines"></div>
+    <div class="chart" id="chart-opex"></div>
+  </article>
+
+  <!-- ============ 08 付息 ============ -->
+  <article class="chapter" id="ch08">
+    <div class="ch-head">
+      <div class="ch-num">08</div>
+      <h3>付息压力高位缓解，但利息支出还在往上走</h3>
+      <div class="pills"><span class="pill warn">利息 +44.8%</span><span class="pill bad">付息利率 6.5%</span><span class="pill grey">净负债迈向千亿</span></div>
+    </div>
+    <p>内部费用能控则控，但<b>利息费用还在拉升</b>：本季支出约 15 亿美元，同比 +45%，明显快于有息负债约 25% 的增速——新债利率明显更高。但收入增长足够猛，本季本来一直攀高的利息费用率也有小幅稀释，不过后两个季度会重新走高。</p>
+    <ul class="pts">
+      <li><b>利息费用：</b>15.31 亿美元（+44.8% YoY），利息费用率 6.9%（上季 7.4%、去年同期 6.6%）。</li>
+      <li><b>公司指引：</b>三季度利息支出 18~20 亿美元；按全年指引倒推，四季度利息支出达 19~23 亿美元，持续走高。</li>
+      <li><b>债务规模：</b>净有息负债迈向千亿美金，本季平均净债务 940 亿美元（1Q27 为 930 亿，2Q26 为 840 亿）。</li>
+      <li><b>实际付息利率：</b>按“利息支出 ÷ 平均净负债余额”计算，本季已达 <b>6.5%</b>，去年同期才 5.0%，两年前约 4.6%。</li>
+      <li><b>新债定价：</b>2026 年 11 月发行的优先票据票息 7.00%–8.65%，显著高于 2 月发行的 4.55%–6.55%。</li>
+    </ul>
+    <div class="insight">
+      <span class="lb">海豚君解读</span>
+      <p>收入增长暂时稀释了利息费用率，但这是“<b>分母效应</b>”，不可持续：后两个季度利息支出指引持续走高，利息费用率会重新上行。净有息负债迈向千亿美金，同时利率在走高——每上升 1pt，对应约 9–10 亿美元的额外年利息，直接侵蚀本就承压的利润与自由现金流。</p>
+    </div>
+    <div class="chart" id="chart-int"></div>
+    <div class="chart" id="chart-int-pct"></div>
+    <div class="chart" id="chart-rate"></div>
+  </article>
+
+  <!-- ============ 09 展望 ============ -->
+  <article class="chapter" id="ch09">
+    <div class="ch-head">
+      <div class="ch-num">09</div>
+      <h3>业绩展望：云计算仍会狂飙，但四季度可能“骤降”</h3>
+      <div class="pills"><span class="pill good">Q3 指引小超预期</span><span class="pill warn">Q4 增速或骤降</span><span class="pill bad">“爆雷”风险</span></div>
+    </div>
+    <p>下季业绩展望上，公司指引<b>三季度收入同比 +36%~40%，云收入 +75%~81%</b>，同样小超市场预期。按 SaaS 业务维稳在 10%，隐含<b>下季 OCI 增速约 129%~140%，小幅回落</b>。全年目标上仅原指引的 EPS 8.1 美元改为“8.1 美元以上”，其他无调整。</p>
+    <ul class="pts">
+      <li><b>Q3 指引：</b>总收入 +36%~40%（中值 38%，一致预期 35.7%）；云收入 +75%~81%（中值 78%，一致预期 70.8%）；Non-GAAP EPS 2.07 美元（一致预期 2.03 美元）。</li>
+      <li><b>隐含结构：</b>按 OCA 维持约 10% 增长，隐含 OCI 同比 +129%~140%（本季 +146.1%），小幅回落；OCA 约 +10%。</li>
+      <li><b>全年目标：</b>仅将 EPS 由 8.1 美元改为“8.1 美元以上”，收入、Capex 等其他指引无调整。</li>
+      <li><b>海豚君推算：</b>由于三季度指引也不错、全年指引不改，<b>四季度收入增长恐怕要骤降到 28%~31%，EPS 同比还略降</b>，明显低于市场预期。</li>
+      <li><b>“底线目标”风险：</b>公司给的全年目标更像是底线目标；如果到时真骤降，那就是<b>爆雷</b>了。</li>
+    </ul>
+
+    <div class="tbl-title">表 1｜Q3 指引与海豚君对 Q4 的推算</div>
+    <div class="tablewrap">
+      <table class="tbl txt">
+        <thead><tr><th>指标</th><th>FY27 Q3 公司指引</th><th>一致预期</th><th>海豚君推算的 FY27 Q4</th></tr></thead>
+        <tbody>
+          <tr><td>总收入同比</td><td>+36%~40%（中值 38%）</td><td>35.7%</td><td class="em">骤降至 +28%~31%</td></tr>
+          <tr><td>云收入同比</td><td>+75%~81%（中值 78%）</td><td>70.8%</td><td>—</td></tr>
+          <tr><td>隐含 OCI 同比</td><td>+129%~140%（小幅回落）</td><td>—</td><td>—</td></tr>
+          <tr><td>隐含 OCA 同比</td><td>约 +10%</td><td>—</td><td>—</td></tr>
+          <tr><td>Non-GAAP EPS</td><td>2.07 美元</td><td>2.03 美元</td><td class="em">同比略降</td></tr>
+          <tr><td>FY27 全年 EPS</td><td>8.1 美元以上（原为 8.1 美元）</td><td>—</td><td>更像“底线目标”，骤降即爆雷</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">数据来源：公司业绩指引、彭博一致预期、海豚研究原文。</p>
+
+    <div class="insight warn">
+      <span class="lb">海豚君解读</span>
+      <p>指引的“含金量”在于结构：Q3 的高增长仍靠 OCI；而 Q4 要在高基数上继续增长，难度陡增。全年 EPS“8.1 美元以上”的表述，看似保守，实则给 Q4 留出了低于前三季度合计水平的空间——这既是“底线目标”的缓冲，也是“如果真骤降就是爆雷”的伏笔。</p>
+    </div>
+  </article>
+
+  <div class="divider"></div>
+</section>
+
+<!-- ============ 三大担忧 ============ -->
+<section class="section" id="concerns">
+  <div class="eyebrow">Dolphin View · Part 1</div>
+  <h2>海豚君整体观点：市场对 AI 云的三大担忧，本季答得怎么样？</h2>
+  <p class="lead">当下市场对于 AI 云的担忧，无外乎三大重点。海豚君逐条对照本季财报给出了回答：第一个问题甲骨文无法控制；关键的后两个问题，本季答卷看下来整体跑得其实不错；但真正无解的，是“缺钱”。</p>
+
+  <div class="grid3">
+    <div class="cc">
+      <span class="st neutral">甲骨文无法控制</span>
+      <div class="q">1. 需求能否持续？</div>
+      <p>大模型 ARR 增长放缓，云算力需求还能维持高增长吗？这是行业层面的问题，甲骨文一家公司无法控制。</p>
+      <div class="verdict-line">本季可观察的证据：新签 OCI 合同约 420 亿美元、3600 多家客户、大部分带预付款，包括 Google 与 Meta。</div>
+    </div>
+    <div class="cc">
+      <span class="st good">本季“跑得不错”</span>
+      <div class="q">2. 融资成本有多高？</div>
+      <p>新云不仅要拿到足够的资金，还要保证融资成本不会吃掉利润。</p>
+      <div class="verdict-line">200 亿美元融资全部完成（100 亿股票 + 100 亿票据），公司称 FY27–30 资金已到位；但票息 7%–8.65%、实际付息利率 6.5%，成本明显抬升。</div>
+    </div>
+    <div class="cc">
+      <span class="st good">本季“跑得不错”</span>
+      <div class="q">3. 算力交付能否跟上？</div>
+      <p>数据中心能否按期投产、尽快产生收入。</p>
+      <div class="verdict-line">本季交付 7 国 77 个项目（上季 38 个），大部分 GPU 提前至少 6 周，通电到收入平均不到 35 天。</div>
+    </div>
+  </div>
+
+  <div class="chapter" style="margin-top:18px">
+    <p style="margin-top:0"><b>海豚君的总体判断：</b>第一个问题甲骨文无法控制，而在关键的后两个问题上，本季答卷看下来整体跑得其实不错——公司云业务走得非常漂亮，<b>现金流和 Capex 本质是算力交付能力提前的表现，不应该作为惩罚</b>；而 RPO 因监管问题的下降，<b>不算是大问题</b>，且被砍单的容量也已经基本找好了新买家。</p>
+    <div class="insight warn" style="margin-top:16px">
+      <span class="lb">关键还是无解的“缺钱”难题</span>
+      <p>公司说了 30 财年之前的钱都到位了，但实际自造血能力，海豚君算下来还是<b>非常悬乎</b>：甲骨文必须按期交付算力、大客户按时付款，同时继续提高项目利润率。要自造血填资金坑，对经营要求过于苛刻。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 资金缺口 ============ -->
+<section class="section" id="funding">
+  <div class="eyebrow">Funding Gap · Deep Dive</div>
+  <h2>一页算清：2000 亿美元缺口，到底怎么补？</h2>
+  <p class="lead">原文在第 4 节给出了两套口径：公司投资者日图示按“总 Capex”拆，海豚君按“融资缺口”拆。两者数字略有差异，但指向同一个结论——外部融资只解决了小头，大头要靠产业链垫资和自身造血，而自身造血的能力存疑。</p>
+
+  <div class="tbl-title">表 2｜公司图示口径：FY28 下半年“全额融资路径”（单位：十亿美元）</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>剩余待投产能（Self-Funded）</td><td>约 220</td><td>约 6GW（已扣除 1Q27 交付的 850MW），按 1GW 示例测算的总 Capex；起点为 Q2 FY27，终点为 Q4 FY28</td></tr>
+        <tr><td>供应商融资（Vendor Financing）</td><td>约 25</td><td rowspan="3">三项合计约 110，即约 50% 的前置现金需求被削减（~50% Reduction in Upfront Cash Requirements）</td></tr>
+        <tr><td>客户自带硬件（BYOH）</td><td>约 45</td></tr>
+        <tr><td>预付款（Prepayments）</td><td>约 40</td></tr>
+        <tr><td>其他经营现金流（OCF 减其他现金需求）</td><td>约 90</td><td>公司自身经营现金流需承担的部分</td></tr>
+        <tr><td>最终股权融资（Final Capital Raised）</td><td>20</td><td>本季完成的 100 亿股票 + 100 亿票据中的一部分</td></tr>
+        <tr><td class="em">合计</td><td class="em">220</td><td>220 − 25 − 45 − 40 − 90 = 20，路径闭合</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-title">表 3｜原文口径：融资缺口拆解（单位：亿美元）</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>到 FY28 待建产能对应总 Capex</td><td>约 2200</td><td>约 6GW 产能</td></tr>
+        <tr><td>已完成融资</td><td>-200</td><td>100 亿股票（8620 万股 @116 美元）+ 100 亿优先票据（7%–8.65%）</td></tr>
+        <tr><td class="em">剩余资金缺口</td><td class="em">约 2000</td><td>2200 − 200</td></tr>
+        <tr><td>其中：经营占款（约一半）</td><td>约 1000</td><td>预付款、客户自带硬件、供应商融资</td></tr>
+        <tr><td>其中：公司经营现金流承担</td><td>约 900</td><td>海豚君认为这是最难的部分</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-title">表 4｜海豚君的自造血测算（单位：亿美元）</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>FY28 需拿出的“不含预付”经营现金流</td><td>约 720~820</td><td>是 FY26（约 270 亿）的近 3 倍</td></tr>
+        <tr><td>市场预期 FY28 EBITDA</td><td>约 755</td><td>彭博一致预期</td></tr>
+        <tr><td>扣息税后经营现金流（市场预期隐含）</td><td>约 600~650</td><td>按市场预期 EBITDA 推算</td></tr>
+        <tr><td class="em">资金缺口</td><td class="em">约 100~200</td><td>意味着公司估算的利润率远高于当前市场预期</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：Oracle 投资者日材料（Q2 FY27 业绩会）、公司财报、彭博一致预期、海豚研究原文。两套口径的差异在于“总 Capex”与“融资缺口”的起算点不同，原文同时引用，本文原样保留。</p>
+
+  <div class="callout dark" style="margin-top:18px">
+    <div class="ic">!</div>
+    <div>
+      <h5>结论：这不是“能不能融到钱”的问题，而是“融到钱之后还得靠自己”的问题</h5>
+      <p>200 亿融资完成后，公司说“27–30 财年投资周期的资金已全部到位”；但按海豚君的测算，FY28 的自造血缺口仍有 100–200 亿美元。要补上，必须同时做到三件事：按期交付算力、大客户按时付款、继续提高项目利润率。三者任一不达预期，缺口就会重新变成融资压力——而现在的融资成本，已经不是两年前的水平。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<!-- ============ 估值测算 ============ -->
+<section class="section" id="valuation">
+  <div class="eyebrow">Dolphin View · Part 2</div>
+  <h2>价值测算：把 AI 数据中心价值归零，还剩什么？</h2>
+  <p class="lead">由于 AI 算力云不确定很高；而除了 AI 云之外，剩下的能拿得出手的只有 10% 的 SaaS 业务增长，而 SaaS 本身也在面临 AI 颠覆论；其他传统软件、硬件和服务收入全面负增长。因此价值测算上，海豚君引入保守判断，并分开估算。</p>
+
+  <div class="flow">
+    <div class="fbox">
+      <div class="ft">STEP 1 · 只算传统业务</div>
+      <div class="fv">约 664 亿美元</div>
+      <div class="fd">FY27 传统业务收入（同比 +10%）：老业务 -3%，OCA + 非 AI 数据中心 OCI（云数据库等）+27%</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox">
+      <div class="ft">STEP 2 · 经营利润</div>
+      <div class="fv">约 235 亿美元</div>
+      <div class="fd">按约 35% 的经营利润率测算</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox">
+      <div class="ft">STEP 3 · 估值倍数</div>
+      <div class="fv">低于软件同业</div>
+      <div class="fd">考虑到老业务在萎缩，给予低于软件同业的倍数</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox res">
+      <div class="ft">STEP 4 · 扣除净负债</div>
+      <div class="fv">安全边际价位 &lt; 现价</div>
+      <div class="fd">只算传统业务价值、负债照背，对应的安全边际价位低于当前股价</div>
+    </div>
+  </div>
+  <div class="callout amber" style="margin-top:4px">
+    <div class="ic">0</div>
+    <div>
+      <h5>保守情形的核心假设：高风险 AI 数据中心业务价值 = 0，但负债照背</h5>
+      <p>这是整篇估值判断的“压力测试”：不否认 OCI 的价值，而是问——如果市场供需反转、AI 数据中心真的变成负资产，仅靠剩下的传统业务能不能撑起当前估值？海豚君的答案是不能。</p>
+    </div>
+  </div>
+
+  <div class="tbl-title">表 5｜保守情形估值步骤还原</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>步骤</th><th>海豚君的假设 / 处理</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>1. 业务范围</td><td>假设高风险 AI 数据中心业务价值归零，但负债照背，只算传统业务价值</td><td>AI 数据中心价值 = 0</td></tr>
+        <tr><td>2. 传统业务收入</td><td>按当前趋势，FY27 传统业务收入同比 +10%</td><td class="em">约 664 亿美元</td></tr>
+        <tr><td>3. 收入结构</td><td>本地软件、硬件和服务等老业务萎缩约 3%；SaaS 类 OCA 业务 + OCI 中非 AI 数据中心业务（云数据库等）合计增长约 27%</td><td>老业务 -3%；OCA + 非 AI OCI +27%</td></tr>
+        <tr><td>4. 经营利润</td><td>按约 35% 的经营利润率</td><td class="em">约 235 亿美元</td></tr>
+        <tr><td>5. 估值倍数</td><td>考虑到老业务在萎缩，给予低于软件同业的倍数</td><td>低于软件同业</td></tr>
+        <tr><td>6. 扣除净负债</td><td>扣除净负债后，得到股东口径的保守价值</td><td class="em">安全边际价位低于现价</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：海豚研究原文（原文未披露具体倍数与目标价，本文不做额外假设）。</p>
+
+  <div class="insight">
+    <span class="lb">海豚君的价值判断</span>
+    <p>综合看出，<b>现价没有给 OCI 的高增长多少溢价，但下方的安全垫也不厚</b>。因为传统业务本身在萎缩，一旦市场供需反转，OCI 业务真的变成负资产，仅靠萎缩的传统业务无法撑起当前的估值。</p>
+  </div>
+
+  <h2 style="font-size:22px;margin-top:34px">长期逻辑：为什么更看好云巨头，而不是“新云”</h2>
+  <div class="grid3" style="grid-template-columns:1fr 1fr">
+    <div class="cc">
+      <span class="st good">长期确定性更高</span>
+      <div class="q">AWS、Google 等云巨头</div>
+      <p>有<b>全栈技术</b>、<b>自研芯片</b>和<b>更大、更分散的客户群</b>；无论大模型终局如何，都能分到一份。</p>
+      <div class="verdict-line">对应美股：AMZN（AWS）、GOOGL（Google Cloud）。原文未单独评估两者的估值或给出评级。</div>
+    </div>
+    <div class="cc">
+      <span class="st warn">长期确定性偏低</span>
+      <div class="q">甲骨文等“新云”</div>
+      <p>虽增长更快，但<b>差异化不强</b>，在产业链中的<b>必要性也不算高</b>；本季<b>融资成本明显抬升</b>、<b>传统业务继续收缩</b>，又进一步压缩了公司的容错空间。</p>
+      <div class="verdict-line">对应美股：ORCL。原文未点名其他新云公司。</div>
+    </div>
+  </div>
+
+  <div class="verdict" style="margin-top:18px">
+    <div class="vt">Final Verdict · 海豚君</div>
+    <p>现在<b>估值确实不贵</b>，但<b>没有足够坚实的理由吸引资金入场</b>。</p>
+    <div class="sig">—— 海豚研究｜2026-12-15｜原文结论</div>
+  </div>
+</section>
+
+<!-- ============ 投资观点 ============ -->
+<section class="section" id="invest">
+  <div class="eyebrow">Investment Mapping</div>
+  <h2>投资建议：原文对美股与 ETF 的观点映射</h2>
+  <p class="lead">原文是一篇个股财报分析：<b>明确给出的是对甲骨文（ORCL）的估值判断，以及对“云巨头 vs 新云”的长期偏好</b>；原文<b>没有给出目标价或明确评级</b>，也<b>没有提到任何 ETF</b>。为满足阅读需要，下面把“原文明确观点”与“基于原文的延伸推导”严格分开标注。</p>
+
+  <div class="callout" style="padding:12px 16px">
+    <div class="ic" style="background:#eef4ff;color:#1d4ed8">A</div>
+    <div><p><span class="legend-tag lt-src">原文观点</span>直接来自海豚研究原文的表述或结论。<br><span class="legend-tag lt-ext">延伸解读</span>基于原文逻辑的推导，原文未明说，不构成投资建议。</p></div>
+  </div>
+
+  <div class="grid4">
+    <div class="cc" style="padding:16px">
+      <span class="st warn">中性偏谨慎</span>
+      <div class="q" style="font-size:15px">ORCL 甲骨文</div>
+      <p style="font-size:13px">估值不贵，但“没有足够坚实的理由吸引资金入场”；安全边际价位低于现价。</p>
+    </div>
+    <div class="cc" style="padding:16px">
+      <span class="st good">长期相对占优</span>
+      <div class="q" style="font-size:15px">AMZN / GOOGL</div>
+      <p style="font-size:13px">AWS、Google 等云巨头：全栈技术、自研芯片、客户群更大更分散，终局确定性更高。</p>
+    </div>
+    <div class="cc" style="padding:16px">
+      <span class="st neutral">仅需求侧验证</span>
+      <div class="q" style="font-size:15px">META</div>
+      <p style="font-size:13px">作为 OCI 带预付款的重要客户被提及；原文未给出任何投资评级或估值判断。</p>
+    </div>
+    <div class="cc" style="padding:16px">
+      <span class="st neutral">原文未提及</span>
+      <div class="q" style="font-size:15px">ETF</div>
+      <p style="font-size:13px">原文没有提到任何 ETF；下表仅为按原文逻辑的延伸映射，不构成投资建议。</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:22px;margin-top:28px">A. 原文明确涉及的美股观点</h2>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>标的 / 资产</th><th>原文定位</th><th>原文观点</th><th>原文依据（摘录）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>ORCL</b><br>甲骨文<br><span style="color:#94a3b8;font-size:11.5px">NYSE: ORCL</span></td>
+          <td>本篇主角</td>
+          <td><b>中性偏谨慎，暂不介入。</b>估值不贵，但没有足够坚实的理由吸引资金入场；保守情形的安全边际价位低于现价；长期确定性偏低；融资成本抬升、传统业务收缩进一步压缩容错空间。</td>
+          <td>“现在估值确实不贵，但没有足够坚实的理由吸引资金入场。”<br>“扣除净负债后对应的安全边际价位低于现价。”<br>“甲骨文等新云虽增长更快，但差异化不强，在产业链中的必要性也不算高，长期确定性偏低。”</td>
+        </tr>
+        <tr>
+          <td><b>AMZN</b><br>亚马逊（AWS）</td>
+          <td>云巨头</td>
+          <td><b>长期相对占优。</b>全栈技术、自研芯片、更大更分散的客户群，无论大模型终局如何都能分到一份。原文未单独评估其估值或给出评级。</td>
+          <td>“AWS、Google 等云巨头有全栈技术、自研芯片和更大、更分散的客户群，无论大模型终局如何都能分到一份。”</td>
+        </tr>
+        <tr>
+          <td><b>GOOGL</b><br>Alphabet（Google Cloud）</td>
+          <td>云巨头 + 甲骨文重要客户</td>
+          <td><b>长期相对占优。</b>同时是本季 OCI 新签合同的重要客户之一（带预付款）——既是“巨头云厂商”，也是“甲骨文的大客户”，双重身份。原文未单独评估其估值或给出评级。</td>
+          <td>同上；“其中大部分带预付款，包括 Google 和 Meta 两个重要客户。”</td>
+        </tr>
+        <tr>
+          <td><b>META</b><br>Meta Platforms</td>
+          <td>OCI 重要客户</td>
+          <td><b>仅作为需求侧验证被提及。</b>原文将其列为带预付款的重要客户，说明 AI 算力需求真实存在；<b>原文没有对 META 给出任何投资评级或估值判断</b>。</td>
+          <td>“本季实际新签 OCI 合同约 420 亿。结构上，来自 3600 多家客户，其中大部分带预付款，包括 Google 和 Meta 两个重要客户。”</td>
+        </tr>
+        <tr>
+          <td><b>其他新云 / Neocloud</b><br><span style="color:#94a3b8;font-size:11.5px">原文未点名具体公司</span></td>
+          <td>甲骨文同业</td>
+          <td><b>谨慎。</b>增长更快，但差异化不强、在产业链中的必要性不高、长期确定性偏低。</td>
+          <td>“甲骨文等新云虽增长更快，但差异化不强，在产业链中的必要性也不算高，长期确定性偏低。”</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">说明：原文没有给 ORCL 任何目标价、评级或“买入/卖出”字样；上表的“中性偏谨慎，暂不介入”是对原文结论的归纳，而非原文原词。</p>
+
+  <h2 style="font-size:22px;margin-top:28px">B. 基于原文逻辑的操作推导 <span class="legend-tag lt-ext" style="vertical-align:3px">延伸解读</span></h2>
+  <div class="callout">
+    <div class="ic">1</div>
+    <div><h5>不建议按“超跌”逻辑抄底 ORCL</h5><p>原文承认“估值确实不贵”，但同时明确“没有足够坚实的理由吸引资金入场”，且保守情形下安全边际价位低于现价。原文的立场是：<b>便宜 ≠ 买入理由</b>，缺的是“坚实的理由”（自造血、交付、利润率），而不是价格。</p></div>
+  </div>
+  <div class="callout">
+    <div class="ic">2</div>
+    <div><h5>若想表达“AI 云景气”的观点，原文更偏向云巨头（AMZN、GOOGL），而非新云</h5><p>原文的逻辑是“终局确定性”：巨头有全栈技术、自研芯片、更分散的客户群，“无论大模型终局如何都能分到一份”；新云增长更快，但差异化不强、产业链必要性不高。对应到配置上，原文的偏好是<b>巨头 &gt; 新云</b>，而不是相反。</p></div>
+  </div>
+  <div class="callout">
+    <div class="ic">3</div>
+    <div><h5>已持有 ORCL 者：原文给出了三个“容错空间”跟踪变量</h5><p>① <b>自造血缺口</b>：FY28 不含预付经营现金流需 720–820 亿，市场隐含仅 600–650 亿，缺口 100–200 亿；② <b>Q4 收入增速</b>：海豚君推算骤降至 28%–31%、EPS 同比略降，“如果到时真骤降，那就是爆雷了”；③ <b>利息支出</b>：Q3 指引 18–20 亿、Q4 达 19–23 亿，实际付息利率已升至 6.5%。三者中任一恶化，都意味着原文的谨慎逻辑进一步加强。</p></div>
+  </div>
+  <div class="callout">
+    <div class="ic">4</div>
+    <div><h5>等待的验证信号（来自原文的“如果……就……”）</h5><p>Q3 指引兑现（收入 +36%–40%、云 +75%–81%、OCI 隐含 +129%–140%）；下半年季均 Capex 回落至 150–180 亿美元、两季合计 FCF 约 -50 亿美元（验证“错期”解释）；RPO 被砍合约在 12 月头几周补齐；新签 OCI 合同维持 420 亿美元量级；实际付息利率不再上升。信号兑现前，原文的结论是“观望”，而非“介入”。</p></div>
+  </div>
+
+  <h2 style="font-size:22px;margin-top:28px">C. ETF 映射 <span class="legend-tag lt-ext" style="vertical-align:3px">延伸解读</span></h2>
+  <div class="callout amber">
+    <div class="ic">!</div>
+    <div><h5>原文没有提到任何 ETF，也没有推荐任何 ETF</h5><p>下表是把原文的个股与行业判断映射到常见美股 ETF 的<b>逻辑延伸</b>，用于回答“如果认同原文观点，ETF 层面意味着什么”。ETF 持仓与权重会随基金调整，请以基金最新披露为准；本表不构成投资建议。</p></div>
+  </div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>ETF</th><th>类型</th><th>与原文的连接点</th><th>按原文逻辑的延伸含义</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>IGV</b><br><span style="color:#94a3b8;font-size:11.5px">iShares Expanded Tech-Software Sector ETF</span></td>
+          <td>软件行业 ETF</td>
+          <td>ORCL 为其前五大持仓之一（2026 年 2 月约 7.6%，最新权重以基金披露为准）；成分以软件 / SaaS 公司为主。</td>
+          <td>原文认为 ORCL 短期缺乏买入理由、SaaS 面临“AI 颠覆论”，且传统软件收入负增长 → 对 IGV 不宜期待由 ORCL 单独驱动；软件板块的“AI 叙事”与“AI 颠覆叙事”相互对冲，波动可能加大。</td>
+        </tr>
+        <tr>
+          <td><b>XLK</b><br><span style="color:#94a3b8;font-size:11.5px">Technology Select Sector SPDR Fund</span></td>
+          <td>科技宽基</td>
+          <td>ORCL 为成分股，但权重相对较低、持仓更分散（微软、英伟达、苹果、谷歌等科技巨头权重更高）。</td>
+          <td>若认同原文“云巨头长期更确定、新云确定性偏低”，XLK 的持仓结构比单一 ORCL 更贴近这一思路，单一新云风险被稀释；原文未评论该 ETF。</td>
+        </tr>
+        <tr>
+          <td><b>SKYY</b><br><span style="color:#94a3b8;font-size:11.5px">First Trust Cloud Computing ETF</span></td>
+          <td>云计算主题</td>
+          <td>同时覆盖 ORCL 与 AMZN / GOOGL / MSFT 等云计算公司，ORCL 权重需以最新持仓为准。</td>
+          <td>原文“新云增长快但确定性低、巨头更稳” → 云计算 ETF 内部结构比单一 ORCL 均衡，但仍需确认 ORCL 等新云的权重是否过高。</td>
+        </tr>
+        <tr>
+          <td><b>WCLD</b><br><span style="color:#94a3b8;font-size:11.5px">WisdomTree Cloud Computing Fund</span></td>
+          <td>云计算主题（偏软件）</td>
+          <td>成分以云软件公司为主，ORCL 权重需以最新持仓为准。</td>
+          <td>原文“SaaS 本身也在面临 AI 颠覆论”的判断，对该类 ETF 的启示更直接：软件类云资产面临的估值压力，可能大于算力租赁类资产。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">ETF 代码与定位为公开信息；持仓权重会变动，且部分权重来自 2026 年 2 月的公开披露，仅供逻辑参考。原文未提及、未推荐任何 ETF。</p>
+
+  <div class="callout dark" style="margin-top:16px">
+    <div class="ic">Σ</div>
+    <div>
+      <h5>一句话概括原文的投资含义</h5>
+      <p>对 ORCL：<b>中性偏谨慎、暂不介入</b>——“不贵，但没有足够坚实的理由”；对 AMZN、GOOGL：<b>长期相对占优</b>——“无论大模型终局如何都能分到一份”；对新云同业：<b>长期确定性偏低</b>；对 ETF：<b>原文未提及</b>，若按原文逻辑延伸，宽基 / 巨头权重更高的产品比“单一新云暴露高”的产品更贴合原文思路。</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:14px">
+    <div class="ic">$</div>
+    <div><h5>估值参照（外部数据，非原文）</h5><p>原文没有给出目标价。作为参照：本季股权融资发行价为 <b>116 美元/股</b>（原文数据）；2026 年 12 月 11 日 ORCL 收盘价为 <b>97.18 美元</b>（公开行情），现价已低于增发价约 16%。也就是说，即便股价已明显回落，原文仍认为其高于保守情形的安全边际价位——“跌了很多”与“足够便宜”是两件事。</p></div>
+  </div>
+
+  <div class="tbl-title">表 6｜原文提及的风险清单</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>风险类别</th><th>原文表述 / 依据</th></tr></thead>
+      <tbody>
+        <tr><td>需求持续性</td><td>大模型 ARR 增长放缓，云算力需求能否维持高增长——甲骨文无法控制。</td></tr>
+        <tr><td>融资成本</td><td>新债票息 7%–8.65%，实际付息利率升至 6.5%；融资成本可能吃掉利润。</td></tr>
+        <tr><td>交付风险</td><td>数据中心能否按期投产、尽快产生收入；大部分 GPU 提前交付、通电到收入不到 35 天是本季的“好答卷”，但并非承诺。</td></tr>
+        <tr><td>监管风险</td><td>美商务部远程芯片使用规则导致 RPO 中部分合约失效，RPO 首次环比下降 260 亿美元。</td></tr>
+        <tr><td>供需反转</td><td>一旦市场供需反转，OCI 业务真的变成负资产，仅靠萎缩的传统业务无法撑起当前估值。</td></tr>
+        <tr><td>传统业务萎缩</td><td>软件 -4%、硬件 -7%、服务 -2%，三项占比降至约 35%，且客户云端迁移仍在持续。</td></tr>
+        <tr><td>SaaS 被颠覆</td><td>除 AI 云外，能拿得出手的只有 10% 的 SaaS 增长，而 SaaS 本身也在面临 AI 颠覆论。</td></tr>
+        <tr><td>客户集中</td><td>新签合同“大部分带预付款，包括 Google 和 Meta 两个重要客户”；自造血依赖“大客户按时付款”。</td></tr>
+        <tr><td>指引“爆雷”</td><td>公司给的全年目标更像是底线目标；海豚君推算 Q4 收入增速骤降至 28%–31%、EPS 同比略降，如果到时真骤降，那就是爆雷。</td></tr>
+        <tr><td>自造血不达预期</td><td>FY28 需 720–820 亿不含预付经营现金流，市场隐含仅 600–650 亿，缺口 100–200 亿；对经营要求过于苛刻。</td></tr>
+        <tr><td>利润率承压</td><td>毛利率 58.7% 环比 -1.3pt，OCI 拖累“未见顶”；Shackelford 园区 Q3/Q4 爬坡，经营利润率可能进一步承压。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 跟踪清单 ============ -->
+<section class="section" id="tracking">
+  <div class="eyebrow">Watchlist</div>
+  <h2>关键跟踪清单：原文埋下的 15 个验证点</h2>
+  <p class="lead">把原文散落在各节的“指引、推算、解释、如果……就……”集中成一张表，方便在后续财报（FY27 Q3、FY27 Q4）中逐项核对。</p>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>维度</th><th>跟踪指标</th><th>原文基准 / 目标</th><th>含义 / 触发条件</th></tr></thead>
+      <tbody>
+        <tr><td>增长</td><td>Q3 总收入同比</td><td>+36%~40%（中值 38%，一致预期 35.7%）</td><td>指引小超预期；不达则“云仍会狂飙”的叙事转弱</td></tr>
+        <tr><td>增长</td><td>Q3 云收入 / 隐含 OCI</td><td>云 +75%~81%；OCI 隐含 +129%~140%</td><td>OCI 增速从 146.1% 小幅回落，但仍三位数增长</td></tr>
+        <tr><td>增长</td><td>Q4 收入与 EPS</td><td>海豚君推算：收入 +28%~31%，EPS 同比略降</td><td>“如果到时真骤降，那就是爆雷了”</td></tr>
+        <tr><td>盈利</td><td>毛利率</td><td>58.7%，环比 -1.3pt；D&amp;A 占收入 18.9%</td><td>重资产 OCI 对毛利率的拖累“未见顶”</td></tr>
+        <tr><td>盈利</td><td>经营利润率</td><td>33.6%</td><td>Shackelford 园区 Q3/Q4 爬坡，可能进一步承压</td></tr>
+        <tr><td>费用</td><td>三费（销售+研发+管理）</td><td>同比 -6.8%，连续三季负增长；销售费用 -15.2%</td><td>继续压缩空间有限，利润弹性或见顶</td></tr>
+        <tr><td>现金流</td><td>下半年季均 Capex</td><td>150~180 亿美元（约为本季一半）</td><td>验证“交付提前、Capex 前置”的错期解释</td></tr>
+        <tr><td>现金流</td><td>下半年两季合计 FCF</td><td>约 -50 亿美元</td><td>若大幅低于此，现金流担忧加剧</td></tr>
+        <tr><td>融资</td><td>利息支出</td><td>Q3 18~20 亿；Q4 19~23 亿美元</td><td>利息费用率将重新走高</td></tr>
+        <tr><td>融资</td><td>实际付息利率 / 净有息负债</td><td>6.5% / 迈向千亿美金</td><td>融资成本是否开始“吃掉利润”</td></tr>
+        <tr><td>自造血</td><td>FY28 不含预付经营现金流</td><td>需 720~820 亿；市场隐含 600~650 亿</td><td>缺口 100~200 亿，需再融资或超预期经营</td></tr>
+        <tr><td>订单</td><td>RPO / 新签 OCI 合同</td><td>RPO 6380 亿；新签约 420 亿</td><td>12 月头几周是否补齐被砍合约；新签能否持续</td></tr>
+        <tr><td>交付</td><td>数据中心项目 / 通电到收入</td><td>77 个（上季 38 个）/ 平均不到 35 天</td><td>交付能力能否持续超量释放</td></tr>
+        <tr><td>客户</td><td>客户预付款</td><td>本季约 5 亿（上季 &gt;110 亿）</td><td>客户是否还愿意为扩产提前买单</td></tr>
+        <tr><td>监管</td><td>美商务部远程芯片使用规则</td><td>导致部分合约失效</td><td>是否还有后续影响、是否影响新签</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：海豚研究原文。表中“触发条件”为对原文表述的整理，不构成投资建议。</p>
+</section>
+
+<!-- ============ 附录 ============ -->
+<section class="section" id="appendix">
+  <div class="eyebrow">Appendix</div>
+  <h2>附录：数据与业务分类</h2>
+
+  <div class="tbl-title" style="margin-top:10px">附录 A｜Oracle 业绩核心信息一览（原文表重排，单位：百万美元，除标注外）</div>
+  <div class="tablewrap">
+    <table class="tbl" id="wrapTable" style="font-size:11.8px">
+      <thead>
+        <tr>
+          <th>指标</th><th>1Q25</th><th>2Q25</th><th>3Q25</th><th>4Q25</th><th>1Q26</th><th>2Q26</th><th>3Q26</th><th>4Q26</th><th>1Q27</th><th>2Q27</th><th>2Q27e</th><th>Var.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="13">利润表核心</td></tr>
+        <tr><td class="em">Total Revenue</td><td>13,307</td><td>14,059</td><td>14,130</td><td>15,903</td><td>14,926</td><td>16,058</td><td>17,190</td><td>19,184</td><td>19,345</td><td>22,089</td><td>21,325</td><td>3.6%</td></tr>
+        <tr class="sub"><td>yoy</td><td>6.9%</td><td>8.6%</td><td>6.4%</td><td>11.3%</td><td>12.2%</td><td>14.2%</td><td>21.7%</td><td>20.6%</td><td>29.6%</td><td>37.6%</td><td>32.8%</td><td>—</td></tr>
+        <tr><td class="em">Gross Profit</td><td>9,401</td><td>9,974</td><td>9,935</td><td>11,163</td><td>10,042</td><td>10,684</td><td>10,998</td><td>12,512</td><td>11,612</td><td>12,969</td><td>12,565</td><td>3.2%</td></tr>
+        <tr class="sub"><td>yoy</td><td>6.3%</td><td>8.4%</td><td>5.6%</td><td>7.7%</td><td>6.8%</td><td>7.1%</td><td>11.7%</td><td>12.1%</td><td>15.6%</td><td>21.4%</td><td>17.6%</td><td>—</td></tr>
+        <tr class="sub"><td>GPM</td><td>70.6%</td><td>70.9%</td><td>70.3%</td><td>70.2%</td><td>67.3%</td><td>66.5%</td><td>64.6%</td><td>65.2%</td><td>60.0%</td><td>58.7%</td><td>58.9%</td><td>-0.2pct</td></tr>
+        <tr><td class="em">Total OPEX</td><td>5,410</td><td>5,754</td><td>5,577</td><td>6,054</td><td>5,765</td><td>5,953</td><td>5,634</td><td>6,379</td><td>4,884</td><td>5,539</td><td>5,701</td><td>-2.8%</td></tr>
+        <tr class="sub"><td>yoy</td><td>-2.5%</td><td>-3.1%</td><td>-1.5%</td><td>6.6%</td><td>6.6%</td><td>3.5%</td><td>1.0%</td><td>5.4%</td><td>-15.3%</td><td>-7.0%</td><td>-4.2%</td><td>—</td></tr>
+        <tr><td class="em">Operating Opex</td><td>4,700</td><td>5,048</td><td>4,938</td><td>5,427</td><td>4,930</td><td>5,119</td><td>5,048</td><td>5,125</td><td>4,588</td><td>4,772</td><td>5,098</td><td>-6.4%</td></tr>
+        <tr class="sub"><td>yoy</td><td>1.4%</td><td>7.5%</td><td>5.8%</td><td>14.4%</td><td>4.9%</td><td>1.4%</td><td>2.2%</td><td>-5.6%</td><td>-6.9%</td><td>-6.8%</td><td>-0.4%</td><td>—</td></tr>
+        <tr class="sub"><td>as % of Rev.</td><td>35.3%</td><td>35.9%</td><td>34.9%</td><td>34.1%</td><td>33.0%</td><td>31.9%</td><td>29.4%</td><td>26.7%</td><td>23.7%</td><td>21.6%</td><td>23.9%</td><td>-2.3pct</td></tr>
+        <tr><td class="em">Operating Profit</td><td>3,991</td><td>4,220</td><td>4,358</td><td>5,109</td><td>4,277</td><td>4,731</td><td>5,464</td><td>6,133</td><td>6,728</td><td>7,430</td><td>6,864</td><td>8.3%</td></tr>
+        <tr class="sub"><td>yoy</td><td>21.1%</td><td>16.5%</td><td>16.2%</td><td>9.0%</td><td>7.2%</td><td>12.1%</td><td>25.4%</td><td>20.0%</td><td>57.3%</td><td>57.0%</td><td>45.1%</td><td>—</td></tr>
+        <tr class="sub"><td>OPM</td><td>30.0%</td><td>30.0%</td><td>30.8%</td><td>32.1%</td><td>28.7%</td><td>29.5%</td><td>31.8%</td><td>32.0%</td><td>34.8%</td><td>33.6%</td><td>32.2%</td><td>1.5pct</td></tr>
+        <tr><td class="em">Adj. Operating Profit</td><td>5,708</td><td>6,096</td><td>6,195</td><td>7,035</td><td>6,236</td><td>6,721</td><td>7,378</td><td>8,590</td><td>8,151</td><td>9,337</td><td>8,582</td><td>8.8%</td></tr>
+        <tr class="sub"><td>yoy</td><td>12.9%</td><td>10.1%</td><td>7.0%</td><td>5.5%</td><td>9.3%</td><td>10.3%</td><td>19.1%</td><td>22.1%</td><td>30.7%</td><td>38.9%</td><td>27.7%</td><td>—</td></tr>
+        <tr class="sub"><td>Adj. OPM</td><td>42.9%</td><td>43.4%</td><td>43.8%</td><td>44.2%</td><td>41.8%</td><td>41.9%</td><td>42.9%</td><td>44.8%</td><td>42.1%</td><td>42.3%</td><td>40.2%</td><td>2.0pct</td></tr>
+        <tr><td class="em">Non-GAAP EPS (diluted)</td><td>1.39</td><td>1.47</td><td>1.47</td><td>1.70</td><td>1.47</td><td>2.26</td><td>1.79</td><td>2.11</td><td>1.92</td><td>2.04</td><td>1.89</td><td>8.0%</td></tr>
+        <tr class="sub"><td>yoy</td><td>16.9%</td><td>9.8%</td><td>4.4%</td><td>4.6%</td><td>5.9%</td><td>54.0%</td><td>21.1%</td><td>24.2%</td><td>30.4%</td><td>-9.6%</td><td>-16.3%</td><td>—</td></tr>
+
+        <tr class="grp"><td colspan="13">Segment Performance（分部）</td></tr>
+        <tr><td class="em">Cloud Infra. (OCI)</td><td>2,154</td><td>2,434</td><td>2,652</td><td>2,995</td><td>3,347</td><td>4,079</td><td>4,888</td><td>5,787</td><td>7,388</td><td>10,037</td><td>9,062</td><td>10.8%</td></tr>
+        <tr class="sub"><td>yoy</td><td>45.0%</td><td>52.0%</td><td>49.0%</td><td>52.0%</td><td>55.4%</td><td>67.6%</td><td>84.3%</td><td>93.2%</td><td>120.7%</td><td>146.1%</td><td>122%</td><td>—</td></tr>
+        <tr class="sub"><td>yoy cc</td><td>46.0%</td><td>52.0%</td><td>51.0%</td><td>52.0%</td><td>54.0%</td><td>66.0%</td><td>81.0%</td><td>92.0%</td><td>120%</td><td>146%</td><td>123%</td><td>23.5pct</td></tr>
+        <tr class="sub"><td>Net Addition</td><td>184</td><td>280</td><td>218</td><td>343</td><td>352</td><td>732</td><td>809</td><td>899</td><td>1,601</td><td>2,649</td><td>1,674</td><td>58.2%</td></tr>
+
+        <tr class="grp"><td colspan="13">YoY（同比增速）</td></tr>
+        <tr><td>Cloud Application yoy</td><td>10.0%</td><td>10.0%</td><td>9.0%</td><td>12.0%</td><td>10.7%</td><td>11.3%</td><td>13.2%</td><td>10.3%</td><td>9.9%</td><td>10.1%</td><td>10.4%</td><td>-0.3pct</td></tr>
+        <tr><td>Cloud service</td><td>21.3%</td><td>24.3%</td><td>22.9%</td><td>26.8%</td><td>27.8%</td><td>34.4%</td><td>43.5%</td><td>47.1%</td><td>61.5%</td><td>79.6%</td><td>67.9%</td><td>11.7pct</td></tr>
+        <tr><td>Software</td><td>0.8%</td><td>0.4%</td><td>-3.9%</td><td>3.1%</td><td>-0.8%</td><td>-3.1%</td><td>3.3%</td><td>-2.1%</td><td>-3.0%</td><td>-4.1%</td><td>-3.1%</td><td>-1.0pct</td></tr>
+        <tr><td>Hardware</td><td>-8.3%</td><td>-3.7%</td><td>-6.8%</td><td>1.0%</td><td>2.3%</td><td>6.6%</td><td>1.6%</td><td>8.7%</td><td>15.5%</td><td>-6.8%</td><td>1.4%</td><td>-8.2pct</td></tr>
+        <tr><td>Services</td><td>-8.7%</td><td>-2.8%</td><td>-1.2%</td><td>-1.8%</td><td>6.8%</td><td>7.4%</td><td>11.8%</td><td>13.0%</td><td>4.8%</td><td>-1.9%</td><td>3.0%</td><td>-4.9pct</td></tr>
+
+        <tr class="grp"><td colspan="13">Other Metrics（其他关键指标）</td></tr>
+        <tr><td class="em">RPO ($bn)</td><td>99</td><td>97</td><td>130</td><td>138</td><td>455</td><td>523</td><td>553</td><td>638</td><td>664</td><td>638</td><td>681</td><td>-6.3%</td></tr>
+        <tr class="sub"><td>yoy</td><td>52.7%</td><td>48.5%</td><td>62.3%</td><td>40.8%</td><td>358%</td><td>437.5%</td><td>324.7%</td><td>362.3%</td><td>45.9%</td><td>22.0%</td><td>30%</td><td>—</td></tr>
+        <tr class="sub"><td>Net Addition QoQ</td><td>1</td><td>(2)</td><td>33</td><td>8</td><td>317</td><td>68</td><td>30</td><td>85</td><td>26</td><td>(26)</td><td>17</td><td>—</td></tr>
+        <tr><td class="em">Capital expenditures ($bn)</td><td>2.3</td><td>4.0</td><td>5.9</td><td>9.1</td><td>8.5</td><td>12.0</td><td>18.6</td><td>16.5</td><td>28.5</td><td>30.8</td><td>20.2</td><td>52.4%</td></tr>
+        <tr class="sub"><td>yoy</td><td>75.3%</td><td>267.6%</td><td>250.2%</td><td>224.5%</td><td>269.2%</td><td>203.1%</td><td>217.9%</td><td>81.6%</td><td>235.2%</td><td>156.2%</td><td>—</td><td>—</td></tr>
+        <tr><td class="em">Free cash flow ($bn)</td><td>5.1</td><td>(2.7)</td><td>0.1</td><td>(2.9)</td><td>(0.4)</td><td>(10.0)</td><td>(11.5)</td><td>(1.9)</td><td>(5.4)</td><td>(24.4)</td><td>(14.5)</td><td>—</td></tr>
+        <tr class="sub"><td>as % of Rev</td><td>38.5%</td><td>-19.0%</td><td>0.5%</td><td>-18.4%</td><td>-2.4%</td><td>-62.1%</td><td>-66.8%</td><td>-9.8%</td><td>-27.9%</td><td>-111%</td><td>-68%</td><td>—</td></tr>
+        <tr><td class="em">Interest expense</td><td>(842)</td><td>(866)</td><td>(892)</td><td>(978)</td><td>(923)</td><td>(1,057)</td><td>(1,180)</td><td>(1,438)</td><td>(1,428)</td><td>(1,531)</td><td>—</td><td>—</td></tr>
+        <tr class="sub"><td>yoy</td><td>-3.4%</td><td>-2.5%</td><td>-1.8%</td><td>11.4%</td><td>9.6%</td><td>22.1%</td><td>32.3%</td><td>47.0%</td><td>54.7%</td><td>44.8%</td><td>—</td><td>—</td></tr>
+        <tr class="sub"><td>as % of Rev</td><td>-6.3%</td><td>-6.2%</td><td>-6.3%</td><td>-6.1%</td><td>-6.2%</td><td>-6.6%</td><td>-6.9%</td><td>-7.5%</td><td>-7.4%</td><td>-6.9%</td><td>—</td><td>—</td></tr>
+
+        <tr class="grp"><td colspan="13">Guidance（指引：当季给出的下一季度指引中值；2Q27e 为下一季度一致预期）</td></tr>
+        <tr><td>Total Rev Growth (midpoint)</td><td>9.0%</td><td>8.0%</td><td>9.0%</td><td>13.0%</td><td>15.0%</td><td>20.0%</td><td>20.0%</td><td>28.0%</td><td>32.0%</td><td>38.0%</td><td>35.7%</td><td>2.3pct</td></tr>
+        <tr><td>Cloud Rev Growth (midpoint)</td><td>25.0%</td><td>24.0%</td><td>26.0%</td><td>28.0%</td><td>35.0%</td><td>39.0%</td><td>48.0%</td><td>60.0%</td><td>68.0%</td><td>78.0%</td><td>70.8%</td><td>7.2pct</td></tr>
+        <tr><td>Non-GAAP EPS</td><td>1.47</td><td>1.49</td><td>1.63</td><td>1.48</td><td>1.63</td><td>1.72</td><td>1.94</td><td>1.74</td><td>1.89</td><td>2.07</td><td>2.03</td><td>2.0%</td></tr>
+        <tr class="sub"><td>yoy</td><td>—</td><td>—</td><td>—</td><td>—</td><td>11.2%</td><td>16.6%</td><td>14.1%</td><td>18.2%</td><td>-16.3%</td><td>15.9%</td><td>13.7%</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：Company, Bloomberg, Dolphin Research（原文“Oracle Financial Earnings Wrap”表）。括号表示负值；“2Q27e”为 2Q27 实际值对应的一致预期与偏离度（Var.）。Guidance 行为公司在当季给出的下一季度指引中值，因此与同列实际值并非同一季度，请勿混用。</p>
+
+  <div class="tbl-title">附录 B｜分板块收入明细（单位：百万美元；由原文分部图与增速表读取 / 推算）</div>
+  <div class="tablewrap">
+    <table class="tbl" style="font-size:12px">
+      <thead><tr><th>板块</th><th>2Q25</th><th>3Q25</th><th>4Q25</th><th>1Q26</th><th>2Q26</th><th>3Q26</th><th>4Q26</th><th>1Q27</th><th>2Q27</th></tr></thead>
+      <tbody>
+        <tr><td>云业务（Cloud）</td><td>5,937</td><td>6,210</td><td>6,737</td><td>7,186</td><td>7,977</td><td>8,914</td><td>9,913</td><td>11,607</td><td>14,328</td></tr>
+        <tr class="sub"><td>其中：OCI</td><td>2,434</td><td>2,652</td><td>2,995</td><td>3,347</td><td>4,079</td><td>4,888</td><td>5,787</td><td>7,388</td><td>10,037</td></tr>
+        <tr class="sub"><td>其中：OCA（SaaS）</td><td>3,503</td><td>3,558</td><td>3,742</td><td>3,839</td><td>3,898</td><td>4,026</td><td>4,126</td><td>4,219</td><td>4,291</td></tr>
+        <tr><td>软件（Software）</td><td>6,064</td><td>5,926</td><td>6,968</td><td>5,721</td><td>5,878</td><td>6,119</td><td>6,824</td><td>5,550</td><td>5,637</td></tr>
+        <tr><td>服务（Services）</td><td>1,330</td><td>1,291</td><td>1,348</td><td>1,349</td><td>1,428</td><td>1,443</td><td>1,523</td><td>1,414</td><td>1,401</td></tr>
+        <tr><td>硬件（Hardware）</td><td>728</td><td>703</td><td>850</td><td>670</td><td>775</td><td>714</td><td>924</td><td>774</td><td>723</td></tr>
+        <tr><td class="em">合计</td><td>14,059</td><td>14,130</td><td>15,903</td><td>14,926</td><td>16,058</td><td>17,190</td><td>19,184</td><td>19,345</td><td>22,089</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：原文“Oracle Revenue by Segment &amp; Growth”图及“业绩核心信息一览”表。硬件 = 合计 − 云 − 软件 − 服务；个别季度四舍五入可能存在 ±1 的尾差。</p>
+
+  <div class="tbl-title">附录 C｜甲骨文业务与营收分类（原文附录重排）</div>
+  <div class="tablewrap">
+    <table class="tbl txt">
+      <thead><tr><th>板块</th><th>子业务 / 产品</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><b>云业务</b><br>Cloud</td>
+          <td><b>OCI（IaaS / PaaS）</b><br>Oracle Cloud Infrastructure</td>
+          <td>Compute Service（IaaS，算力租赁）；Database Services（PaaS，公司特色数据库服务）；以及 AI 算力租赁业务。</td>
+        </tr>
+        <tr>
+          <td><b>OCA（SaaS）</b><br>Oracle Cloud Applications</td>
+          <td>Fusion Cloud Apps（ERP / CRM / HCM 等通用管理工具）；NetSuite for SMEs；Industry App（Health / Finance / Retail 等垂类行业工具）。</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b>软件</b><br>Software</td>
+          <td><b>Software License</b>（许可权销售收入）</td>
+          <td>各类数据库 / 应用软件；中间件 / Java / 开发者工具。一次性收入。</td>
+        </tr>
+        <tr>
+          <td><b>Software Support</b>（服务支持收入）</td>
+          <td>技术支持、日常更新维护与增强。持续性收入。软件是公司原本收入占比最大的板块，但已被云板块反超。</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><b>硬件</b><br>Hardware</td>
+          <td><b>Hardware Product</b></td>
+          <td>工作站、服务器、存储等；一次性硬件销售收入。收入占比最少。</td>
+        </tr>
+        <tr>
+          <td><b>Hardware related Software</b></td>
+          <td>操作系统、虚拟化等。</td>
+        </tr>
+        <tr>
+          <td><b>Hardware Support</b></td>
+          <td>维修、维护、技术支持。</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b>服务</b><br>Services</td>
+          <td><b>Consulting Service</b></td>
+          <td>帮助客户更好地设计、部署 Oracle 服务或产品；咨询及其他定制化服务。</td>
+        </tr>
+        <tr>
+          <td><b>Advanced Customer Service</b></td>
+          <td>高级客户服务。近几年服务收入占比在高个位数 %。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">数据来源：原文附录“Oracle's Business Segments and Revenue Classification”（Company, Dolphin Research）及原文文字说明。</p>
+
+  <div class="callout" style="margin-top:18px">
+    <div class="ic">i</div>
+    <div>
+      <h5>关于本文</h5>
+      <p>本文是对海豚研究（作者：海豚君）2026 年 12 月 15 日发布的《甲骨文：“单腿”狂奔，到底有没有前途？》一文的深度总结与数据可视化重绘。所有财务数据、业绩指引、图表数值均来自原文及其配图；标注“延伸解读 / 延伸推导”的部分为基于原文逻辑的整理，非原文明确表述。原文为海豚研究原创，版权归海豚研究所有；原文声明其内容仅供参考，不构成证券买卖的邀约或投资建议。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="fnote">
+      <b>免责声明</b>　本文仅为对公开文章的信息整理、总结与图表重绘，不构成任何证券、ETF 或金融产品的投资建议、要约或推荐。文中涉及的公司、ETF 仅用于说明原文观点或进行逻辑映射；市场有风险，投资需谨慎。原文观点归海豚研究及作者所有，本文不代表其立场，也不对原文数据的准确性、完整性作任何保证。
+    </div>
+    <div style="margin-top:12px;color:#5f7697">数据来源：Oracle 公司财报与业绩会材料、Bloomberg 一致预期、海豚研究原文图表｜整理日期：2026-12-15</div>
+  </div>
+</footer>
+
+<button class="backtop" id="backtop" aria-label="返回顶部">↑</button>
+<script>
+(function(){
+  'use strict';
+  var NS='http://www.w3.org/2000/svg';
+  var C={blue:'#2f80ed',blueDeep:'#1b4f9c',navy:'#0b3d91',light:'#a9c9f5',sky:'#38bdf8',grey:'#94a3b8',slate:'#64748b',amber:'#f59e0b',teal:'#0ea5a4',green:'#34d399',ink:'#0f172a'};
+
+  function E(tag,attrs){
+    var e=document.createElementNS(NS,tag);
+    if(attrs){ for(var k in attrs){ if(attrs.hasOwnProperty(k)) e.setAttribute(k,attrs[k]); } }
+    return e;
+  }
+  function T(str,x,y,attrs){
+    var t=E('text',Object.assign({x:x,y:y},attrs||{}));
+    t.textContent=str;
+    return t;
+  }
+  function nf(v){ return Number(v).toLocaleString('en-US'); }
+
+  function buildChart(id,cfg){
+    var host=document.getElementById(id);
+    if(!host) return;
+    host.innerHTML='';
+
+    var head=document.createElement('div'); head.className='chart-h';
+    var h4=document.createElement('h4'); h4.textContent=cfg.title; head.appendChild(h4);
+    if(cfg.unit){ var u=document.createElement('div'); u.className='unit'; u.textContent=cfg.unit; head.appendChild(u); }
+    host.appendChild(head);
+
+    var lg=document.createElement('div'); lg.className='legend';
+    (cfg.bars||[]).forEach(function(b){
+      var s=document.createElement('span'); var i=document.createElement('i'); i.className='bar'; i.style.background=b.color;
+      s.appendChild(i); s.appendChild(document.createTextNode(b.name)); lg.appendChild(s);
+    });
+    (cfg.lines||[]).forEach(function(l){
+      var s=document.createElement('span'); var i=document.createElement('i'); i.className='line'; i.style.color=l.color; i.style.borderColor=l.color;
+      s.appendChild(i); s.appendChild(document.createTextNode(l.name)); lg.appendChild(s);
+    });
+    if(lg.childNodes.length) host.appendChild(lg);
+
+    var W=780, H=cfg.height||400;
+    var m=Object.assign({l:66,r:66,t:36,b:42},cfg.margin||{});
+    var pw=W-m.l-m.r, ph=H-m.t-m.b;
+    var cats=cfg.cats, n=cats.length;
+    var L=cfg.left, R=cfg.right;
+    function yL(v){ return m.t+ph*(L.max-v)/(L.max-L.min); }
+    function yR(v){ return m.t+ph*(R.max-v)/(R.max-R.min); }
+
+    var svg=E('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':cfg.title});
+    var defs=E('defs');
+    defs.innerHTML='<pattern id="hatch-'+id+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eaf2ff"></rect><line x1="0" y1="0" x2="0" y2="6" stroke="#7fb0f0" stroke-width="2"></line></pattern>';
+    svg.appendChild(defs);
+
+    // grid + left ticks
+    L.ticks.forEach(function(t){
+      var y=yL(t);
+      svg.appendChild(E('line',{x1:m.l,x2:m.l+pw,y1:y,y2:y,stroke:t===0?'#b6c3d4':'#e8eef7','stroke-width':t===0?1.2:1}));
+      svg.appendChild(T(L.fmt(t),m.l-9,y+4,{'text-anchor':'end','font-size':11,fill:'#7b8a9e'}));
+    });
+    // right ticks
+    R.ticks.forEach(function(t){
+      var y=yR(t);
+      svg.appendChild(T(R.fmt(t),m.l+pw+9,y+4,{'text-anchor':'start','font-size':11,fill:'#7b8a9e'}));
+    });
+    // unit captions
+    if(L.unit) svg.appendChild(T(L.unit,m.l-9,m.t-14,{'text-anchor':'end','font-size':10.5,fill:'#9aa8ba'}));
+    if(R.unit) svg.appendChild(T(R.unit,m.l+pw+9,m.t-14,{'text-anchor':'start','font-size':10.5,fill:'#9aa8ba'}));
+
+    var band=pw/n;
+    var stacks=[];
+    (cfg.bars||[]).forEach(function(b){
+      var key=b.stack||('__'+stacks.length);
+      var s=null;
+      for(var k=0;k<stacks.length;k++){ if(stacks[k].key===key){ s=stacks[k]; break; } }
+      if(!s){ s={key:key,bars:[]}; stacks.push(s); }
+      s.bars.push(b);
+    });
+    var groupW=band*(cfg.groupW||0.68), subW=groupW/Math.max(1,stacks.length);
+
+    var pending=[];
+    stacks.forEach(function(st,si){
+      var bw=subW*0.82;
+      for(var i=0;i<n;i++){
+        var pos=0, neg=0;
+        var cx=m.l+band*(i+0.5);
+        var x=cx-groupW/2+subW*si+(subW-bw)/2;
+        st.bars.forEach(function(b){
+          var v=b.data[i];
+          if(v===null||v===undefined) return;
+          if(typeof v==='object'){
+            var yTop=yL(v.hi), yBot=yL(v.lo);
+            svg.appendChild(E('rect',{x:x,y:yTop,width:bw,height:Math.max(1,yBot-yTop),fill:'url(#hatch-'+id+')'}));
+            svg.appendChild(E('rect',{x:x,y:yTop,width:bw,height:Math.max(1,yBot-yTop),fill:'none',stroke:b.color,'stroke-width':1.3,'stroke-dasharray':'3 2'}));
+            if(b.labels&&b.labels[i]) pending.push(T(b.labels[i],x+bw/2,yTop-6,{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#0b3d91','paint-order':'stroke',stroke:'#fff','stroke-width':3}));
+            return;
+          }
+          if(v>=0){
+            var y0=yL(pos), y1=yL(pos+v);
+            var h=Math.max(1,y0-y1);
+            svg.appendChild(E('rect',{x:x,y:y1,width:bw,height:h,fill:b.color,rx:2}));
+            var lab=b.labels?b.labels[i]:(b.fmt?b.fmt(v):nf(v));
+            if(lab){
+              if(b.outside){ pending.push(T(lab,x+bw/2,y1-6,{'text-anchor':'middle','font-size':b.fs||10.5,'font-weight':700,fill:b.labelColor||'#1b4f9c','paint-order':'stroke',stroke:'#fff','stroke-width':3})); }
+              else if(h>=15){ pending.push(T(lab,x+bw/2,(y0+y1)/2+4,{'text-anchor':'middle','font-size':b.fs||11,'font-weight':600,fill:b.textColor||'#fff'})); }
+            }
+            pos+=v;
+          }else{
+            var y0n=yL(neg), y1n=yL(neg+v);
+            var hn=Math.max(1,y1n-y0n);
+            svg.appendChild(E('rect',{x:x,y:y0n,width:bw,height:hn,fill:b.color,rx:2}));
+            var labn=b.labels?b.labels[i]:(b.fmt?b.fmt(v):nf(v));
+            if(labn){
+              if(b.outside){ pending.push(T(labn,x+bw/2,y1n+13,{'text-anchor':'middle','font-size':b.fs||10.5,'font-weight':700,fill:b.labelColor||'#b42318','paint-order':'stroke',stroke:'#fff','stroke-width':3})); }
+              else if(hn>=15){ pending.push(T(labn,x+bw/2,(y0n+y1n)/2+4,{'text-anchor':'middle','font-size':b.fs||11,'font-weight':600,fill:b.textColor||'#fff'})); }
+            }
+            neg+=v;
+          }
+        });
+      }
+    });
+
+    pending.forEach(function(t){ svg.appendChild(t); });
+
+    // totals above first stack
+    if(cfg.totals){
+      for(var i=0;i<n;i++){
+        var sum=0;
+        stacks[0].bars.forEach(function(b){ var v=b.data[i]; if(typeof v==='number') sum+=v; });
+        svg.appendChild(T(cfg.totals[i],m.l+band*(i+0.5),yL(sum)-(cfg.totalDy||16),{'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#1b4f9c'}));
+      }
+    }
+
+    // lines
+    (cfg.lines||[]).forEach(function(l){
+      var yf=(l.axis==='right')?yR:yL;
+      var d='', open=false;
+      l.data.forEach(function(v,i){
+        if(v===null||v===undefined){ open=false; return; }
+        var x=m.l+band*(i+0.5), y=yf(v);
+        d+=(open?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+        open=true;
+      });
+      if(d) svg.appendChild(E('path',{d:d,fill:'none',stroke:l.color,'stroke-width':l.w||2.4,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':l.dash||'none'}));
+      l.data.forEach(function(v,i){
+        if(v===null||v===undefined) return;
+        var x=m.l+band*(i+0.5), y=yf(v);
+        svg.appendChild(E('circle',{cx:x,cy:y,r:3.4,fill:'#fff',stroke:l.color,'stroke-width':2.2}));
+        if(l.labels===false) return;
+        if(l.labelFrom!==undefined && i<l.labelFrom) return;
+        var dy=-9;
+        if(Array.isArray(l.dy)){ dy=l.dy[i]; } else if(typeof l.dy==='number'){ dy=l.dy; }
+        var ly=y+dy, anchor='middle', lx=x;
+        if(i===0){ anchor='start'; lx=x-3; } else if(i===n-1){ anchor='end'; lx=x+3; }
+        var str=l.fmt?l.fmt(v):v;
+        svg.appendChild(T(str,lx,ly,{'text-anchor':anchor,'font-size':l.fs||11,'font-weight':700,fill:l.color,'paint-order':'stroke',stroke:'#ffffff','stroke-width':3.2,'stroke-linejoin':'round'}));
+      });
+    });
+
+    // x labels
+    cats.forEach(function(c,i){
+      svg.appendChild(T(c,m.l+band*(i+0.5),m.t+ph+20,{'text-anchor':'middle','font-size':n>10?10:11,fill:'#64748b'}));
+    });
+
+    host.appendChild(svg);
+    if(cfg.fn){ var fn=document.createElement('p'); fn.className='fn'; fn.textContent=cfg.fn; host.appendChild(fn); }
+    if(cfg.src){ var src=document.createElement('p'); src.className='src'; src.textContent=cfg.src; host.appendChild(src); }
+  }
+
+  var Q9=['2Q25','3Q25','4Q25','1Q26','2Q26','3Q26','4Q26','1Q27','2Q27'];
+
+  /* 01 云收入 */
+  buildChart('chart-cloud',{
+    title:'Oracle 云收入：SaaS（OCA）与 OCI',
+    unit:'单位：百万美元',
+    cats:Q9, height:400,
+    left:{min:0,max:16000,ticks:[0,4000,8000,12000,16000],fmt:function(v){return nf(v);},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'OCI（云基础设施）',stack:'c',color:C.blue,data:[2434,2652,2995,3347,4079,4888,5787,7388,10037],fmt:nf,fs:10.5},
+      {name:'OCA（云应用 SaaS）',stack:'c',color:C.light,data:[3503,3558,3742,3839,3898,4026,4126,4219,4291],fmt:nf,textColor:'#12325e',fs:10.5}
+    ],
+    totals:['5,937','6,210','6,737','7,186','7,977','8,914','9,913','11,607','14,328'],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  buildChart('chart-cloud-yoy',{
+    title:'Oracle 云收入同比增速：OCI vs OCA（SaaS）',
+    unit:'单位：%',
+    cats:Q9, height:330,
+    left:{min:0,max:160,ticks:[0,40,80,120,160],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[
+      {name:'OCI 同比',color:C.navy,data:[52.0,49.0,52.0,55.4,67.6,84.3,93.2,120.7,146.1],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-11},
+      {name:'OCA（SaaS）同比',color:'#5b8def',data:[10.0,10.0,9.0,12.0,10.7,11.3,13.2,10.3,9.9],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-11}
+    ],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 02 RPO */
+  buildChart('chart-rpo',{
+    title:'Oracle RPO（剩余履约义务）',
+    unit:'单位：百万美元',
+    cats:Q9, height:390,
+    left:{min:0,max:700000,ticks:[0,200000,400000,600000],fmt:function(v){return v===0?'0':(v/1000)+'k';},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[{name:'RPO（季末）',color:C.blue,data:[97300,130200,138000,455000,523000,553000,638000,664000,638000],fmt:function(v){return (v/1000)+'k';},fs:11}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  buildChart('chart-rpo-yoy',{
+    title:'Oracle RPO 同比增速',
+    unit:'单位：%',
+    cats:Q9, height:300,
+    left:{min:0,max:500,ticks:[0,100,200,300,400,500],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[{name:'RPO 同比',color:C.navy,data:[48.5,62.3,40.8,358.4,437.5,324.7,362.3,45.9,22.0],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-12}],
+    fn:'注：1Q26 起 RPO 同比大幅抬升，源于单季新增 3,170 亿美元（同比 +358%）；2Q27 增速回落至 +22.0%，为近两年最低。',
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 02b RPO 环比净增 */
+  buildChart('chart-rpo-add',{
+    title:'RPO 环比净增额（QoQ Net Add）',
+    unit:'单位：百万美元',
+    cats:Q9, height:330,
+    left:{min:-60000,max:360000,ticks:[-50000,0,100000,200000,300000],fmt:function(v){return v===0?'0':(v/1000)+'k';},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[{name:'RPO 环比净增额',color:C.blue,data:[-1950,32900,7800,317000,68000,30000,85000,26000,-26000],fmt:nf,outside:true,fs:10.5,labelColor:'#1b4f9c'}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 03 Capex */
+  buildChart('chart-capex',{
+    title:'Oracle Capex 与 Capex 强度',
+    unit:'左轴：百万美元　右轴：Capex 占收入比 %',
+    cats:Q9, height:400,
+    left:{min:-35000,max:10000,ticks:[-30000,-20000,-10000,0,10000],fmt:function(v){return v===0?'0':(v/1000)+'k';},unit:'US$ mn'},
+    right:{min:-160,max:0,ticks:[-160,-120,-80,-40,0],fmt:function(v){return v+'%';},unit:'%'},
+    bars:[{name:'Capex（现金流出）',color:C.blue,data:[-3970,-5862,-9080,-8502,-12033,-18635,-16493,-28499,-30825],fmt:function(v){return nf(v);},outside:true,fs:10,labelColor:'#b42318'}],
+    lines:[{name:'Capex 占收入比（右轴）',color:C.navy,data:[-28.2,-41.5,-57.1,-57.0,-74.9,-108.4,-86.0,-147.3,-139.5],axis:'right',fmt:function(v){return v.toFixed(1)+'%';},dy:-11}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 03b 现金流 */
+  buildChart('chart-cash',{
+    title:'Oracle 经营现金流与自由现金流（Capex 见上图）',
+    unit:'单位：百万美元',
+    cats:Q9, height:400,
+    left:{min:-30000,max:30000,ticks:[-30000,-20000,-10000,0,10000,20000,30000],fmt:function(v){return v===0?'0':(v/1000)+'k';},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'经营现金流（OCF）',color:C.light,data:[1304,5933,6157,8140,2066,7151,14620,23103,6407],fmt:function(v){return nf(v);},fs:10,textColor:'#12325e'}
+    ],
+    lines:[{name:'自由现金流（FCF = OCF − Capex）',color:C.navy,data:[-2666,71,-2923,-362,-9967,-11484,-1873,-5396,-24418],axis:'left',fmt:function(v){return nf(v);},dy:15}],
+    fn:'注：OCF 低于 3,000 的季度（2Q25、2Q26）柱体过矮，未在柱内标数值，分别为 1,304 与 2,066 百万美元；Capex 数据见上一张图。',
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 04 资金路径（瀑布图） */
+  (function(){
+    var host=document.getElementById('chart-bridge');
+    if(!host) return;
+    host.innerHTML='';
+    var head=document.createElement('div'); head.className='chart-h';
+    var h4=document.createElement('h4'); h4.textContent='Oracle 全额融资路径：从 ~$220B 总 Capex 到 $20B 最终融资（Q2 FY27 → Q4 FY28）'; head.appendChild(h4);
+    var u=document.createElement('div'); u.className='unit'; u.textContent='单位：十亿美元'; head.appendChild(u);
+    host.appendChild(head);
+
+    var W=780,H=430, top=56, base=296, maxV=240;
+    var svg=E('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':'Oracle 全额融资路径瀑布图'});
+    var defs=E('defs');
+    defs.innerHTML='<linearGradient id="bg-blue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1d4ed8"></stop><stop offset="1" stop-color="#38bdf8"></stop></linearGradient>';
+    svg.appendChild(defs);
+    function yv(v){ return base-(v/maxV)*(base-top); }
+
+    var cols=[
+      {name:'剩余待投产能',sub1:'~6GW · 总 Capex ~$220B',lo:0,hi:220,color:'url(#bg-blue)',lab:'~$220B',labColor:'#0b3d91'},
+      {name:'供应商融资',sub1:'Vendor Financing',lo:195,hi:220,color:C.amber,lab:'~$25B',labColor:'#b45309'},
+      {name:'客户自带硬件',sub1:'BYOH',lo:150,hi:195,color:C.sky,lab:'~$45B',labColor:'#0369a1'},
+      {name:'预付款',sub1:'Prepayments',lo:110,hi:150,color:C.green,lab:'~$40B',labColor:'#047857'},
+      {name:'其他经营现金流',sub1:'OCF 减其他现金需求',lo:20,hi:110,color:'#64748b',lab:'~$90B',labColor:'#334155'},
+      {name:'最终股权融资',sub1:'Final Capital Raised',lo:0,hi:20,color:C.amber,lab:'$20B',labColor:'#b45309'}
+    ];
+    var pad=26, band=(W-pad*2)/cols.length, bw=band*0.56;
+
+    // baseline
+    svg.appendChild(E('line',{x1:pad,x2:W-pad,y1:base,y2:base,stroke:'#cbd5e1','stroke-width':1}));
+    svg.appendChild(E('line',{x1:pad,x2:W-pad,y1:top,y2:top,stroke:'#eef2f8','stroke-width':1}));
+
+    cols.forEach(function(c,i){
+      var cx=pad+band*(i+0.5), x=cx-bw/2;
+      var y1=yv(c.hi), y2=yv(c.lo);
+      svg.appendChild(E('rect',{x:x,y:y1,width:bw,height:Math.max(2,y2-y1),rx:5,fill:c.color}));
+      // connector
+      if(i<cols.length-1){
+        svg.appendChild(E('line',{x1:x+bw,x2:pad+band*(i+1.5)-bw/2,y1:y2,y2:y2,stroke:'#94a3b8','stroke-width':1,'stroke-dasharray':'3 3'}));
+      }
+      // value label
+      svg.appendChild(T(c.lab,cx,y1-8,{'text-anchor':'middle','font-size':12,'font-weight':800,fill:c.labColor}));
+      // name
+      svg.appendChild(T(c.name,cx,base+20,{'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#334155'}));
+      svg.appendChild(T(c.sub1,cx,base+35,{'text-anchor':'middle','font-size':10,fill:'#94a3b8'}));
+    });
+
+    // bracket over cols 2-4
+    var bx1=pad+band*1.5, bx2=pad+band*4.5, by=base+52;
+    svg.appendChild(E('path',{d:'M'+bx1+' '+(by-6)+' L'+bx1+' '+by+' L'+bx2+' '+by+' L'+bx2+' '+(by-6),fill:'none',stroke:'#f59e0b','stroke-width':1.6}));
+    svg.appendChild(T('约 50% 的前置现金需求被削减（~50% Reduction in Upfront Cash Requirements）',(bx1+bx2)/2,by+17,{'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#b45309'}));
+
+    // timeline captions
+    svg.appendChild(T('起点：Q2 FY27',pad,22,{'text-anchor':'start','font-size':10.5,fill:'#94a3b8'}));
+    svg.appendChild(T('终点：Q4 FY28',W-pad,22,{'text-anchor':'end','font-size':10.5,fill:'#94a3b8'}));
+
+    host.appendChild(svg);
+    var fn=document.createElement('p'); fn.className='fn';
+    fn.textContent='注：(1) 剩余待投 GW 已扣除 1Q27 交付的 850MW；(2) 按 1GW 示例测算；(3) 220 − 25 − 45 − 40 − 90 = 20，路径闭合。';
+    host.appendChild(fn);
+    var src=document.createElement('p'); src.className='src';
+    src.textContent='Source: Oracle 投资者日材料（Q2 FY27 业绩会），Dolphin Research 整理（据原文图表重绘）';
+    host.appendChild(src);
+  })();
+
+  /* 04b 自造血测算 */
+  buildChart('chart-selffund',{
+    title:'海豚君的自造血测算：FY28 需要多少经营现金流？',
+    unit:'单位：亿美元',
+    cats:['FY26 实际','FY28 海豚君测算所需','FY28 市场预期隐含'],
+    height:360,
+    left:{min:0,max:900,ticks:[0,200,400,600,800],fmt:function(v){return v;},unit:'US$ 100 mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'经营现金流（不含预付）',color:C.blue,data:[{lo:265,hi:275},{lo:720,hi:820},{lo:600,hi:650}],labels:['~270','720–820','600–650'],fs:11}
+    ],
+    fn:'注：FY26 约 270 亿为原文口径；FY28 所需 720–820 亿为海豚君测算；FY28 市场隐含 600–650 亿由市场预期 EBITDA 约 755 亿扣息税后推算；两者缺口约 100–200 亿。',
+    src:'数据来源：海豚研究原文、彭博一致预期。'
+  });
+
+  /* 04c 债券票息 */
+  buildChart('chart-bond',{
+    title:'同期限新债票息：2026 年 2 月 vs 2026 年 11 月',
+    unit:'单位：票息 %',
+    cats:['3Y','5Y','7Y','10Y','20Y'],
+    height:360, groupW:0.82,
+    left:{min:0,max:10,ticks:[0,2,4,6,8,10],fmt:function(v){return v+'%';},unit:'Coupon'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'2026 年 2 月发行',stack:'a',color:C.light,data:[4.55,4.95,5.35,5.70,6.55],fmt:function(v){return v.toFixed(2)+'%';},fs:9.5,textColor:'#12325e'},
+      {name:'2026 年 11 月发行',stack:'b',color:C.blue,data:[7.00,7.45,7.85,8.00,8.65],fmt:function(v){return v.toFixed(2)+'%';},fs:9.5,textColor:'#fff'}
+    ],
+    src:'Source: Dolphin Research, Oracle SEC filings（bond pricing term sheets）（据原文图表重绘）'
+  });
+
+  /* 04d 10Y 票息与利差 */
+  buildChart('chart-bond10',{
+    title:'10 年期票息与信用利差：按发行日',
+    unit:'左轴：票息 %　右轴：相对美债利差 bp',
+    cats:['Sep-2024','Jan-2025','Sep-2025','Feb-2026','Nov-2026'],
+    height:360,
+    left:{min:0,max:10,ticks:[0,2,4,6,8,10],fmt:function(v){return v+'%';},unit:'Coupon'},
+    right:{min:0,max:400,ticks:[0,100,200,300,400],fmt:function(v){return v+'bp';},unit:'bp'},
+    bars:[{name:'10Y 票息',color:C.blue,data:[4.70,5.50,5.20,5.70,8.00],fmt:function(v){return v.toFixed(2)+'%';},fs:11,outside:true}],
+    lines:[{name:'相对美债利差（右轴）',color:C.navy,data:[95,97,105,145,310],axis:'right',fmt:function(v){return '+'+v+'bp';},dy:[-11,-11,-11,-11,16]}],
+    src:'Source: Dolphin Research, Oracle SEC filings（据原文图表重绘）'
+  });
+
+  /* 05 分板块收入 */
+  buildChart('chart-seg',{
+    title:'Oracle 分板块收入结构',
+    unit:'单位：百万美元',
+    cats:Q9, height:420,
+    left:{min:0,max:25000,ticks:[0,5000,10000,15000,20000,25000],fmt:function(v){return nf(v);},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'云业务 Cloud',stack:'s',color:C.blue,data:[5937,6210,6737,7186,7977,8914,9913,11607,14328],fmt:nf,fs:10.5},
+      {name:'软件 Software',stack:'s',color:C.light,data:[6064,5926,6968,5721,5878,6119,6824,5550,5637],fmt:nf,textColor:'#12325e',fs:10},
+      {name:'服务 Services',stack:'s',color:C.grey,data:[1330,1291,1348,1349,1428,1443,1523,1414,1401],fmt:nf,fs:9,labelsInside:false},
+      {name:'硬件 Hardware',stack:'s',color:'#dbe3ee',data:[728,703,850,670,775,714,924,774,723],fmt:nf,labelsInside:false}
+    ],
+    totals:['14,059','14,130','15,903','14,926','16,058','17,190','19,184','19,345','22,089'],
+    fn:'注：服务、硬件分段较薄，图内未标数值，明细见附录 B。',
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  buildChart('chart-seg-yoy',{
+    title:'Oracle 总营收同比增速',
+    unit:'单位：%',
+    cats:Q9, height:300,
+    left:{min:0,max:40,ticks:[0,10,20,30,40],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[{name:'总营收同比',color:C.navy,data:[8.6,6.4,11.3,12.2,14.2,21.7,20.6,29.6,37.6],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-12}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 05b 非云增速 */
+  buildChart('chart-noncloud',{
+    title:'Oracle 非云业务收入同比增速',
+    unit:'单位：%',
+    cats:Q9, height:380,
+    left:{min:-10,max:20,ticks:[-10,-5,0,5,10,15,20],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[
+      {name:'软件（License + Support）',color:C.navy,data:[0.4,-3.9,3.1,-0.8,-3.1,3.3,-2.1,-3.0,-4.1],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:[-10,16,-10,16,16,-10,16,16,16]},
+      {name:'服务 Services',color:'#5b8def',data:[-2.8,-1.2,-1.8,6.8,7.4,11.8,13.0,4.8,-1.9],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-10},
+      {name:'硬件 Hardware',color:C.grey,data:[-3.7,-6.8,1.0,2.3,6.6,1.6,8.7,15.5,-6.8],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:[16,16,16,-10,16,16,-10,-10,16]}
+    ],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 06 毛利率 */
+  buildChart('chart-gm',{
+    title:'Oracle 分部毛利率：整体、云与软件、硬件、服务',
+    unit:'左轴：整体 / 云与软件 / 硬件 %　右轴：服务 %',
+    cats:Q9, height:400,
+    left:{min:40,max:80,ticks:[40,50,60,70,80],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:0,max:80,ticks:[0,20,40,60,80],fmt:function(v){return v+'%';},unit:'%'},
+    lines:[
+      {name:'整体 Overall（左轴）',color:C.navy,data:[70.9,70.3,70.2,67.3,66.5,64.6,65.2,60.0,58.7],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:17,w:2.8},
+      {name:'云与软件 Cloud & Software（左轴）',color:'#5b8def',data:[76.5,75.8,75.4,71.7,71.4,68.5,69.2,63.3,61.0],axis:'left',labels:false,w:2.2},
+      {name:'硬件 Hardware（左轴）',color:C.grey,data:[76.0,72.0,70.0,73.5,72.0,74.5,68.5,63.5,65.0],axis:'left',labels:false,w:2.2},
+      {name:'服务 Services（右轴）',color:C.sky,data:[12.3,13.6,15.1,18.5,18.1,21.5,24.2,25.6,22.7],axis:'right',fmt:function(v){return v.toFixed(1)+'%';},dy:-10}
+    ],
+    fn:'注：整体与服务毛利率为原文标注数值；云与软件、硬件两条曲线为依据原图坐标读取的近似值（原图未标注具体数值），仅用于呈现趋势。',
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 06b D&A */
+  buildChart('chart-da',{
+    title:'Oracle 折旧摊销（D&A）',
+    unit:'单位：百万美元',
+    cats:Q9, height:380,
+    left:{min:0,max:5000,ticks:[0,1000,2000,3000,4000,5000],fmt:function(v){return nf(v);},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[{name:'D&A',color:C.blue,data:[908,1003,1152,1351,1704,2153,2415,3156,4169],fmt:nf,fs:10.5}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  buildChart('chart-da-pct',{
+    title:'Oracle 折旧摊销占收入比',
+    unit:'单位：%',
+    cats:Q9, height:300,
+    left:{min:0,max:25,ticks:[0,5,10,15,20,25],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[{name:'D&A 占收入比',color:C.navy,data:[6.5,7.1,7.2,9.1,10.6,12.5,12.6,16.3,18.9],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-12}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 07 经营利润 */
+  buildChart('chart-op',{
+    title:'Oracle 经营利润',
+    unit:'单位：百万美元',
+    cats:Q9, height:400,
+    left:{min:0,max:9000,ticks:[0,2000,4000,6000,8000],fmt:function(v){return nf(v);},unit:'US$ mn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[{name:'经营利润',color:C.blue,data:[4220,4358,5109,4277,4731,5464,6133,6728,7430],fmt:nf,fs:10.5}],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  buildChart('chart-op-lines',{
+    title:'Oracle 经营利润同比增速与经营利润率',
+    unit:'单位：%',
+    cats:Q9, height:330,
+    left:{min:0,max:70,ticks:[0,20,40,60],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[
+      {name:'经营利润同比',color:C.navy,data:[16.5,16.2,9.0,7.2,12.1,25.4,20.0,57.3,57.0],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:17},
+      {name:'经营利润率',color:'#5b8def',data:[30.0,30.8,32.1,28.7,29.5,31.8,32.0,34.8,33.6],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-11}
+    ],
+    src:'Source: Company Reports, Dolphin Research（据原文图表重绘）'
+  });
+
+  /* 07b 三费 */
+  buildChart('chart-opex',{
+    title:'Oracle 核心经营费用占收入比（R&D + S&M + G&A）',
+    unit:'单位：占总收入 %',
+    cats:Q9, height:390,
+    left:{min:0,max:40,ticks:[0,10,20,30,40],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[
+      {name:'研发 R&D',stack:'o',color:C.light,data:[17.6,17.2,16.7,16.7,15.9,15.2,13.6,12.4,11.4],fmt:function(v){return v.toFixed(1)+'%';},fs:10.5,textColor:'#12325e'},
+      {name:'销售与市场 S&M',stack:'o',color:C.blue,data:[15.6,15.0,14.5,13.8,13.4,11.9,10.8,9.4,8.3],fmt:function(v){return v.toFixed(1)+'%';},fs:10.5},
+      {name:'管理 G&A',stack:'o',color:C.grey,data:[2.8,2.8,2.9,2.5,2.5,2.3,2.3,1.9,1.9],fmt:function(v){return v.toFixed(1)+'%';},labelsInside:false}
+    ],
+    totals:['35.9%','34.9%','34.1%','33.0%','31.9%','29.4%','26.7%','23.7%','21.6%'],
+    fn:'注：G&A 占比仅约 2%，图内未标数值；三项合计由 2Q25 的 35.9% 降至 2Q27 的 21.6%。',
+    src:'Source: Dolphin Research, Oracle earnings releases（据原文图表重绘）'
+  });
+
+  /* 08 利息支出 */
+  buildChart('chart-int',{
+    title:'Oracle 利息支出（含 Q3/Q4 指引）',
+    unit:'单位：十亿美元',
+    cats:['1Q25','2Q25','3Q25','4Q25','1Q26','2Q26','3Q26','4Q26','1Q27','2Q27','3Q27E','4Q27E'],
+    height:400,
+    left:{min:0,max:2.5,ticks:[0,0.5,1.0,1.5,2.0,2.5],fmt:function(v){return v.toFixed(1);},unit:'US$ bn'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    bars:[{name:'利息支出（实际 / 指引区间）',color:C.blue,data:[0.84,0.87,0.89,0.98,0.92,1.06,1.18,1.44,1.43,1.53,{lo:1.8,hi:2.0},{lo:1.9,hi:2.3}],fmt:function(v){return v.toFixed(2);},fs:10,labels:['0.84','0.87','0.89','0.98','0.92','1.06','1.18','1.44','1.43','1.53','1.8–2.0','1.9–2.3']}],
+    fn:'注：3Q27E 为公司指引 18–20 亿美元；4Q27E 为按 FY27 全年指引 69–71 亿美元倒推的 19–23 亿美元；区间柱为虚线填充。',
+    src:'Source: Dolphin Research, Oracle earnings releases（据原文图表重绘）'
+  });
+
+  buildChart('chart-int-pct',{
+    title:'Oracle 利息支出占收入比（含 Q3/Q4 指引）',
+    unit:'单位：%',
+    cats:['1Q25','2Q25','3Q25','4Q25','1Q26','2Q26','3Q26','4Q26','1Q27','2Q27','3Q27E','4Q27E'],
+    height:320,
+    left:{min:0,max:10,ticks:[0,2,4,6,8,10],fmt:function(v){return v+'%';},unit:'%'},
+    right:{min:-1,max:1,ticks:[],fmt:function(v){return '';}},
+    lines:[
+      {name:'利息支出占收入比（实际）',color:C.navy,data:[6.3,6.2,6.3,6.1,6.2,6.6,6.9,7.5,7.4,6.9,null,null],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-11},
+      {name:'Q3/Q4 指引隐含（虚线）',color:C.navy,dash:'5 4',data:[null,null,null,null,null,null,null,null,null,6.9,7.9,8.0],axis:'left',fmt:function(v){return v.toFixed(1)+'%';},dy:-11,labelFrom:10}
+    ],
+    src:'Source: Dolphin Research, Oracle earnings releases（据原文图表重绘）'
+  });
+
+  /* 08b 付息利率 */
+  buildChart('chart-rate',{
+    title:'净债务与年化实际付息利率',
+    unit:'左轴：十亿美元　右轴：年化利率 %',
+    cats:Q9, height:380,
+    left:{min:0,max:200,ticks:[0,50,100,150,200],fmt:function(v){return v;},unit:'US$ bn'},
+    right:{min:0,max:8,ticks:[0,2,4,6,8],fmt:function(v){return v+'%';},unit:'%'},
+    bars:[{name:'平均净债务（期初 + 期末）/ 2',color:C.blue,data:[75,78,80,81,84,92,97,93,94],fmt:function(v){return v;},fs:10.5}],
+    lines:[{name:'年化实际付息利率（右轴）= 利息支出×4 ÷ 平均净债务',color:C.navy,data:[4.6,4.6,4.9,4.6,5.0,5.1,6.0,6.1,6.5],axis:'right',fmt:function(v){return v.toFixed(1)+'%';},dy:-11}],
+    fn:'注：净债务 = 短期与长期借款 − 现金 − 可出售证券；利息支出为扣除资本化利息后的净额，未扣利息收入。',
+    src:'Source: Dolphin Research, Oracle earnings releases（据原文图表重绘）'
+  });
+
+  /* back to top */
+  var bt=document.getElementById('backtop');
+  if(bt){ bt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+})();
+</script>
+</body>
+</html>
