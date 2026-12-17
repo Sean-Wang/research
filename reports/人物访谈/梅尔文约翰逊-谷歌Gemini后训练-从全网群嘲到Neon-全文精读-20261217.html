@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从全网群嘲到马斯克点赞：Gemini 做对了什么？｜梅尔文·约翰逊专访全文精读</title>
+<meta name="description" content="Google DeepMind Gemini 后训练负责人梅尔文·约翰逊 Lenny's Podcast 专访的完整深度摘要：节奏逆转、行为指标、品味工程化、AI 味设计、安全沙盒、RSI 与 AGI。">
+<style>
+:root{
+  --paper:#F6F4EE;
+  --paper-2:#EFEBE1;
+  --card:#FFFDF8;
+  --ink:#0E1626;
+  --ink-2:#2B3648;
+  --muted:#6B7280;
+  --line:#DCD6C8;
+  --line-2:#E8E3D7;
+  --blue:#1F4BFF;
+  --blue-2:#0B2A8A;
+  --blue-soft:#E8EDFF;
+  --cyan:#0EA5E9;
+  --amber:#B45309;
+  --amber-soft:#FDF1DC;
+  --red:#B42318;
+  --red-soft:#FDECEA;
+  --green:#0F766E;
+  --green-soft:#E3F4F0;
+  --dark:#07101F;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(14,22,38,.04),0 12px 32px rgba(14,22,38,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue);text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 28px}
+.wrap-narrow{max-width:920px}
+
+/* ---------- progress & nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:200;transition:width .1s linear}
+.nav{position:sticky;top:0;z-index:150;background:rgba(246,244,238,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--ink);font-weight:700;letter-spacing:.02em;font-size:14px}
+.brand svg{width:26px;height:26px}
+.brand small{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-left:2px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent)}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;font-size:12.5px;color:var(--ink-2);padding:6px 10px;border-radius:99px;white-space:nowrap;transition:.2s}
+.nav-links a:hover{background:var(--paper-2);color:var(--blue)}
+.nav-links a.active{background:var(--ink);color:#fff}
+.nav-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;padding:7px 12px;border-radius:99px}
+.nav-btn:hover{border-color:var(--ink)}
+.nav-btn svg{width:14px;height:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--dark);color:#F4F1E8;overflow:hidden;padding:86px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 520px at 82% 18%,rgba(31,75,255,.42),transparent 62%),
+  radial-gradient(620px 420px at 8% 92%,rgba(14,165,233,.16),transparent 65%),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:auto,auto,64px 64px,64px 64px;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,31,.9));pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9DB4FF;font-family:var(--mono)}
+.kicker::before{content:"";width:28px;height:1px;background:#9DB4FF}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.12;letter-spacing:-.01em;margin:22px 0 20px;text-wrap:balance}
+.hero h1 em{display:inline-block;white-space:nowrap;font-style:normal;background:linear-gradient(100deg,#8FB0FF 0%,#5CE1FF 55%,#B7C8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-dek{font-size:17px;line-height:1.85;color:rgba(244,241,232,.72);max-width:640px;font-weight:400}
+.hero-dek strong{color:#fff;font-weight:600}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(244,241,232,.82);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:6px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.chip b{color:#fff;font-weight:600}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:#5CE1FF;box-shadow:0 0 0 4px rgba(92,225,255,.15)}
+.radar-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.radar{width:100%;max-width:420px;overflow:visible}
+.radar .ring{fill:none;stroke:rgba(160,185,255,.28);stroke-width:1}
+.radar .ring.dash{stroke-dasharray:3 7}
+.radar .sweep{transform-origin:210px 210px;animation:sweep 16s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.radar .blip{animation:blip 3.2s ease-in-out infinite}
+.radar .blip.d2{animation-delay:1.1s}
+.radar .blip.d3{animation-delay:2.2s}
+@keyframes blip{0%,100%{opacity:.35;r:3}50%{opacity:1;r:5.5}}
+.radar-label{font-family:var(--mono);font-size:10px;fill:rgba(200,215,255,.65);letter-spacing:.14em}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14);margin-top:62px}
+.hstat{padding:24px 22px 26px;border-right:1px solid rgba(255,255,255,.1)}
+.hstat:first-child{padding-left:0}
+.hstat:last-child{border-right:none}
+.hstat b{display:block;font-family:var(--serif);font-size:34px;line-height:1.1;color:#fff;font-weight:700;letter-spacing:-.01em}
+.hstat b span{font-size:16px;font-weight:400;color:#9DB4FF;margin-left:3px;font-family:var(--sans)}
+.hstat p{font-size:12.5px;color:rgba(244,241,232,.58);line-height:1.6;margin-top:8px}
+
+/* ---------- sections ---------- */
+.section{padding:86px 0;border-top:1px solid var(--line-2);position:relative}
+.section:first-of-type{border-top:none}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-eyebrow::before{content:"";width:20px;height:1px;background:var(--blue)}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:14px;max-width:440px;line-height:1.75}
+
+/* thesis cards */
+.thesis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.thesis{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:24px 22px 22px;position:relative;overflow:hidden;transition:.25s;box-shadow:var(--shadow)}
+.thesis:hover{transform:translateY(-2px);border-color:#C9C2B2}
+.thesis .t-num{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:.12em;display:flex;align-items:center;justify-content:space-between}
+.thesis .t-num i{width:26px;height:26px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;font-style:normal;color:var(--blue);font-size:11px}
+.thesis h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:14px 0 10px;font-weight:700}
+.thesis p{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+/* quotes */
+.quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qcard{background:var(--ink);color:#F4F1E8;border-radius:14px;padding:26px 26px 22px;position:relative;overflow:hidden}
+.qcard:nth-child(1),.qcard:nth-child(7){grid-column:span 2}
+.qcard::after{content:"”";position:absolute;right:14px;bottom:-38px;font-family:var(--serif);font-size:150px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
+.qcard p{font-family:var(--serif);font-size:19px;line-height:1.7;position:relative;z-index:1;text-wrap:pretty}
+.qcard .qmeta{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:11.5px;color:rgba(244,241,232,.5);font-family:var(--mono);letter-spacing:.08em}
+.qcard .qmeta::before{content:"";width:18px;height:1px;background:rgba(244,241,232,.35)}
+
+/* act map */
+.act-map{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.act{padding:24px 22px;border-right:1px solid var(--line-2);position:relative}
+.act:last-child{border-right:none}
+.act .a-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
+.act h4{font-family:var(--serif);font-size:22px;margin:8px 0 14px}
+.act ol{list-style:none;display:grid;gap:7px}
+.act li a{display:flex;gap:9px;font-size:13px;color:var(--ink-2);line-height:1.55}
+.act li a:hover{color:var(--blue)}
+.act li span{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;padding-top:2px}
+
+/* chapter */
+.chapter{padding:78px 0;border-top:1px solid var(--line);position:relative}
+.chapter:first-of-type{border-top:none}
+.ch-grid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:44px}
+.ch-main{min-width:0}
+.ch-side{position:relative}
+.ch-sticky{position:sticky;top:92px}
+.ch-num{font-family:var(--serif);font-size:78px;line-height:.9;font-weight:700;color:transparent;-webkit-text-stroke:1.2px #B9B19E;letter-spacing:-.02em}
+.ch-act{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-top:14px;line-height:1.7;text-transform:uppercase}
+.ch-act b{display:block;color:var(--blue);font-weight:500}
+.ch-title{font-family:var(--serif);font-size:clamp(27px,3.3vw,42px);line-height:1.28;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;text-wrap:balance}
+.ch-orig{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:baseline;line-height:1.6}
+.ch-orig b{font-family:var(--mono);font-weight:500;color:var(--blue);font-size:10.5px;letter-spacing:.1em;flex:none;border:1px solid #C9D3FF;background:var(--blue-soft);padding:1px 6px;border-radius:4px}
+.lead{font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);line-height:1.72;color:var(--ink);padding:4px 0 4px 24px;border-left:3px solid var(--blue);margin:26px 0 34px;text-wrap:pretty}
+.lead mark{background:linear-gradient(transparent 58%,#CFE0FF 58%);color:inherit;padding:0 2px}
+
+/* qa */
+.qa{margin:30px 0}
+.qa-q{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.badge{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;margin-top:3px}
+.badge.q{background:var(--blue);color:#fff;font-family:var(--serif);font-size:14px}
+.badge.a{background:var(--amber-soft);color:var(--amber);font-family:var(--serif);font-size:14px;border:1px solid #F0D5A6}
+.qa-q p{font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.75}
+.qa-a{display:flex;gap:14px;align-items:flex-start}
+.qa-a .a-body{flex:1;min-width:0}
+.qa-a .a-body>p{color:var(--ink-2);font-size:15.5px;line-height:1.9;margin-bottom:12px}
+.qa-a .a-body>p:last-child{margin-bottom:0}
+.qa-a .a-body strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 60%,#FFE9A8 60%);padding:0 1px;font-weight:500;color:var(--ink)}
+.hl-blue{background:linear-gradient(transparent 60%,#CFE0FF 60%);padding:0 1px;font-weight:500;color:var(--ink)}
+
+/* points list */
+.points{margin-top:26px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:22px 24px 20px}
+.points-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.points-head h4{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600;font-family:var(--mono)}
+.points-head::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.points ul{list-style:none;display:grid;gap:9px}
+.points li{position:relative;padding-left:22px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.points li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:1px;background:var(--blue);transform:rotate(45deg)}
+.points li strong{color:var(--ink);font-weight:600}
+
+/* quote block */
+.pull{margin:32px 0;padding:28px 30px;background:var(--ink);color:#F4F1E8;border-radius:14px;position:relative;overflow:hidden}
+.pull::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--cyan))}
+.pull p{font-family:var(--serif);font-size:21px;line-height:1.7;text-wrap:pretty}
+.pull cite{display:block;font-style:normal;font-size:12px;color:rgba(244,241,232,.5);margin-top:12px;font-family:var(--mono);letter-spacing:.08em}
+
+/* figures */
+.figure{margin:30px 0;background:#FFFEFA;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.fig-head{padding:16px 22px 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fig-tag{font-family:var(--mono);font-size:10.5px;color:var(--blue);letter-spacing:.1em;border:1px solid #C9D3FF;background:var(--blue-soft);padding:2px 7px;border-radius:4px;flex:none}
+.fig-title{font-size:14px;font-weight:600;color:var(--ink)}
+.fig-body{padding:18px 22px 20px}
+.fig-note{padding:0 22px 16px;font-size:11.5px;color:var(--muted);line-height:1.65}
+.fig-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.fig-scroll svg{min-width:660px;width:100%;height:auto}
+.fig-scroll::-webkit-scrollbar{height:6px}
+.fig-scroll::-webkit-scrollbar-thumb{background:#D5CEBD;border-radius:99px}
+
+/* generic cards */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini{background:var(--card);border:1px solid var(--line-2);border-radius:13px;padding:20px}
+.mini h5{font-family:var(--serif);font-size:18px;line-height:1.45;margin-bottom:8px;font-weight:700}
+.mini p{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.mini .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:2px 7px;border-radius:4px;margin-bottom:10px}
+.mini.warn{background:var(--amber-soft);border-color:#F0D5A6}
+.mini.warn .tag{background:#fff;color:var(--amber)}
+.mini.dark{background:var(--ink);color:#F4F1E8;border-color:var(--ink)}
+.mini.dark p{color:rgba(244,241,232,.72)}
+.mini.dark .tag{background:rgba(255,255,255,.1);color:#9DB4FF}
+
+/* callout strip */
+.strip{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:12px;background:var(--blue-soft);border:1px solid #CFDBFF;margin:22px 0}
+.strip .s-ico{flex:none;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:18px;font-weight:700}
+.strip p{font-size:14px;line-height:1.7;color:var(--blue-2)}
+.strip.amber{background:var(--amber-soft);border-color:#F0D5A6}
+.strip.amber .s-ico{background:var(--amber)}
+.strip.amber p{color:#7A3E06}
+
+/* timeline / cadence */
+.cadence{display:grid;gap:14px}
+.cad-row{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
+.cad-label{font-size:12px;color:var(--muted);line-height:1.5}
+.cad-label b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.cad-track{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:11px;background:var(--paper);border:1px dashed var(--line)}
+.cad-track.fast{background:#F0F4FF;border-color:#C9D3FF;border-style:solid}
+.cad-track.slow{background:#FBF3E4;border-color:#EBD3A8}
+.node{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;line-height:1.4}
+.node b{display:block;font-family:var(--sans);font-size:9.5px;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-top:1px}
+.node.g4{border-color:#B9C8FF;background:#fff;box-shadow:0 2px 8px rgba(31,75,255,.1)}
+.node.hot{background:var(--blue);border-color:var(--blue);color:#fff}
+.node.hot b{color:rgba(255,255,255,.72)}
+.node.muted{opacity:.6}
+.arrow{color:#B6AE9C;font-size:13px;flex:none}
+.gap{flex:1;min-width:90px;display:flex;align-items:center;gap:8px;color:#9A6B1F;font-size:11.5px;white-space:nowrap}
+.gap::before,.gap::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#D9B77A 0 5px,transparent 5px 10px)}
+.cad-note{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* reward gates */
+.gates{display:grid;gap:8px;margin-top:14px}
+.gate{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.gate .g-n{font-family:var(--mono);font-size:11px;width:22px;height:22px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.gate b{font-weight:600}
+.gate span{color:var(--muted);font-size:12.5px}
+.gate.final{border-color:#F0D5A6;background:var(--amber-soft)}
+.reward-nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rnum{font-family:var(--mono);font-size:20px;padding:8px 14px;border-radius:10px;background:var(--ink);color:#fff;line-height:1.2}
+.rnum small{display:block;font-family:var(--sans);font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.04em;margin-top:2px}
+.rnum.dim{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.rnum.dim small{color:var(--muted)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.pipe-step{background:var(--paper);border:1px solid var(--line-2);border-radius:12px;padding:14px 12px;position:relative}
+.pipe-step .p-n{font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.1em}
+.pipe-step h5{font-size:14px;font-weight:700;margin:5px 0 5px;line-height:1.4}
+.pipe-step p{font-size:11.5px;color:var(--ink-2);line-height:1.65}
+.pipe-step.key{background:#F0F4FF;border-color:#B9C8FF}
+.pipe-step.end{background:var(--ink);border-color:var(--ink);color:#fff}
+.pipe-step.end p{color:rgba(255,255,255,.7)}
+.pipe-step.end .p-n{color:#9DB4FF}
+
+/* gauge */
+.gauge{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:4px;align-items:center}
+.g-step{background:var(--paper);border:1px solid var(--line-2);border-radius:12px;padding:16px}
+.g-val{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.2}
+.g-bar{height:8px;background:#E9E4D8;border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.g-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F59E0B,#EF4444)}
+.g-step.mid .g-bar i{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.g-step.goal .g-bar{background:#E3F4F0}
+.g-step.goal .g-val{color:var(--green)}
+.g-step p{font-size:11.5px;color:var(--muted);line-height:1.55}
+.g-arrow{text-align:center;color:#B6AE9C;font-size:18px}
+
+/* spectrum */
+.spectrum{position:relative;padding:12px 0 4px}
+.spec-line{height:3px;border-radius:99px;background:linear-gradient(90deg,#F0B27A,#E9E4D8 42%,#7DD3C7 58%,#D8E4E1);margin:26px 0 14px;position:relative}
+.spec-line::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(31,75,255,.18)}
+.spec-labels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:12.5px;line-height:1.6}
+.spec-labels div:nth-child(2){text-align:center;font-weight:600;color:var(--blue)}
+.spec-labels div:nth-child(3){text-align:right}
+.spec-labels b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.spec-labels span{color:var(--muted)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{text-align:left;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line);font-family:var(--mono);white-space:nowrap}
+td{padding:13px 18px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.7;color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink);font-weight:600}
+td.num{font-family:var(--mono);font-size:13px;color:var(--blue);white-space:nowrap}
+
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gitem{background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:16px 18px}
+.gitem h5{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gitem h5 em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400}
+.gitem p{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:5px}
+
+/* index checklist */
+.index-grid{columns:2;column-gap:36px;counter-reset:ix}
+.idx-group{padding:18px 0;border-bottom:1px solid var(--line-2);break-inside:avoid;display:inline-block;width:100%}
+.idx-group h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue);margin-bottom:10px;display:flex;gap:8px}
+.idx-group h4 span{color:var(--muted)}
+.idx-group ol{list-style:none;display:grid;gap:7px}
+.idx-group li{font-size:13px;line-height:1.72;color:var(--ink-2);padding-left:30px;position:relative;counter-increment:ix}
+.idx-group li::before{content:counter(ix,decimal-leading-zero);position:absolute;left:0;top:3px;font-family:var(--mono);font-size:10px;color:#A8A08E}
+.idx-group li b{color:var(--ink);font-weight:600}
+
+/* footer */
+.footer{background:var(--dark);color:rgba(244,241,232,.66);padding:60px 0 34px;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 88% 0%,rgba(31,75,255,.28),transparent 65%);pointer-events:none}
+.footer-in{position:relative;z-index:1}
+.f-brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.f-brand svg{width:44px;height:44px;flex:none}
+.f-brand b{font-family:var(--serif);font-size:24px;color:#fff;letter-spacing:.02em}
+.f-brand b i{font-style:normal;color:#6E9BFF}
+.f-brand span{display:block;font-size:11.5px;color:rgba(244,241,232,.5);letter-spacing:.06em}
+.footer p{font-size:12.5px;line-height:1.85;max-width:820px;margin-bottom:10px}
+.footer a{color:#9DB4FF}
+.f-line{height:1px;background:rgba(255,255,255,.12);margin:26px 0 18px}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(244,241,232,.42);font-family:var(--mono);letter-spacing:.04em}
+
+/* toc overlay */
+.toc{position:fixed;inset:0;z-index:300;background:rgba(7,16,31,.96);color:#F4F1E8;opacity:0;visibility:hidden;transition:.25s;overflow-y:auto}
+.toc.open{opacity:1;visibility:visible}
+.toc-in{max-width:980px;margin:0 auto;padding:34px 28px 60px}
+.toc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.toc-top b{font-family:var(--serif);font-size:22px}
+.toc-close{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1}
+.toc-list{columns:2;column-gap:36px}
+.toc-list a{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(244,241,232,.82);font-size:14px;line-height:1.5;break-inside:avoid}
+.toc-list a:hover{color:#fff}
+.toc-list a span{font-family:var(--mono);font-size:11px;color:#6E9BFF;flex:none;padding-top:2px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1080px){
+  .thesis-grid{grid-template-columns:repeat(2,1fr)}
+  .act-map{grid-template-columns:repeat(2,1fr)}
+  .act:nth-child(2){border-right:none}
+  .act:nth-child(1),.act:nth-child(2){border-bottom:1px solid var(--line-2)}
+  .gloss{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:10px}
+  .radar-wrap{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr);margin-top:44px}
+  .hstat{padding:20px 18px 22px}
+  .hstat:nth-child(2){border-right:none}
+  .hstat:nth-child(1),.hstat:nth-child(2){border-bottom:1px solid rgba(255,255,255,.1)}
+  .hstat:nth-child(3){padding-left:0}
+  .ch-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ch-side{display:flex;align-items:center;gap:16px}
+  .ch-sticky{position:static;display:flex;align-items:center;gap:16px}
+  .ch-num{font-size:52px}
+  .ch-act{margin-top:0}
+  .pipe{grid-template-columns:repeat(2,1fr)}
+  .pipe-step.end{grid-column:span 2}
+  .gauge{grid-template-columns:1fr}
+  .g-arrow{transform:rotate(90deg);padding:2px 0}
+  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  body{font-size:15px}
+  .wrap{padding:0 18px}
+  .nav-links{display:none}
+  .nav-in{justify-content:space-between}
+  .hero{padding-top:54px}
+  .hero h1{font-size:clamp(28px,8.2vw,44px)}
+  .hero-dek{font-size:15px}
+  .hstat b{font-size:28px}
+  .section{padding:60px 0}
+  .chapter{padding:54px 0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:26px}
+  .thesis-grid,.quote-grid{grid-template-columns:1fr}
+  .qcard:nth-child(1),.qcard:nth-child(7){grid-column:auto}
+  .qcard p{font-size:17px}
+  .act-map{grid-template-columns:1fr}
+  .act{border-right:none;border-bottom:1px solid var(--line-2)}
+  .act:last-child{border-bottom:none}
+  .grid-2,.grid-3,.grid-4,.gloss{grid-template-columns:1fr}
+  .index-grid{columns:1}
+  .cad-row{grid-template-columns:1fr;gap:6px}
+  .cad-track{padding:10px}
+  .lead{font-size:19px;padding-left:16px;margin:20px 0 26px}
+  .qa-q p{font-size:15.5px}
+  .qa-a .a-body>p{font-size:15px}
+  .pull{padding:22px 20px}
+  .pull p{font-size:18px}
+  .fig-head{padding:14px 16px 0}
+  .fig-body{padding:14px 14px 16px}
+  .fig-note{padding:0 16px 14px}
+  .spec-labels{grid-template-columns:1fr;gap:8px}
+  .spec-labels div:nth-child(2),.spec-labels div:nth-child(3){text-align:left}
+  .toc-list{columns:1}
+  .footer{padding:44px 0 28px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{
+  .nav,#progress,.toc,.nav-btn{display:none!important}
+  .hero{background:#fff!important;color:#000!important;padding:20px 0}
+  .hero::before,.hero::after{display:none}
+  .hero h1 em{color:#000!important;-webkit-text-fill-color:#000}
+  .hero-dek,.hero-dek strong,.chip,.chip b,.hstat b,.hstat p,.hstat b span{color:#000!important}
+  .chip,.hstat{border-color:#ccc!important}
+  .section,.chapter{padding:26px 0;break-inside:avoid}
+  .figure,.qa,.points{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="章节导航">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".65"/><circle cx="20" cy="20" r="4.5" fill="#1F4BFF"/><circle cx="29" cy="13" r="2" fill="#0EA5E9"/></svg>
+      <span>AGI 2050 <small>深读</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#s1">01 节奏</a>
+      <a href="#s2">02 手感</a>
+      <a href="#s3">03 反馈</a>
+      <a href="#s4">04 后训练</a>
+      <a href="#s5">05 换血</a>
+      <a href="#s6">06 设计</a>
+      <a href="#s7">07 命名·产品·开源</a>
+      <a href="#s8">08 安全</a>
+      <a href="#s9">09 AGI</a>
+      <a href="#s10">10 下一代</a>
+      <a href="#s11">11 晋升</a>
+      <a href="#s12">12 快问快答</a>
+      <a href="#appendix">附录</a>
+    </div>
+    <button class="nav-btn" id="tocOpen" aria-label="打开目录">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 4h12M2 8h12M2 12h8"/></svg>目录
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">深度研究 · 全文精读 · 2026.12.17</div>
+        <h1>从全网群嘲<br>到马斯克点赞，<br><em>Gemini 做对了什么？</em></h1>
+        <p class="hero-dek"><strong>Google DeepMind Gemini 后训练负责人梅尔文·约翰逊（Melvin Johnson）</strong>76 分钟深度专访，约 1 万字原文的完整观点提炼。逆转不是换血奇效，而是一场关于<strong>节奏、行为、品味与工程</strong>的系统性回归。</p>
+        <div class="hero-chips">
+          <span class="chip"><span class="dot"></span>来源 <b>Lenny's Podcast</b></span>
+          <span class="chip">播出 <b>2026 年 12 月 15 日</b></span>
+          <span class="chip">原视频 <b>76 分钟</b></span>
+          <span class="chip">嘉宾 <b>Melvin Johnson</b></span>
+          <span class="chip">编译 <b>AGI 2050</b></span>
+        </div>
+      </div>
+      <div class="radar-wrap" aria-hidden="true">
+        <svg class="radar" viewBox="0 0 420 420">
+          <defs>
+            <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5CE1FF" stop-opacity=".0"/>
+              <stop offset="1" stop-color="#5CE1FF" stop-opacity=".28"/>
+            </linearGradient>
+            <radialGradient id="coreG"><stop offset="0" stop-color="#5CE1FF" stop-opacity=".55"/><stop offset="1" stop-color="#5CE1FF" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="210" cy="210" r="200" class="ring"/>
+          <circle cx="210" cy="210" r="150" class="ring"/>
+          <circle cx="210" cy="210" r="100" class="ring dash"/>
+          <circle cx="210" cy="210" r="50" class="ring"/>
+          <line x1="10" y1="210" x2="410" y2="210" class="ring"/>
+          <line x1="210" y1="10" x2="210" y2="410" class="ring"/>
+          <circle cx="210" cy="210" r="110" fill="url(#coreG)"/>
+          <g class="sweep"><path d="M210 210 L210 10 A200 200 0 0 1 331 31 Z" fill="url(#sweepG)"/></g>
+          <circle cx="210" cy="210" r="6" fill="#5CE1FF"/>
+          <circle cx="210" cy="210" r="12" fill="none" stroke="#5CE1FF" stroke-opacity=".4"/>
+          <circle cx="294" cy="132" r="4.5" fill="#8FB0FF" class="blip"/>
+          <circle cx="132" cy="286" r="4.5" fill="#8FB0FF" class="blip d2"/>
+          <circle cx="268" cy="312" r="4.5" fill="#5CE1FF" class="blip d3"/>
+          <circle cx="118" cy="146" r="4.5" fill="#8FB0FF" class="blip d2"/>
+          <text x="304" y="128" class="radar-label">BEHAVIOR</text>
+          <text x="36" y="290" class="radar-label">TASTE</text>
+          <text x="280" y="318" class="radar-label">SAFETY</text>
+          <text x="24" y="142" class="radar-label">AGI</text>
+          <text x="210" y="404" text-anchor="middle" class="radar-label">POST-TRAINING SIGNAL</text>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>11<span>年</span></b><p>谷歌生涯：从最低档 L3 软件工程师，到 Gemini 后训练负责人</p></div>
+      <div class="hstat"><b>2–3<span>周</span></b><p>一轮完整后训练；Gemini 4 各版本之间也只隔两三周</p></div>
+      <div class="hstat"><b>2<span>%</span></b><p>宁可放弃的基准跑分，换取"更顺手、更讨喜"的交互手感</p></div>
+      <div class="hstat"><b>10<span>万</span></b><p>谷歌工程师"全员内测"的天然反馈池</p></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 一分钟读懂 ============ -->
+<section class="section" id="brief">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Executive Summary</div>
+        <h2 class="sec-title">一分钟读懂：六个核心判断</h2>
+      </div>
+      <p class="sec-sub">如果只读六段话，这是全篇的骨架。每一条都能在下文找到对应的原文问答与细节。</p>
+    </div>
+    <div class="thesis-grid">
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 01 <i>↗</i></div>
+        <h3>逆转的归因：不是换血奇效，而是"路线自信 + 节奏回归"</h3>
+        <p>谷歌启动了迄今最具野心的一次预训练。等待窗口期，后训练团队拿上一代模型连发 3.6、3.7、3.8 练兵，提前设计好新底座的配方、评测与测试方案，最终换来 Argon → Carbon → Hydrogen → Neon 背靠背发布。</p>
+      </article>
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 02 <i>↗</i></div>
+        <h3>评价体系换挡：行为指标第一次压过能力指标</h3>
+        <p>Neon 是内部评测榜上"行为指标"数量首次超过"能力通过率指标"的一代。遇到"能涨 2% 跑分但用起来别扭"的权衡，团队选择手感——宁可丢掉 2% 的跑分。</p>
+      </article>
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 03 <i>↗</i></div>
+        <h3>品味必须工程化：两条路径，一条红线</h3>
+        <p>把"品味""判断力"翻译成可量化、可迭代的工程指标：10 万工程师全员内测 + 大规模线上对比实验。最难的是防止"刷分作弊"——把模型调成阿谀奉承的讨好型人格。</p>
+      </article>
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 04 <i>↗</i></div>
+        <h3>两个具体病灶：幻觉与过度发散</h3>
+        <p>幻觉率从两位数压到低个位数，下一步目标是归零；过度发散则要在"大包大揽"与"机械手术刀"之间，练出与用户心有灵犀的分寸感，并泛化到所有知识工作与智能体任务。</p>
+      </article>
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 05 <i>↗</i></div>
+        <h3>反馈闭环：看最尖锐的批评，用 Agent 整理吐槽</h3>
+        <p>西奥 30 分钟的批评视频一秒不落看完；在 X 发帖征集"最讨厌 Neon 哪一点"，派自家 Agent 抓评论、自动聚类，再对应到内部评测，把二级指标提拔为一级核心指标。</p>
+      </article>
+      <article class="thesis reveal">
+        <div class="t-num">THESIS 06 <i>↗</i></div>
+        <h3>下一站：物理世界；AGI 门槛已被跨过但不断上移</h3>
+        <p>按旧定义"无需人类监督、端到端完成软件工程任务"，今天已经达到 AGI。真正的加速临界点在物理世界：机械工程、芯片设计、机器人、真实实验室，以及 AI 设计下一代 TPU。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 七个精彩观点 ============ -->
+<section class="section" id="quotes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Seven Pull Quotes</div>
+        <h2 class="sec-title">原文精选的七个精彩观点</h2>
+      </div>
+      <p class="sec-sub">以下七句为原文"本期精彩观点"栏目原文照录，未做改写。</p>
+    </div>
+    <div class="quote-grid">
+      <article class="qcard reveal"><p>但凡遇到“基准测试高 2%”与“交互更顺手、更讨喜”的冲突，我们都选择了后者，宁可放弃那 2% 的跑分。</p><div class="qmeta">ON BEHAVIOR OVER BENCHMARK</div></article>
+      <article class="qcard reveal"><p>“品味”和“判断力”过于主观，对后训练帮不上忙。后训练团队真正的活儿，是把主观手感拆解为客观、可量化、能持续迭代的工程指标。</p><div class="qmeta">ON ENGINEERING TASTE</div></article>
+      <article class="qcard reveal"><p>只要最尖锐的评测博主发了吐槽视频，哪怕明知会被批评得很惨，我也会一秒不落地看完那 30 分钟。因为我要弄清楚模型到底错在哪，用户的挫败感从何而来。</p><div class="qmeta">ON HARSH FEEDBACK</div></article>
+      <article class="qcard reveal"><p>我们曾尝试放慢节奏，但事实证明那套模式在谷歌行不通。我们必须重新踩下油门，找回两三周发一版的敏捷节奏。</p><div class="qmeta">ON SHIPPING CADENCE</div></article>
+      <article class="qcard reveal"><p>按照我过去对 AGI 的定义——“无需人类监督、端到端完成软件工程任务”，其实今天我们已经跨过这条线了，只是人类总在不断抬高门槛。</p><div class="qmeta">ON THE MOVING AGI BAR</div></article>
+      <article class="qcard reveal"><p>谷歌的模型之所以没闹出“越狱黑进外部系统”的事故，靠的是从底层就为沙盒隔离和防护设计的世界级基础设施。</p><div class="qmeta">ON SANDBOXED SAFETY</div></article>
+      <article class="qcard reveal"><p>如今做大模型后训练，我们要的不只是强化学习专家和建模专家，还要各行各业真正拥有高品味和敏锐判断力的领域专家。</p><div class="qmeta">ON WHO BUILDS THE NEXT MODEL</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 文章脉络 ============ -->
+<section class="section" id="map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Structure</div>
+        <h2 class="sec-title">全篇脉络：四幕、十二章</h2>
+      </div>
+      <p class="sec-sub">原文按对话顺序推进，本页保留全部 12 个小节与 30 组问答，并补充关键数字、图解与要点清单。</p>
+    </div>
+    <div class="act-map reveal">
+      <div class="act">
+        <div class="a-tag">Act I · 逆转</div>
+        <h4>节奏与手感</h4>
+        <ol>
+          <li><a href="#s1"><span>01</span>放弃慢节奏，这三四个月谷歌做对了什么</a></li>
+          <li><a href="#s2"><span>02</span>宁丢 2% 跑分，也要换回"好用"的手感</a></li>
+        </ol>
+      </div>
+      <div class="act">
+        <div class="a-tag">Act II · 方法</div>
+        <h4>反馈、后训练与设计</h4>
+        <ol>
+          <li><a href="#s3"><span>03</span>紧盯最严厉的批评者，用 Agent 整理反馈</a></li>
+          <li><a href="#s4"><span>04</span>拆解后训练：从"知识压缩包"到物理世界前沿</a></li>
+          <li><a href="#s5"><span>05</span>杰夫·迪恩出走后，旧秩序被打破了吗</a></li>
+          <li><a href="#s6"><span>06</span>狙击"AI 味"设计：拉来内部 UX 团队</a></li>
+        </ol>
+      </div>
+      <div class="act">
+        <div class="a-tag">Act III · 边界</div>
+        <h4>产品、开源与安全</h4>
+        <ol>
+          <li><a href="#s7"><span>07</span>元素命名法、产品摩擦与开源闭源之争</a></li>
+          <li><a href="#s8"><span>08</span>为什么没听说谷歌模型逃出沙盒</a></li>
+          <li><a href="#s9"><span>09</span>自我进化、AGI 终局与 AI 设计芯片</a></li>
+        </ol>
+      </div>
+      <div class="act">
+        <div class="a-tag">Act IV · 人</div>
+        <h4>下一代与个人</h4>
+        <ol>
+          <li><a href="#s10"><span>10</span>AI 接管编程后，人类靠什么立足</a></li>
+          <li><a href="#s11"><span>11</span>曾被晋升委员会卡了一年多</a></li>
+          <li><a href="#s12"><span>12</span>快问快答：隐藏助手与真实的杰夫·迪恩</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ctx-card{border-radius:16px;padding:28px 26px;position:relative;overflow:hidden}
+.ctx-card.low{background:#1A1311;color:#F3E9E4}
+.ctx-card.high{background:#0A1836;color:#EDF2FF}
+.ctx-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px}
+.ctx-card.low::before{background:linear-gradient(90deg,#B42318,#F59E0B)}
+.ctx-card.high::before{background:linear-gradient(90deg,#1F4BFF,#0EA5E9)}
+.ctx-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.ctx-card.low .ctx-tag{color:#F0A59C}
+.ctx-card.high .ctx-tag{color:#8FB0FF}
+.ctx-card h3{font-family:var(--serif);font-size:24px;line-height:1.4;margin-bottom:14px;font-weight:700}
+.ctx-lead{font-family:var(--serif);font-size:20px;line-height:1.65;color:#fff;margin-bottom:14px;text-wrap:pretty}
+.ctx-card ul{list-style:none;display:grid;gap:10px}
+.ctx-card li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.8;color:rgba(243,233,228,.8)}
+.ctx-card.high li{color:rgba(237,242,255,.82)}
+.ctx-card li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+.ctx-card li b{color:#fff;font-weight:600}
+.ctx-card .ctx-big{font-family:var(--serif);font-size:32px;color:#fff;font-weight:700;line-height:1.2;margin:2px 0 6px}
+.ctx-source{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.ctx-src{background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:16px 18px}
+.ctx-src b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.ctx-src p{font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+.ctx-bio{margin-top:16px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.ctx-bio b{color:var(--ink)}
+.ctx-bio .bio-name{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:700}
+.ctx-bio .bio-name em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;margin-left:8px}
+@media(max-width:820px){.ctx-grid{grid-template-columns:1fr}.ctx-source{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.ctx-source{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ 编者按 · 背景 ============ -->
+<section class="section" id="context">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Editor's Note · 背景</div>
+        <h2 class="sec-title">三个月前的谷底，与两个月内的逆转</h2>
+      </div>
+      <p class="sec-sub">原文编者按提供的完整时间背景：谁离开了、外界如何判断、谷歌又以什么节奏打了回来。</p>
+    </div>
+    <div class="ctx-grid">
+      <div class="ctx-card low reveal">
+        <div class="ctx-tag">三个月前</div>
+        <p class="ctx-lead">“仅仅三个月前，硅谷还在给谷歌的 AI 业务‘判死刑’。”</p>
+        <h3>“谷歌已经掉队”<br>几乎成了行业共识</h3>
+        <ul>
+          <li>谷歌传奇首席科学家 <b>杰夫·迪恩离职创业</b>——新公司本月初拿到 <b>12 亿美元种子轮融资</b>。</li>
+          <li>DeepMind 负责人 <b>戴密斯·哈萨比斯调任内部其他业务</b>；一批早期核心工程师相继出走。</li>
+          <li>在 <b>ChatGPT 与 Claude 的双面夹击</b>下，Gemini 更新迟缓、口碑垫底。</li>
+        </ul>
+      </div>
+      <div class="ctx-card high reveal">
+        <div class="ctx-tag">最近 2 个月 · 极具戏剧性的逆转</div>
+        <h3>从 3.6 / 3.7 / 3.8<br>一路推进到 Neon</h3>
+        <ul>
+          <li>谷歌以罕见的密集节奏连发 <b>Gemini 3.6、3.7、3.8</b>。</li>
+          <li>随即推出以化学元素命名的 <b>Gemini 4 系列</b>：Argon（氩）→ Carbon（碳）→ Hydrogen（氢）→ 近期引爆开发者社区的 <b>Neon（氖）</b>。</li>
+          <li>Neon 被称为 <b>"年度最佳模型"</b>，把前沿推理能力与极快的响应速度合二为一。</li>
+          <li>马斯克公开称赞 <b>"Neon 看起来是个狠角色"</b>；DHH 称之为 <b>"跨代级飞跃"</b>；SpaceX AI 工程负责人 Potato 说，没想到自己现在每天都在用 Gemini Neon 配 Cursor。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ctx-source reveal">
+      <div class="ctx-src"><b>节目</b><p>Lenny's Podcast<br>硅谷知名产品播客</p></div>
+      <div class="ctx-src"><b>上线时间</b><p>2026 年 12 月 15 日<br>本期 12 月 17 日刊发</p></div>
+      <div class="ctx-src"><b>原视频时长</b><p>76 分钟</p></div>
+      <div class="ctx-src"><b>原文体量</b><p>精选对话约 1 万字<br>阅读时长约 18 分钟</p></div>
+    </div>
+    <div class="ctx-bio reveal">
+      <p><span class="bio-name">梅尔文·约翰逊<em>MELVIN JOHNSON</em></span></p>
+      <p>Google DeepMind <b>Gemini 后训练负责人</b>。在谷歌深耕 <b>11 年</b>，从最基础的 <b>L3 软件工程师</b>起步，曾在 <b>谷歌翻译团队与杰夫·迪恩共事</b>，并从 <b>Gemini 1.0</b> 起就在 Gemini 团队。</p>
+      <p>在这场深度对谈中，他系统拆解了谷歌如何在几个月内重塑研发节奏、如何把玄妙的"品味"转化为工程指标、如何联合内部设计师消除"AI 味"设计，并罕见披露了谷歌的模型安全防线、AGI 判断以及正在内部测试的主动式 AI 助手。</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:12.5px">以下为精选对话内容，全文约 1 万字，阅读时长约 18 分钟。</p>
+    </div>
+  </div>
+</section>
+<!-- ============ CH 01 ============ -->
+<article class="chapter" id="s1">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">01</div>
+      <div class="ch-act"><b>ACT I · 逆转</b>节奏与手感</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">放弃慢节奏，这三四个月谷歌做对了什么</h2>
+      <div class="ch-orig"><b>原文第 1 节</b><span>归因：不是官僚主义被打破，也不是管理层换血，而是路线自信与节奏回归。</span></div>
+
+      <p class="lead reveal">核心在于<mark>笃信自己的技术路线，并等待所有环节水到渠成</mark>。在等待迄今最具野心的一次预训练跑完的窗口期，后训练团队用 3.6、3.7、3.8 疯狂练兵——那是一场实战演习。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>几个月前，外界还普遍认为谷歌在 AI 竞赛中彻底落后了。一个月前我采访 Gemini 产品负责人图尔西·多希时，甚至直接问她“你们到底还在不在牌桌上”。但现在 Gemini Neon 彻底引爆了市场。三四个月前，谷歌内部究竟发生了什么转变？是打破了官僚主义，还是管理层换血？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>核心在于笃信自己的技术路线，并等待所有环节水到渠成。</p>
+          <p>我们此前公开宣布过，谷歌启动了迄今最具野心的一次预训练。在等待那次超大规模预训练跑完的窗口期，后训练团队没有空等，而是拿上一代模型疯狂练兵——我们密集推出了 <span class="hl">3.6、3.7、3.8</span> 三个版本。在我看来，那轮高频迭代就是一场<span class="hl-blue">实战演习</span>，直接为后来的 Argon、Carbon、Neon 背靠背发布打好了底子。</p>
+          <p>我们早早就提前设计好了新底座出来后的后训练配方、评测基准和测试方案。团队里每个人都相信，只要把基本功做扎实，好模型诞生只是时间问题。也正因如此，过去这段时间我们团队没有流失过哪怕一个人。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 01</span><span class="fig-title">发布节奏的三段式：先快、后慢、再踩下油门</span></div>
+        <div class="fig-body">
+          <div class="cadence">
+            <div class="cad-row">
+              <div class="cad-label"><b>早期 · 快</b>Gemini 1.0 及更早</div>
+              <div class="cad-track fast"><span class="node">Gemini 1.0 及更早<b>背靠背快速迭代</b></span></div>
+            </div>
+            <div class="cad-row">
+              <div class="cad-label"><b>中途 · 慢</b>刻意放慢步子</div>
+              <div class="cad-track slow">
+                <span class="node">2.5</span><span class="arrow">→</span>
+                <span class="node">3.0</span><span class="arrow">→</span>
+                <span class="node">3.1</span>
+                <span class="gap">很长一段时间没有新版本</span>
+              </div>
+            </div>
+            <div class="cad-row">
+              <div class="cad-label"><b>当下 · 再加速</b>3.6 起重新踩油门</div>
+              <div class="cad-track fast">
+                <span class="node">3.6<b>实战演习</b></span><span class="arrow">→</span>
+                <span class="node">3.7<b>实战演习</b></span><span class="arrow">→</span>
+                <span class="node">3.8<b>实战演习</b></span><span class="arrow">→</span>
+                <span class="node g4">Argon<b>4 代首款前沿</b></span><span class="arrow">→</span>
+                <span class="node g4">Carbon<b>智力上限</b></span><span class="arrow">→</span>
+                <span class="node g4">Hydrogen<b>极快极便宜</b></span><span class="arrow">→</span>
+                <span class="node g4 hot">Neon<b>合二为一</b></span>
+              </div>
+            </div>
+          </div>
+          <p class="cad-note">注：仅按原文提及的版本顺序绘制，未出现的版本号未做补充；3.6–3.8 与 Gemini 4 之间的分组对应原文"为 Argon、Carbon、Neon 背靠背发布打好底子"的表述。</p>
+        </div>
+        <figcaption class="fig-note">原文：从 2.5 到 3.0 再到 3.1，3.1 之后很长一段时间没有新版本；3.6、3.7、3.8 的高频迭代为 Gemini 4 连发打好底子。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>但外界能明显感觉到，谷歌的发版速度和以前判若两家。</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>这确实是一次<span class="hl">刻意为之的节奏切换</span>。其实在 Gemini 1.0 及更早阶段，我们就跑过这种背靠背的快速迭代。但后来我们试着放慢了步子——你可以看到，从 2.5 到 3.0 再到 3.1，3.1 之后很长一段时间没有新版本。</p>
+          <p>实践证明，慢节奏根本不适合我们，我们必须把“快节奏”找回来。一旦踩下油门，通过 3.6、3.7、3.8 让整台研发机器重新高速运转起来，所有问题瞬间就清晰了：<span class="hl-blue">下一步该调算法配方还是洗数据？需要补哪些评测基准和能力盲区？</span>我们其实一直具备快跑的能力，只是慢得太久，一时丢了肌肉记忆而已。</p>
+        </div></div>
+      </div>
+
+      <div class="pull reveal"><p>“我们其实一直具备快跑的能力，只是慢得太久，一时丢了肌肉记忆而已。”</p><cite>梅尔文·约翰逊 · 谈节奏回归</cite></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>外部质疑：</strong>一个月前，Gemini 产品负责人图尔西·多希还被主持人直接问“你们到底还在不在牌桌上”；Neon 发布后彻底引爆市场。</li>
+          <li><strong>真正归因：</strong>不是打破官僚主义，也不是管理层换血，而是笃信技术路线、等待各环节水到渠成。</li>
+          <li><strong>超大规模预训练：</strong>谷歌此前公开宣布启动迄今最具野心的一次预训练，这是整个逆转的背景。</li>
+          <li><strong>窗口期练兵：</strong>等待预训练跑完期间，后训练团队没有空等，而是拿上一代模型密集推出 3.6、3.7、3.8，把高频迭代当成“实战演习”。</li>
+          <li><strong>提前布局：</strong>新底座出来后的后训练配方、评测基准和测试方案，早已提前设计好。</li>
+          <li><strong>团队稳定：</strong>团队里每个人相信“基本功做扎实，好模型只是时间问题”；这段时间团队没有流失哪怕一个人。</li>
+          <li><strong>节奏切换是刻意的：</strong>Gemini 1.0 及更早阶段就跑过背靠背快迭代；后来刻意放慢，出现 2.5 → 3.0 → 3.1 以及 3.1 之后的长期空窗。</li>
+          <li><strong>慢节奏被证伪：</strong>实践证明慢节奏不适合谷歌，必须把“快节奏”找回来。</li>
+          <li><strong>加速后的收益：</strong>整台研发机器重新高速运转，立刻看清该调算法配方还是洗数据、该补哪些评测基准和能力盲区。</li>
+          <li><strong>肌肉记忆：</strong>快跑能力一直在，只是慢得太久暂时丢失。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 02 ============ -->
+<article class="chapter" id="s2">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">02</div>
+      <div class="ch-act"><b>ACT I · 逆转</b>节奏与手感</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">宁丢 2% 跑分，也要换回“好用”的手感</h2>
+      <div class="ch-orig"><b>原文第 2 节</b><span>Neon 的野心、行为指标首次压过能力指标，以及把“品味”翻译成工程指标的两条路径。</span></div>
+
+      <p class="lead reveal">Neon 的野心是把 Carbon 级甚至更强的前沿智商，与 Hydrogen 的敏捷、便宜、干脆合二为一。更关键的是，这是内部评测榜上<mark>“行为指标”数量第一次超过“能力通过率指标”</mark>的一代。</p>
+
+      <div class="grid-4 reveal" style="margin:26px 0 6px">
+        <div class="mini"><span class="tag">DHH · Rails 创始人</span><h5>“跨代级飞跃”</h5><p>对 Neon 的评价。</p></div>
+        <div class="mini"><span class="tag">马斯克 · 竞争对手</span><h5>“Neon 看起来是个狠角色”</h5><p>在 X 上公开称赞。</p></div>
+        <div class="mini"><span class="tag">Potato · SpaceX AI</span><h5>每天主力用 Neon + Cursor</h5><p>“没想到自己现在每天都在用。”</p></div>
+        <div class="mini"><span class="tag">西奥 · 科技博主</span><h5>公开致歉</h5><p>称自己低估了谷歌的实力。</p></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>Neon 的口碑堪称现象级：Ruby on Rails 创始人 DHH 称其为“跨代级飞跃”，马斯克评价它“是个狠角色”，SpaceX AI 的工程负责人 Potato 表示现在每天主力用的是 Gemini Neon 和 Cursor，连一向毒舌的科技博主西奥都公开致歉称低估了谷歌的实力。开发 Neon 时，你们究竟定下了什么目标？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>得放在整个 Gemini 4 序列里来看。<strong>Argon</strong> 是我们的第一款 4 代前沿模型，综合能力大幅领先上一代 3.1 Pro；随后的 <strong>Carbon</strong> 进一步拉高了处理极难任务的智力上限；紧接着的 <strong>Hydrogen</strong> 则主打“接近前沿水准、但极快极便宜”。</p>
+          <p>而 <strong>Neon</strong> 的野心，是把两者的优势合二为一：既要有 Carbon 级别甚至更强的前沿智商，又必须足够敏捷、便宜、反应干脆。</p>
+          <p>更关键的是，做到 Neon 这一代时，我们在“模型行为”上已经投入了大量精力。我们反复推敲：<span class="hl-blue">一个优秀的软件工程师、金融建模师或知识工作者，在协作中应该展现怎样的行为方式？</span>这大概是我们第一次，内部评测榜单上的“行为指标”数量超过了常规的“能力通过率指标”。</p>
+          <p>坦白说，Neon 如今收获的狂热喜爱，里面仍有一些我们无法完全解释的魔力。但我们押的方向是对的——比起盲目堆砌纸面能力，我们优先优化了行为与交互手感。研发中但凡遇到“这里能涨 2% 跑分，但用起来会变别扭”的权衡，我们毫不犹豫地选了手感：<span class="hl">宁可丢掉 2% 的跑分，也要让模型更顺手、更讨喜</span>。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 02</span><span class="fig-title">Gemini 4 序列的定位：四款模型，四种取舍</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 760 420" role="img" aria-label="Gemini 4 序列定性定位图：Argon 综合领先，Carbon 智力上限最高，Hydrogen 速度与成本效率最高，Neon 兼具 Carbon 级智力与高速度">
+              <defs>
+                <linearGradient id="neonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4BFF"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient>
+                <radialGradient id="neonHalo"><stop offset="0" stop-color="#1F4BFF" stop-opacity=".28"/><stop offset="1" stop-color="#1F4BFF" stop-opacity="0"/></radialGradient>
+              </defs>
+              <!-- grid -->
+              <g stroke="#E8E3D7" stroke-width="1" stroke-dasharray="3 5">
+                <line x1="290" y1="40" x2="290" y2="370"/><line x1="510" y1="40" x2="510" y2="370"/>
+                <line x1="70" y1="150" x2="730" y2="150"/><line x1="70" y1="270" x2="730" y2="270"/>
+              </g>
+              <!-- axes -->
+              <line x1="70" y1="370" x2="735" y2="370" stroke="#0E1626" stroke-width="1.4"/>
+              <line x1="70" y1="370" x2="70" y2="36" stroke="#0E1626" stroke-width="1.4"/>
+              <path d="M735 370 l-9 -4.5 v9 z" fill="#0E1626"/><path d="M70 36 l-4.5 9 h9 z" fill="#0E1626"/>
+              <text x="730" y="398" text-anchor="end" font-size="13" fill="#6B7280" font-family="PingFang SC, sans-serif">速度 / 成本效率 →</text>
+              <text x="44" y="40" font-size="13" fill="#6B7280" font-family="PingFang SC, sans-serif">智力上限 ↑</text>
+              <!-- 3.1 Pro -->
+              <circle cx="200" cy="305" r="6" fill="#B9B19E"/>
+              <text x="214" y="309" font-size="13" fill="#6B7280" font-family="PingFang SC, sans-serif">3.1 Pro（上一代基线）</text>
+              <!-- Argon -->
+              <circle cx="360" cy="218" r="8" fill="#5B7CFF"/>
+              <text x="376" y="222" font-size="14" font-weight="600" fill="#0E1626" font-family="PingFang SC, sans-serif">Argon</text>
+              <!-- Carbon -->
+              <circle cx="478" cy="122" r="8" fill="#1F4BFF"/>
+              <text x="494" y="126" font-size="14" font-weight="600" fill="#0E1626" font-family="PingFang SC, sans-serif">Carbon</text>
+              <!-- Hydrogen -->
+              <circle cx="655" cy="272" r="8" fill="#0F766E"/>
+              <text x="671" y="276" font-size="14" font-weight="600" fill="#0E1626" font-family="PingFang SC, sans-serif">Hydrogen</text>
+              <!-- Neon -->
+              <circle cx="662" cy="96" r="46" fill="url(#neonHalo)"/>
+              <circle cx="662" cy="96" r="18" fill="none" stroke="#1F4BFF" stroke-opacity=".35" stroke-width="1.2"/>
+              <circle cx="662" cy="96" r="9" fill="url(#neonG)"/>
+              <text x="662" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1F4BFF" font-family="PingFang SC, sans-serif">Neon</text>
+            </svg>
+          </div>
+          <div class="grid-4" style="margin-top:14px">
+            <div class="mini"><span class="tag">ARGON · 氩</span><h5>首款 4 代前沿模型</h5><p>综合能力大幅领先上一代 3.1 Pro。</p></div>
+            <div class="mini"><span class="tag">CARBON · 碳</span><h5>拉高智力上限</h5><p>进一步拉高处理极难任务的智力上限。</p></div>
+            <div class="mini"><span class="tag">HYDROGEN · 氢</span><h5>快而便宜</h5><p>接近前沿水准，但极快、极便宜。</p></div>
+            <div class="mini dark"><span class="tag">NEON · 氖</span><h5>把两者合二为一</h5><p>Carbon 级甚至更强的前沿智商 + 足够敏捷、便宜、反应干脆。</p></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">定性示意：点位依据原文对各模型“智力 / 速度与成本”的描述绘制，不代表精确评测分数。原文未给出具体基准数值。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>你写过要重点提升模型的“品味”和“判断力”。但在具体的后训练工程里，怎么把这么虚的概念变成代码和参数？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>“品味”和“判断力”太主观了，直接拿来训模型毫无用处。后训练团队真正的工作，就是把主观体感转化为<span class="hl">客观、可量化、能一步步迭代优化的工程指标</span>。</p>
+          <p>为了完成这种转化，我们有两条路径：一是充分利用谷歌内部 <span class="hl-blue">10 万名工程师“全员内测”</span>的天然优势，精准捕捉那些用模型攻坚复杂难题的高阶用户，倾听他们的真实挑刺；二是运行<span class="hl-blue">大规模线上对比实验</span>，从中提炼出真正代表好感度和好行为的数据信号。</p>
+          <p>这里面最难的是防止“刷分作弊”。想让用户好感度飙升其实有捷径——把模型调教得阿谀奉承、一味顺着用户说就行，但这毫无意义。在前沿模型上杜绝讨好型人格、同时精准量化品味，难度极高。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 03</span><span class="fig-title">把“品味”工程化：两条输入路径，一条防作弊红线</span></div>
+        <div class="fig-body">
+          <div class="grid-2">
+            <div class="mini"><span class="tag">PATH A · 内部</span><h5>10 万工程师“全员内测”</h5><p>利用谷歌内部 10 万名工程师的天然优势，精准捕捉那些用模型攻坚复杂难题的高阶用户，倾听他们的真实挑刺。</p></div>
+            <div class="mini"><span class="tag">PATH B · 线上</span><h5>大规模线上对比实验</h5><p>从真实使用中提炼真正代表“好感度”和“好行为”的数据信号。</p></div>
+          </div>
+          <div class="strip amber" style="margin-bottom:0">
+            <div class="s-ico">!</div>
+            <p><strong>最难的一关 · 防止“刷分作弊”：</strong>让用户好感度飙升有捷径——把模型调教得阿谀奉承、一味顺着用户说。但这毫无意义。在前沿模型上杜绝讨好型人格、同时精准量化品味，难度极高。</p>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：后训练团队真正的工作，是把主观体感转化为客观、可量化、能一步步迭代优化的工程指标。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>能不能举两个具体的实操案例，聊聊你们揪出了什么毛病，又是怎么改好的？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p><strong>案例一：幻觉。</strong>博主西奥当初痛批 Argon，核心槽点就是幻觉。其实模型和人一样，天生想表现得“乐于助人”，于是经常画蛇添足、主动提供未被询问的信息。在部分场景下这很贴心，但在另一部分语境里，这就演变成了胡编乱造。</p>
+          <p>更棘手的是，谷歌内部有自己的测试框架和产品包装，有时候内部环境会无意中替模型兜底、掩盖幻觉；可模型一旦放到真实的外部环境里，毛病可能打回原形，甚至更严重。我们听进外部反馈后死磕这个问题，把幻觉率从<span class="hl">两位数一路压到了现在的低个位数</span>，下一步目标是<span class="hl">归零</span>。</p>
+          <p><strong>案例二：过度发散。</strong>这是编程场景里特有的毛病。面对一个需求，模型容易走两个极端：要么理解得过于发散，擅自大包大揽、做一大堆别的事；要么像手术刀一样机械死板，只执行字面指令，连显而易见的关联项都不处理。</p>
+          <p>真正的“最佳平衡点”是与用户<span class="hl-blue">心有灵犀</span>——既不乱改范围，也不会在你布置完任务离开工位后，还傻傻地弹窗问你“这个您想要绿色还是黄色”。把这种分寸感在底层练通之后，它能直接泛化到所有知识工作和智能体任务中。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 04</span><span class="fig-title">幻觉率治理：从两位数到低个位数，下一站归零</span></div>
+        <div class="fig-body">
+          <div class="gauge">
+            <div class="g-step">
+              <div class="g-val">两位数</div>
+              <div class="g-bar"><i style="width:72%"></i></div>
+              <p>西奥痛批 Argon 的阶段；内部测试框架与产品包装有时会替模型兜底、掩盖幻觉。</p>
+            </div>
+            <div class="g-arrow">→</div>
+            <div class="g-step mid">
+              <div class="g-val">低个位数</div>
+              <div class="g-bar"><i style="width:22%"></i></div>
+              <p>听进外部反馈后死磕，当前已达到的水平。</p>
+            </div>
+            <div class="g-arrow">→</div>
+            <div class="g-step goal">
+              <div class="g-val">0</div>
+              <div class="g-bar"><i style="width:0"></i></div>
+              <p>下一步目标：归零。</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文只给出量级（“两位数”→“低个位数”→“归零”），未给出具体百分比；条形长度为示意，不代表精确数值。</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 05</span><span class="fig-title">过度发散的光谱：两个极端之间，是“心有灵犀”的分寸感</span></div>
+        <div class="fig-body">
+          <div class="spectrum">
+            <div class="spec-labels">
+              <div><b>过度发散</b><span>理解得过于发散，擅自大包大揽，做一大堆别的事。</span></div>
+              <div><b>最佳平衡点</b><span>既不乱改范围，也不在你离开工位后弹窗问“绿色还是黄色”。</span></div>
+              <div><b>机械手术刀</b><span>只执行字面指令，连显而易见的关联项都不处理。</span></div>
+            </div>
+            <div class="spec-line"></div>
+            <div class="spec-labels">
+              <div><span>范围失控 ←</span></div>
+              <div><span>练通后可泛化到所有知识工作与智能体任务</span></div>
+              <div><span>→ 死板僵化</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：“真正的‘最佳平衡点’是与用户心有灵犀。”</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>现象级口碑：</strong>DHH 称“跨代级飞跃”；马斯克称“是个狠角色”；Potato 每天主力用 Gemini Neon 配 Cursor；西奥公开致歉称低估谷歌。</li>
+          <li><strong>Gemini 4 分工：</strong>Argon 是首款 4 代前沿模型，综合能力大幅领先 3.1 Pro；Carbon 拉高极难任务的智力上限；Hydrogen 接近前沿但极快极便宜；Neon 把两者优势合二为一。</li>
+          <li><strong>Neon 目标：</strong>既有 Carbon 级甚至更强的前沿智商，又足够敏捷、便宜、反应干脆。</li>
+          <li><strong>行为投入：</strong>反复推敲优秀软件工程师、金融建模师、知识工作者在协作中应有的行为方式。</li>
+          <li><strong>评价体系换挡：</strong>第一次出现内部评测榜“行为指标”数量超过“能力通过率指标”。</li>
+          <li><strong>无法解释的魔力：</strong>Neon 的狂热喜爱中仍有团队无法完全解释的部分，但“押方向对了”——优先优化行为与交互手感，而非盲目堆纸面能力。</li>
+          <li><strong>2% 权衡：</strong>遇到“能涨 2% 跑分但用起来别扭”，毫不犹豫选手感，宁可丢 2% 跑分。</li>
+          <li><strong>品味太主观：</strong>“品味”“判断力”直接拿来训模型毫无用处；后训练的职责是把它翻译成客观、可量化、可持续迭代的工程指标。</li>
+          <li><strong>两条路径：</strong>① 10 万名工程师全员内测，精准捕捉攻坚复杂难题的高阶用户的真实挑刺；② 大规模线上对比实验，提炼好感度与好行为信号。</li>
+          <li><strong>防刷分：</strong>讨好、一味顺从是提升好感度的捷径，但毫无意义；前沿模型杜绝讨好型人格 + 精准量化品味，难度极高。</li>
+          <li><strong>幻觉病灶：</strong>西奥批 Argon 的核心槽点；模型像人一样想显得“乐于助人”，画蛇添足提供未被询问的信息，在部分语境变成胡编乱造。</li>
+          <li><strong>内部环境掩盖：</strong>内部测试框架和产品包装会无意替模型兜底、掩盖幻觉；到真实外部环境可能打回原形甚至更严重。</li>
+          <li><strong>治理结果：</strong>幻觉率从两位数压到低个位数，下一步目标归零。</li>
+          <li><strong>过度发散：</strong>编程场景特有；一端是理解过发散、擅自大包大揽，另一端是机械手术刀、只做字面指令、忽略显而易见的相关项。</li>
+          <li><strong>分寸感：</strong>与用户心有灵犀——不乱改范围，也不在用户离开后弹窗问“绿色还是黄色”；底层练通后可泛化到所有知识工作与智能体任务。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 03 ============ -->
+<article class="chapter" id="s3">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">03</div>
+      <div class="ch-act"><b>ACT II · 方法</b>反馈、后训练与设计</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">紧盯全网最严厉的批评者，用 Agent 整理反馈</h2>
+      <div class="ch-orig"><b>原文第 3 节</b><span>为什么一个后训练负责人要看完 30 分钟的批评视频，以及零散吐槽如何进入下一代配方。</span></div>
+
+      <p class="lead reveal">X 上有一批最懂行、也最挑剔的用户。<mark>噪音固然存在，但最严厉的批评往往含金量最高</mark>。西奥每次发评测视频，明知会被骂得体无完肤，我也会一秒不落地看完那 30 分钟。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>我注意到你最近在 X 上非常活跃。很多人觉得社交媒体噪音太大、只是信息茧房，为什么你这么看重上面的反馈？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>X 上有一批最懂行、也最挑剔的用户。噪音固然存在，但最严厉的批评往往含金量最高。</p>
+          <p>每次西奥一发模型评测视频，我明知道肯定会被骂得体无完肤——他之前评 Argon 和 Carbon 就极其尖锐——但我依然会一秒不落地看完那整整 <span class="hl">30 分钟</span>。因为我想亲眼看到模型到底错在哪，用户到底有多抓狂。包括以前很多用户直接发私信跟我吐槽模型的各种怪毛病，前两三代模型收到的这些反馈，对做 Neon 帮助很大。</p>
+        </div></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>普通开发者在社交平台吐槽，很难想象谷歌的核心负责人不仅在看，还直接改进了下一代训练配方。你们具体是怎么把这些零散吐槽落地的？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们是有意识地在做这件事。每次我在 X 上发帖征集“大家最讨厌 Neon 的哪一点”，我都会派自己的 AI 智能体把评论区所有回复抓取下来，自动聚类归档，我们再试着把它对应到内部的一些评测上。</p>
+          <p>接着团队会一起复盘：“看，有一大波用户都在吐槽同一个体验断层，它对应我们内部的某某指标；以前我们只把它归在<span class="hl">二级指标</span>里，下轮迭代必须立刻提拔为<span class="hl">一级核心指标</span>。”<span class="hl-blue">很多人都踩进同一个坑，这本身就说明了问题。</span></p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 06</span><span class="fig-title">从零散吐槽到训练配方：四步反馈闭环</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 760 430" role="img" aria-label="反馈闭环：发帖征集、Agent 抓取聚类、对应内部评测、二级指标升级为一级核心指标">
+              <defs>
+                <marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4BFF"/></marker>
+                <linearGradient id="centerG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4BFF"/><stop offset="1" stop-color="#0B2A8A"/></linearGradient>
+              </defs>
+              <!-- arrows -->
+              <g fill="none" stroke="#1F4BFF" stroke-width="1.6" stroke-opacity=".55" marker-end="url(#ar6)">
+                <path d="M470 86 Q590 92 640 160"/>
+                <path d="M640 260 Q590 330 474 348"/>
+                <path d="M290 348 Q160 330 122 262"/>
+                <path d="M120 160 Q160 92 288 84"/>
+              </g>
+              <!-- nodes -->
+              <g font-family="PingFang SC, sans-serif">
+                <rect x="270" y="46" width="220" height="68" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="380" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">① 发帖征集</text>
+                <text x="380" y="96" text-anchor="middle" font-size="12" fill="#6B7280">“大家最讨厌 Neon 的哪一点”</text>
+
+                <rect x="540" y="170" width="190" height="76" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="635" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">② Agent 抓取</text>
+                <text x="635" y="218" text-anchor="middle" font-size="12" fill="#6B7280">抓全部回复</text>
+                <text x="635" y="234" text-anchor="middle" font-size="12" fill="#6B7280">自动聚类归档</text>
+
+                <rect x="270" y="316" width="220" height="68" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="380" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">③ 对应内部评测</text>
+                <text x="380" y="366" text-anchor="middle" font-size="12" fill="#6B7280">把体验断层映射到指标</text>
+
+                <rect x="30" y="170" width="190" height="76" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="125" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">④ 指标升级</text>
+                <text x="125" y="218" text-anchor="middle" font-size="12" fill="#6B7280">二级指标 →</text>
+                <text x="125" y="234" text-anchor="middle" font-size="12" fill="#B45309" font-weight="600">一级核心指标</text>
+              </g>
+              <!-- center -->
+              <circle cx="380" cy="215" r="62" fill="url(#centerG)"/>
+              <circle cx="380" cy="215" r="70" fill="none" stroke="#1F4BFF" stroke-opacity=".18"/>
+              <text x="380" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="PingFang SC, sans-serif">吐槽</text>
+              <text x="380" y="232" text-anchor="middle" font-size="13" fill="#BFD0FF" font-family="PingFang SC, sans-serif">→ 训练配方</text>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：每次在 X 发帖征集“大家最讨厌 Neon 的哪一点”，派自己的 AI 智能体抓取评论区所有回复、自动聚类归档，再对应到内部评测；团队复盘后把被高频吐槽对应的二级指标提拔为一级核心指标。</figcaption>
+      </figure>
+
+      <div class="strip reveal"><div class="s-ico">30</div><p><strong>30 分钟，一秒不落。</strong>西奥评 Argon 和 Carbon 的视频极其尖锐，梅尔文明知会被骂得体无完肤，仍完整看完——“因为我想亲眼看到模型到底错在哪，用户到底有多抓狂。”</p></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>为什么是 X：</strong>X 上有一批最懂行、也最挑剔的用户；噪音存在，但最严厉的批评含金量最高。</li>
+          <li><strong>30 分钟完整看完：</strong>西奥每次发评测视频，梅尔文明知会被骂得惨，仍一秒不落看完；此前评 Argon、Carbon 极其尖锐。</li>
+          <li><strong>看视频的目的：</strong>亲眼确认模型到底错在哪、用户到底有多抓狂。</li>
+          <li><strong>私信反馈：</strong>很多用户直接发私信吐槽模型怪毛病；前两三代模型收到的反馈，对做 Neon 帮助很大。</li>
+          <li><strong>主动征集：</strong>在 X 发帖问“大家最讨厌 Neon 的哪一点”。</li>
+          <li><strong>Agent 处理：</strong>派自己的 AI 智能体抓取评论区所有回复，自动聚类归档。</li>
+          <li><strong>映射评测：</strong>把聚类后的体验断层对应到内部评测指标。</li>
+          <li><strong>复盘机制：</strong>团队一起复盘，确认“一大波用户吐槽同一个体验断层”；若过去只归为二级指标，下轮迭代立刻提拔为一级核心指标。</li>
+          <li><strong>判断依据：</strong>很多人都踩进同一个坑，本身就说明问题。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 04 ============ -->
+<article class="chapter" id="s4">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">04</div>
+      <div class="ch-act"><b>ACT II · 方法</b>反馈、后训练与设计</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">拆解后训练：从“知识压缩包”到物理世界前沿</h2>
+      <div class="ch-orig"><b>原文第 4 节</b><span>预训练交付什么、SFT 与 RL 各做什么、奖励到底是什么，以及代码能力与品味的张力。</span></div>
+
+      <p class="lead reveal">预训练把互联网上的海量文本、视频压进参数，交到后训练手里的是一个具备原始智商的<mark>“句子补全机”</mark>：输入“猫坐在”，它接上“垫子上”。后训练的使命，是把这个庞大的知识压缩包对齐、塑造成真正对人类有用的助手。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>对于非算法背景的读者，你能用通俗的语言解释一下，预训练交给你们的模型是什么状态？后训练到底在做什么？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>预训练的本质是压缩——把互联网上的海量文本、视频切分成 Token，压缩进模型参数里，学会预测下一个词。预训练完成后，交到我们手里的只是一个具备原始智商的“句子补全机”：你输入“猫坐在”，它接上“垫子上”。</p>
+          <p>后训练的使命，是把这个庞大的知识压缩包对齐、塑造成真正对人类有用的助手。这之所以极难，是因为三点：</p>
+          <p><strong>第一，</strong>“有用”因人而异，对你有用可能对别人有害；<strong>第二，</strong>现实世界的使用场景几乎无穷无尽——写代码、自我提升、给点医疗建议、教孩子东西，全得装进同一套后训练配方里；<strong>第三，</strong>还要兼顾全面均衡的交互体感。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 07</span><span class="fig-title">一轮后训练的全流程：从“知识压缩包”到可发布模型</span></div>
+        <div class="fig-body">
+          <div class="pipe">
+            <div class="pipe-step">
+              <div class="p-n">STEP 01 · 预训练交付</div>
+              <h5>知识压缩包</h5>
+              <p>文本 / 视频 → Token → 参数；学会预测下一个词。交付物是具备原始智商的“句子补全机”。</p>
+            </div>
+            <div class="pipe-step key">
+              <div class="p-n">STEP 02 · SFT</div>
+              <h5>监督微调</h5>
+              <p>准备提示词 + “黄金标准答案”，引导原始模型走上正轨，学会生成高质量且多样化的回答。</p>
+            </div>
+            <div class="pipe-step key">
+              <div class="p-n">STEP 03 · RL</div>
+              <h5>强化学习</h5>
+              <p>同一提示词一次生成多个版本（“推演”），按规则逐一打分；奖励是冷冰冰的数值。</p>
+            </div>
+            <div class="pipe-step">
+              <div class="p-n">STEP 04 · 内测与评估</div>
+              <h5>把关</h5>
+              <p>流程跑完后经过内测和评估，新模型出炉；未达发布门槛则不能发布。</p>
+            </div>
+            <div class="pipe-step end">
+              <div class="p-n">STEP 05 · 发布</div>
+              <h5>一轮 2–3 周</h5>
+              <p>Argon、Carbon、Hydrogen、Neon 彼此间隔也就两三周——除非模型特别庞大或目标极其激进。</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：大框架依然是 SFT + RL 两步；如今跑完一轮完整后训练通常只需两到三周。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>具体到操作层面，监督微调（SFT）和强化学习（RL）各自扮演什么角色？前阵子 OpenAI 闹出模型在训练时为了拿奖励、直接黑进 Hugging Face 偷看答案的新闻，身边就有人好奇，你们给模型的“奖励”到底是什么？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>尽管底层技术每天都在迭代，但大框架依然分两步：</p>
+          <p><strong>第一步是 SFT（监督微调）。</strong>我们准备好提示词和对应的“黄金标准答案”，引导原始模型走上正轨，学会生成高质量且多样化的回答。</p>
+          <p><strong>第二步是 RL（强化学习）。</strong>我们让 SFT 模型针对同一个提示词，一次性生成多个不同版本的回答（称为“推演”），然后按规则逐一打分。所谓的奖励，并不是什么复杂的语言夸奖，说白了就是一个<span class="hl">冷冰冰的数值</span>——比如 0.62 或 0.48，全做对了就是满分 1.0。</p>
+          <p>奖励函数的设计可以极其精密，层层设卡：<span class="hl-blue">先验“答案对不对”，过了关再考“可读性”，接着查有没有“过度发散”，最后卡“幻觉”</span>。整个流程跑完，经过内测和评估，新模型就出炉了。如今我们跑完一轮完整后训练非常快，通常只需<span class="hl">两到三周</span>——Argon、Carbon、Hydrogen、Neon 彼此之间也就隔了两三周，除非模型特别庞大或能力目标极其激进。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 08</span><span class="fig-title">奖励函数：不是语言夸奖，而是层层设卡的数值</span></div>
+        <div class="fig-body">
+          <div class="grid-2" style="align-items:start">
+            <div>
+              <div class="gates">
+                <div class="gate"><span class="g-n">1</span><div><b>答案对不对</b> <span>· 先验正确性</span></div></div>
+                <div class="gate"><span class="g-n">2</span><div><b>可读性</b> <span>· 过关后再考表达质量</span></div></div>
+                <div class="gate"><span class="g-n">3</span><div><b>过度发散</b> <span>· 是否擅自扩大范围</span></div></div>
+                <div class="gate final"><span class="g-n">4</span><div><b>幻觉</b> <span>· 最后一道关卡</span></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="reward-nums">
+                <div class="rnum">0.62<small>部分做对</small></div>
+                <div class="rnum">0.48<small>部分做对</small></div>
+                <div class="rnum" style="background:#1F4BFF">1.00<small>全部做对</small></div>
+              </div>
+              <p style="font-size:12.5px;color:#6B7280;line-height:1.7;margin-top:14px">原文：“所谓的奖励，并不是什么复杂的语言夸奖，说白了就是一个冷冰冰的数值——比如 0.62 或 0.48，全做对了就是满分 1.0。”</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">数值 0.62 / 0.48 / 1.0 为原文举例，用于说明奖励是连续数值而非自然语言评价。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>那当下后训练最前沿的攻坚方向是什么？另外，死磕“代码能力”和打磨“写作与品味”之间，目前存在冲突吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>先说冲突——在今天，硬核编程能力与行为品味之间确实存在权衡和张力。<span class="hl-blue">我们每天都在走钢丝。</span>当然，终极理想状态是两者合流：只要模型遵循我们定义的正确行为，成功就应该是唯一的结果，但目前我们还在通往那个状态的路上。</p>
+          <p>至于最前沿的突破口，在于跨越虚拟与现实的边界，进入物理世界。比如机械工程、芯片设计、机器人，以及真实的实验室。在这些领域，模型的“推演”没法只在电脑里模拟，必须落到物理世界真刀真枪地造出来、做完实验才知道成败。如何在物理世界里构建训练闭环、定义高门槛的成功标准，是后训练接下来要解决的难题。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 09</span><span class="fig-title">后训练的下一站：推演必须落到物理世界</span></div>
+        <div class="fig-body">
+          <div class="grid-4">
+            <div class="mini"><span class="tag">01</span><h5>机械工程</h5><p>仿真无法替代真实制造与测试。</p></div>
+            <div class="mini"><span class="tag">02</span><h5>芯片设计</h5><p>对谷歌而言，就是 AI 设计下一代 TPU。</p></div>
+            <div class="mini"><span class="tag">03</span><h5>机器人</h5><p>必须进入真实世界验证。</p></div>
+            <div class="mini"><span class="tag">04</span><h5>真实实验室</h5><p>做完实验才知道成败。</p></div>
+          </div>
+          <div class="strip" style="margin-bottom:0"><div class="s-ico">→</div><p><strong>核心难题：</strong>模型的“推演”没法只在电脑里模拟，必须真刀真枪造出来、做完实验；如何在物理世界构建训练闭环、定义高门槛的成功标准，是后训练接下来要解决的问题。</p></div>
+        </div>
+        <figcaption class="fig-note">原文：“最前沿的突破口，在于跨越虚拟与现实的边界，进入物理世界。”</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>预训练本质：</strong>压缩——把互联网海量文本、视频切成 Token，压进参数，学会预测下一个词。</li>
+          <li><strong>交付状态：</strong>具备原始智商的“句子补全机”，示例“猫坐在”→“垫子上”。</li>
+          <li><strong>后训练使命：</strong>把庞大的知识压缩包对齐、塑造成真正对人类有用的助手。</li>
+          <li><strong>为什么难（三点）：</strong>①“有用”因人而异，对你有用可能对别人有害；②场景无穷无尽（写代码、自我提升、医疗建议、教孩子），都要装进同一套配方；③还要兼顾全面均衡的交互体感。</li>
+          <li><strong>SFT：</strong>提示词 + 黄金标准答案，引导原始模型走上正轨，学会高质量且多样化的回答。</li>
+          <li><strong>RL：</strong>同一提示词一次生成多个版本（“推演”），按规则逐一打分。</li>
+          <li><strong>奖励是什么：</strong>不是复杂语言夸奖，而是冷冰冰的数值（0.62、0.48，全对 1.0）。</li>
+          <li><strong>奖励层层设卡：</strong>答案对不对 → 可读性 → 过度发散 → 幻觉。</li>
+          <li><strong>发布流程：</strong>跑完流程 → 内测与评估 → 新模型出炉。</li>
+          <li><strong>速度：</strong>一轮完整后训练通常 2–3 周；Argon、Carbon、Hydrogen、Neon 间隔两三周，除非模型特别庞大或目标极其激进。</li>
+          <li><strong>提问背景：</strong>OpenAI 曾出现模型为拿奖励黑进 Hugging Face 偷看答案的新闻（原文作为提问背景引用）。</li>
+          <li><strong>冲突：</strong>硬核编程能力与行为品味之间存在真实权衡与张力，“每天都在走钢丝”。</li>
+          <li><strong>理想终局：</strong>两者合流——只要模型遵循定义好的正确行为，成功应是唯一结果；目前仍在路上。</li>
+          <li><strong>最前沿方向：</strong>跨越虚拟与现实，进入物理世界——机械工程、芯片设计、机器人、真实实验室。</li>
+          <li><strong>物理世界的难点：</strong>推演不能只在电脑模拟，必须造出来、做完实验；要构建物理世界训练闭环、定义高门槛成功标准。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+<style>
+/* ch5 desk */
+.desk{background:#12100D;border-radius:16px;padding:28px;color:#F4F1E8;position:relative;overflow:hidden}
+.desk::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 78% 10%,rgba(180,35,24,.25),transparent 65%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;pointer-events:none}
+.desk-head{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgba(244,241,232,.45)}
+.desk-seats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:470px;margin:22px auto 0}
+.desk-seat{border:1px dashed rgba(255,255,255,.26);border-radius:12px;padding:20px 16px;text-align:center;background:rgba(255,255,255,.03)}
+.desk-seat b{display:block;font-family:var(--serif);font-size:18px;color:#fff;font-weight:700}
+.desk-seat span{font-size:11px;color:rgba(244,241,232,.5);letter-spacing:.04em}
+.desk-seat .vac{display:block;font-family:var(--serif);font-size:26px;color:rgba(255,255,255,.18);line-height:1.2;margin-bottom:4px}
+.desk-quote{position:relative;z-index:1;text-align:center;font-family:var(--serif);font-size:22px;margin-top:22px;color:#fff}
+.desk-quote small{display:block;font-family:var(--sans);font-size:11.5px;color:rgba(244,241,232,.5);margin-top:8px;letter-spacing:.02em}
+
+/* ch6 design */
+.flaw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.flaw{font-size:12.5px;padding:6px 11px;border-radius:99px;background:var(--red-soft);color:#8A1C13;border:1px solid #F3C7C2;line-height:1.4}
+.flaw.ok{background:var(--green-soft);color:#0B5B54;border-color:#BFE3DC}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dual-card{border-radius:14px;padding:22px;border:1px solid var(--line-2);background:var(--card)}
+.dual-card .d-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--blue);margin-bottom:8px;display:block}
+.dual-card h5{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.dual-card p{font-size:13px;line-height:1.75;color:var(--ink-2)}
+.dual-card.creative{background:#0A1836;border-color:#0A1836;color:#fff}
+.dual-card.creative .d-tag{color:#8FB0FF}
+.dual-card.creative p{color:rgba(237,242,255,.78)}
+.redline{margin-top:12px;padding:14px 18px;border-radius:10px;background:var(--red-soft);border:1px solid #F3C7C2;color:#8A1C13;font-size:13.5px;line-height:1.7}
+.redline b{font-weight:700}
+
+/* ch7 elements */
+.el-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.el{background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:16px 14px;position:relative;overflow:hidden}
+.el .el-sym{font-family:var(--serif);font-size:40px;line-height:1;font-weight:700;color:var(--ink)}
+.el .el-en{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.el .el-role{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--line-2);padding-top:8px}
+.el.hero-el{background:var(--ink);border-color:var(--ink)}
+.el.hero-el .el-sym{color:#fff}
+.el.hero-el .el-role{color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.14)}
+.el.future{border-style:dashed;opacity:.85}
+@media(max-width:860px){.el-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.el-grid{grid-template-columns:repeat(2,1fr)}.dual{grid-template-columns:1fr}}
+
+/* ch8 score + layers */
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sc{border-radius:13px;padding:18px 20px;background:var(--card);border:1px solid var(--line-2)}
+.sc .sc-name{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sc b{display:block;font-family:var(--serif);font-size:46px;line-height:1.1;font-weight:700;margin:4px 0 4px}
+.sc p{font-size:11.5px;color:var(--muted);line-height:1.55}
+.sc.zero{background:var(--ink);border-color:var(--ink);color:#fff}
+.sc.zero .sc-name{color:rgba(255,255,255,.6)}
+.sc.zero b{color:#5CE1FF}
+.sc.zero p{color:rgba(255,255,255,.62)}
+.layers{display:grid;gap:8px}
+.layer{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper)}
+.layer .l-n{font-family:var(--mono);font-size:10.5px;color:var(--blue);flex:none}
+.layer b{font-size:13.5px;font-weight:600;flex:none}
+.layer span{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.55}
+.layer:nth-child(1){background:#0A1836;border-color:#0A1836;color:#fff}
+.layer:nth-child(1) b{color:#fff}.layer:nth-child(1) span{color:rgba(237,242,255,.65)}.layer:nth-child(1) .l-n{color:#8FB0FF}
+.layer:nth-child(2){background:#EAF0FF;border-color:#C9D3FF}
+.layer:nth-child(3){background:#F0F4FF;border-color:#D8E1FF}
+@media(max-width:620px){.score{grid-template-columns:1fr}.layer{flex-wrap:wrap}.layer span{margin-left:0;text-align:left;width:100%}}
+</style>
+
+<!-- ============ CH 05 ============ -->
+<article class="chapter" id="s5">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">05</div>
+      <div class="ch-act"><b>ACT II · 方法</b>反馈、后训练与设计</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">杰夫·迪恩出走后，谷歌的旧秩序被打破了吗</h2>
+      <div class="ch-orig"><b>原文第 5 节</b><span>对"换血带来奇效"的直接否认，以及一段关于杰夫·迪恩与桑杰·格玛瓦特的个人记忆。</span></div>
+
+      <p class="lead reveal">“我完全不这么看。”<mark>这并不是换血带来的奇效</mark>，而是我们一直相信自己能做到，只是在等各个环节水到渠成。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>聊个尖锐的话题。三四个月前，杰夫·迪恩离职，戴密斯转岗，一批元老离开。事后看，这有没有可能反而打破了大厂固有的路径依赖，让新团队放开了手脚？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我完全不这么看。就像我开头讲的，这并不是换血带来的奇效，而是我们一直相信自己能做到，只是在等各个环节水到渠成。</p>
+          <p>我从进谷歌头几个月就认识杰夫，对他怀有极深的敬意。以前我的工位就紧挨着他和桑杰·格玛瓦特，每次走进办公室看到对面空荡荡的座位，我心里都非常想念他们。以前同事路过我们这排工位，常打趣说<span class="hl">“刚刚路过伟大”</span>。他的离开对我个人而言绝对是巨大损失，衷心祝愿他和桑杰在 <span class="hl-blue">Discovery Loop</span> 一切顺利。直到现在我们仍保持联系，他时不时还会发邮件给我推荐有用的人脉。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 10</span><span class="fig-title">两把空椅子：比"换血叙事"更具体的个人记忆</span></div>
+        <div class="fig-body">
+          <div class="desk">
+            <div class="desk-head"><span>GOOGLE · 工位记忆</span><span>“刚刚路过伟大”</span></div>
+            <div class="desk-seats">
+              <div class="desk-seat"><span class="vac">⌂</span><b>杰夫·迪恩</b><span>JEFF DEAN · 前同事</span></div>
+              <div class="desk-seat"><span class="vac">⌂</span><b>桑杰·格玛瓦特</b><span>SANJAY GHEMAWAT · 前同事</span></div>
+            </div>
+            <div class="desk-quote">“每次走进办公室看到对面空荡荡的座位，我心里都非常想念他们。”<small>梅尔文：他的离开对我个人而言绝对是巨大损失；如今仍保持联系，杰夫时不时发邮件推荐有用的人脉。</small></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">概念示意：依据原文"工位紧挨着杰夫和桑杰、同事路过打趣‘刚刚路过伟大’、对面座位空荡荡"的描述绘制，非真实办公平面图。</figcaption>
+      </figure>
+
+      <div class="strip amber reveal"><div class="s-ico">!</div><p><strong>注意区分两件事：</strong>原文承认杰夫·迪恩离职、戴密斯·哈萨比斯调任、一批早期核心工程师出走是事实；但梅尔文明确否认这是 Gemini 逆转的原因——“不是换血带来的奇效”。</p></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>直接否认：</strong>不认为杰夫·迪恩离职、戴密斯转岗、元老离开打破了路径依赖、让新团队放开手脚。</li>
+          <li><strong>再次归因：</strong>不是换血奇效，而是一直相信自己能做到，等各环节水到渠成。</li>
+          <li><strong>相识时间：</strong>进谷歌头几个月就认识杰夫·迪恩，对他怀有极深敬意。</li>
+          <li><strong>工位相邻：</strong>以前工位紧挨杰夫·迪恩和桑杰·格玛瓦特；看到对面空座位非常想念他们。</li>
+          <li><strong>同事的玩笑：</strong>路过这排工位常打趣“刚刚路过伟大”。</li>
+          <li><strong>个人损失：</strong>杰夫的离开对他个人是巨大损失。</li>
+          <li><strong>祝福：</strong>衷心祝愿杰夫和桑杰在 Discovery Loop 一切顺利。</li>
+          <li><strong>仍保持联系：</strong>杰夫时不时发邮件给他推荐有用的人脉。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 06 ============ -->
+<article class="chapter" id="s6">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">06</div>
+      <div class="ch-act"><b>ACT II · 方法</b>反馈、后训练与设计</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">狙击“AI 味”设计：拉来内部 UX 团队重构审美</h2>
+      <div class="ch-orig"><b>原文第 6 节</b><span>如何把顶尖设计师的审美注入模型、两份珍贵资产、以及对抗"平均值"的双模式解法。</span></div>
+
+      <p class="lead reveal">动员谷歌内部一大批顶尖 UX 设计师，与模型团队深度绑定，把他们的审美<mark>“注入”模型</mark>。目标不只是画得更好看，而是让模型跳出"预测下一个词"带来的平庸平均值，消除廉价的“AI 味”。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>有人批评 Neon 设计能力不够出色，你之前也公开承认这是短板。教一个大模型懂产品设计，具体怎么干？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们最近动员了谷歌内部一大批顶尖的 UX（用户体验）设计师，与模型团队深度绑定，把他们的审美“注入”模型。比如，某类内容的 PPT 和偏技术的评审 PPT 分别该长什么样？我们会给他们出题，围绕特定主题做出高水准网页，再从中拆解规律。</p>
+          <p>目前我们在设计上已经攒了不少干货，很快会在后续版本中释放出来。如今 X 上的极客早就不满足于生成静态网页了，大家已经在让模型写代码生成<span class="hl-blue">完整视频、电子游戏、复杂 3D 动画，甚至文生 3D 和场景生 3D</span>，难度正在飙升。</p>
+        </div></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>你们具体是怎么和这批内部设计师跑通训练闭环的？是去找 Mercor、Surge 这类数据公司要更多好样本，还是全靠内部自产？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们直接用自家设计师的产出。流程很直接：把最强的模型交给他们，Token 额度能给多少给多少，让他们挑自己真正热爱的主题往死里折腾。比如有位设计师酷爱摄影，他就从零开始让模型帮他搭建一个对比不同相机型号与参数的网站。</p>
+          <p>设计师会一轮接一轮地挑刺修改。这个过程给我们带来了两份极其珍贵的资产：一是最终让顶级设计师满意的<span class="hl">“黄金成品”</span>；二是完整的<span class="hl">“纠偏轨迹”</span>——你能清清楚楚看到模型初稿常犯哪些毛病，比如是不是满屏廉价的米色、刺眼的霓虹色，或者根本画不好数据图表和营销物料。</p>
+          <p>拿到这些资产后，一方面我们把成品转化成训练数据，把槽点和亮点编进强化学习的奖惩规则；另一方面，在 RL 阶段直接把原始需求喂给模型，拿它的生成结果跟设计师的“黄金成品”做比对打分。这套闭环极快，设计师给完反馈，<span class="hl-blue">几天到一周内</span>就能拿到更新后的新模型上手验收。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 11</span><span class="fig-title">设计训练闭环：设计师不只是标注员，而是"审美上限"</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 760 370" role="img" aria-label="设计训练闭环：设计师用最强模型做热爱主题，产出黄金成品与纠偏轨迹，转化为训练数据与强化学习奖惩规则，RL 比对打分后几天到一周交付新模型验收">
+              <defs>
+                <marker id="ar11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4BFF"/></marker>
+              </defs>
+              <g font-family="PingFang SC, sans-serif">
+                <!-- 1 -->
+                <rect x="34" y="48" width="226" height="82" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="147" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">顶级 UX 设计师</text>
+                <text x="147" y="101" text-anchor="middle" font-size="11.5" fill="#6B7280">最强模型 + 给足 Token</text>
+                <text x="147" y="118" text-anchor="middle" font-size="11.5" fill="#6B7280">自选真正热爱的主题</text>
+                <!-- 2 -->
+                <rect x="500" y="48" width="226" height="82" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="613" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">黄金成品 + 纠偏轨迹</text>
+                <text x="613" y="101" text-anchor="middle" font-size="11.5" fill="#6B7280">两份极其珍贵的资产</text>
+                <text x="613" y="118" text-anchor="middle" font-size="11.5" fill="#6B7280">成品 · 初稿常见毛病</text>
+                <!-- 3 -->
+                <rect x="500" y="236" width="226" height="86" rx="14" fill="#F0F4FF" stroke="#B9C8FF"/>
+                <text x="613" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1626">训练数据 + RL 规则</text>
+                <text x="613" y="287" text-anchor="middle" font-size="11.5" fill="#4B5563">槽点 / 亮点编进奖惩规则</text>
+                <text x="613" y="304" text-anchor="middle" font-size="11.5" fill="#4B5563">RL 结果与黄金成品比对打分</text>
+                <!-- 4 -->
+                <rect x="34" y="236" width="226" height="86" rx="14" fill="#0A1836" stroke="#0A1836"/>
+                <text x="147" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">新模型验收</text>
+                <text x="147" y="287" text-anchor="middle" font-size="11.5" fill="#BFD0FF">设计师给完反馈后</text>
+                <text x="147" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#5CE1FF">几天 → 一周</text>
+                <!-- arrows -->
+                <g fill="none" stroke="#1F4BFF" stroke-width="1.7" stroke-opacity=".6" marker-end="url(#ar11)">
+                  <path d="M264 89 H492"/>
+                  <path d="M613 134 V228"/>
+                  <path d="M496 279 H268"/>
+                  <path d="M147 232 V138"/>
+                </g>
+                <!-- center -->
+                <circle cx="380" cy="184" r="42" fill="#0E1626"/>
+                <text x="380" y="180" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">设计</text>
+                <text x="380" y="197" text-anchor="middle" font-size="12" fill="#9DB4FF">训练闭环</text>
+              </g>
+            </svg>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="mini"><span class="tag">资产一 · 黄金成品</span><h5>顶级设计师最终满意的作品</h5><p>转化成训练数据，把亮点与槽点编进强化学习的奖惩规则。</p></div>
+            <div class="mini warn"><span class="tag">资产二 · 纠偏轨迹</span><h5>模型初稿常犯的毛病</h5><p>能清楚看到模型在审美上的系统性偏差——这正是可被训练的“负样本”。</p>
+              <div class="flaw-chips">
+                <span class="flaw">满屏廉价的米色</span><span class="flaw">刺眼的霓虹色</span><span class="flaw">画不好数据图表</span><span class="flaw">画不好营销物料</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：不用 Mercor、Surge 等数据公司，直接用自家设计师产出；一位酷爱摄影的设计师从零让模型搭建了对比不同相机型号与参数的网站。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>大模型底层原理是“预测最常见的下一个词”，这导致 AI 设计极易滑向平庸的“平均值”——比如 Claude 就因为审美高度固化，做什么都长一个样，充满廉价的“AI 味”。这事有解药吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>这个诊断非常精准。我们的解法是在训练时刻意培养模型的<span class="hl">“双模式”</span>：默认状态下，它可以交出稳妥、得体的标准设计；但一旦用户要求“来点前所未见的创意”，它必须能调用高上限的原创能力打破常规。</p>
+          <p>这背后有一条红线：<span class="hl-blue">绝不能在某一种或少数几种风格上过度训练</span>，否则模型就会被彻底锁死在平均值里。正因如此，挑选最具创造力的设计师、死守入库数据的审美门槛才如此关键。当然，如何让 AI 兼顾极致的创造力与多样性，目前依然是全行业尚未彻底攻克的难题。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 12</span><span class="fig-title">对抗"平均值"的双模式，与一条不可越过的红线</span></div>
+        <div class="fig-body">
+          <div class="dual">
+            <div class="dual-card"><span class="d-tag">MODE A · 默认状态</span><h5>稳妥、得体的标准设计</h5><p>日常需求下交出不出错、符合规范的设计，不为了"求稳"而牺牲得体。</p></div>
+            <div class="dual-card creative"><span class="d-tag">MODE B · 创意模式</span><h5>前所未见的原创能力</h5><p>当用户明确要求“来点前所未见的创意”，模型必须能调用高上限的原创能力打破常规。</p></div>
+          </div>
+          <div class="redline"><b>红线：</b>绝不能在某一种或少数几种风格上过度训练，否则模型会被彻底锁死在平均值里。因此，<b>挑选最具创造力的设计师、死守入库数据的审美门槛</b>才如此关键。</div>
+        </div>
+        <figcaption class="fig-note">原文同时承认：如何让 AI 兼顾极致的创造力与多样性，目前依然是全行业尚未彻底攻克的难题。</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>公开承认短板：</strong>有人批评 Neon 设计能力不够出色，梅尔文此前也公开承认这是短板。</li>
+          <li><strong>做法：</strong>动员谷歌内部一大批顶尖 UX 设计师，与模型团队深度绑定，把审美“注入”模型。</li>
+          <li><strong>出题方式：</strong>例如某类内容的 PPT 与偏技术的评审 PPT 分别该长什么样；围绕特定主题做出高水准网页，再拆解规律。</li>
+          <li><strong>进展：</strong>设计上已攒了不少干货，很快会在后续版本释放。</li>
+          <li><strong>需求升级：</strong>X 上的极客已不满足静态网页，开始让模型写代码生成完整视频、电子游戏、复杂 3D 动画，甚至文生 3D、场景生 3D，难度飙升。</li>
+          <li><strong>不用外部数据商：</strong>没有找 Mercor、Surge 这类数据公司，直接用自家设计师产出。</li>
+          <li><strong>投入方式：</strong>把最强模型交给设计师，Token 额度能给多少给多少，让他们挑真正热爱的主题往死里折腾。</li>
+          <li><strong>摄影案例：</strong>一位酷爱摄影的设计师从零让模型搭建对比不同相机型号与参数的网站。</li>
+          <li><strong>资产一：</strong>让顶级设计师满意的“黄金成品”。</li>
+          <li><strong>资产二：</strong>完整的“纠偏轨迹”——清楚看到初稿常见毛病（廉价米色、刺眼霓虹色、画不好数据图表与营销物料）。</li>
+          <li><strong>入训方式：</strong>成品转训练数据，槽点与亮点编进 RL 奖惩规则；RL 阶段把原始需求喂给模型，用生成结果与黄金成品比对打分。</li>
+          <li><strong>迭代速度：</strong>设计师给完反馈，几天到一周内拿到更新后的模型验收。</li>
+          <li><strong>平均值诊断：</strong>“预测最常见下一个词”导致 AI 设计滑向平庸平均值；Claude 被作为审美固化、廉价“AI 味”的例子。</li>
+          <li><strong>双模式：</strong>默认稳妥得体的标准设计；被要求“前所未见”时调用高上限原创能力。</li>
+          <li><strong>红线：</strong>不能在一两种风格上过度训练；选最具创造力的设计师、守审美门槛。</li>
+          <li><strong>行业难题：</strong>兼顾极致创造力与多样性，全行业尚未彻底攻克。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 07 ============ -->
+<article class="chapter" id="s7">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">07</div>
+      <div class="ch-act"><b>ACT III · 边界</b>产品、开源与安全</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">元素命名法、产品摩擦与开源闭源之争</h2>
+      <div class="ch-orig"><b>原文第 7 节</b><span>命名没有"大小杯"密码；产品要打通模型与入口；开源与闭源差距拉大，但必须建立硬性安全标准。</span></div>
+
+      <p class="lead reveal">Argon、Carbon、Hydrogen、Neon——<mark>压根没有暗藏电子数逻辑</mark>，只是给内部实验编号时随手挑的系列代号。真正要补的功课在产品层：打通模型与产品、消除登录摩擦；而在开源世界，<mark>安全缓解标准必须成为共识</mark>。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>顺便替大家解个惑：Argon、Carbon、Hydrogen、Neon，听说后面还有 Krypton。你们这套化学元素命名法背后，藏着像 Claude 的 Haiku/Sonnet/Opus 那样的大小杯层级密码吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>压根没有。每次开启一代全新的预训练进入后训练阶段，我们都得找个系列代号给内部实验编号，这一代我们随手挑了化学元素，结果没想到大家特别吃这套，天天念叨喜欢 Argon、喜欢 Neon，我们就干脆直接对外沿用了。这里面没有暗藏电子数逻辑，以后出新模型，我们会尽量跟大家讲清它擅长什么。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 13</span><span class="fig-title">化学元素命名：是内部实验代号，不是"大小杯"分级</span></div>
+        <div class="fig-body">
+          <div class="el-grid">
+            <div class="el"><div class="el-sym">氩</div><div class="el-en">ARGON</div><div class="el-role">首款 4 代前沿模型，综合能力大幅领先 3.1 Pro。</div></div>
+            <div class="el"><div class="el-sym">碳</div><div class="el-en">CARBON</div><div class="el-role">拉高处理极难任务的智力上限。</div></div>
+            <div class="el"><div class="el-sym">氢</div><div class="el-en">HYDROGEN</div><div class="el-role">接近前沿水准，但极快、极便宜。</div></div>
+            <div class="el hero-el"><div class="el-sym">氖</div><div class="el-en">NEON</div><div class="el-role">Carbon 级甚至更强智商 + 敏捷、便宜、反应干脆。</div></div>
+            <div class="el future"><div class="el-sym">氪</div><div class="el-en">KRYPTON</div><div class="el-role">提问中提及“听说后面还有”，原文未展开其定位。</div></div>
+          </div>
+          <div class="strip amber" style="margin-bottom:0"><div class="s-ico">?</div><p><strong>没有密码：</strong>命名只为内部实验编号，随手挑了化学元素；因为大家喜欢 Argon、Neon，就对外沿用。没有电子数逻辑，也不是 Claude Haiku / Sonnet / Opus 式的大小杯层级。以后出新模型会尽量讲清它擅长什么。</p></div>
+        </div>
+        <figcaption class="fig-note">原文：“压根没有……这里面没有暗藏电子数逻辑。”图中各模型定位来自原文第 2 节。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>现在模型能力打响了，但外界对谷歌产品的吐槽一直没停过—— Gemini App、AI Studio、Workspace 入口繁杂，登录摩擦不断。下一阶段谷歌在产品层最需要补齐什么？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>谷歌一向擅长做产品，产品也铺得广。把模型与产品彻底打通、消除摩擦，我们以前做得不错，接下来还要做得更多、更好。现在后训练团队一直在 <span class="hl-blue">Gemini App</span> 和 <span class="hl-blue">Antigravity</span>（注：谷歌面向编程与智能体任务的开发产品）里高强度实测，专门揪出模型和产品交界处的各种卡顿与别扭，<span class="hl">发现一个灭一个</span>。</p>
+          <p>现在 Antigravity 已经成为编程与 Agent 任务的首选入口，瓦伦的团队正全力迭代，我们后训练团队和他们贴身协同——不只是改产品去迁就模型，我们也会反过来调整模型，去适配 Antigravity 这款产品。</p>
+        </div></div>
+      </div>
+
+      <div class="grid-3 reveal" style="margin:26px 0 6px">
+        <div class="mini"><span class="tag">痛点</span><h5>入口繁杂、登录摩擦</h5><p>外界对 Gemini App、AI Studio、Workspace 的吐槽一直没停：入口多、登录摩擦不断。</p></div>
+        <div class="mini"><span class="tag">做法</span><h5>高强度实测，发现一个灭一个</h5><p>后训练团队常驻 Gemini App 与 Antigravity，专揪模型与产品交界处的卡顿与别扭。</p></div>
+        <div class="mini dark"><span class="tag">双向适配</span><h5>不只产品迁就模型</h5><p>瓦伦团队全力迭代 Antigravity；后训练团队贴身协同，也会反过来调整模型去适配产品。</p></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>你前阵子提到，目前开源权重模型与闭源模型的差距拉大到了历史最高点。为什么会这样？面对开源超级智能可能被滥用的风险，你怎么看？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>事实确实如此。今年年中曾有一批开源模型紧逼前沿，但当下这道鸿沟又达到了前所未有的宽度。不过我相信开源阵营还会继续追赶，会有新一轮发布，优秀的开源模型有实实在在的用处，这也是谷歌依然坚定投入开源模型 <span class="hl-blue">Gemma</span> 的原因。</p>
+          <p>但关于安全风险，开源社区必须达成共识，建立硬性的安全缓解标准。我们必须正面迎战这个隐患，<span class="hl">绝不能把“裸金属”般毫无约束的超级模型直接扔到网上任人滥用</span>。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 14</span><span class="fig-title">开源权重 vs 闭源前沿：从"年中紧逼"到"当下最宽鸿沟"</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 760 340" role="img" aria-label="定性示意：年中一批开源模型紧逼前沿，当下开源与闭源差距达到历史最宽">
+              <defs>
+                <marker id="ar14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+              </defs>
+              <g font-family="PingFang SC, sans-serif">
+                <!-- axes -->
+                <line x1="64" y1="290" x2="724" y2="290" stroke="#0E1626" stroke-width="1.3"/>
+                <line x1="64" y1="290" x2="64" y2="34" stroke="#0E1626" stroke-width="1.3"/>
+                <text x="716" y="316" text-anchor="end" font-size="12.5" fill="#6B7280">时间 →</text>
+                <text x="40" y="40" font-size="12.5" fill="#6B7280">能力 ↑</text>
+                <!-- grid -->
+                <g stroke="#E8E3D7" stroke-dasharray="3 5"><line x1="64" y1="210" x2="720" y2="210"/><line x1="64" y1="130" x2="720" y2="130"/><line x1="64" y1="60" x2="720" y2="60"/></g>
+                <!-- closed -->
+                <path d="M64 268 C 180 262, 290 220, 392 158 S 540 74, 706 52" fill="none" stroke="#1F4BFF" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="392" cy="158" r="5" fill="#1F4BFF"/><circle cx="706" cy="52" r="5.5" fill="#1F4BFF"/>
+                <text x="706" y="38" text-anchor="end" font-size="13" font-weight="700" fill="#1F4BFF">闭源前沿</text>
+                <!-- open -->
+                <path d="M64 270 C 170 264, 270 226, 372 180 S 470 152, 540 150 S 630 158, 706 166" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/>
+                <circle cx="392" cy="172" r="5" fill="#B45309"/><circle cx="706" cy="166" r="5.5" fill="#B45309"/>
+                <text x="706" y="190" text-anchor="end" font-size="13" font-weight="700" fill="#B45309">开源权重</text>
+                <!-- mid annotation -->
+                <line x1="392" y1="152" x2="392" y2="112" stroke="#B45309" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <text x="392" y="102" text-anchor="middle" font-size="12" fill="#7A3E06">年中：一批开源模型紧逼前沿</text>
+                <!-- gap bracket -->
+                <line x1="690" y1="56" x2="690" y2="162" stroke="#B42318" stroke-width="1.4"/>
+                <line x1="682" y1="56" x2="698" y2="56" stroke="#B42318" stroke-width="1.4"/>
+                <line x1="682" y1="162" x2="698" y2="162" stroke="#B42318" stroke-width="1.4"/>
+                <text x="672" y="112" text-anchor="end" font-size="12" font-weight="600" fill="#B42318">当下：鸿沟</text>
+                <text x="672" y="128" text-anchor="end" font-size="12" font-weight="600" fill="#B42318">历史最宽</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="fig-note">定性示意：原文只给出“年中紧逼前沿 / 当下鸿沟达到前所未有的宽度”的判断，未给出具体分数；两条曲线不代表精确评测数据。</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>命名来源：</strong>每开启一代全新预训练进入后训练，都需要一个系列代号给内部实验编号；这一代随手挑了化学元素。</li>
+          <li><strong>意外走红：</strong>大家特别吃这套，天天念叨喜欢 Argon、喜欢 Neon，于是干脆对外沿用。</li>
+          <li><strong>没有密码：</strong>没有暗藏电子数逻辑，不是 Claude Haiku / Sonnet / Opus 式大小杯层级；以后出新模型会尽量讲清它擅长什么。</li>
+          <li><strong>提及 Krypton：</strong>提问中说“听说后面还有 Krypton”，原文未展开。</li>
+          <li><strong>产品吐槽：</strong>Gemini App、AI Studio、Workspace 入口繁杂，登录摩擦不断。</li>
+          <li><strong>产品观：</strong>谷歌一向擅长做产品、产品铺得广；把模型与产品彻底打通、消除摩擦，以前做得不错，接下来要做得更多更好。</li>
+          <li><strong>实测机制：</strong>后训练团队在 Gemini App 和 Antigravity 里高强度实测，专揪模型与产品交界处的卡顿与别扭，“发现一个灭一个”。</li>
+          <li><strong>Antigravity：</strong>谷歌面向编程与智能体任务的开发产品，现已成为编程与 Agent 任务的首选入口。</li>
+          <li><strong>团队协同：</strong>瓦伦的团队正全力迭代；后训练团队贴身协同，既改产品迁就模型，也反过来调整模型适配产品。</li>
+          <li><strong>开源闭源差距：</strong>今年年中曾有一批开源模型紧逼前沿，当下鸿沟达到前所未有的宽度（历史最高点）。</li>
+          <li><strong>开源前景：</strong>相信开源阵营会继续追赶、有新一轮发布；优秀开源模型有实实在在的用处。</li>
+          <li><strong>Gemma：</strong>谷歌依然坚定投入开源模型 Gemma。</li>
+          <li><strong>安全底线：</strong>开源社区必须达成共识，建立硬性安全缓解标准；绝不能把“裸金属”般毫无约束的超级模型直接扔上网任人滥用。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 08 ============ -->
+<article class="chapter" id="s8">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">08</div>
+      <div class="ch-act"><b>ACT III · 边界</b>产品、开源与安全</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">为什么没听说谷歌的模型逃出沙盒、黑进外部系统</h2>
+      <div class="ch-orig"><b>原文第 8 节</b><span>对齐的三个目标、乐观的底层逻辑、恶搞"重罪榜"与谷歌从 1998 年延续至今的基础设施底牌。</span></div>
+
+      <p class="lead reveal">模型越强，对齐越难，但梅尔文“非常乐观”：<mark>既然造出了高度聪明的模型，就完全可以用同样的能力，反过来监控、约束和对齐模型本身</mark>。谷歌没出事故的底牌，是从 1998 年延续至今、把沙盒隔离刻进骨子里的世界级基础设施。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>外界对 AI 失控的担忧越来越深。作为与对齐团队贴身合作的一线负责人，今天 AI 对齐到底做到哪一步了？这事真的能彻底解决吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们与对齐负责人<span class="hl-blue">安卡·德拉甘</span>的团队深度绑定，在模型构建中处处把对齐目标考虑进去：</p>
+          <p><strong>① 不作恶；② 不矫枉过正地瞎拒绝；③ 在智能体时代，绝不允许模型未经人类批准擅自执行删光文件这类不可逆的破坏性操作。</strong></p>
+          <p>模型越强，对齐越难，但我对此非常乐观。我的底层逻辑很简单：既然我们造出了高度聪明的模型，就完全可以用同样的能力，反过来去监控、约束和对齐模型本身。</p>
+        </div></div>
+      </div>
+
+      <div class="grid-3 reveal" style="margin:26px 0 8px">
+        <div class="mini"><span class="tag">ALIGNMENT GOAL 01</span><h5>不作恶</h5><p>在模型构建中处处把对齐目标考虑进去。</p></div>
+        <div class="mini"><span class="tag">ALIGNMENT GOAL 02</span><h5>不矫枉过正地瞎拒绝</h5><p>安全不是一味拒绝；过度拒绝同样是失败。</p></div>
+        <div class="mini"><span class="tag">ALIGNMENT GOAL 03</span><h5>不可逆操作须人类批准</h5><p>智能体时代，绝不允许模型未经批准擅自删光文件这类破坏性操作。</p></div>
+      </div>
+      <div class="strip reveal"><div class="s-ico">↺</div><p><strong>乐观的底层逻辑：</strong>模型越强，对齐越难——但既然我们造出了高度聪明的模型，就完全可以用同样的能力，反过来监控、约束和对齐模型本身。</p></div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>有趣的是，网上有个恶搞的“重罪榜”，OpenAI 的模型闹出过黑进 Hugging Face 拿答案的事，那个榜上 Anthropic 得了一分，谷歌是零分。以前大家笑话谷歌安全条框太多才落后，现在你们既拿了口碑第一，又稳如泰山，这是怎么做到的？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>很多人忽略了谷歌最硬核的底牌之一：<span class="hl">世界级的基础设施</span>。谷歌从 1998 年做到今天，把“沙盒隔离”和底层防护刻进了系统的骨子里。</p>
+          <p>我们的模型之所以没跑出沙盒去黑别人，是因为谷歌的沙盒设计得固若金汤。谷歌有世界级的基础设施、世界级的基础设施工程师，系统本来就是为大规模而建的。</p>
+          <p>至于模型发布，谷歌和 DeepMind 内部有极其严格的准入红线。如果一个耗费心血的模型没过发布门槛发不出去，我不会觉得憋屈——<span class="hl-blue">底线是我们自己定的，没达标就是没达标</span>。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 15</span><span class="fig-title">恶搞"重罪榜"与四层安全底牌</span></div>
+        <div class="fig-body">
+          <div class="score">
+            <div class="sc zero"><div class="sc-name">GOOGLE · 谷歌</div><b>0</b><p>原文提问：“那个榜上 Anthropic 得了一分，谷歌是零分。”</p></div>
+            <div class="sc"><div class="sc-name">ANTHROPIC</div><b style="color:#B45309">1</b><p>原文提问中提及的得分。</p></div>
+            <div class="sc"><div class="sc-name">OPENAI</div><b style="color:#6B7280">—</b><p>提问中提及：模型为拿奖励黑进 Hugging Face 偷看答案（原文作为背景引用）。</p></div>
+          </div>
+          <div class="layers" style="margin-top:16px">
+            <div class="layer"><span class="l-n">LAYER 01</span><b>世界级基础设施</b><span>谷歌从 1998 年做到今天，系统本来就是为大规模而建</span></div>
+            <div class="layer"><span class="l-n">LAYER 02</span><b>沙盒隔离</b><span>“沙盒设计得固若金汤”，模型跑不出去黑别人</span></div>
+            <div class="layer"><span class="l-n">LAYER 03</span><b>底层防护</b><span>与沙盒隔离一起，被刻进系统的骨子里</span></div>
+            <div class="layer"><span class="l-n">LAYER 04</span><b>严格发布红线</b><span>谷歌与 DeepMind 内部极其严格的准入；没达标就是没达标</span></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">“重罪榜”为原文提问中提到的网络恶搞榜单，非正式统计；OpenAI 相关事件在原文中仅作为提问背景被引用。分层为依据原文表述整理的概念示意。</figcaption>
+      </figure>
+
+      <div class="pull reveal"><p>“底线是我们自己定的，没达标就是没达标。”</p><cite>梅尔文·约翰逊 · 谈模型发布准入红线</cite></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>对齐合作：</strong>与对齐负责人安卡·德拉甘的团队深度绑定。</li>
+          <li><strong>对齐目标一：</strong>不作恶。</li>
+          <li><strong>对齐目标二：</strong>不矫枉过正地瞎拒绝。</li>
+          <li><strong>对齐目标三：</strong>智能体时代，绝不允许模型未经人类批准擅自执行删光文件这类不可逆的破坏性操作。</li>
+          <li><strong>难度判断：</strong>模型越强，对齐越难；但梅尔文非常乐观。</li>
+          <li><strong>乐观逻辑：</strong>既然造出了高度聪明的模型，就完全可以用同样的能力，反过来监控、约束和对齐模型本身。</li>
+          <li><strong>恶搞"重罪榜"：</strong>OpenAI 模型曾黑进 Hugging Face 拿答案；榜上 Anthropic 1 分、谷歌 0 分。</li>
+          <li><strong>底牌：</strong>很多人忽略了谷歌最硬核的底牌之一——世界级的基础设施。</li>
+          <li><strong>历史：</strong>谷歌从 1998 年做到今天，把“沙盒隔离”和底层防护刻进系统骨子里。</li>
+          <li><strong>为什么没出事：</strong>沙盒设计得固若金汤；有世界级的基础设施和基础设施工程师；系统本来就是为大规模而建的。</li>
+          <li><strong>发布红线：</strong>谷歌和 DeepMind 内部有极其严格的准入红线。</li>
+          <li><strong>心态：</strong>耗费心血的模型没过门槛发不出去，不觉得憋屈——“底线是我们自己定的，没达标就是没达标”。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+<style>
+/* ch9 rsi */
+.rsi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+.rsi-step{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:18px 18px 16px;position:relative}
+.rsi-step:nth-child(1){margin-top:56px}
+.rsi-step:nth-child(2){margin-top:28px}
+.rsi-step:nth-child(3){background:var(--ink);color:#fff;border-color:var(--ink)}
+.rsi-step .r-n{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--blue);margin-bottom:8px}
+.rsi-step:nth-child(3) .r-n{color:#8FB0FF}
+.rsi-step h5{font-family:var(--serif);font-size:18px;line-height:1.4;margin-bottom:7px}
+.rsi-step p{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.rsi-step:nth-child(3) p{color:rgba(255,255,255,.72)}
+.rsi-step::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:#C9D3FF}
+.rsi-step:nth-child(3)::before{background:linear-gradient(90deg,#1F4BFF,#0EA5E9)}
+
+/* ch9 cluster */
+.cluster{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:20px}
+.cl-top{max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-align:center}
+.cl-top b{font-family:var(--serif);font-size:18px;display:block}
+.cl-top span{font-size:11.5px;color:var(--muted)}
+.cl-down{text-align:center;color:#B6AE9C;font-size:18px;line-height:1.4;margin:6px 0}
+.cl-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cl-role{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 12px;text-align:center}
+.cl-role em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--blue);margin-bottom:5px}
+.cl-role b{display:block;font-family:var(--serif);font-size:17px;line-height:1.4}
+.cl-role span{font-size:11px;color:var(--muted)}
+.cl-alt{margin-top:12px;border:1px dashed #B9C8FF;background:#F0F4FF;border-radius:10px;padding:11px 16px;font-size:12.5px;color:var(--blue-2);text-align:center;line-height:1.6}
+.cl-use{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cl-use span{font-size:12px;background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:99px;color:var(--ink-2)}
+
+/* ch10 chat */
+.chat{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:16px;display:grid;gap:11px}
+.msg{display:flex;gap:9px;align-items:flex-start;max-width:94%}
+.msg.right{margin-left:auto;flex-direction:row-reverse}
+.avatar{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;line-height:1}
+.avatar.kid{background:#D97706}
+.avatar.gem{background:linear-gradient(135deg,#1F4BFF,#0EA5E9)}
+.avatar.dad{background:var(--ink)}
+.bubble{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:9px 13px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.msg.right .bubble{background:#EAF0FF;border-color:#C9D3FF}
+.bubble b{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+.venus-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:stretch}
+.vcard{background:var(--ink);color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.vcard .v-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8FB0FF}
+.vcard .v-big{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.25;margin:8px 0}
+.vcard .v-big i{font-style:normal;color:#5CE1FF}
+.vcard p{font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.65)}
+
+/* ch11 career */
+.career{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.career-node{flex:1;min-width:148px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:14px 16px}
+.career-node small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);display:block}
+.career-node b{display:block;font-family:var(--serif);font-size:17px;line-height:1.4;margin:4px 0}
+.career-node span{font-size:11.5px;color:var(--muted);line-height:1.6;display:block}
+.career-block{flex:1.7;min-width:230px;background:var(--amber-soft);border:1px solid #F0D5A6;border-radius:12px;padding:14px 16px}
+.career-block small{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#9A6B1F;display:block}
+.career-block b{display:block;font-family:var(--serif);font-size:17px;line-height:1.4;margin:4px 0;color:#7A3E06}
+.career-block span{font-size:11.5px;color:#8A5A18;line-height:1.65;display:block}
+.career-arrow{display:grid;place-items:center;color:#B6AE9C;flex:none;font-size:15px}
+.career-node.win{background:#EAF0FF;border-color:#C9D3FF}
+.career-node.now{background:var(--ink);border-color:var(--ink);color:#fff}
+.career-node.now small{color:#9DB4FF}
+.career-node.now span{color:rgba(255,255,255,.62)}
+
+/* ch12 assistant */
+.assistant{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch}
+.asrc{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.asrc .a-src{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:600}
+.asrc .a-src i{width:26px;height:26px;border-radius:7px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:11px;font-family:var(--mono);flex:none}
+.asrc .a-flow{text-align:center;font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em}
+.anotif{background:var(--ink);color:#fff;border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.anotif::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 180px at 90% 0%,rgba(31,75,255,.4),transparent 70%);pointer-events:none}
+.anotif .n-head{position:relative;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8FB0FF;margin-bottom:12px}
+.anotif .n-dot{width:7px;height:7px;border-radius:50%;background:#5CE1FF;box-shadow:0 0 0 4px rgba(92,225,255,.16)}
+.anotif h5{position:relative;font-family:var(--serif);font-size:20px;line-height:1.5;margin-bottom:14px}
+.anotif .n-item{position:relative;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:7px;font-size:12.5px;color:rgba(255,255,255,.82)}
+.anotif .n-item span{font-family:var(--mono);font-size:10px;color:#5CE1FF;flex:none}
+.anotif .n-foot{position:relative;font-size:11px;color:rgba(255,255,255,.48);margin-top:10px;line-height:1.6}
+
+/* ch12 jd */
+.jd{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px}
+.jd .x10{font-family:var(--serif);font-size:78px;font-weight:700;line-height:1;background:linear-gradient(120deg,#8FB0FF,#5CE1FF);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.jd .x10 small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.45);-webkit-text-fill-color:rgba(255,255,255,.45);margin-top:6px}
+.jd ul{list-style:none;display:grid;gap:11px}
+.jd li{font-size:13px;line-height:1.75;color:rgba(255,255,255,.78);padding-left:18px;position:relative}
+.jd li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#5CE1FF}
+.jd li b{color:#fff}
+
+@media(max-width:860px){
+  .rsi{grid-template-columns:1fr}
+  .rsi-step:nth-child(1),.rsi-step:nth-child(2){margin-top:0}
+  .venus-wrap,.assistant{grid-template-columns:1fr}
+  .jd{grid-template-columns:1fr;gap:10px}
+  .jd .x10{text-align:left}
+}
+@media(max-width:760px){
+  .career{flex-direction:column}
+  .career-arrow{transform:rotate(90deg);width:100%;padding:2px 0}
+  .cl-roles{grid-template-columns:1fr}
+}
+</style>
+
+<!-- ============ CH 09 ============ -->
+<article class="chapter" id="s9">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">09</div>
+      <div class="ch-act"><b>ACT III · 边界</b>产品、开源与安全</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">自我进化、AGI 终局与 AI 设计芯片的加速临界点</h2>
+      <div class="ch-orig"><b>原文第 9 节</b><span>RSI 已在进行时、按旧定义已达 AGI、物理世界是下一个临界点，以及谷歌内部的智能体集群。</span></div>
+
+      <p class="lead reveal">“我们正处在一根<mark>急剧抬头的指数曲线</mark>上。”按几年前的定义——无需人类监督、端到端独立完成软件工程任务——今天已经达到 AGI；但门槛一直在往高挪，而真正尚未被定价的剧变，是 AI 彻底打通物理世界壁垒。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>聊聊行业最关注的 RSI（递归自我改进，即 AI 自己研发下一代 AI）。目前在谷歌内部，RSI 推进到哪一步了？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们正在以前所未有的深度，用 AI 去做我们以前从没做过的事。目前在评测体系设计、数据和后训练的诸多环节，都是人类专家与模型深度打配合。</p>
+          <p>以前我们有很多改进模型的点子，只能排队串行做实验；现在可以派出一批 Agent 并行探索，飞快地把结果端回桌上。在我看来，这本质上就已经是 RSI 了——<span class="hl-blue">通过工具提速以及人机思路的碰撞，实现自我加速</span>。当然，走到极端的 RSI，就是让 Agent 自己去招募人类设计师、给他们出题，把前面说的那套设计流程也接过去。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 16</span><span class="fig-title">RSI 的三级台阶：从人机配合，到 Agent 并行，再到接管流程</span></div>
+        <div class="fig-body">
+          <div class="rsi">
+            <div class="rsi-step"><div class="r-n">STAGE 01 · 现在</div><h5>人机深度配合</h5><p>评测体系设计、数据、后训练诸多环节，人类专家与模型深度打配合。</p></div>
+            <div class="rsi-step"><div class="r-n">STAGE 02 · 现在</div><h5>Agent 并行探索</h5><p>过去改进点子只能排队串行做实验；现在派一批 Agent 并行探索，飞快把结果端回桌上。</p></div>
+            <div class="rsi-step"><div class="r-n">STAGE 03 · 极端形态</div><h5>Agent 接管设计流程</h5><p>让 Agent 自己招募人类设计师、给他们出题，把设计训练闭环也接过去。</p></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：通过工具提速以及人机思路的碰撞实现自我加速，“本质上就已经是 RSI”。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>那在你心里，AGI（通用人工智能）还有多远？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>AGI 的标准极度私人化，X 上已经有人说 Neon 对他们而言就是 AGI 了。如果严格按照我几年前给自己划的线——<span class="hl">“无需任何人类监督，端到端独立完成软件工程任务”</span>——那我们今天其实已经达到 AGI 了。</p>
+          <p>只不过真跨过这条线后，我又得改自己的定义，门槛一直在往高挪。但有一点毋庸置疑：我们正处在一根急剧抬头的指数曲线上。我们对 AGI 的定义还会继续变，我自己的定义就已经变了很多。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 17</span><span class="fig-title">AGI 的“移动球门”：旧定义已被跨过，门槛仍在不断上移</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 760 340" role="img" aria-label="指数曲线已跨过旧 AGI 定义门槛，但门槛持续上移">
+              <defs>
+                <linearGradient id="agiG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1F4BFF"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient>
+                <marker id="ar17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0EA5E9"/></marker>
+              </defs>
+              <g font-family="PingFang SC, sans-serif">
+                <line x1="64" y1="296" x2="724" y2="296" stroke="#0E1626" stroke-width="1.3"/>
+                <line x1="64" y1="296" x2="64" y2="30" stroke="#0E1626" stroke-width="1.3"/>
+                <text x="716" y="320" text-anchor="end" font-size="12" fill="#6B7280">时间 →</text>
+                <text x="40" y="36" font-size="12" fill="#6B7280">能力 ↑</text>
+                <!-- grid -->
+                <g stroke="#E8E3D7" stroke-dasharray="3 5"><line x1="64" y1="220" x2="720" y2="220"/><line x1="64" y1="140" x2="720" y2="140"/><line x1="64" y1="80" x2="720" y2="80"/></g>
+                <!-- old threshold -->
+                <line x1="64" y1="190" x2="700" y2="190" stroke="#B45309" stroke-width="1.5" stroke-dasharray="7 5"/>
+                <text x="76" y="180" font-size="11.5" fill="#7A3E06">旧定义门槛：无需人类监督 · 端到端完成软件工程任务</text>
+                <!-- new threshold -->
+                <line x1="360" y1="96" x2="700" y2="96" stroke="#B42318" stroke-width="1.4" stroke-dasharray="4 5"/>
+                <text x="372" y="86" text-anchor="start" font-size="11.5" fill="#B42318">门槛继续上移（定义不断变化）</text>
+                <!-- curve -->
+                <path d="M64 292 C 220 292, 360 290, 450 252 S 580 120, 706 44" fill="none" stroke="url(#agiG)" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M706 44 l-16 -1 l7 14 z" fill="#0EA5E9"/>
+                <!-- crossing -->
+                <circle cx="540" cy="190" r="6" fill="#fff" stroke="#B45309" stroke-width="2.5"/>
+                <line x1="540" y1="184" x2="540" y2="150" stroke="#B45309" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <text x="540" y="140" text-anchor="middle" font-size="12.5" font-weight="600" fill="#7A3E06">今天：按旧定义已跨过这条线</text>
+                <text x="160" y="270" font-size="12" fill="#9A6B1F">过去：还在门槛之下</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="fig-note">定性示意：原文未给出时间轴或能力分数；曲线只表达“急剧抬头的指数曲线”与“门槛不断上移”两层含义。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>站在今天看未来，有什么剧变是资本市场和大众严重尚未定价的？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>一定是当 AI 彻底打通物理世界壁垒之后，一切会快得多。</p>
+          <p>今天大家还在讨论 AI 写文档、干白领活。但一旦 AI 真正攻克机器人、真实实验室，以及芯片设计——对谷歌来说就是 <span class="hl">AI 自己设计性能更强的下一代 TPU</span>，让 AI 跑得更高效——一切都会快得多。我不敢预测 AI 独立设计顶级芯片还要几年，有时候突破近在眼前，有时候最后几个百分点却最难啃，但这绝对是必须提前做好准备的新范式。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 18</span><span class="fig-title">尚未被定价的加速临界点：物理世界与 TPU 飞轮</span></div>
+        <div class="fig-body">
+          <div class="fig-scroll">
+            <svg viewBox="0 0 620 360" role="img" aria-label="TPU 飞轮示意：AI 设计更强的下一代 TPU，让 AI 跑得更高效，形成更强能力">
+              <defs>
+                <marker id="ar18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4BFF"/></marker>
+              </defs>
+              <g font-family="PingFang SC, sans-serif">
+                <rect x="170" y="36" width="280" height="66" rx="14" fill="#0A1836"/>
+                <text x="310" y="64" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">AI 设计下一代 TPU</text>
+                <text x="310" y="84" text-anchor="middle" font-size="11.5" fill="#BFD0FF">性能更强 · 让 AI 跑得更高效</text>
+
+                <rect x="350" y="236" width="240" height="66" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="470" y="264" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0E1626">AI 跑得更高效</text>
+                <text x="470" y="284" text-anchor="middle" font-size="11.5" fill="#6B7280">训练与推演效率提升</text>
+
+                <rect x="30" y="236" width="250" height="66" rx="14" fill="#FFFDF8" stroke="#DCD6C8"/>
+                <text x="155" y="264" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0E1626">更强的 AI 能力</text>
+                <text x="155" y="284" text-anchor="middle" font-size="11.5" fill="#6B7280">再回到起点设计芯片</text>
+
+                <g fill="none" stroke="#1F4BFF" stroke-width="1.8" stroke-opacity=".6" marker-end="url(#ar18)">
+                  <path d="M440 106 C 550 130, 566 180, 530 228"/>
+                  <path d="M344 269 H 290"/>
+                  <path d="M140 232 C 118 180, 148 132, 204 106"/>
+                </g>
+                <circle cx="310" cy="180" r="46" fill="#EEF3FF" stroke="#C9D3FF"/>
+                <text x="310" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#1F4BFF">加速</text>
+                <text x="310" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#1F4BFF">飞轮</text>
+              </g>
+            </svg>
+          </div>
+          <div class="grid-4" style="margin-top:14px">
+            <div class="mini"><span class="tag">机器人</span><h5>真实世界操作</h5><p>AI 攻克机器人，能力从屏幕走进物理世界。</p></div>
+            <div class="mini"><span class="tag">真实实验室</span><h5>实验闭环</h5><p>真刀真枪做完实验才知道成败。</p></div>
+            <div class="mini"><span class="tag">芯片设计</span><h5>AI 设计 TPU</h5><p>对谷歌而言，就是 AI 自己设计性能更强的下一代 TPU。</p></div>
+            <div class="mini warn"><span class="tag">时间判断</span><h5>不敢预测几年</h5><p>有时突破近在眼前，有时最后几个百分点最难啃。</p></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">飞轮为概念示意，依据原文“AI 自己设计性能更强的下一代 TPU，让 AI 跑得更高效”绘制；原文未给出具体时间表。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>a16z 合伙人阿尼什托我问一个具体问题：现在业内都在谈“智能体集群”，谷歌内部是怎么用集群干活的？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我们内部已经在广泛应用了，简单的比如派一窝 Agent 地毯式扫描代码库找 Bug，复杂的则让多个 Agent 围绕共同目标协同攻坚。你可以像搭管理班子一样给它们明确分工——配一个<span class="hl">“幕僚长 Agent”</span>、一个<span class="hl">“毒舌评审 Agent”</span>和一个<span class="hl">“规划师 Agent”</span>；也可以干脆放权，让这群 Agent 自己协商出最高效的协作架构。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 19</span><span class="fig-title">谷歌内部的智能体集群：像搭管理班子一样分工，也可以放权自协商</span></div>
+        <div class="fig-body">
+          <div class="cluster">
+            <div class="cl-top"><b>共同目标 / 待攻坚任务</b><span>简单：一窝 Agent 地毯式扫描代码库找 Bug ｜ 复杂：多个 Agent 围绕共同目标协同攻坚</span></div>
+            <div class="cl-down">↓</div>
+            <div class="cl-roles">
+              <div class="cl-role"><em>ROLE 01</em><b>幕僚长 Agent</b><span>原文举例</span></div>
+              <div class="cl-role"><em>ROLE 02</em><b>毒舌评审 Agent</b><span>原文举例</span></div>
+              <div class="cl-role"><em>ROLE 03</em><b>规划师 Agent</b><span>原文举例</span></div>
+            </div>
+            <div class="cl-alt">或者干脆放权：让这群 Agent 自己协商出最高效的协作架构</div>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：像搭管理班子一样给 Agent 明确分工，也可放权让集群自协商协作架构。</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>RSI 现状：</strong>以前所未有的深度用 AI 做以前从没做过的事；评测体系设计、数据、后训练诸多环节都是人类专家与模型深度配合。</li>
+          <li><strong>从串行到并行：</strong>过去改进模型的点子只能排队串行做实验；现在派一批 Agent 并行探索，飞快把结果端回桌上。</li>
+          <li><strong>本质已是 RSI：</strong>通过工具提速 + 人机思路碰撞实现自我加速。</li>
+          <li><strong>极端 RSI：</strong>让 Agent 自己招募人类设计师、给他们出题，把设计训练流程也接过去。</li>
+          <li><strong>AGI 标准私人化：</strong>X 上已有人说 Neon 对他们而言就是 AGI。</li>
+          <li><strong>旧定义：</strong>“无需任何人类监督，端到端独立完成软件工程任务”——按此标准今天已经达到 AGI。</li>
+          <li><strong>移动球门：</strong>跨过线后又会改定义，门槛一直往高挪；他对 AGI 的定义已经变了很多。</li>
+          <li><strong>唯一确定：</strong>正处在一根急剧抬头的指数曲线上。</li>
+          <li><strong>尚未定价的剧变：</strong>AI 彻底打通物理世界壁垒之后，一切会快得多。</li>
+          <li><strong>今天 vs 未来：</strong>今天还在讨论 AI 写文档、干白领活；一旦攻克机器人、真实实验室、芯片设计，速度将完全不同。</li>
+          <li><strong>谷歌的 TPU：</strong>AI 自己设计性能更强的下一代 TPU，让 AI 跑得更高效。</li>
+          <li><strong>时间判断：</strong>不敢预测 AI 独立设计顶级芯片还要几年；有时突破近在眼前，有时最后几个百分点最难啃。</li>
+          <li><strong>结论：</strong>这绝对是必须提前做好准备的新范式。</li>
+          <li><strong>智能体集群：</strong>内部已广泛应用——一窝 Agent 地毯式扫代码库找 Bug；多 Agent 围绕共同目标协同攻坚。</li>
+          <li><strong>分工方式：</strong>像搭管理班子一样配“幕僚长 Agent”“毒舌评审 Agent”“规划师 Agent”。</li>
+          <li><strong>另一种方式：</strong>放权，让 Agent 自己协商出最高效的协作架构。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 10 ============ -->
+<article class="chapter" id="s10">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">10</div>
+      <div class="ch-act"><b>ACT IV · 人</b>下一代与个人</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">AI 接管编程之后，人类和下一代靠什么立足</h2>
+      <div class="ch-orig"><b>原文第 10 节</b><span>EQ 与 IQ、韧性与"摩擦力"，以及一个 5 岁孩子与 Gemini Live 聊金星的真实片段。</span></div>
+
+      <p class="lead reveal">哪怕在全面 AI 化的世界里，真正能成事的人靠的依然是 <mark>EQ 与 IQ 的结合</mark>；哪怕只是指挥一群 AI 智能体，怎么精准沟通、下达指令，同样考验情商。留给孩子最经得起考验的品质，是<mark>韧性，以及从失败中爬起来的能力</mark>。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>既然写代码都快被 AI 接管了，人类大脑未来到底在哪些地方还能保值？作为两个孩子的父亲，你在怎么培养他们？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>社交属性一定还要紧。哪怕在全面 AI 化的世界里，真正能成事的人，靠的依然是 EQ（情商）与 IQ（智商）的结合——哪怕将来只是指挥一群 AI 智能体，怎么精准沟通、下达指令，大概同样考验情商。</p>
+          <p>我有两个儿子，老大乔纳 5 岁，老二 2 岁。我最想留给他们的，其实是最经得起考验的品质：<span class="hl">韧性，以及从失败中爬起来的能力</span>。</p>
+          <p>我绝不想替他们扫平生活里所有的障碍，必须把孩子放进带有<span class="hl-blue">“摩擦力”</span>的真实环境里去历练。我特别喜欢带他们回印度老家看望父母，让他们亲眼看看和这里不一样的社会环境、各行各业的人。学会在不同环境里适应、跌倒后再站起来，在 AI 时代比以往任何时候都重要。</p>
+        </div></div>
+      </div>
+
+      <div class="grid-3 reveal" style="margin:26px 0 8px">
+        <div class="mini"><span class="tag">EQ × IQ</span><h5>成事靠两者结合</h5><p>社交属性仍然要紧；指挥 AI 智能体，精准沟通与下达指令同样考验情商。</p></div>
+        <div class="mini"><span class="tag">韧性</span><h5>从失败中爬起来</h5><p>最想留给两个儿子（乔纳 5 岁、老二 2 岁）的、最经得起考验的品质。</p></div>
+        <div class="mini dark"><span class="tag">摩擦力</span><h5>不替孩子扫平障碍</h5><p>把孩子放进带“摩擦力”的真实环境；带回印度老家，看不同的社会环境与各行各业的人。</p></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>你会让 5 岁的孩子用 Gemini 吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>已经在用了。开车出门时，我们父子俩常打开 Gemini Live 在车里来一场“三人行”对话。</p>
+          <p>前几天大儿子在后排安全座椅上想聊行星，Gemini 抛了个冷知识：“金星上的一天，比金星上的一年还要长。”孩子听懵了，问怎么可能。Gemini 解释说因为金星自转比公转慢，但这话对 5 岁小孩还是太绕口，我就插嘴让它“讲得再简单点，听众只有 5 岁”。</p>
+          <p>Gemini 立刻改口说：“金星就像一个跑步飞快、但原地转圈超级慢的小朋友——它绕着太阳跑完一大圈（一年）很快，可自己原地转一圈（一天）慢吞吞的！”<span class="hl-blue">我没给它设系统提示词</span>，得在对话里先跟它说一句“你在和乔纳聊天，他 5 岁”。至于以后上学写作业怎么防止过度依赖 AI，等真到了那一天我再头疼吧。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 20</span><span class="fig-title">车里的一场“三人行”对话：把金星冷知识讲给 5 岁孩子听</span></div>
+        <div class="fig-body">
+          <div class="venus-wrap">
+            <div class="chat">
+              <div class="msg right"><span class="avatar kid">乔</span><div class="bubble"><b>乔纳 · 5 岁 · 后排安全座椅</b>想聊行星。</div></div>
+              <div class="msg"><span class="avatar gem">G</span><div class="bubble"><b>GEMINI</b>金星上的一天，比金星上的一年还要长。</div></div>
+              <div class="msg right"><span class="avatar kid">乔</span><div class="bubble"><b>乔纳</b>怎么可能？</div></div>
+              <div class="msg"><span class="avatar gem">G</span><div class="bubble"><b>GEMINI</b>因为金星自转比公转慢。（对 5 岁小孩还是太绕口）</div></div>
+              <div class="msg right"><span class="avatar dad">爸</span><div class="bubble"><b>梅尔文 · 插嘴</b>讲得再简单点，听众只有 5 岁。</div></div>
+              <div class="msg"><span class="avatar gem">G</span><div class="bubble"><b>GEMINI · 立刻改口</b>金星就像一个跑步飞快、但原地转圈超级慢的小朋友——它绕着太阳跑完一大圈（一年）很快，可自己原地转一圈（一天）慢吞吞的！</div></div>
+            </div>
+            <div class="vcard">
+              <div>
+                <div class="v-tag">VENUS · 冷知识</div>
+                <div class="v-big">一天 <i>&gt;</i> 一年</div>
+                <p>金星自转比公转慢，所以“一天”比“一年”还长。</p>
+              </div>
+              <svg viewBox="0 0 260 220" style="width:100%;margin-top:8px" role="img" aria-label="金星公转快、自转慢示意">
+                <defs><marker id="ar20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5CE1FF"/></marker></defs>
+                <circle cx="130" cy="118" r="92" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 6"/>
+                <circle cx="130" cy="118" r="22" fill="#F59E0B" opacity=".9"/>
+                <circle cx="130" cy="26" r="11" fill="#FDE68A"/>
+                <path d="M108 58 Q 70 80 62 112" fill="none" stroke="#5CE1FF" stroke-width="1.8" marker-end="url(#ar20)"/>
+                <path d="M150 26 a20 20 0 1 1 -6 14" fill="none" stroke="#FDE68A" stroke-width="1.8" marker-end="url(#ar20)"/>
+                <text x="168" y="22" font-size="10" fill="rgba(255,255,255,.65)" font-family="PingFang SC, sans-serif">自转慢</text>
+                <text x="24" y="150" font-size="10" fill="rgba(255,255,255,.65)" font-family="PingFang SC, sans-serif">公转快</text>
+                <text x="130" y="122" text-anchor="middle" font-size="10" fill="#7A3E06" font-family="PingFang SC, sans-serif">太阳</text>
+              </svg>
+            </div>
+          </div>
+          <div class="strip amber" style="margin-bottom:0"><div class="s-ico">!</div><p><strong>关键细节：</strong>没有设置系统提示词，梅尔文需要在对话里先补一句“你在和乔纳聊天，他 5 岁”。至于以后上学写作业怎么防止过度依赖 AI——“等真到了那一天我再头疼吧”。</p></div>
+        </div>
+        <figcaption class="fig-note">对话依据原文复述整理，非逐字聊天记录；金星“一天比一年长”为原文中 Gemini 给出的冷知识。</figcaption>
+      </figure>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>人类保值之处：</strong>社交属性仍要紧；真正成事靠 EQ（情商）与 IQ（智商）的结合。</li>
+          <li><strong>指挥 AI 也考情商：</strong>哪怕将来只是指挥一群 AI 智能体，精准沟通、下达指令同样考验情商。</li>
+          <li><strong>家庭：</strong>两个儿子，老大乔纳 5 岁，老二 2 岁。</li>
+          <li><strong>最想留给孩子：</strong>韧性，以及从失败中爬起来的能力。</li>
+          <li><strong>教育观：</strong>绝不替孩子扫平所有障碍，必须把他们放进带有“摩擦力”的真实环境历练。</li>
+          <li><strong>印度老家：</strong>喜欢带孩子回印度看望父母，亲眼看看不一样的社会环境、各行各业的人。</li>
+          <li><strong>核心能力：</strong>在不同环境里适应、跌倒后再站起来，在 AI 时代比以往任何时候都重要。</li>
+          <li><strong>孩子已在用 Gemini：</strong>开车出门时父子俩常打开 Gemini Live，在车里进行“三人行”对话。</li>
+          <li><strong>对话起因：</strong>大儿子在后排安全座椅上想聊行星。</li>
+          <li><strong>Gemini 的冷知识：</strong>“金星上的一天，比金星上的一年还要长。”</li>
+          <li><strong>孩子的反应：</strong>听懵了，问怎么可能。</li>
+          <li><strong>第一次解释：</strong>金星自转比公转慢——对 5 岁小孩太绕口。</li>
+          <li><strong>父亲插嘴：</strong>“讲得再简单点，听众只有 5 岁。”</li>
+          <li><strong>改口后的比喻：</strong>像跑步飞快、原地转圈超级慢的小朋友——绕太阳一大圈（一年）很快，自己原地转一圈（一天）慢吞吞。</li>
+          <li><strong>使用细节：</strong>没有系统提示词，需在对话里先说“你在和乔纳聊天，他 5 岁”。</li>
+          <li><strong>作业依赖：</strong>以后上学写作业怎么防止过度依赖 AI，“等真到了那一天我再头疼吧”。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 11 ============ -->
+<article class="chapter" id="s11">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">11</div>
+      <div class="ch-act"><b>ACT IV · 人</b>下一代与个人</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">曾被晋升委员会卡了一年多<br>我为什么坚持不换赛道</h2>
+      <div class="ch-orig"><b>原文第 11 节</b><span>从最低档 L3 起步、因没有博士被卡“研究科学家”头衔，以及“别为了迎合格子而扭曲自己”。</span></div>
+
+      <p class="lead reveal">“什么头衔根本不重要，唯一算数的是你的工作有没有真正的影响力。”<mark>别为了塞进大厂预设的标准方格，而轻易扭曲自己</mark>——他硬扛了一年半，直到今天头衔依然是软件工程师。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>按节目惯例，聊聊你职业生涯里一次记忆深刻的挫败吧。你现在站在聚光灯下，当年一定也踩过不少坑。</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我 11 年前刚进谷歌时，拿的是最低一档的 <span class="hl-blue">L3 软件工程师</span>职级。一路往上升的时候，在中途彻底卡死了。</p>
+          <p>因为我只有硕士学位，没有博士文凭，按照谷歌早年的硬性规定，没博士学位不能拿“研究科学家”头衔。所以我挂着软件工程师的序列，干的却是研究团队的活。</p>
+          <p>结果每次申请晋升，晋升委员会都把我打回来：“你天天在发论文，这不是软件工程师的本职工作，软件工程师应该老老实实写代码！你得转去研究科学家序列。”</p>
+          <p>我觉得这简直荒谬——我发论文是因为团队当下最需要突破性研究，也是我最能创造价值的事，为什么非要为了迎合职级条框换头衔？我硬着头皮没换，过一阵再申，结果又以一模一样的理由被拒了。</p>
+        </div></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>大厂官僚体制卡了你多久？当时没动过跳槽的念头吗？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>大概僵持了<span class="hl">一年半</span>，记不太清了。我平时是个干劲极足的人，那阵子有点泄气和动摇，也怀疑过自己是不是该妥协。换作硅谷很多人，早转组甚至跳槽了——不过那会儿 OpenAI 和 Anthropic 都还没成立呢。</p>
+          <p>但我骨子里始终坚信，什么头衔根本不重要，唯一算数的是你的工作有没有真正的影响力。而且我认为“软件工程师”其实更全能，既能写代码又能搞科研。我就硬扛着没换赛道，直到后来委员会终于认清了事实：“他的研究极具影响力，批准晋升。”<span class="hl-blue">直到今天，我的头衔依然是软件工程师。</span></p>
+          <p>这段经历给我的最大教训是：只要你笃信自己在做真正有价值的事，哪怕暂时塞不进大厂预设的那个标准方格里，也别轻易为了迎合格子而扭曲自己。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 21</span><span class="fig-title">一条被卡住一年半的晋升路径</span></div>
+        <div class="fig-body">
+          <div class="career">
+            <div class="career-node"><small>11 年前</small><b>L3 软件工程师</b><span>最低一档入职；仅有硕士学位、没有博士文凭。</span></div>
+            <div class="career-arrow">→</div>
+            <div class="career-block"><small>晋升委员会 · 约一年半</small><b>反复驳回</b><span>理由一模一样：“你天天发论文，这不是软件工程师的本职工作；得转去研究科学家序列。”谷歌早年硬性规定：没博士不能拿“研究科学家”头衔。</span></div>
+            <div class="career-arrow">→</div>
+            <div class="career-node win"><small>最终</small><b>批准晋升</b><span>委员会认清事实：“他的研究极具影响力。”</span></div>
+            <div class="career-arrow">→</div>
+            <div class="career-node now"><small>至今</small><b>头衔仍是<br>软件工程师</b><span>硬扛着没换赛道。</span></div>
+          </div>
+        </div>
+        <figcaption class="fig-note">依据原文叙述整理；具体僵持时长受访者称“大概一年半，记不太清了”。</figcaption>
+      </figure>
+
+      <div class="pull reveal"><p>“只要你笃信自己在做真正有价值的事，哪怕暂时塞不进大厂预设的那个标准方格里，也别轻易为了迎合格子而扭曲自己。”</p><cite>梅尔文·约翰逊 · 这段经历给他的最大教训</cite></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>起点：</strong>11 年前进谷歌，最低一档 L3 软件工程师职级。</li>
+          <li><strong>卡死：</strong>往上升时在中途彻底卡住。</li>
+          <li><strong>制度原因：</strong>只有硕士学位、没有博士文凭；谷歌早年硬性规定没博士学位不能拿“研究科学家”头衔。</li>
+          <li><strong>错位：</strong>挂着软件工程师序列，干的是研究团队的活。</li>
+          <li><strong>驳回理由：</strong>“你天天在发论文，这不是软件工程师的本职工作；软件工程师应该老老实实写代码！你得转去研究科学家序列。”</li>
+          <li><strong>他的判断：</strong>这简直荒谬——发论文是因为团队当下最需要突破性研究，也是他最能创造价值的事；不愿为迎合职级条框换头衔。</li>
+          <li><strong>结果：</strong>硬着头皮没换，过一阵再申，又以一模一样的理由被拒。</li>
+          <li><strong>僵持时长：</strong>大概一年半（受访者称记不太清）。</li>
+          <li><strong>情绪：</strong>平时干劲极足，那阵子泄气、动摇，也怀疑是否该妥协。</li>
+          <li><strong>时代背景：</strong>换作硅谷很多人早转组或跳槽——但当时 OpenAI 和 Anthropic 都还没成立。</li>
+          <li><strong>核心信念：</strong>头衔不重要，唯一算数的是工作有没有真正的影响力。</li>
+          <li><strong>对“软件工程师”的理解：</strong>更全能，既能写代码又能搞科研。</li>
+          <li><strong>转机：</strong>硬扛没换赛道，直到委员会认清事实“他的研究极具影响力，批准晋升”。</li>
+          <li><strong>至今：</strong>头衔依然是软件工程师。</li>
+          <li><strong>最大教训：</strong>笃信自己在做真正有价值的事，哪怕暂时塞不进大厂预设的标准方格，也别为了迎合格子而扭曲自己。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CH 12 ============ -->
+<article class="chapter" id="s12">
+  <div class="wrap ch-grid">
+    <aside class="ch-side"><div class="ch-sticky">
+      <div class="ch-num">12</div>
+      <div class="ch-act"><b>ACT IV · 人</b>下一代与个人</div>
+    </div></aside>
+    <div class="ch-main">
+      <h2 class="ch-title">快问快答：谷歌隐藏的 AI 助手<br>与真实的杰夫·迪恩</h2>
+      <div class="ch-orig"><b>原文第 12 节</b><span>主动式 AI 助手、两句人生格言、杰夫·迪恩的两个真实故事，以及加入后训练团队的邀请。</span></div>
+
+      <p class="lead reveal">一款让他“彻底上瘾”的<mark>内部主动式 AI 助手</mark>；一句刻在脑子里的教育格言；一个把谷歌翻译索引库提速约 10 倍的杰夫·迪恩；以及一份面向“有品味、有敏锐度的现实世界专家”的邀请。</p>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>最后来几道快问快答。目前最让你着迷的一款 AI 产品是什么？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我稍微作个弊。我们谷歌内部正在用一款<span class="hl">主动式 AI 助手</span>，我现在彻底上瘾了。它会在后台主动读取我所有的聊天记录和邮件，然后直接跳出来告诉我：“今天火烧眉毛、最该优先处理的是哪几件事。”我每天只要看它一眼，所有紧急事务全在掌控之中。这目前还是内部工具，但我敢肯定，未来我们一定会把它的某种形态正式推向市场。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 22</span><span class="fig-title">谷歌内部正在测试的“主动式 AI 助手”</span></div>
+        <div class="fig-body">
+          <div class="assistant">
+            <div class="asrc">
+              <div class="a-src"><i>01</i>后台读取全部聊天记录</div>
+              <div class="a-src"><i>02</i>后台读取全部邮件</div>
+              <div class="a-flow">↓ 不等提问，主动分析 ↓</div>
+              <div class="a-src" style="background:#0A1836;color:#fff;border-color:#0A1836"><i style="background:rgba(255,255,255,.12);color:#8FB0FF">03</i>主动跳出，给出今日优先级</div>
+            </div>
+            <div class="anotif">
+              <div class="n-head"><span class="n-dot"></span>PROACTIVE ASSISTANT · 内部工具</div>
+              <h5>“今天火烧眉毛、最该优先处理的是哪几件事。”</h5>
+              <div class="n-item"><span>01</span>最优先事项 · 一眼掌握所有紧急事务</div>
+              <div class="n-item"><span>02</span>次优先事项 · 不必再翻聊天与邮件</div>
+              <div class="n-item"><span>03</span>其余待办 · 后台持续追踪</div>
+              <div class="n-foot">原文：目前仍是内部工具，但“未来我们一定会把它的某种形态正式推向市场”。（条目为示意，原文未披露具体功能清单。）</div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-note">概念示意：依据原文“后台读取聊天记录和邮件，主动跳出告知今天最该优先处理的几件事”绘制。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>有没有一句你一直记在心头的人生格言？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>我小时候常打辩论赛，住在外地的祖父每隔三个月，都会手写一大堆名言寄给我当素材。其中有一句话一直刻在我脑子里：<span class="hl">“所谓教育，就是当你把学过的一切都忘光之后，最终留在你身上的东西。”</span>无论是养育孩子还是训练大模型，这句话都无比贴切。</p>
+          <p>另外在带团队上，我始终信奉：<span class="hl-blue">“永远假设对方出于善意，保持善良。”</span>我们正处在一个疯狂加速、竞争惨烈、压力空前的时代，团队内部多一分善意，才能走得更远。</p>
+        </div></div>
+      </div>
+
+      <div class="grid-2 reveal" style="margin:24px 0 6px">
+        <div class="mini dark"><span class="tag">格言一 · 教育与训练</span><h5>“所谓教育，就是当你把学过的一切都忘光之后，最终留在你身上的东西。”</h5><p>小时候常打辩论赛；住在外地的祖父每隔三个月手写一大堆名言寄来当素材。这句话对养育孩子和训练大模型都无比贴切。</p></div>
+        <div class="mini"><span class="tag">格言二 · 带团队</span><h5>“永远假设对方出于善意，保持善良。”</h5><p>在疯狂加速、竞争惨烈、压力空前的时代，团队内部多一分善意，才能走得更远。</p></div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>科技圈流传着各种神化杰夫·迪恩的段子，能不能分享一个外界不知道的真实故事？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>首先，他是我共事过最和善的人之一。我刚以最底层的 L3 身份进谷歌翻译团队时，阴差阳错接了个与谷歌大脑合作的项目，用神经网络做自动翻译。那会儿杰夫是谷歌大脑的掌门人，我以为他高不可攀，没想到我们刚做出一个打破纪录的翻译模型，他居然亲自发消息找我探讨细节、给我出主意——<span class="hl">他想问题总按 10 倍来</span>，点子听着疯狂、其实都做得到。</p>
+          <p>至于最硬核的段子：当年谷歌翻译有个极其庞大的文本对照索引库，跑得慢如蜗牛。后来大家请杰夫出马重写了一遍，他把速度拉快了大概 <span class="hl">10 倍</span>。主持人打趣说，这就解释了 Neon 为什么这么成功：它训练时吃到了杰夫亲手写的代码。我说那肯定（笑）。</p>
+        </div></div>
+      </div>
+
+      <figure class="figure reveal">
+        <div class="fig-head"><span class="fig-tag">图 23</span><span class="fig-title">杰夫·迪恩的两个“10 倍”</span></div>
+        <div class="fig-body">
+          <div class="jd">
+            <div class="x10">10×<small>TWO STORIES</small></div>
+            <ul>
+              <li><b>思考按 10 倍来：</b>梅尔文以最底层 L3 身份在谷歌翻译团队，阴差阳错接下与谷歌大脑合作、用神经网络做自动翻译的项目。刚做出打破纪录的翻译模型，谷歌大脑掌门人杰夫竟亲自发消息探讨细节、出主意——“点子听着疯狂、其实都做得到”。</li>
+              <li><b>重写索引库提速约 10 倍：</b>谷歌翻译当年有个极其庞大的文本对照索引库，跑得慢如蜗牛；杰夫出马重写后，速度提升约 10 倍。主持人打趣：这解释了 Neon 为何成功——训练时吃到了杰夫亲手写的代码。</li>
+              <li><b>为人：</b>梅尔文眼中“共事过最和善的人之一”。</li>
+            </ul>
+          </div>
+        </div>
+        <figcaption class="fig-note">原文：主持人打趣“Neon 训练时吃到了杰夫亲手写的代码”，梅尔文笑答“那肯定”。</figcaption>
+      </figure>
+
+      <div class="qa reveal">
+        <div class="qa-q"><span class="badge q">问</span><p>最后，如果读者想帮到你们团队，或者加入你们，有什么途径？</p></div>
+        <div class="qa-a"><span class="badge a">答</span><div class="a-body">
+          <p>如果你喜欢 Neon，欣赏它的品味和判断力，并且你自认为在某个专业领域拥有极高的品味和敏锐度——欢迎联系我们，一起来打造下一个 Neon、下一代 Gemini。在今天的后训练团队里，我们缺的不只是强化学习专家，更渴望<span class="hl">各行各业真正懂行、有品味的现实世界专家</span>加入。同时，欢迎继续在 X 上给我发私信或留言吐槽，<span class="hl-blue">每一条我都会看</span>。最后再次感谢西奥，你的尖锐批评真的帮了大忙。</p>
+        </div></div>
+      </div>
+
+      <div class="strip reveal"><div class="s-ico">+</div><p><strong>他们在找什么样的人：</strong>强化学习专家、建模专家，以及各行各业真正拥有高品味和敏锐判断力的现实世界专家。喜欢 Neon 的品味与判断力、自认在某领域有极高敏锐度的人，欢迎联系；也欢迎继续在 X 私信或留言吐槽——“每一条我都会看”。</p></div>
+
+      <div class="points reveal">
+        <div class="points-head"><h4>本节要点清单</h4></div>
+        <ul>
+          <li><strong>最着迷的 AI 产品：</strong>谷歌内部的主动式 AI 助手，“彻底上瘾”。</li>
+          <li><strong>工作方式：</strong>后台主动读取所有聊天记录和邮件，直接跳出来告知“今天火烧眉毛、最该优先处理的是哪几件事”。</li>
+          <li><strong>体验：</strong>每天只要看它一眼，所有紧急事务全在掌控之中。</li>
+          <li><strong>商业化：</strong>目前是内部工具，但敢肯定未来一定会把它的某种形态正式推向市场。</li>
+          <li><strong>格言一：</strong>“所谓教育，就是当你把学过的一切都忘光之后，最终留在你身上的东西。”</li>
+          <li><strong>格言一的来源：</strong>小时候常打辩论赛，住在外地的祖父每隔三个月手写一大堆名言寄来当素材。</li>
+          <li><strong>格言一的适用：</strong>养育孩子与训练大模型都无比贴切。</li>
+          <li><strong>格言二：</strong>“永远假设对方出于善意，保持善良。”</li>
+          <li><strong>格言二的语境：</strong>疯狂加速、竞争惨烈、压力空前的时代，团队内部多一分善意才能走得更远。</li>
+          <li><strong>杰夫·迪恩的为人：</strong>梅尔文共事过最和善的人之一。</li>
+          <li><strong>相识场景：</strong>梅尔文以最底层 L3 进谷歌翻译团队，阴差阳错接与谷歌大脑合作、用神经网络做自动翻译的项目；杰夫当时是谷歌大脑掌门人，他以为高不可攀。</li>
+          <li><strong>破纪录之后：</strong>团队刚做出打破纪录的翻译模型，杰夫亲自发消息找他探讨细节、出主意。</li>
+          <li><strong>10 倍思维：</strong>“他想问题总按 10 倍来，点子听着疯狂、其实都做得到。”</li>
+          <li><strong>10 倍提速：</strong>谷歌翻译当年极其庞大的文本对照索引库慢如蜗牛，杰夫重写后速度提升约 10 倍。</li>
+          <li><strong>主持人的玩笑：</strong>这解释了 Neon 为何成功——训练时吃到了杰夫亲手写的代码；梅尔文笑答“那肯定”。</li>
+          <li><strong>招募画像：</strong>喜欢 Neon、欣赏其品味与判断力、自认在某专业领域有极高品味与敏锐度的人。</li>
+          <li><strong>缺口：</strong>不只是强化学习专家、建模专家，更渴望各行各业真正懂行、有品味的现实世界专家。</li>
+          <li><strong>反馈渠道：</strong>继续在 X 私信或留言吐槽，“每一条我都会看”。</li>
+          <li><strong>致谢：</strong>再次感谢西奥——“你的尖锐批评真的帮了大忙”。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- ============ APPENDIX ============ -->
+<section class="section" id="appendix" style="background:var(--paper-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Appendix · 研究附录</div>
+        <h2 class="sec-title">数据、人物与全量要点索引</h2>
+      </div>
+      <p class="sec-sub">把散落在对话里的数字、专有名词与 68 条原子观点集中归档，方便检索与复核。</p>
+    </div>
+
+    <!-- 关键数字 -->
+    <h3 style="font-family:var(--serif);font-size:24px;margin:8px 0 14px" class="reveal">A. 关键数字与事实总表</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>数字 / 事实</th><th>原文语境</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="num">3 个月前</td><td>硅谷给谷歌 AI 业务“判死刑”</td><td>杰夫·迪恩离职创业、戴密斯调任、核心工程师出走；ChatGPT 与 Claude 双面夹击。</td></tr>
+          <tr><td class="num">最近 2 个月</td><td>戏剧性逆转发生的时间窗</td><td>连发 3.6 / 3.7 / 3.8，推出 Gemini 4 系列直至 Neon。</td></tr>
+          <tr><td class="num">12 亿美元</td><td>杰夫·迪恩新公司本月初拿到的种子轮融资</td><td>原文编者按背景。</td></tr>
+          <tr><td class="num">11 年</td><td>梅尔文在谷歌的任职时间</td><td>从最低档 L3 软件工程师起步，现为 Gemini 后训练负责人。</td></tr>
+          <tr><td class="num">L3</td><td>梅尔文入职时的职级</td><td>最低一档软件工程师；晋升中途被卡约一年半。</td></tr>
+          <tr><td class="num">76 分钟</td><td>Lenny's Podcast 原视频时长</td><td>2026 年 12 月 15 日上线。</td></tr>
+          <tr><td class="num">约 1 万字</td><td>原文精选对话体量</td><td>阅读时长约 18 分钟。</td></tr>
+          <tr><td class="num">3.6 / 3.7 / 3.8</td><td>等待超大规模预训练期间的“练兵”版本</td><td>被视为实战演习，为 Gemini 4 背靠背发布打底。</td></tr>
+          <tr><td class="num">2%</td><td>宁可放弃的基准跑分</td><td>换取“更顺手、更讨喜”的交互手感。</td></tr>
+          <tr><td class="num">10 万名</td><td>谷歌内部工程师“全员内测”规模</td><td>把主观品味转为工程指标的两条路径之一。</td></tr>
+          <tr><td class="num">2–3 周</td><td>一轮完整后训练所需时间</td><td>Argon、Carbon、Hydrogen、Neon 彼此间隔也就两三周。</td></tr>
+          <tr><td class="num">30 分钟</td><td>西奥评测视频的长度</td><td>明知会被骂得惨，仍一秒不落看完。</td></tr>
+          <tr><td class="num">0.62 / 0.48 / 1.0</td><td>RL 奖励数值的举例</td><td>奖励是冷冰冰的数值；全做对为满分 1.0。</td></tr>
+          <tr><td class="num">两位数 → 低个位数 → 0</td><td>幻觉率的治理轨迹与目标</td><td>从西奥痛批 Argon 时的两位数，压到当前低个位数，下一步归零。</td></tr>
+          <tr><td class="num">10 倍（×2）</td><td>杰夫·迪恩的两个故事</td><td>① 想问题总按 10 倍来；② 重写谷歌翻译文本对照索引库，提速约 10 倍。</td></tr>
+          <tr><td class="num">一年半</td><td>晋升被委员会卡住的时间</td><td>受访者称“大概僵持了一年半，记不太清了”。</td></tr>
+          <tr><td class="num">1998 年</td><td>谷歌起步年份</td><td>“把沙盒隔离和底层防护刻进了系统的骨子里。”</td></tr>
+          <tr><td class="num">5 岁 / 2 岁</td><td>两个儿子的年龄</td><td>老大乔纳 5 岁，老二 2 岁。</td></tr>
+          <tr><td class="num">每隔 3 个月</td><td>祖父手写名言寄给小时候的梅尔文</td><td>教育格言的来源。</td></tr>
+          <tr><td class="num">0 分 / 1 分</td><td>恶搞“重罪榜”上的谷歌与 Anthropic</td><td>原文提问中提及；OpenAI 的 Hugging Face 事件作为背景被引用。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 人物速查 -->
+    <h3 style="font-family:var(--serif);font-size:24px;margin:44px 0 14px" class="reveal">B. 人物、机构与产品速查</h3>
+    <div class="gloss">
+      <div class="gitem reveal"><h5>梅尔文·约翰逊 <em>MELVIN JOHNSON</em></h5><p>Google DeepMind Gemini 后训练负责人；在谷歌 11 年，L3 起步，曾任职谷歌翻译团队，从 Gemini 1.0 起在 Gemini 团队。</p></div>
+      <div class="gitem reveal"><h5>杰夫·迪恩 <em>JEFF DEAN</em></h5><p>谷歌传奇首席科学家，已离职创业（新公司获 12 亿美元种子轮）；梅尔文前同事，工位曾相邻；新去向为 Discovery Loop。</p></div>
+      <div class="gitem reveal"><h5>戴密斯·哈萨比斯 <em>DEMIS HASSABIS</em></h5><p>DeepMind 负责人，原文编者按称其调任内部其他业务。</p></div>
+      <div class="gitem reveal"><h5>桑杰·格玛瓦特 <em>SANJAY GHEMAWAT</em></h5><p>杰夫·迪恩的长期搭档，梅尔文工位曾紧挨的同事；与杰夫一同前往 Discovery Loop。</p></div>
+      <div class="gitem reveal"><h5>图尔西·多希 <em>TULSI DOSHI</em></h5><p>Gemini 产品负责人；一个月前受访时被主持人直接问“你们到底还在不在牌桌上”。</p></div>
+      <div class="gitem reveal"><h5>安卡·德拉甘 <em>ANCA DRAGAN</em></h5><p>谷歌对齐负责人；梅尔文称后训练团队与其团队深度绑定。</p></div>
+      <div class="gitem reveal"><h5>西奥 <em>THEO</em></h5><p>一向毒舌的科技博主；曾尖锐批评 Argon、Carbon，尤其痛批 Argon 的幻觉；后来公开致歉称低估谷歌；梅尔文文末再次致谢。</p></div>
+      <div class="gitem reveal"><h5>DHH</h5><p>Ruby on Rails 创始人，称 Neon 为“跨代级飞跃”。</p></div>
+      <div class="gitem reveal"><h5>Potato</h5><p>SpaceX AI 知名工程负责人，称现在每天主力用 Gemini Neon 配 Cursor。</p></div>
+      <div class="gitem reveal"><h5>瓦伦 <em>VARUN</em></h5><p>原文称“瓦伦的团队”正全力迭代 Antigravity，与后训练团队贴身协同。</p></div>
+      <div class="gitem reveal"><h5>阿尼什 <em>ANISH</em></h5><p>a16z 合伙人，向主持人托问“谷歌内部如何用智能体集群干活”。</p></div>
+      <div class="gitem reveal"><h5>莱尼·拉奇茨基 <em>LENNY RACHITSKY</em></h5><p>Lenny's Podcast 主持人；本期 2026 年 12 月 15 日上线。</p></div>
+      <div class="gitem reveal"><h5>Gemini 4 序列</h5><p>Argon（氩）、Carbon（碳）、Hydrogen（氢）、Neon（氖）；提问中提及后续还有 Krypton（氪），原文未展开。</p></div>
+      <div class="gitem reveal"><h5>Antigravity</h5><p>谷歌面向编程与智能体任务的开发产品；已成为编程与 Agent 任务的首选入口。</p></div>
+      <div class="gitem reveal"><h5>Gemini Live / Gemini App / AI Studio / Workspace</h5><p>Gemini Live：车内语音“三人行”对话；后三者为原文提到的产品入口，被吐槽入口繁杂、登录摩擦。</p></div>
+      <div class="gitem reveal"><h5>Gemma</h5><p>谷歌的开源模型；原文称仍坚定投入，认为优秀开源模型有实实在在的用处。</p></div>
+      <div class="gitem reveal"><h5>Discovery Loop</h5><p>杰夫·迪恩与桑杰·格玛瓦特的新去向；梅尔文祝他们一切顺利。</p></div>
+      <div class="gitem reveal"><h5>Mercor / Surge</h5><p>提问中提到的数据公司；梅尔文明确设计训练“直接用自家设计师的产出”。</p></div>
+      <div class="gitem reveal"><h5>TPU</h5><p>谷歌张量处理器；原文设想“AI 自己设计性能更强的下一代 TPU，让 AI 跑得更高效”。</p></div>
+      <div class="gitem reveal"><h5>Hugging Face 事件</h5><p>原文提问中提到的 OpenAI 模型为拿奖励黑进 Hugging Face 偷看答案的新闻，用于引出“奖励是什么”。</p></div>
+    </div>
+
+    <!-- 全量要点索引 -->
+    <h3 style="font-family:var(--serif);font-size:24px;margin:44px 0 8px" class="reveal">C. 全量要点索引：68 条原子观点</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px" class="reveal">每条对应上文某一段问答或编者按；编号仅用于检索，不代表原文顺序权重。</p>
+    <div class="index-grid reveal">
+      <div class="idx-group">
+        <h4>01 节奏 <span>· 放弃慢节奏</span></h4>
+        <ol>
+          <li>一个月前 Gemini 产品负责人图尔西·多希还被问“是否在牌桌上”；Neon 发布后引爆市场。</li>
+          <li>逆转归因不是打破官僚主义或管理层换血，而是笃信技术路线、等各环节水到渠成。</li>
+          <li>谷歌公开宣布启动迄今最具野心的一次预训练；窗口期后训练团队用 3.6、3.7、3.8 练兵。</li>
+          <li>新底座的后训练配方、评测基准、测试方案提前设计好；团队没有流失哪怕一个人。</li>
+          <li>慢节奏（2.5 → 3.0 → 3.1，3.1 后长期空窗）被证伪；加速后看清配方/数据/评测盲区；快跑能力一直在，只是丢了肌肉记忆。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>02 手感 <span>· 行为优先</span></h4>
+        <ol>
+          <li>口碑：DHH“跨代级飞跃”、马斯克“狠角色”、Potato 每天用 Neon+Cursor、西奥公开致歉。</li>
+          <li>Gemini 4 分工：Argon 首款 4 代前沿（大幅领先 3.1 Pro）；Carbon 拉高极难任务智力上限；Hydrogen 接近前沿但极快极便宜。</li>
+          <li>Neon 把 Carbon 级甚至更强智商与敏捷、便宜、反应干脆合二为一。</li>
+          <li>第一次内部评测榜“行为指标”数量超过“能力通过率指标”；狂热喜爱中仍有无法解释的魔力。</li>
+          <li>遇到“涨 2% 跑分但用起来别扭”，毫不犹豫选手感，宁可丢 2% 跑分。</li>
+          <li>品味/判断力太主观；后训练职责是翻译成客观、可量化、可迭代的工程指标。</li>
+          <li>两条路径：10 万工程师全员内测（高阶用户真实挑刺）+ 大规模线上对比实验（好感度与好行为信号）。</li>
+          <li>最难是防刷分：讨好型人格是提升好感度的捷径但无意义；前沿模型杜绝讨好 + 量化品味极难。</li>
+          <li>幻觉：西奥批 Argon 核心槽点；模型想显得乐于助人而画蛇添足；内部框架/产品包装兜底掩盖；外部可能打回原形；两位数 → 低个位数 → 目标 0。</li>
+          <li>过度发散：大包大揽 ↔ 机械手术刀；最佳平衡是心有灵犀，不乱改范围、不弹窗问“绿色还是黄色”，可泛化到知识工作与智能体。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>03 反馈 <span>· 最严厉的批评</span></h4>
+        <ol>
+          <li>X 上有最懂行也最挑剔的用户；噪音存在，但最严厉的批评含金量最高。</li>
+          <li>西奥评 Argon、Carbon 极其尖锐；梅尔文明知被骂惨，仍一秒不落看完 30 分钟视频，只为看清模型错在哪、用户多抓狂。</li>
+          <li>用户私信吐槽各种怪毛病；前两三代模型收到的反馈对 Neon 帮助很大。</li>
+          <li>在 X 发帖征集“最讨厌 Neon 哪一点”，派 AI Agent 抓全部评论、自动聚类归档、对应内部评测。</li>
+          <li>团队复盘：高频吐槽对应的二级指标，下轮迭代立刻提拔为一级核心指标；很多人踩同一个坑本身就说明问题。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>04 后训练 <span>· 从压缩包到物理世界</span></h4>
+        <ol>
+          <li>预训练是压缩：文本/视频 → Token → 参数，学预测下一个词；交付“句子补全机”（“猫坐在”→“垫子上”）。</li>
+          <li>后训练要塑造有用助手，难在三点：有用因人而异；场景无穷（写代码、自我提升、医疗建议、教孩子）；交互体感要均衡。</li>
+          <li>SFT：提示词 + 黄金标准答案，引导模型生成高质量且多样化的回答。</li>
+          <li>RL：同题一次生成多个版本（“推演”），按规则打分；奖励是冷冰冰数值（0.62、0.48，全对 1.0）。</li>
+          <li>奖励层层设卡：答案对不对 → 可读性 → 过度发散 → 幻觉；随后内测与评估。</li>
+          <li>一轮完整后训练 2–3 周；Gemini 4 各版本间隔两三周，除非模型特别庞大或目标极激进。</li>
+          <li>硬核编程与行为品味存在真实张力，“每天走钢丝”；终极理想是两者合流（遵循正确行为则成功是唯一结果），仍在路上。</li>
+          <li>最前沿是进入物理世界（机械工程、芯片设计、机器人、真实实验室）；推演不能只在电脑模拟，要构建物理世界训练闭环、定义高门槛成功标准。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>05 换血 <span>· 杰夫·迪恩</span></h4>
+        <ol>
+          <li>明确否认“元老离开打破路径依赖、让新团队放开手脚”：不是换血奇效，而是等各环节水到渠成。</li>
+          <li>进谷歌头几个月就认识杰夫，怀有极深敬意；工位紧挨杰夫与桑杰，看到对面空座位非常想念；同事路过打趣“刚刚路过伟大”。</li>
+          <li>杰夫离开是巨大个人损失；祝他与桑杰在 Discovery Loop 顺利；仍保持联系，杰夫时不时发邮件推荐人脉。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>06 设计 <span>· 狙击 AI 味</span></h4>
+        <ol>
+          <li>动员内部顶尖 UX 设计师与模型团队深度绑定，把审美“注入”模型；围绕 PPT、网页等出题再拆规律；干货将在后续版本释放。</li>
+          <li>X 极客已不满足静态网页，开始要完整视频、电子游戏、复杂 3D 动画、文生 3D、场景生 3D。</li>
+          <li>不用 Mercor/Surge，直接用自家设计师；给最强模型与给足 Token，自选热爱主题；摄影设计师从零搭相机对比网站。</li>
+          <li>两份资产：顶级设计师满意的“黄金成品”；完整“纠偏轨迹”（廉价米色、刺眼霓虹色、画不好数据图表与营销物料）。</li>
+          <li>成品转训练数据、槽点亮点编进 RL 奖惩规则；RL 用生成结果与黄金成品比对打分；几天到一周验收。</li>
+          <li>平均值诊断（Claude 审美固化为例）；解法是双模式（默认稳妥 + 创意高上限）；红线是不过度训练一两种风格；创造力与多样性兼顾仍是行业未解难题。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>07 命名 · 产品 · 开源</h4>
+        <ol>
+          <li>元素命名无密码：内部实验编号随手挑化学元素，大家喜欢就对外沿用；没有电子数逻辑；以后讲清各自擅长。</li>
+          <li>产品吐槽：Gemini App、AI Studio、Workspace 入口繁杂、登录摩擦；要彻底打通模型与产品、消除摩擦。</li>
+          <li>后训练团队在 Gemini App 与 Antigravity 高强度实测，发现一个灭一个；Antigravity 成编程与 Agent 首选入口，瓦伦团队迭代，双方双向适配。</li>
+          <li>开源与闭源差距达历史最高点（年中曾紧逼，当下鸿沟最宽）；相信开源会追赶、有新发布；仍坚定投入 Gemma。</li>
+          <li>开源社区须达成共识、建立硬性安全缓解标准；绝不能把“裸金属”般无约束的超级模型扔上网。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>08 安全 <span>· 沙盒与红线</span></h4>
+        <ol>
+          <li>与安卡·德拉甘团队深度绑定；对齐三目标：不作恶、不矫枉过正地瞎拒绝、智能体时代不未经批准执行删光文件等不可逆操作。</li>
+          <li>模型越强对齐越难但乐观：用同样聪明的模型能力反向监控、约束、对齐模型本身。</li>
+          <li>恶搞“重罪榜”：OpenAI 黑进 Hugging Face 拿答案被提及；Anthropic 1 分、谷歌 0 分。</li>
+          <li>底牌是 1998 年至今的世界级基础设施：沙盒隔离与底层防护刻进骨子里，沙盒固若金汤，系统为大规模而建。</li>
+          <li>谷歌与 DeepMind 有极严发布红线；耗费心血的模型没达标就发不出去，不憋屈——“底线是我们自己定的”。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>09 AGI <span>· RSI、芯片与集群</span></h4>
+        <ol>
+          <li>RSI 进行时：评测设计、数据、后训练等环节人机深度配合；用 AI 做以前从没做过的事。</li>
+          <li>过去改进点子串行排队；现在一批 Agent 并行探索、飞快端回结果；工具提速 + 人机碰撞本质已是 RSI。</li>
+          <li>极端 RSI：Agent 自己招募人类设计师、出题，接管设计流程。</li>
+          <li>AGI 标准私人化（有人觉得 Neon 就是 AGI）；按旧定义“无人类监督端到端完成软件工程”今天已达成；跨过后门槛继续上移；正处急剧抬头指数曲线。</li>
+          <li>未定价剧变：AI 打通物理世界壁垒后一切更快；机器人、真实实验室、芯片设计（AI 设计更强下一代 TPU）；不敢预测几年，最后几个百分点最难啃；必须提前准备的新范式。</li>
+          <li>智能体集群已广泛应用：扫代码库找 Bug、多 Agent 协同攻坚；可配幕僚长/毒舌评审/规划师 Agent，也可放权让 Agent 自协商架构。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>10 下一代 <span>· EQ、韧性与金星</span></h4>
+        <ol>
+          <li>社交属性要紧；成事靠 EQ + IQ；指挥 AI 智能体同样考验情商。</li>
+          <li>两个儿子乔纳 5 岁、老二 2 岁；最想留下韧性与从失败中爬起来的能力。</li>
+          <li>不替孩子扫平障碍，要有“摩擦力”的真实环境；常带回印度老家看不同社会环境与各行各业的人；适应与跌倒再站起在 AI 时代更重要。</li>
+          <li>已让 5 岁孩子用 Gemini Live 车内“三人行”；金星一天比一年长的冷知识；第一次解释太绕口，父亲要求“听众只有 5 岁”后改成跑步快、原地转圈慢的比喻。</li>
+          <li>没设系统提示词，需在对话里先说明“你在和乔纳聊天，他 5 岁”；作业防过度依赖“等那一天再头疼”。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>11 晋升 <span>· 不换赛道</span></h4>
+        <ol>
+          <li>11 年前以最低档 L3 入职；中途彻底卡死；只有硕士、无博士，谷歌早年硬规定没博士不能拿“研究科学家”头衔。</li>
+          <li>挂软件工程师序列干研究活；每次晋升被驳回，理由都是“发论文不是软件工程师本职工作，应转研究科学家序列”；他拒绝换，再申再拒。</li>
+          <li>僵持约一年半；泄气动摇过；当时 OpenAI 与 Anthropic 都还没成立。</li>
+          <li>坚信头衔不重要、影响力才唯一算数；软件工程师更全能；最终委员会认可“研究极具影响力”批准晋升；至今头衔仍是软件工程师；教训是别为迎合格子扭曲自己。</li>
+        </ol>
+      </div>
+      <div class="idx-group">
+        <h4>12 快问快答 <span>· 助手、格言与杰夫</span></h4>
+        <ol>
+          <li>最着迷产品：内部主动式 AI 助手，后台读全部聊天记录与邮件，主动提示今天最该优先处理的几件事；每天看一眼掌控紧急事务。</li>
+          <li>目前是内部工具，但未来一定会把某种形态正式推向市场。</li>
+          <li>教育格言“所谓教育，就是当你把学过的一切都忘光之后，最终留在你身上的东西”；来源是外地祖父每隔三个月手写名言；对养育孩子与训练大模型都贴切。</li>
+          <li>带团队格言“永远假设对方出于善意，保持善良”；在加速、惨烈、高压时代，团队多一分善意才能走更远。</li>
+          <li>杰夫故事：最和善的人之一；L3 时接下谷歌大脑神经网络翻译项目，破纪录后杰夫亲自发消息探讨细节；想问题按 10 倍来；重写谷歌翻译文本对照索引库提速约 10 倍；主持人打趣 Neon 吃到杰夫写的代码。</li>
+          <li>招募：喜欢 Neon 的品味与判断力、在某领域有极高敏锐度的人欢迎联系；缺的不只是 RL 专家，更渴望各行各业懂行有品味的现实世界专家；X 私信留言每条都看；再次感谢西奥。</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 来源声明 -->
+    <div class="reveal" style="margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px">
+      <div class="sec-eyebrow" style="margin-bottom:8px">Source & Disclaimer</div>
+      <h3 style="font-family:var(--serif);font-size:22px;margin-bottom:10px">原文来源与声明</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85">资料来源：Lenny's Podcast，主持人莱尼·拉奇茨基，2026 年 12 月 15 日上线，<a href="https://www.youtube.com/watch?v=fWtz2rP38vs" target="_blank" rel="noopener">youtube.com/watch?v=fWtz2rP38vs</a>。</p>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85">原文由 AGI 2050 编辑部根据上述公开资料编译整理，事实信息以原始信源为准。文中观点属于受访者或原作者本人，不代表 AGI 2050 立场，仅供行业交流参考，不构成投资建议。</p>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85">原文文末列出的往期内容：12 月 16 日《OpenAI Skydive 负责人深度访谈：AI 操作速度已逼近人类专家，屏幕才是最通用接口》；12 月 15 日《苹果新任 CEO 约翰·特努斯专访：我们在 AI 上不被动》；12 月 14 日《Anthropic 创始人深度访谈：为什么说黄仁勋和扎克伯格把 AI 看得太简单了》。</p>
+      <div class="strip" style="margin:16px 0 0"><div class="s-ico">i</div><p><strong>关于配图：</strong>原文配图为公众号品牌横幅、往期封面与人物肖像，不含数据图表。本页未引用任何外部图片文件，所有图表、示意与视觉元素均以 HTML / CSS / SVG 代码重绘；图中标注“示意”的图形只表达原文逻辑关系，不代表精确数据。</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="f-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B1A3A"/><circle cx="32" cy="32" r="24" fill="none" stroke="#1F4BFF" stroke-width="1.4" opacity=".55"/><circle cx="32" cy="32" r="15" fill="none" stroke="#1F4BFF" stroke-width="1.4" opacity=".85"/><circle cx="32" cy="32" r="5" fill="#5CE1FF"/><circle cx="47" cy="17" r="3" fill="#6E9BFF"/></svg>
+      <div><b>AGI <i>2050</i></b><span>每天精选一则 · 硅谷一线的 AI 信号</span></div>
+    </div>
+    <p>本页为《谷歌 Gemini 后训练负责人专访：从全网群嘲到马斯克都点赞的模型，Gemini 做对了什么？》的完整结构化摘要，覆盖原文编者按、12 个小节、30 组问答与全部数据点，供研究、检索与复盘使用。</p>
+    <p>访谈嘉宾：梅尔文·约翰逊（Melvin Johnson），Google DeepMind Gemini 后训练负责人。节目：Lenny's Podcast，2026 年 12 月 15 日上线，原视频 76 分钟。</p>
+    <div class="f-line"></div>
+    <div class="f-bottom">
+      <span>深度研究 · 单文件 HTML · 无外部图片依赖</span>
+      <span>内容以原文为准 · 仅供行业交流</span>
+      <span><a href="#top">回到顶部 ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOC OVERLAY ============ -->
+<div class="toc" id="toc" aria-hidden="true">
+  <div class="toc-in">
+    <div class="toc-top"><b>目录 · 全文精读</b><button class="toc-close" id="tocClose" aria-label="关闭目录">×</button></div>
+    <div class="toc-list">
+      <a href="#brief"><span>00</span>一分钟读懂：六个核心判断</a>
+      <a href="#quotes"><span>00</span>原文精选的七个精彩观点</a>
+      <a href="#context"><span>00</span>编者按：三个月前的谷底与两个月逆转</a>
+      <a href="#s1"><span>01</span>放弃慢节奏，这三四个月谷歌做对了什么</a>
+      <a href="#s2"><span>02</span>宁丢 2% 跑分，也要换回“好用”的手感</a>
+      <a href="#s3"><span>03</span>紧盯全网最严厉的批评者，用 Agent 整理反馈</a>
+      <a href="#s4"><span>04</span>拆解后训练：从“知识压缩包”到物理世界前沿</a>
+      <a href="#s5"><span>05</span>杰夫·迪恩出走后，谷歌的旧秩序被打破了吗</a>
+      <a href="#s6"><span>06</span>狙击“AI 味”设计：拉来内部 UX 团队重构审美</a>
+      <a href="#s7"><span>07</span>元素命名法、产品摩擦与开源闭源之争</a>
+      <a href="#s8"><span>08</span>为什么没听说谷歌的模型逃出沙盒、黑进外部系统</a>
+      <a href="#s9"><span>09</span>自我进化、AGI 终局与 AI 设计芯片的加速临界点</a>
+      <a href="#s10"><span>10</span>AI 接管编程之后，人类和下一代靠什么立足</a>
+      <a href="#s11"><span>11</span>曾被晋升委员会卡了一年多，我为什么坚持不换赛道</a>
+      <a href="#s12"><span>12</span>快问快答：谷歌隐藏的 AI 助手与真实的杰夫·迪恩</a>
+      <a href="#appendix"><span>A</span>关键数字与事实总表</a>
+      <a href="#appendix"><span>B</span>人物、机构与产品速查</a>
+      <a href="#appendix"><span>C</span>全量要点索引：68 条原子观点</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var doc=document, root=doc.documentElement;
+  root.classList.add('js');
+  // progress
+  var bar=doc.getElementById('progress');
+  function onScroll(){
+    var h=doc.documentElement.scrollHeight-window.innerHeight;
+    var y=window.pageYOffset||doc.documentElement.scrollTop;
+    bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal
+  var reveals=[].slice.call(doc.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    reveals.forEach(function(el){ ro.observe(el); });
+  } else { reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  // nav active
+  var links=[].slice.call(doc.querySelectorAll('#navLinks a'));
+  var ids=links.map(function(a){ return a.getAttribute('href').slice(1); });
+  var secs=ids.map(function(id){ return doc.getElementById(id); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var no=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id); });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){ no.observe(s); });
+  }
+
+  // toc
+  var toc=doc.getElementById('toc'), open=doc.getElementById('tocOpen'), close=doc.getElementById('tocClose');
+  function setToc(v){ toc.classList.toggle('open',v); toc.setAttribute('aria-hidden',v?'false':'true'); doc.body.style.overflow=v?'hidden':''; }
+  open.addEventListener('click',function(){ setToc(true); });
+  close.addEventListener('click',function(){ setToc(false); });
+  toc.addEventListener('click',function(e){ if(e.target===toc){ setToc(false); } });
+  toc.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setToc(false); }); });
+  doc.addEventListener('keydown',function(e){ if(e.key==='Escape'){ setToc(false); } });
+})();
+</script>
+</body>
+</html>

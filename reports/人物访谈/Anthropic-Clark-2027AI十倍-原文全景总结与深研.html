@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“明年，体感是今年的十倍”——Anthropic 联合创始人 Jack Clark 专访 · 原文全景总结与深研</title>
+<meta name="description" content="对公众号文章《Anthropic联合创始人：2027年AI加速是今年十倍，机器人技术和科研将被彻底颠覆》的完整观点提炼、逐段核对与背景深研。">
+<style>
+/* ========== 基础变量 ========== */
+:root{
+  --paper:#f4efe6;
+  --paper-2:#ece4d6;
+  --paper-3:#e4dac9;
+  --card:#fbf8f2;
+  --ink:#1d1a16;
+  --ink-2:#443d34;
+  --muted:#786d60;
+  --line:rgba(29,26,22,.13);
+  --line-strong:rgba(29,26,22,.24);
+  --accent:#b5532f;
+  --accent-deep:#8f2f2a;
+  --accent-soft:rgba(181,83,47,.1);
+  --teal:#1f5a55;
+  --teal-soft:rgba(31,90,85,.09);
+  --gold:#b8862b;
+  --blue:#2d5b86;
+  --dark:#191613;
+  --dark-2:#24201b;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular","SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  --radius:18px;
+  --shadow:0 14px 40px rgba(40,30,18,.08);
+  --shadow-sm:0 4px 16px rgba(40,30,18,.06);
+  --maxw:1140px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(181,83,47,.07), transparent 60%),
+    radial-gradient(1000px 700px at 100% 20%, rgba(31,90,85,.06), transparent 55%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.85;
+  letter-spacing:.01em;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(181,83,47,.22);}
+img,svg{max-width:100%;}
+a{color:var(--accent-deep);text-decoration:none;}
+a:hover{text-decoration:underline;text-underline-offset:3px;}
+p{margin:0 0 1em;}
+strong{font-weight:700;color:var(--ink);}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.serif{font-family:var(--serif);}
+.mono{font-family:var(--mono);}
+.muted{color:var(--muted);}
+.accent{color:var(--accent);}
+.teal{color:var(--teal);}
+.nowrap{white-space:nowrap;}
+
+/* ========== 顶部进度条 ========== */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--accent),#d98b4a 55%,var(--gold));
+  box-shadow:0 0 10px rgba(181,83,47,.5);
+  transition:width .08s linear;
+}
+
+/* ========== 导航 ========== */
+.site-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,239,230,.88);
+  backdrop-filter:saturate(1.2) blur(14px);
+  -webkit-backdrop-filter:saturate(1.2) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;height:60px;}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:var(--ink);text-decoration:none;}
+.brand:hover{text-decoration:none;}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--ink);color:#f4efe6;font-family:var(--serif);font-weight:700;font-size:16px;
+  letter-spacing:-.02em;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text b{font-size:13px;letter-spacing:.04em;}
+.brand-text span{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{
+  color:var(--ink-2);font-size:12.5px;padding:7px 10px;border-radius:99px;white-space:nowrap;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:rgba(29,26,22,.06);text-decoration:none;color:var(--ink);}
+.nav-links a.active{background:var(--ink);color:#f4efe6;}
+.nav-toggle{
+  flex-shrink:0;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  font-family:var(--sans);font-size:12.5px;padding:7px 13px;border-radius:99px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all .2s;
+}
+.nav-toggle:hover{border-color:var(--accent);color:var(--accent-deep);}
+.nav-toggle .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+body.article-only .nav-toggle{background:var(--accent);border-color:var(--accent);color:#fff;}
+body.article-only .nav-toggle .dot{background:#fff;}
+.mode-banner{
+  display:none;background:#fff6ef;border-bottom:1px solid rgba(181,83,47,.25);
+  color:#7c3418;font-size:13px;padding:9px 0;
+}
+body.article-only .mode-banner{display:block;}
+.mode-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.mode-banner button{
+  border:1px solid rgba(181,83,47,.4);background:transparent;color:#7c3418;border-radius:99px;
+  padding:3px 12px;font-size:12px;cursor:pointer;font-family:var(--sans);
+}
+body.article-only .ext-only,body.article-only .ext-box{display:none !important;}
+body.article-only .nav-ext{display:none;}
+
+/* ========== 封面 ========== */
+.hero{
+  position:relative;overflow:hidden;color:#f6f0e6;
+  background:
+    radial-gradient(900px 520px at 82% 18%, rgba(181,83,47,.28), transparent 62%),
+    radial-gradient(700px 500px at 8% 88%, rgba(184,134,43,.12), transparent 60%),
+    linear-gradient(160deg,#1b1714 0%,#211b16 55%,#171412 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center;padding:70px 0 46px;}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e0b98f;margin-bottom:22px;}
+.kicker::before{content:"";width:28px;height:1px;background:#c98a5d;}
+.hero h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.9rem);
+  line-height:1.08;letter-spacing:-.02em;margin:0 0 22px;color:#fbf6ec;
+}
+.hero h1 .hl{color:#e58e5d;position:relative;display:inline-block;}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:.05em;bottom:.06em;height:.09em;background:rgba(229,142,93,.35);border-radius:99px;}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.05rem,1.6vw,1.32rem);line-height:1.65;color:#e9dfd0;margin:0 0 16px;max-width:600px;}
+.hero-desc{font-size:14.5px;line-height:1.85;color:#bdb1a1;max-width:590px;margin:0 0 14px;}
+.hero-source{font-size:12px;line-height:1.7;color:#9d8f7d;max-width:590px;margin:0 0 22px;padding-left:12px;border-left:2px solid rgba(229,142,93,.55);}
+.hero-source b{color:#c9b9a5;font-weight:500;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.4;
+  padding:5px 11px;border-radius:99px;border:1px solid rgba(246,240,230,.18);
+  background:rgba(246,240,230,.06);color:#d8cbba;white-space:nowrap;
+}
+.chip b{color:#f6f0e6;font-weight:600;}
+.chip .sep{opacity:.4;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;
+  font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .22s;
+  font-family:var(--sans);text-decoration:none;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px);}
+.btn-primary{background:#e58e5d;color:#1b1511;box-shadow:0 10px 26px rgba(229,142,93,.25);}
+.btn-primary:hover{background:#f0a274;}
+.btn-ghost{background:transparent;color:#f1e8da;border-color:rgba(246,240,230,.26);}
+.btn-ghost:hover{border-color:#e58e5d;color:#f6d2b8;}
+
+/* 封面插画 */
+.art-shell{position:relative;}
+.art-frame{
+  position:relative;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 34px 80px rgba(0,0,0,.46),0 0 0 8px rgba(255,255,255,.03);
+  background:#2a211b;
+  transform:rotate(.6deg);
+}
+.art-frame svg{display:block;width:100%;height:auto;}
+.art-caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:11px;color:#9c8f7e;font-family:var(--mono);letter-spacing:.04em;}
+.art-badge{
+  position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.32);line-height:1;
+}
+.art-badge.b1{
+  top:-18px;right:-10px;width:92px;height:92px;background:#e58e5d;color:#1b1511;
+  transform:rotate(7deg);border:1px solid rgba(255,255,255,.25);
+}
+.art-badge.b1 b{font-family:var(--serif);font-size:34px;letter-spacing:-.03em;}
+.art-badge.b1 span{font-size:9.5px;font-family:var(--mono);letter-spacing:.12em;margin-top:5px;opacity:.8;}
+.art-badge.b2{
+  left:-18px;bottom:34px;padding:10px 14px;background:rgba(25,22,19,.82);color:#f4eadb;
+  border:1px solid rgba(255,255,255,.16);transform:rotate(-4deg);align-items:flex-start;gap:4px;
+}
+.art-badge.b2 b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#e58e5d;}
+.art-badge.b2 span{font-family:var(--serif);font-size:15px;}
+
+/* 数据条 */
+.hero-stats{position:relative;z-index:2;border-top:1px solid rgba(246,240,230,.14);padding:24px 0 34px;}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.stat{
+  padding:16px 16px 14px;border-radius:14px;background:rgba(246,240,230,.045);
+  border:1px solid rgba(246,240,230,.1);transition:background .25s,transform .25s;
+}
+.stat:hover{background:rgba(246,240,230,.08);transform:translateY(-2px);}
+.stat .num{font-family:var(--serif);font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1;color:#f5c39e;letter-spacing:-.02em;}
+.stat .num small{font-size:.5em;margin-left:2px;color:#d9b28d;}
+.stat .lab{font-size:12px;color:#f1e8da;margin-top:8px;line-height:1.5;}
+.stat .sub{font-size:10.5px;color:#9f9180;margin-top:3px;line-height:1.45;}
+
+/* ========== 通用版式 ========== */
+.section{padding:84px 0;position:relative;}
+.section.band{background:linear-gradient(180deg,rgba(236,228,214,.72),rgba(236,228,214,.38));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.section.dark-band{background:linear-gradient(160deg,#1c1815,#231d18);color:#f1e8da;}
+.sec-head{margin-bottom:38px;max-width:900px;}
+.sec-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.sec-eyebrow::after{content:"";flex:1;max-width:80px;height:1px;background:currentColor;opacity:.45;}
+.dark-band .sec-eyebrow{color:#e58e5d;}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,3.3vw,2.65rem);line-height:1.28;letter-spacing:-.01em;margin:0 0 14px;}
+.sec-lede{font-size:16px;line-height:1.9;color:var(--ink-2);margin:0;max-width:820px;}
+.dark-band .sec-lede{color:#c8bcab;}
+.sub-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:52px 0 20px;}
+.sub-head .idx{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;padding-top:5px;}
+.sub-head h3{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.35;margin:0;font-weight:700;}
+.sub-head .badge{margin-left:auto;}
+
+/* 标签 */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:var(--mono);letter-spacing:.06em;padding:4px 10px;border-radius:99px;line-height:1.4;white-space:nowrap;vertical-align:middle;}
+.b-article{background:var(--accent-soft);color:#8a3a1c;border:1px solid rgba(181,83,47,.24);}
+.b-ext{background:var(--teal-soft);color:var(--teal);border:1px solid rgba(31,90,85,.24);}
+.b-gold{background:rgba(184,134,43,.12);color:#7d5a15;border:1px solid rgba(184,134,43,.28);}
+.b-dark{background:rgba(246,240,230,.1);color:#e9d8c2;border:1px solid rgba(246,240,230,.18);}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow-sm);}
+.card.soft{background:rgba(251,248,242,.68);box-shadow:none;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+
+/* 核心速览 */
+.thesis{
+  position:relative;background:linear-gradient(135deg,#211b16 0%,#2b221b 100%);color:#f7efe2;
+  border-radius:22px;padding:34px 38px 32px;margin-bottom:26px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(30,22,14,.18);
+}
+.thesis::before{content:"“";position:absolute;right:40px;top:-4px;font-family:Georgia,"Times New Roman",serif;font-size:160px;color:rgba(229,142,93,.14);line-height:1;}
+.thesis .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#e58e5d;text-transform:uppercase;margin-bottom:12px;}
+.thesis p{font-family:var(--serif);font-size:clamp(1.22rem,2.2vw,1.72rem);line-height:1.62;margin:0;color:#fbf5ea;position:relative;z-index:1;max-width:920px;}
+.thesis p em{font-style:normal;color:#f0a274;}
+.thesis .by{margin-top:16px;font-size:12px;color:#a99984;font-family:var(--mono);letter-spacing:.04em;}
+.judge-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.judge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.judge:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(181,83,47,.32);}
+.judge .n{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.1em;}
+.judge h4{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0;font-weight:700;}
+.judge p{font-size:13px;line-height:1.75;color:var(--ink-2);margin:0;}
+.judge .k{font-size:11.5px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);}
+
+/* 原文精读 */
+.reading-block{margin-bottom:28px;}
+.article-card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:6px 18px 18px 6px;padding:26px 30px 24px;box-shadow:var(--shadow-sm);
+}
+.article-card .ac-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.article-card .ac-top .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;}
+.article-card h4{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.4;margin:0 0 12px;}
+.article-card p{font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 .8em;}
+.article-card p:last-child{margin-bottom:0;}
+.article-card ul{margin:0 0 .8em;padding-left:1.25em;}
+.article-card li{font-size:15px;line-height:1.9;color:var(--ink-2);margin-bottom:.35em;}
+.article-card li::marker{color:var(--accent);}
+.article-card .lead-in{font-weight:700;color:var(--ink);}
+.point-list{list-style:none;padding:0;margin:0;counter-reset:pt;}
+.point-list li{position:relative;padding-left:34px;margin-bottom:12px;font-size:15px;line-height:1.9;color:var(--ink-2);}
+.point-list li::before{
+  counter-increment:pt;content:counter(pt,decimal-leading-zero);
+  position:absolute;left:0;top:4px;font-family:var(--mono);font-size:10px;color:var(--accent);
+  border:1px solid rgba(181,83,47,.3);border-radius:6px;padding:1px 4px;line-height:1.4;background:var(--accent-soft);
+}
+.point-list li b{color:var(--ink);}
+.quote{
+  margin:20px 0 0;padding:18px 22px;border-radius:12px;background:linear-gradient(135deg,rgba(181,83,47,.075),rgba(184,134,43,.06));
+  border:1px solid rgba(181,83,47,.16);
+}
+.quote p{font-family:var(--serif);font-size:17px;line-height:1.7;color:#5a2a16;margin:0;}
+.quote .qsrc{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:#9a6a52;letter-spacing:.05em;}
+.ext-box{
+  margin-top:16px;background:linear-gradient(160deg,rgba(31,90,85,.075),rgba(31,90,85,.035));
+  border:1px dashed rgba(31,90,85,.34);border-radius:14px;padding:18px 22px 16px;
+}
+.ext-box .eb-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;}
+.ext-box .eb-top::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--teal);transform:rotate(45deg);}
+.ext-box p{font-size:14px;line-height:1.9;color:#284b47;margin:0 0 .65em;}
+.ext-box p:last-child{margin-bottom:0;}
+.ext-box b{color:#173f3b;}
+
+/* 覆盖核对表 */
+.table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);-webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7;}
+thead th{
+  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;padding:14px 16px;background:rgba(29,26,22,.035);border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+tbody td{padding:13px 16px;border-bottom:1px solid rgba(29,26,22,.07);vertical-align:top;color:var(--ink-2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:rgba(181,83,47,.035);}
+td .code{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:5px;white-space:nowrap;}
+td.loc{font-family:var(--mono);font-size:11.5px;color:var(--teal);white-space:nowrap;}
+.coverage-note{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12.5px;color:var(--muted);}
+.coverage-note .bar{flex:1;height:5px;border-radius:99px;background:rgba(29,26,22,.08);overflow:hidden;max-width:220px;}
+.coverage-note .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;}
+
+/* 论证图谱 */
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px;}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);}
+.lane .lh{display:flex;align-items:center;gap:9px;margin-bottom:14px;}
+.lane .lh .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(181,83,47,.13);}
+.lane.l2 .lh .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(184,134,43,.15);}
+.lane.l3 .lh .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(31,90,85,.13);}
+.lane .lh h4{font-family:var(--serif);font-size:18px;margin:0;font-weight:700;}
+.lane .lh span{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;}
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;}
+.chain li{position:relative;padding:11px 12px 11px 14px;border-radius:10px;background:rgba(29,26,22,.032);font-size:13px;line-height:1.7;color:var(--ink-2);}
+.chain li + li{margin-top:20px;}
+.chain li + li::before{
+  content:"↓";position:absolute;left:20px;top:-19px;font-size:13px;color:var(--muted);font-family:var(--mono);
+}
+.chain li b{color:var(--ink);}
+.chain li.final{background:rgba(181,83,47,.1);border:1px solid rgba(181,83,47,.24);color:#6b2f17;font-weight:600;}
+.lane.l2 .chain li.final{background:rgba(184,134,43,.12);border-color:rgba(184,134,43,.28);color:#6a4a10;}
+.lane.l3 .chain li.final{background:rgba(31,90,85,.1);border-color:rgba(31,90,85,.26);color:#173f3b;}
+.tension-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;}
+.tension{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+.tension .tt{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:8px;}
+.tension .tt i{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.06em;}
+.tension p{font-size:13.5px;line-height:1.8;color:var(--ink-2);margin:0;}
+.open-callout{
+  margin-top:18px;background:#fff8f1;border:1px solid rgba(181,83,47,.22);border-radius:16px;padding:20px 24px;
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+}
+.open-callout .oc-ico{width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;}
+.open-callout h4{margin:0 0 5px;font-family:var(--serif);font-size:17px;}
+.open-callout p{margin:0;font-size:13.5px;line-height:1.8;color:#6b4a3a;}
+
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ============ 导航 ============ -->
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">深</span>
+      <span class="brand-text"><b>原文全景总结</b><span>DEEP READING · 2026.12</span></span>
+    </a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview" class="active">核心速览</a>
+      <a href="#close-reading">原文精读</a>
+      <a href="#argument-map">论证图谱</a>
+      <a href="#concepts" class="nav-ext">概念解码</a>
+      <a href="#interview-extra" class="nav-ext">访谈补遗</a>
+      <a href="#fact-check" class="nav-ext">事实核验</a>
+      <a href="#stakeholders" class="nav-ext">立场地图</a>
+      <a href="#timeline" class="nav-ext">时间线</a>
+      <a href="#critique" class="nav-ext">评析</a>
+      <a href="#takeaway">一页纸</a>
+    </nav>
+    <button class="nav-toggle" id="modeToggle" type="button" aria-pressed="false" title="切换：只看公众号原文总结 / 查看完整深研">
+      <span class="dot"></span><span id="modeToggleText">只看原文总结</span>
+    </button>
+  </div>
+</header>
+<div class="mode-banner">
+  <div class="wrap">
+    <span><b>原文模式</b>：当前只保留公众号文章本身的观点与结构，已隐藏「概念解码、访谈补遗、事实核验、立场地图、时间线、评析」等拓展章节，以及文内的「深研解读」框。</span>
+    <button type="button" id="bannerRestore">恢复完整深研</button>
+  </div>
+</div>
+
+<!-- ============ 封面 ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="kicker">Deep Research · 原文全景总结</div>
+      <h1>“明年，体感是<br>今年的<span class="hl">十倍</span>”</h1>
+      <p class="hero-sub">Anthropic 联合创始人 Jack Clark 天空新闻专访<br>全文观点提炼 · 逐段核对 · 背景深研</p>
+      <p class="hero-desc">一篇约 1,600 字的公众号速记，压缩了一场 25 分钟专访里的七个议题。本报告先逐条还原原文全部观点，再用原始访谈、权威报道与背景资料交叉核验——哪些是克拉克的原话，哪些是标题的放大，哪些是原文没展开的潜台词。</p>
+      <p class="hero-source"><b>原文标题</b>　《Anthropic联合创始人：2027年AI加速是今年十倍，机器人技术和科研将被彻底颠覆》</p>
+      <div class="hero-meta">
+        <span class="chip">原文公众号 <b>AI寒武纪</b></span>
+        <span class="chip">作者 <b>心兰</b></span>
+        <span class="chip">发布 <b>2026-12-16 23:34</b></span>
+        <span class="chip">原始来源 <b>Sky News · 2026-12-15</b></span>
+        <span class="chip">报告 <b>2026-12-17</b></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#overview">开始阅读 <span aria-hidden="true">→</span></a>
+        <button class="btn btn-ghost" id="heroToggle" type="button">切换为「只看原文总结」</button>
+      </div>
+    </div>
+
+    <div class="art-shell">
+      <div class="art-badge b1"><b>10×</b><span>2027 FEEL</span></div>
+      <div class="art-frame">
+        <!-- 原文唯一配图（Jack Clark 专访画面）的内联 SVG 矢量重绘：无外部图片依赖 -->
+        <svg viewBox="0 0 1080 566" role="img" aria-label="插画：Jack Clark 坐在室内接受专访，左侧有暖光台灯与边桌，身后是白色木门与红色门，右侧是窗帘与绿植">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d9c7ae"/><stop offset=".55" stop-color="#c8b295"/><stop offset="1" stop-color="#a98f73"/>
+            </linearGradient>
+            <linearGradient id="redDoor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8d312b"/><stop offset=".5" stop-color="#76231f"/><stop offset="1" stop-color="#4c1513"/>
+            </linearGradient>
+            <linearGradient id="whiteDoor" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f1ede4"/><stop offset=".72" stop-color="#e3ded3"/><stop offset="1" stop-color="#bdb6a9"/>
+            </linearGradient>
+            <linearGradient id="windowGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c9d4d6"/><stop offset=".45" stop-color="#a9b9bf"/><stop offset="1" stop-color="#7f949d"/>
+            </linearGradient>
+            <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a2d24"/><stop offset="1" stop-color="#1f1813"/>
+            </linearGradient>
+            <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8d6a33"/><stop offset=".5" stop-color="#e8c47c"/><stop offset="1" stop-color="#9c7738"/>
+            </linearGradient>
+            <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc86b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#f4dfb2"/><stop offset="1" stop-color="#c99e62"/>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0c3a4"/><stop offset=".55" stop-color="#dca184"/><stop offset="1" stop-color="#b97a5f"/>
+            </linearGradient>
+            <linearGradient id="blazerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4b5052"/><stop offset=".5" stop-color="#34393c"/><stop offset="1" stop-color="#222628"/>
+            </linearGradient>
+            <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#dbe6f2"/><stop offset=".6" stop-color="#b9cbe0"/><stop offset="1" stop-color="#93aac5"/>
+            </linearGradient>
+            <pattern id="plaid" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+              <rect width="34" height="34" fill="none"/>
+              <rect x="0" y="0" width="34" height="2.2" fill="#8b9193" opacity=".32"/>
+              <rect x="0" y="15" width="34" height="1.4" fill="#a9adae" opacity=".26"/>
+              <rect x="0" y="0" width="2.2" height="34" fill="#8b9193" opacity=".28"/>
+              <rect x="15" y="0" width="1.4" height="34" fill="#a9adae" opacity=".22"/>
+            </pattern>
+            <radialGradient id="vignette" cx=".5" cy=".45" r=".78">
+              <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/>
+            </radialGradient>
+            <linearGradient id="floorShadow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 背景墙 -->
+          <rect width="1080" height="566" fill="url(#wallGrad)"/>
+          <!-- 左侧暖光墙面 -->
+          <rect x="0" y="0" width="255" height="566" fill="#c7ae8c" opacity=".55"/>
+
+          <!-- 左上装饰画 -->
+          <g transform="translate(26,8)">
+            <rect x="0" y="0" width="152" height="100" rx="2" fill="#2f2117"/>
+            <rect x="7" y="7" width="138" height="86" fill="#d8c8ae"/>
+            <rect x="13" y="13" width="126" height="74" fill="#c9b89d"/>
+            <path d="M24 78 Q38 34 54 56 Q70 28 88 60 Q104 42 124 70 L124 82 L24 82 Z" fill="#27364a"/>
+            <path d="M34 78 Q46 48 60 66 Q78 46 96 68 L96 82 L34 82 Z" fill="#5b7a93" opacity=".8"/>
+            <path d="M72 22 Q84 12 96 26 Q112 18 118 38 Q104 54 88 44 Q78 52 72 38 Z" fill="#9c3b2c"/>
+            <circle cx="46" cy="34" r="10" fill="#e9dcc5"/>
+            <path d="M20 18 L132 18" stroke="#efe4d2" stroke-width="3" opacity=".5"/>
+          </g>
+
+          <!-- 白色木门 -->
+          <g>
+            <rect x="252" y="0" width="246" height="566" fill="url(#whiteDoor)"/>
+            <rect x="252" y="0" width="10" height="566" fill="#b7afa1" opacity=".65"/>
+            <rect x="486" y="0" width="14" height="566" fill="#8d8578" opacity=".5"/>
+            <g fill="none" stroke="#c8c1b4" stroke-width="3">
+              <rect x="276" y="28" width="92" height="196" rx="2"/>
+              <rect x="388" y="28" width="86" height="196" rx="2"/>
+              <rect x="276" y="258" width="92" height="270" rx="2"/>
+              <rect x="388" y="258" width="86" height="270" rx="2"/>
+            </g>
+            <g fill="none" stroke="#f6f2ea" stroke-width="2" opacity=".75">
+              <path d="M282 34 H362 V218 H282 Z"/>
+              <path d="M394 34 H468 V218 H394 Z"/>
+              <path d="M282 264 H362 V522 H282 Z"/>
+              <path d="M394 264 H468 V522 H394 Z"/>
+            </g>
+            <!-- 黄铜门把 -->
+            <circle cx="268" cy="226" r="8" fill="#7b5a2a"/><circle cx="267" cy="225" r="5" fill="url(#brass)"/>
+            <circle cx="282" cy="244" r="6" fill="#7b5a2a"/><circle cx="281" cy="243" r="3.5" fill="url(#brass)"/>
+            <rect x="258" y="300" width="5" height="34" rx="2" fill="#8b6a3a" opacity=".65"/>
+          </g>
+
+          <!-- 红色门 -->
+          <g>
+            <rect x="500" y="0" width="196" height="566" fill="url(#redDoor)"/>
+            <rect x="500" y="0" width="8" height="566" fill="#3a100f" opacity=".55"/>
+            <rect x="512" y="24" width="70" height="230" fill="none" stroke="#a3483f" stroke-width="2" opacity=".5"/>
+            <rect x="596" y="24" width="76" height="230" fill="none" stroke="#a3483f" stroke-width="2" opacity=".4"/>
+            <rect x="512" y="286" width="70" height="250" fill="none" stroke="#a3483f" stroke-width="2" opacity=".35"/>
+            <circle cx="578" cy="252" r="7" fill="#c79a52" opacity=".8"/>
+          </g>
+
+          <!-- 右侧窗户与纱帘 -->
+          <g>
+            <rect x="760" y="0" width="320" height="566" fill="url(#windowGrad)"/>
+            <g opacity=".55">
+              <rect x="780" y="0" width="18" height="566" fill="#e9eeee"/>
+              <rect x="812" y="0" width="9" height="566" fill="#dbe4e6"/>
+              <rect x="838" y="0" width="26" height="566" fill="#eef2f2"/>
+              <rect x="880" y="0" width="10" height="566" fill="#d6e0e3"/>
+              <rect x="912" y="0" width="22" height="566" fill="#e7eeee"/>
+              <rect x="952" y="0" width="12" height="566" fill="#d2dde0"/>
+              <rect x="986" y="0" width="24" height="566" fill="#e9efef"/>
+              <rect x="1026" y="0" width="10" height="566" fill="#c9d6da"/>
+            </g>
+            <g opacity=".25" stroke="#fff" stroke-width="1">
+              <path d="M795 0 V566"/><path d="M850 0 V566"/><path d="M900 0 V566"/><path d="M945 0 V566"/><path d="M1000 0 V566"/>
+            </g>
+            <rect x="760" y="0" width="12" height="566" fill="#6f6253" opacity=".5"/>
+          </g>
+
+          <!-- 右侧绿植 -->
+          <g>
+            <path d="M1012 470 Q1000 360 960 270 Q990 320 1010 400 Q1018 300 1002 190 Q1030 300 1024 410 Q1048 320 1066 240 Q1052 350 1032 470 Z" fill="#23372c"/>
+            <g fill="#2d4a3a">
+              <ellipse cx="948" cy="150" rx="26" ry="44" transform="rotate(-32 948 150)"/>
+              <ellipse cx="996" cy="112" rx="24" ry="40" transform="rotate(18 996 112)"/>
+              <ellipse cx="1042" cy="168" rx="24" ry="42" transform="rotate(38 1042 168)"/>
+              <ellipse cx="916" cy="232" rx="22" ry="36" transform="rotate(-48 916 232)"/>
+              <ellipse cx="982" cy="236" rx="25" ry="40" transform="rotate(12 982 236)"/>
+              <ellipse cx="1052" cy="270" rx="22" ry="36" transform="rotate(44 1052 270)"/>
+              <ellipse cx="936" cy="322" rx="20" ry="34" transform="rotate(-38 936 322)"/>
+              <ellipse cx="1002" cy="330" rx="22" ry="36" transform="rotate(22 1002 330)"/>
+              <ellipse cx="1058" cy="366" rx="20" ry="32" transform="rotate(52 1058 366)"/>
+            </g>
+            <g fill="#3d5f4b" opacity=".75">
+              <ellipse cx="960" cy="170" rx="9" ry="24" transform="rotate(-32 960 170)"/>
+              <ellipse cx="1002" cy="126" rx="8" ry="22" transform="rotate(18 1002 126)"/>
+              <ellipse cx="1040" cy="190" rx="8" ry="22" transform="rotate(38 1040 190)"/>
+              <ellipse cx="990" cy="252" rx="8" ry="22" transform="rotate(12 990 252)"/>
+              <ellipse cx="946" cy="336" rx="7" ry="20" transform="rotate(-38 946 336)"/>
+            </g>
+            <!-- 藤编篮 -->
+            <path d="M1004 442 H1080 V566 H1018 Q1006 512 1004 442 Z" fill="#8a5b34"/>
+            <path d="M1004 442 H1080 V462 H1006 Z" fill="#a06d42"/>
+            <g stroke="#5f3c20" stroke-width="2" opacity=".55" fill="none">
+              <path d="M1008 478 H1080"/><path d="M1011 496 H1080"/><path d="M1014 514 H1080"/><path d="M1017 532 H1080"/><path d="M1020 550 H1080"/>
+              <path d="M1032 462 V566"/><path d="M1050 462 V566"/><path d="M1068 462 V566"/>
+            </g>
+          </g>
+
+          <!-- 左侧边桌 -->
+          <g>
+            <ellipse cx="180" cy="566" rx="220" ry="22" fill="url(#floorShadow)"/>
+            <rect x="0" y="316" width="372" height="17" rx="3" fill="url(#tableGrad)"/>
+            <rect x="0" y="316" width="372" height="4" fill="#6b5543" opacity=".6"/>
+            <rect x="6" y="333" width="340" height="92" fill="#2a2019"/>
+            <rect x="18" y="344" width="150" height="66" rx="2" fill="#33261e" stroke="#4b392d" stroke-width="1.5"/>
+            <rect x="184" y="344" width="150" height="66" rx="2" fill="#33261e" stroke="#4b392d" stroke-width="1.5"/>
+            <circle cx="93" cy="377" r="5" fill="#b48a4c"/><circle cx="259" cy="377" r="5" fill="#b48a4c"/>
+            <rect x="18" y="424" width="16" height="142" fill="#211812"/>
+            <rect x="320" y="424" width="16" height="142" fill="#1b130f"/>
+            <rect x="110" y="424" width="10" height="120" fill="#1b130f" opacity=".7"/>
+            <!-- 台灯 -->
+            <ellipse cx="178" cy="314" rx="42" ry="8" fill="#1a130e" opacity=".55"/>
+            <ellipse cx="178" cy="311" rx="34" ry="7" fill="url(#brass)"/>
+            <rect x="174" y="172" width="8" height="140" fill="url(#brass)"/>
+            <circle cx="178" cy="212" r="165" fill="url(#lampGlow)"/>
+            <path d="M112 186 Q178 140 244 186 L228 198 Q178 170 128 198 Z" fill="url(#shadeGrad)"/>
+            <path d="M132 156 Q178 122 224 156 L214 166 Q178 144 142 166 Z" fill="url(#shadeGrad)"/>
+            <circle cx="178" cy="190" r="25" fill="#fff2c8" opacity=".95"/>
+            <ellipse cx="178" cy="196" rx="16" ry="12" fill="#fffbe9"/>
+          </g>
+
+          <!-- 人物阴影 -->
+          <ellipse cx="700" cy="548" rx="250" ry="34" fill="#000" opacity=".28"/>
+
+          <!-- Jack Clark 矢量人物 -->
+          <g>
+            <!-- 西装躯干 -->
+            <path d="M474 566 L494 430 Q506 342 572 300 L636 266 L748 252 L834 278 Q902 310 922 404 L958 566 Z" fill="url(#blazerGrad)"/>
+            <path d="M474 566 L494 430 Q506 342 572 300 L636 266 L748 252 L834 278 Q902 310 922 404 L958 566 Z" fill="url(#plaid)"/>
+            <!-- 衬衫 -->
+            <path d="M646 258 L742 252 L752 356 L724 500 L654 500 L630 360 Z" fill="url(#shirtGrad)"/>
+            <path d="M676 286 L710 286 L716 500 L668 500 Z" fill="#c8d8ea" opacity=".55"/>
+            <g fill="#f2f6fb" opacity=".85">
+              <circle cx="693" cy="336" r="3.2"/><circle cx="693" cy="382" r="3.2"/><circle cx="693" cy="428" r="3.2"/><circle cx="693" cy="472" r="3.2"/>
+            </g>
+            <!-- 衬衫领 -->
+            <path d="M646 252 L678 286 L654 314 L630 272 Z" fill="#e8f0f8"/>
+            <path d="M738 250 L706 286 L730 314 L754 270 Z" fill="#dbe7f3"/>
+            <path d="M678 286 L706 286 L693 304 Z" fill="#a9bfd6"/>
+            <!-- 脖子 -->
+            <path d="M646 214 L738 208 L740 262 L706 292 L678 292 L640 262 Z" fill="url(#skinGrad)"/>
+            <path d="M652 228 Q690 252 734 224 L734 246 Q690 268 650 250 Z" fill="#a9684f" opacity=".45"/>
+            <!-- 左右翻领 -->
+            <path d="M638 264 L584 302 L620 354 L606 368 L650 512 L656 336 L670 300 Z" fill="#2a2e31"/>
+            <path d="M742 252 L804 282 L770 340 L786 354 L726 508 L726 330 L712 294 Z" fill="#303539"/>
+            <path d="M638 264 L670 300 L656 336" fill="none" stroke="#5d6467" stroke-width="1.5" opacity=".7"/>
+            <path d="M742 252 L712 294 L726 330" fill="none" stroke="#6a7174" stroke-width="1.5" opacity=".7"/>
+            <!-- 领夹麦克风 -->
+            <g transform="rotate(18 622 332)">
+              <rect x="614" y="318" width="15" height="28" rx="4" fill="#151515"/>
+              <rect x="618" y="322" width="7" height="12" rx="2" fill="#3b3b3b"/>
+              <path d="M621 346 Q615 382 632 410" fill="none" stroke="#161616" stroke-width="2" opacity=".8"/>
+            </g>
+            <!-- 左臂（画面左） -->
+            <path d="M500 372 Q506 456 568 500 L630 536 L650 492 L596 452 Q566 410 560 348 Z" fill="#34393c"/>
+            <path d="M500 372 Q506 456 568 500 L630 536 L650 492 L596 452 Q566 410 560 348 Z" fill="url(#plaid)" opacity=".8"/>
+            <!-- 右臂（画面右） -->
+            <path d="M896 374 Q896 462 836 506 L772 536 L752 492 L808 454 Q842 408 842 346 Z" fill="#2e3336"/>
+            <path d="M896 374 Q896 462 836 506 L772 536 L752 492 L808 454 Q842 408 842 346 Z" fill="url(#plaid)" opacity=".8"/>
+            <!-- 袖口 -->
+            <path d="M626 520 L652 482 L676 496 L652 542 Z" fill="#d9e5f1"/>
+            <path d="M770 522 L748 482 L724 496 L748 542 Z" fill="#cfdeec"/>
+            <!-- 双手交握 -->
+            <path d="M628 498 Q646 470 682 464 L722 472 Q744 486 748 510 Q740 542 704 546 Q664 550 638 530 Z" fill="url(#skinGrad)"/>
+            <path d="M770 500 Q752 474 714 468 L682 480 Q664 498 672 520 Q690 548 726 544 Q756 536 770 514 Z" fill="#e2ac8d"/>
+            <!-- 手指分界与关节 -->
+            <g fill="none" stroke="#9d624b" stroke-width="2.2" stroke-linecap="round" opacity=".72">
+              <path d="M668 492 Q700 486 730 496"/>
+              <path d="M662 506 Q700 500 736 512"/>
+              <path d="M668 520 Q704 514 734 526"/>
+              <path d="M684 534 Q710 528 730 536"/>
+              <path d="M704 478 Q686 488 678 500"/>
+              <path d="M734 486 Q754 494 760 508"/>
+            </g>
+            <g fill="#f6d3bd" opacity=".5">
+              <ellipse cx="702" cy="484" rx="13" ry="4" transform="rotate(-8 702 484)"/>
+              <ellipse cx="706" cy="500" rx="14" ry="4" transform="rotate(-5 706 500)"/>
+              <ellipse cx="708" cy="516" rx="12" ry="4" transform="rotate(-2 708 516)"/>
+            </g>
+            <!-- 头部 -->
+            <g>
+              <!-- 耳朵 -->
+              <ellipse cx="742" cy="160" rx="12" ry="20" fill="#d79b7e" transform="rotate(8 742 160)"/>
+              <path d="M740 150 Q748 158 742 170" fill="none" stroke="#a96b53" stroke-width="2" opacity=".6"/>
+              <!-- 脸 -->
+              <path d="M622 122 Q620 78 674 66 Q734 64 746 122 Q750 164 734 196 Q716 230 686 236 Q654 238 634 206 Q618 176 622 122 Z" fill="url(#skinGrad)"/>
+              <!-- 脸颊与下颌阴影 -->
+              <path d="M642 196 Q668 226 704 220 Q724 206 734 180 Q726 214 692 234 Q660 232 642 210 Z" fill="#9e5d47" opacity=".35"/>
+              <ellipse cx="650" cy="176" rx="18" ry="12" fill="#d98368" opacity=".25"/>
+              <!-- 头发 -->
+              <path d="M618 134 Q604 82 640 50 Q684 22 730 46 Q764 68 758 126 Q750 112 742 100 Q724 78 694 84 Q660 78 640 102 Q630 116 626 138 Z" fill="#3b2a21"/>
+              <path d="M632 86 Q658 58 696 58 Q730 60 746 88 Q720 74 692 78 Q660 74 640 96 Z" fill="#4d372b" opacity=".85"/>
+              <path d="M744 108 Q754 132 744 160 Q742 132 732 116 Z" fill="#2e2019"/>
+              <path d="M642 78 Q668 50 704 50 Q730 54 746 78" fill="none" stroke="#5b4335" stroke-width="3" opacity=".55"/>
+              <path d="M628 104 Q644 76 674 68" fill="none" stroke="#5b4335" stroke-width="2.4" opacity=".45"/>
+              <path d="M712 62 Q736 78 746 104" fill="none" stroke="#2b1d16" stroke-width="2.4" opacity=".5"/>
+              <!-- 眉毛 -->
+              <path d="M636 134 Q650 126 666 132" fill="none" stroke="#4a3328" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M686 132 Q702 124 718 132" fill="none" stroke="#4a3328" stroke-width="4.2" stroke-linecap="round"/>
+              <!-- 眼睛 -->
+              <ellipse cx="652" cy="146" rx="7.5" ry="4.2" fill="#2a1d17"/>
+              <ellipse cx="700" cy="146" rx="7.5" ry="4.2" fill="#2a1d17"/>
+              <circle cx="654" cy="145" r="1.6" fill="#fff" opacity=".75"/>
+              <circle cx="702" cy="145" r="1.6" fill="#fff" opacity=".75"/>
+              <path d="M644 141 Q652 137 660 141" fill="none" stroke="#3a261d" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+              <path d="M692 141 Q700 137 708 141" fill="none" stroke="#3a261d" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+              <path d="M642 146 Q652 140 662 146" fill="none" stroke="#8d5743" stroke-width="1.4" opacity=".6"/>
+              <path d="M690 146 Q700 140 710 146" fill="none" stroke="#8d5743" stroke-width="1.4" opacity=".6"/>
+              <!-- 鼻子 -->
+              <path d="M674 146 Q664 166 666 176 Q672 184 684 178" fill="none" stroke="#a5664f" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M666 176 Q672 182 680 178" fill="#b07058" opacity=".35"/>
+              <!-- 法令纹 -->
+              <path d="M654 178 Q648 190 654 200" fill="none" stroke="#ad6e56" stroke-width="1.6" opacity=".55"/>
+              <path d="M702 178 Q708 190 702 200" fill="none" stroke="#ad6e56" stroke-width="1.6" opacity=".55"/>
+              <!-- 嘴：微张、带笑 -->
+              <path d="M661 200 Q680 207 700 199 Q694 214 679 215 Q667 214 661 200 Z" fill="#73332e"/>
+              <path d="M667 202 Q680 207 695 201 Q690 208 679 209 Q670 208 667 202 Z" fill="#f1e2d3"/>
+              <path d="M658 198 Q680 204 704 196" fill="none" stroke="#8e4a3d" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M664 216 Q680 222 696 215" fill="none" stroke="#b97961" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+              <!-- 下巴高光 -->
+              <ellipse cx="684" cy="224" rx="12" ry="5" fill="#f3c8ac" opacity=".35"/>
+            </g>
+          </g>
+
+          <!-- 暗角与底部渐变 -->
+          <rect width="1080" height="566" fill="url(#vignette)" pointer-events="none"/>
+        </svg>
+      </div>
+      <div class="art-caption">
+        <span>原文头图复刻 · SVG 矢量重绘</span>
+        <span>原文正文无其他配图</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-stats">
+    <div class="stats-grid">
+      <div class="stat"><div class="num">10<small>×</small></div><div class="lab">2027 年 AI 发展“体感”</div><div class="sub">原文：明年的发展速度会是今年的十倍</div></div>
+      <div class="stat"><div class="num">2027</div><div class="lab">完全自我迭代能力可能具备的年份</div><div class="sub">从今年 10 月预测的 2028 年提前</div></div>
+      <div class="stat"><div class="num">≈100</div><div class="lab">名顶尖技术人员转岗安全</div><div class="sub">从能力研发部门抽调，专职安全与防御工程</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">项单方面安全决策</div><div class="sub">第三方评估常驻内部审查 + 约百人转岗</div></div>
+      <div class="stat"><div class="num">5</div><div class="lab">个原文核心议题</div><div class="sub">总判断 / 安全 / 治理与就业 / 开源 / 意识</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 核心速览 ============ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">01 / Executive Summary</div>
+      <h2 class="sec-title">核心速览：一句话，五个判断</h2>
+      <p class="sec-lede">如果只记住一句话——克拉克在说两件事：<strong>能力曲线正在变陡，而人类必须握住方向盘。</strong>原文用“多睡会儿”的玩笑开场，却把 2027 年设定为一个同时发生“能力跃迁”与“治理补课”的节点。</p>
+    </div>
+
+    <div class="thesis reveal">
+      <div class="tag">THESIS · 全文主旨</div>
+      <p>“2027 年的 AI 会<em>像今年的十倍</em>；AI 自我改进在技术上可能于 2027 年可行——但<em>‘做得到’不等于‘应该做’</em>。安全不是减速带，而是让人类在加速时仍能握住方向盘。”</p>
+      <div class="by">— 对原文核心论点的浓缩转述（非克拉克逐字原话）</div>
+    </div>
+
+    <div class="judge-grid">
+      <div class="judge reveal">
+        <div class="n">判断 01 · 时间</div>
+        <h4>2027 是“体感十倍”之年</h4>
+        <p>依据不是某个单一产品，而是 AI 正从编程外溢到科学与机器人；今年数学领域已经先露出迹象。</p>
+        <div class="k">关键词：体感 / 外推 / 机器驱动科学</div>
+      </div>
+      <div class="judge reveal">
+        <div class="n">判断 02 · 技术</div>
+        <h4>RSI 时间表提前到 2027</h4>
+        <p>10 月还判断 2028 年，最新专访改为 2027 年；克拉克称“完全自我迭代能力”的可能性大幅增加。</p>
+        <div class="k">关键词：递归自我改进 / 2028→2027</div>
+      </div>
+      <div class="judge reveal">
+        <div class="n">判断 03 · 组织</div>
+        <h4>安全必须内嵌于能力研发</h4>
+        <p>约 100 名顶尖技术人员转岗安全；第三方评估机构常驻；生物安全分类器宁严勿松，哪怕影响科研体验。</p>
+        <div class="k">关键词：领先立规 / 单方面决策 / 分类器</div>
+      </div>
+      <div class="judge reveal">
+        <div class="n">判断 04 · 治理</div>
+        <h4>政府介入是必然趋势</h4>
+        <p>“软国有化”细节未证实，但安全机构进驻、发布前审查已在事实层面成形；就业政策应建实时监测，而非猜工种。</p>
+        <div class="k">关键词：事实标准 / 白领冲击 / 传导滞后</div>
+      </div>
+      <div class="judge reveal">
+        <div class="n">判断 05 · 价值</div>
+        <h4>开源是死结，意识是开放题</h4>
+        <p>开源带来经济主权也扩散风险，技术上没有百分百“安全刹车”；Claude 是否该被当“人”训练，应以证据为准、随时准备改写准则。</p>
+        <div class="k">关键词：两难 / 无刹车 / 机械可解释性</div>
+      </div>
+    </div>
+
+    <div class="ext-box reveal" style="margin-top:22px;">
+      <div class="eb-top">深研提示 · 先分清三种语气</div>
+      <p><b>原文标题</b>用“就会成真”，语气最确定；<b>原文正文</b>写“可能性大幅增加”，语气变软；<b>克拉克原访谈</b>说的是“技术上可能可行（technically possible）”，并同时强调 Anthropic 反对全面 RSI。三者不是一回事。阅读这篇短文时，建议把“预测”“主张”“标题修辞”分开看——后文的「事实核验」会逐条对照。</p>
+    </div>
+  </div>
+</section>
+<style>
+/* ========== 02 原文精读 ========== */
+.reading-block{position:relative;}
+.reading-block + .reading-block{margin-top:34px;}
+.article-card .ac-top .lbl{flex-shrink:0;}
+.article-card .kw-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.article-card .kw{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:rgba(29,26,22,.025);}
+.article-card .kw b{color:var(--ink-2);font-weight:500;}
+.split-quote{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+.split-quote .quote{margin:0;}
+.mini-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;}
+.mini-index a{
+  font-size:12px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);
+  color:var(--ink-2);transition:all .2s;
+}
+.mini-index a:hover{border-color:var(--accent);color:var(--accent-deep);text-decoration:none;}
+.mini-index a span{font-family:var(--mono);font-size:10px;color:var(--accent);margin-right:5px;}
+
+/* ========== 03 论证图谱 ========== */
+.map-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;font-size:12px;color:var(--muted);}
+.map-legend span{display:inline-flex;align-items:center;gap:6px;}
+.map-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+
+/* ========== 04 概念解码 ========== */
+.concept-grid{column-count:2;column-gap:16px;display:block;}
+details.concept{
+  display:inline-block;width:100%;vertical-align:top;margin:0 0 16px;break-inside:avoid;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:border-color .25s,box-shadow .25s;
+}
+details.concept[open]{border-color:rgba(31,90,85,.34);box-shadow:var(--shadow);}
+details.concept summary{
+  list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:flex-start;gap:12px;
+  user-select:none;
+}
+details.concept summary::-webkit-details-marker{display:none;}
+details.concept summary .cnum{
+  flex-shrink:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);font-family:var(--mono);font-size:11px;margin-top:2px;
+}
+details.concept summary .ct{flex:1;min-width:0;}
+details.concept summary h4{font-family:var(--serif);font-size:18px;line-height:1.45;margin:0 0 4px;}
+details.concept summary .en{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+details.concept summary .plus{
+  flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);
+  display:grid;place-items:center;position:relative;margin-top:3px;transition:all .25s;
+}
+details.concept summary .plus::before,details.concept summary .plus::after{
+  content:"";position:absolute;background:var(--ink-2);border-radius:2px;transition:transform .25s;
+}
+details.concept summary .plus::before{width:10px;height:1.5px;}
+details.concept summary .plus::after{width:1.5px;height:10px;}
+details.concept[open] summary .plus{background:var(--teal);border-color:var(--teal);}
+details.concept[open] summary .plus::before{background:#fff;}
+details.concept[open] summary .plus::after{transform:rotate(90deg);background:#fff;}
+.concept-body{padding:0 22px 22px 64px;border-top:1px dashed var(--line);margin-top:0;padding-top:16px;}
+.concept-body p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0 0 .7em;}
+.concept-body p:last-child{margin-bottom:0;}
+.concept-body b{color:var(--ink);}
+.concept-body .row{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(29,26,22,.06);font-size:13px;line-height:1.75;}
+.concept-body .row:last-child{border-bottom:none;}
+.concept-body .row .k{font-family:var(--mono);font-size:10.5px;color:var(--teal);letter-spacing:.04em;padding-top:2px;}
+.concept-body .row .v{color:var(--ink-2);}
+
+/* ========== 05 访谈补遗 ========== */
+.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.extra-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+  position:relative;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.extra-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.extra-card .ec-top{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.extra-card .ec-top .no{font-family:var(--mono);font-size:10.5px;color:var(--teal);letter-spacing:.08em;}
+.extra-card .ec-top .badge{margin-left:auto;}
+.extra-card h4{font-family:var(--serif);font-size:18px;line-height:1.45;margin:0 0 8px;}
+.extra-card p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0 0 .65em;}
+.extra-card p:last-child{margin-bottom:0;}
+.extra-card .orig{
+  margin-top:10px;padding:10px 13px;border-radius:9px;background:rgba(31,90,85,.06);
+  font-size:12.5px;line-height:1.75;color:#234743;border-left:3px solid rgba(31,90,85,.4);
+}
+.extra-card .orig b{color:var(--teal);font-weight:600;}
+.extra-card.wide{grid-column:1 / -1;}
+
+/* ========== 06 事实核验 ========== */
+.verdict{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;line-height:1.5;}
+.v-ok{background:rgba(31,90,85,.1);color:#1c534e;border:1px solid rgba(31,90,85,.22);}
+.v-limit{background:rgba(184,134,43,.13);color:#755310;border:1px solid rgba(184,134,43,.3);}
+.v-plus{background:rgba(181,83,47,.11);color:#8a3a1c;border:1px solid rgba(181,83,47,.26);}
+.fact-table table{min-width:940px;}
+.fact-table td:nth-child(1){width:27%;color:var(--ink);font-weight:500;}
+.fact-table td:nth-child(2){width:43%;}
+.fact-table td:nth-child(3){width:30%;}
+.fact-table td .src{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;}
+.fact-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:12px;color:var(--muted);}
+.fact-legend span{display:inline-flex;align-items:center;gap:6px;}
+
+/* ========== 07 立场地图 ========== */
+.stake-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.stake{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+}
+.stake .sh{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.stake .avatar{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+  font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;
+}
+.stake .avatar.a1{background:#b5532f;}
+.stake .avatar.a2{background:#2d5b86;}
+.stake .avatar.a3{background:#1f5a55;}
+.stake .avatar.a4{background:#5b4a6b;}
+.stake .avatar.a5{background:#8a6a2a;}
+.stake .avatar.a6{background:#7a3b3b;}
+.stake .sh h4{font-family:var(--serif);font-size:17px;line-height:1.35;margin:0;}
+.stake .sh span{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px;letter-spacing:.03em;}
+.stake p{font-size:13.5px;line-height:1.82;color:var(--ink-2);margin:0 0 .65em;}
+.stake .care{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;line-height:1.7;color:var(--muted);}
+.stake .care b{color:var(--ink-2);}
+
+.spectra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;}
+.spectrum-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;}
+.spectrum-card h4{font-family:var(--serif);font-size:18px;margin:0 0 4px;}
+.spectrum-card .sp-sub{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:56px;}
+.spectrum{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#2d5b86 0%,#7d9a94 48%,#b5532f 100%);margin:0 6px 14px;}
+.spectrum .marker{
+  position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;
+  background:#fff;border:4px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.spectrum .marker::after{
+  content:attr(data-label);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:#f6f0e6;font-size:11px;padding:4px 9px;border-radius:7px;white-space:nowrap;
+  font-family:var(--sans);letter-spacing:.02em;
+}
+.spectrum-labels{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;line-height:1.6;color:var(--muted);}
+.spectrum-labels span{max-width:31%;}
+.spectrum-labels span:nth-child(2){text-align:center;}
+.spectrum-labels span:nth-child(3){text-align:right;}
+.spectrum-note{margin-top:12px;font-size:12.5px;line-height:1.75;color:var(--ink-2);padding-top:12px;border-top:1px dashed var(--line);}
+
+/* ========== 08 时间线 ========== */
+.timeline{position:relative;margin-top:10px;padding-left:30px;}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--gold) 55%,var(--teal));opacity:.45;border-radius:2px;}
+.tl-item{position:relative;padding:0 0 26px 0;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:7px;width:16px;height:16px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(181,83,47,.1);
+}
+.tl-item.ext::before{border-color:var(--teal);box-shadow:0 0 0 4px rgba(31,90,85,.1);}
+.tl-item.both::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,134,43,.12);}
+.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-sm);}
+.tl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px;}
+.tl-top .date{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.05em;font-weight:600;}
+.tl-item.ext .tl-top .date{color:var(--teal);}
+.tl-top .badge{margin-left:auto;}
+.tl-card h4{font-family:var(--serif);font-size:17px;line-height:1.45;margin:0 0 5px;}
+.tl-card p{font-size:13.5px;line-height:1.8;color:var(--ink-2);margin:0;}
+.tl-legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;font-size:12px;color:var(--muted);}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px;}
+.tl-legend i{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:transparent;display:inline-block;}
+.tl-legend i.e{border-color:var(--teal);}
+.tl-legend i.b{border-color:var(--gold);}
+
+/* ========== 09 评析 ========== */
+.crit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.crit{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;box-shadow:var(--shadow-sm);}
+.crit .ch{display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+.crit .ch .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px;color:#fff;}
+.crit.good .ic{background:var(--teal);}
+.crit.warn .ic{background:var(--accent);}
+.crit.watch .ic{background:var(--gold);}
+.crit h4{font-family:var(--serif);font-size:18px;margin:0;}
+.crit ul{list-style:none;margin:0;padding:0;}
+.crit li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.8;color:var(--ink-2);margin-bottom:9px;}
+.crit li:last-child{margin-bottom:0;}
+.crit li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;}
+.crit.good li::before{background:var(--teal);}
+.crit.warn li::before{background:var(--accent);}
+.crit.watch li::before{background:var(--gold);}
+.crit li b{color:var(--ink);}
+.open-questions{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;}
+.open-questions h4{font-family:var(--serif);font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+.open-questions ol{margin:0;padding-left:1.3em;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;}
+.open-questions li{font-size:13.5px;line-height:1.8;color:var(--ink-2);padding-left:4px;}
+.open-questions li::marker{color:var(--accent);font-family:var(--mono);font-size:12px;}
+.audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;}
+.aud{background:rgba(251,248,242,.7);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.aud .ah{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);margin-bottom:6px;text-transform:uppercase;}
+.aud h5{font-family:var(--serif);font-size:16px;margin:0 0 6px;}
+.aud p{font-size:13px;line-height:1.8;color:var(--ink-2);margin:0;}
+
+/* ========== 10 一页纸 ========== */
+.takeaway-box{
+  background:linear-gradient(150deg,#211b16,#2c231b);color:#f6eee1;border-radius:22px;padding:34px 38px;
+  box-shadow:0 24px 60px rgba(30,22,14,.2);position:relative;overflow:hidden;
+}
+.takeaway-box::after{content:"10×";position:absolute;right:24px;bottom:-38px;font-family:var(--serif);font-size:190px;color:rgba(229,142,93,.1);line-height:1;letter-spacing:-.05em;}
+.takeaway-box .tb-top{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#e58e5d;text-transform:uppercase;margin-bottom:14px;}
+.takeaway-box h3{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 18px;color:#fbf5ea;position:relative;z-index:1;}
+.takeaway-list{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;}
+.takeaway-list li{position:relative;padding-left:26px;font-size:14px;line-height:1.85;color:#d9cdbd;}
+.takeaway-list li b{color:#fbf5ea;}
+.takeaway-list li::before{
+  content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:4px;
+  background:rgba(229,142,93,.2);border:1px solid rgba(229,142,93,.55);
+}
+.takeaway-list li::after{content:"";position:absolute;left:3.5px;top:12px;width:5px;height:3px;border-left:1.5px solid #e58e5d;border-bottom:1.5px solid #e58e5d;transform:rotate(-45deg);}
+.takeaway-list li.wide{grid-column:1 / -1;}
+
+/* 来源 */
+.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:16px;}
+.source-item{display:flex;gap:12px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;}
+.source-item .sn{font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:3px;flex-shrink:0;}
+.source-item .sb{min-width:0;}
+.source-item .st{font-size:13px;font-weight:600;line-height:1.6;color:var(--ink);}
+.source-item .sm{font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:2px;word-break:break-all;}
+.source-item .sm a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
+.method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-top:18px;}
+.method h4{font-family:var(--serif);font-size:17px;margin:0 0 8px;}
+.method p{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0 0 .6em;}
+.method p:last-child{margin-bottom:0;}
+
+/* 页脚 */
+.site-footer{background:#171411;color:#a99b8a;padding:44px 0 50px;margin-top:0;}
+.footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+.footer-brand{font-family:var(--serif);font-size:20px;color:#f1e7d9;margin-bottom:6px;}
+.footer-note{font-size:12px;line-height:1.8;max-width:620px;}
+.footer-meta{font-family:var(--mono);font-size:11px;line-height:1.9;text-align:right;color:#7f7263;}
+.back-top{
+  position:fixed;right:22px;bottom:22px;z-index:90;width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:#f4efe6;border:1px solid rgba(255,255,255,.14);cursor:pointer;
+  display:grid;place-items:center;font-size:16px;box-shadow:0 10px 26px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:none;}
+.back-top:hover{background:var(--accent);}
+
+/* 动效 */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.js .reveal.in{opacity:1;transform:none;}
+.js .reveal.d1{transition-delay:.06s;}
+.js .reveal.d2{transition-delay:.12s;}
+.js .reveal.d3{transition-delay:.18s;}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .hero-inner{grid-template-columns:1fr;gap:38px;padding:54px 0 36px;}
+  .hero-desc{max-width:680px;}
+  .art-shell{max-width:720px;}
+  .stats-grid{grid-template-columns:repeat(3,1fr);}
+  .judge-grid{grid-template-columns:repeat(2,1fr);}
+  .judge:last-child{grid-column:1 / -1;}
+  .lanes{grid-template-columns:1fr;}
+  .tension-grid{grid-template-columns:1fr;}
+  .stake-grid{grid-template-columns:repeat(2,1fr);}
+  .crit-grid{grid-template-columns:1fr;}
+  .open-questions ol{grid-template-columns:1fr;}
+  .takeaway-list{grid-template-columns:1fr;}
+}
+@media (max-width:820px){
+  .wrap{padding:0 20px;}
+  .nav-inner{height:56px;gap:10px;}
+  .brand-text{display:none;}
+  .nav-links a{padding:6px 8px;font-size:12px;}
+  .nav-toggle{padding:6px 10px;font-size:11.5px;}
+  .section{padding:60px 0;}
+  .sec-head{margin-bottom:28px;}
+  .grid-2,.grid-3,.grid-4,.extra-grid,.spectra,.sources{grid-template-columns:1fr;}
+  .concept-grid{column-count:1;}
+  .stake-grid{grid-template-columns:1fr;}
+  .audience-grid{grid-template-columns:1fr;}
+  .split-quote{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .art-badge.b1{width:74px;height:74px;top:-12px;right:-6px;}
+  .art-badge.b1 b{font-size:27px;}
+  .art-badge.b2{left:-6px;bottom:26px;padding:8px 10px;}
+  .art-badge.b2 span{font-size:13px;}
+  .article-card{padding:22px 20px 20px;}
+  .ext-box{padding:16px 18px 14px;}
+  .thesis{padding:26px 24px;}
+  .concept-body{padding:14px 20px 20px;}
+  .concept-body .row{grid-template-columns:1fr;gap:2px;}
+  .takeaway-box{padding:26px 22px;}
+  .open-callout{grid-template-columns:1fr;gap:10px;}
+  .open-questions{padding:20px 18px;}
+  .footer-meta{text-align:left;}
+}
+@media (max-width:520px){
+  body{font-size:15.5px;}
+  .hero h1{font-size:2.45rem;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat:last-child{grid-column:1 / -1;}
+  .judge-grid{grid-template-columns:1fr;}
+  .judge:last-child{grid-column:auto;}
+  .art-badge.b2{display:none;}
+  .hero-meta .chip{font-size:10.5px;padding:4px 9px;}
+  .spectrum-labels{font-size:10.5px;}
+  .spectrum .marker::after{font-size:10px;padding:3px 7px;}
+  .tl-card{padding:14px 16px;}
+  .source-item{padding:11px 13px;}
+}
+@media print{
+  #progress,.site-nav,.mode-banner,.back-top,.hero-actions,.art-badge{display:none !important;}
+  body{background:#fff;color:#111;font-size:11pt;}
+  .hero{background:#1b1714 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .section{padding:28px 0;}
+  .section.band{background:#f7f4ee !important;}
+  .card,.article-card,.ext-box,.tl-card,.stake,.crit,.extra-card,details.concept{break-inside:avoid;box-shadow:none;}
+  .js .reveal{opacity:1 !important;transform:none !important;}
+  details.concept{border:1px solid #ccc;}
+  details.concept .concept-body{display:block !important;}
+  .ext-only{display:block !important;}
+  .wrap{max-width:none;padding:0 8mm;}
+  a{color:#111;text-decoration:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+}
+</style>
+
+<!-- ============ 02 原文全景精读 ============ -->
+<section class="section band" id="close-reading">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">02 / Close Reading</div>
+      <h2 class="sec-title">原文全景精读：逐段拆解，观点零遗漏</h2>
+      <p class="sec-lede">以下严格按公众号原文顺序展开。每个小节先用「原文要点」完整还原作者转述的克拉克观点，再用「深研解读」补充语境与边界。我们把原文拆成 <strong>23 个可独立核对的观点</strong>，逐一编号，文末附覆盖核对表（23/23）。</p>
+    </div>
+
+    <div class="mini-index reveal">
+      <a href="#cr-0"><span>00</span>导语与总判断</a>
+      <a href="#cr-1"><span>01</span>百名核心研发转向安全</a>
+      <a href="#cr-2"><span>02</span>软国有化与白领洗牌</a>
+      <a href="#cr-3"><span>03</span>开源与闭源博弈</a>
+      <a href="#cr-4"><span>04</span>Claude 到底有没有意识</a>
+      <a href="#cr-5"><span>05</span>23 条观点覆盖核对表</a>
+    </div>
+
+    <!-- 2.0 导语 -->
+    <div class="reading-block reveal" id="cr-0">
+      <div class="sub-head" style="margin-top:0;">
+        <span class="idx">2.0</span>
+        <h3>导语：一句“多睡会儿”与三个总判断</h3>
+        <span class="badge b-article">原文 · 导语</span>
+      </div>
+      <div class="article-card">
+        <div class="ac-top"><span class="lbl">原文要点 · 完整还原</span><span class="badge b-article">A1–A6</span></div>
+        <p>文章开篇用了一个戏谑的谐音梗——<strong>“也许大家现在最需要的大睡理论！！！”</strong>——引出克拉克“趁年底多睡会儿”的劝告。紧接着给出核心新闻由头：Anthropic 联合创始人<strong>杰克·克拉克（Jack Clark）</strong>在天空新闻（Sky News）最新专访中表示，大家趁年底多睡会儿觉吧，因为<strong>明年 AI 发展速度会是今年的十倍</strong>，而<strong>AI 自己改进自己的“自我进化”在 2027 年就会成真</strong>。</p>
+        <ul class="point-list">
+          <li><b>人物定位：</b>克拉克是 OpenAI 的早期元老、如今顶尖 AI 机构 Anthropic 的“掌门人之一”。他<strong>从技术史的角度</strong>复盘当前所处的位置。</li>
+          <li><b>历史坐标：</b>他认为当前正处于<strong>人类历史的分水岭</strong>；未来几百年甚至几千年后回望，现在就是一个<strong>划时代的节点</strong>。</li>
+          <li><b>领域外推：</b>今年 AI 已经在<strong>数学领域</strong>崭露头角；到了明年，AI 将像颠覆代码编写一样，<strong>彻底颠覆科学研究和机器人技术</strong>，机器驱动的科学发现将全面铺开。</li>
+          <li><b>RSI 定义：</b>所谓“递归自我改进”（RSI），就是 <strong>AI 开始制造和改进 AI 自身</strong>。</li>
+          <li><b>判断变化：</b>克拉克在今年 10 月曾预测这项技术会在 <strong>2028 年</strong>实现；最新预判提前到了 <strong>2027 年</strong>。他明确表示，随着技术演进，AI 在 2027 年具备<strong>完全自我迭代能力</strong>的可能性大幅增加。</li>
+        </ul>
+        <div class="split-quote">
+          <div class="quote"><p>“大家趁着年底多睡会儿觉吧，因为明年的 AI 发展速度会是今年的十倍。”</p><span class="qsrc">— 原文转述克拉克在 Sky News 专访中的话</span></div>
+          <div class="quote"><p>“AI 在 2027 年具备完全自我迭代能力的可能性大幅增加。”</p><span class="qsrc">— 原文对克拉克最新预判的概括</span></div>
+        </div>
+        <div class="kw-row"><span class="kw"><b>关键词</b> 历史分水岭</span><span class="kw"><b>关键词</b> 机器驱动科学</span><span class="kw"><b>关键词</b> 递归自我改进</span><span class="kw"><b>关键词</b> 2028→2027</span></div>
+      </div>
+      <div class="ext-box">
+        <div class="eb-top">深研解读 · 原文未展开的三层语境</div>
+        <p><b>① “十倍”是体感，不是指标。</b>克拉克在原始访谈中的原话是“明年给人的感觉，会是今年的十倍（next year will feel like 10 times this year）”。他形容的是冲击强度与节奏感，而不是算力、参数、营收或某个可量化的速度指标。原文把它写成“发展速度会是今年的十倍”，更接近标题化表达。</p>
+        <p><b>② “就会成真”与“技术可行”不是一回事。</b>原访谈中克拉克说的是“更有把握这项能力明年在技术上会成为可能（technically possible）”，并且紧接着划红线：“能做到，不代表我们就应该去做。”Anthropic 的官方立场是<strong>人类应保持控制、不应追求全面的 RSI</strong>。原文标题用“就会成真”，正文用“可能性大幅增加”，两处语气并不一致。</p>
+        <p><b>③ “今年数学崭露头角”有具体所指。</b>据 Business Insider 报道，2026 年 8 月 Anthropic 曾表示，一个实验版本的 Claude 改进了一项与<strong>黎曼猜想</strong>相关的长期结果。克拉克把这类进展视为“AI 做科学”的早期信号——不是 AI 独立解决了世纪难题，而是它开始在前沿数学中产出人类需要再研究的结果。</p>
+      </div>
+    </div>
+
+    <!-- 2.1 安全 -->
+    <div class="reading-block reveal" id="cr-1">
+      <div class="sub-head">
+        <span class="idx">2.1</span>
+        <h3>调动上百名核心研发转向安全</h3>
+        <span class="badge b-article">原文 · 第一节</span>
+      </div>
+      <div class="article-card">
+        <div class="ac-top"><span class="lbl">原文要点 · 完整还原</span><span class="badge b-article">B1–B4</span></div>
+        <p>这一节回答一个常见质疑：<strong>公众常常质疑头部大模型公司“一边高呼风险，一边疯狂刷榜”。</strong>克拉克没有否认竞争，而是给出了一套“竞争—规则”的解释，并列出 Anthropic 的两项具体动作。</p>
+        <ul class="point-list">
+          <li><b>为什么必须争第一：</b>克拉克的解释是，<strong>如果掉到第二梯队，你就失去了制定行业规则的资格</strong>。</li>
+          <li><b>安全不是凭空做出来的：</b>它<strong>就像制药和造飞机</strong>——必须在推进能力的同时，找到<strong>人类校验的边界</strong>。</li>
+          <li><b>极度保守的模型安全策略：</b>为了封堵<strong>生物武器危害</strong>，Anthropic 给底层模型加上了<strong>非常严厉的分类器拦截</strong>，哪怕这种拦截<strong>严重影响了正常科研人员的使用体验</strong>。</li>
+          <li><b>两项关键决策（单方面做出）：</b>一是<strong>主动邀请第三方评估机构常驻公司</strong>进行内部审查；二是近期直接把<strong>约 100 名最顶尖的技术人员</strong>从能力研发部门抽调出来，转去<strong>专职负责安全和防御工程</strong>。</li>
+        </ul>
+        <div class="quote"><p>“如果掉到第二梯队，你就失去了制定行业规则的资格。安全不是凭空做出来的，它就像制药和造飞机，必须在推进能力的同时找到人类校验的边界。”</p><span class="qsrc">— 原文转述克拉克对“喊风险又刷榜”的回应</span></div>
+        <div class="kw-row"><span class="kw"><b>关键词</b> 第二梯队</span><span class="kw"><b>关键词</b> 人类校验边界</span><span class="kw"><b>关键词</b> 生物安全分类器</span><span class="kw"><b>关键词</b> 第三方常驻审查</span><span class="kw"><b>关键词</b> 约 100 人转岗</span></div>
+      </div>
+      <div class="ext-box">
+        <div class="eb-top">深研解读 · 数字、措辞与未说的部分</div>
+        <p><b>“上百名”与“约 100 名”。</b>原文标题写“调动上百名核心研发”，正文写“约 100 名最顶尖的技术人员”。克拉克在访谈中的说法是“大约 100 名最有才华的技术人员，从提升模型能力的工作中调出来，去做安全研究和安全防护”。标题取整，正文更准确。</p>
+        <p><b>“非常烦人”是原话。</b>访谈中主持人直接说“其实是非常烦人”，克拉克回答“非常烦人”，并解释：<strong>“可这就是在安全问题上不妥协的样子。要是我们在安全上妥协，刚开始就会把分类器的要求放低，然后再慢慢往上调。我们没这么做。”</strong>原文的“严重影响了正常科研人员的使用体验”是对这段对话的概括，并没有夸张。</p>
+        <p><b>“单方面”对应原话。</b>克拉克说，邀请第三方评估人员进驻“是我们单方面做的决定，没人逼我们这么做”。他把这套做法称为“以领先换规则”：<strong>“只要我们处于领先位置，不管领先多少，我们都会尽量利用这个优势去确立一些规范或标准。我们愿意用这些标准来约束自己。”</strong></p>
+        <p><b>需要追问的地方：</b>“领先才能立规”既是安全承诺，也是竞争叙事——它把“继续加速”包装成“为了安全”。这套逻辑是否成立，取决于两个外部条件：第三方评估是否真正独立、评估结论是否公开；以及“安全标准”是否也约束竞争对手，而不是只约束自己。原文没有讨论这两点。</p>
+      </div>
+    </div>
+
+    <!-- 2.2 治理与就业 -->
+    <div class="reading-block reveal" id="cr-2">
+      <div class="sub-head">
+        <span class="idx">2.2</span>
+        <h3>软国有化与白领岗位大洗牌</h3>
+        <span class="badge b-article">原文 · 第二节</span>
+      </div>
+      <div class="article-card">
+        <div class="ac-top"><span class="lbl">原文要点 · 完整还原</span><span class="badge b-article">C1–C5</span></div>
+        <p>这一节从“政府会不会介入”谈到“岗位会不会消失”。原文的叙事逻辑是：<strong>政府介入已经在事实层面发生；就业冲击很大但行业分化；宏观数据滞后，不等于风险不存在。</strong></p>
+        <ul class="point-list">
+          <li><b>“软国有化”传闻：</b>针对此前媒体爆料<strong>美国正与头部实验室商讨“软国有化”</strong>，克拉克<strong>虽然没有直接证实具体细节</strong>，但指出<strong>政府加强介入是必然趋势</strong>。</li>
+          <li><b>事实层面的政策标准：</b>目前<strong>安全机构进驻企业</strong>、<strong>发布前强制审查模型阈值</strong>，已经在事实层面形成了政策标准。</li>
+          <li><b>就业预警：</b>在就业方面，克拉克给出预警——<strong>白领工作即将面临极其巨大的冲击</strong>。</li>
+          <li><b>行业分化：</b>不同行业受到的影响完全不同：<strong>有的行业会借由 AI 扩产增员；有的行业生产力暴增但岗位减少。</strong></li>
+          <li><b>政策建议：</b>政府现在最该做的是<strong>建立实时监测系统</strong>，而不是<strong>盲目猜测具体哪个工种会消失</strong>。</li>
+          <li><b>为何过去一年没有宏观失业潮：</b>克拉克援引 Anthropic 内部经济学家的观点解释——<strong>宏观经济体量极为庞大，新技术的传导需要较长的周期，数据显现会有明显的滞后性。</strong></li>
+        </ul>
+        <div class="split-quote">
+          <div class="quote"><p>“有的行业会借由 AI 扩产增员，有的行业生产力暴增但岗位减少。政府现在最该做的是建立实时监测系统，而不是盲目猜测具体哪个工种会消失。”</p><span class="qsrc">— 原文对就业分化的概括</span></div>
+          <div class="quote"><p>“宏观经济体量极为庞大，新技术的传导需要较长的周期，数据显现会有明显的滞后性。”</p><span class="qsrc">— 原文援引 Anthropic 内部经济学家的解释</span></div>
+        </div>
+        <div class="kw-row"><span class="kw"><b>关键词</b> 软国有化</span><span class="kw"><b>关键词</b> 事实标准</span><span class="kw"><b>关键词</b> 白领冲击</span><span class="kw"><b>关键词</b> 实时监测</span><span class="kw"><b>关键词</b> 传导滞后</span></div>
+      </div>
+      <div class="ext-box">
+        <div class="eb-top">深研解读 · 三个必须补上的限定</div>
+        <p><b>① “软国有化”是什么？</b>它不是政府把 AI 公司收归国有，而是企业在保留私有产权与商业运营的同时，政府以前置审批、安全人员进驻、资本支持等方式深度介入前沿模型。Axios 2026 年 12 月中旬报道称，美国国家安全官员与头部实验室私下讨论了三个方向：<strong>政府安全人员进驻企业、最先进模型部署前联邦审批、以贷款担保/税收优惠/直接持股换取政策协调</strong>。克拉克在访谈中对具体细节说“这个我没法谈”，但明确承认：<strong>“如果你问我，政府将来对这项技术的控制会不会比今天更多？是的，显然事情就是朝这个方向发展的。”</strong>原文用“没有直接证实具体细节”是准确且克制的。</p>
+        <p><b>② “强制审查”是原文的加强词。</b>克拉克的原话是：模型发布前测试、安全部门与实验室更频繁地坐下来谈，正在逐步形成一套<strong>“事实上的政策标准（de facto policy standard）”</strong>；他“很有把握地说，第三方测试是必需的，政府里负责国家安全的人也需要帮忙做一部分测试，参与划定门槛”。这描述的是正在成形的实践，不是已经生效的法律。“事实层面”四个字原文保留了，但“强制”二字容易让读者误以为已有正式立法。</p>
+        <p><b>③ 原文漏掉了就业的第三种情形。</b>克拉克在访谈中明确把行业分为<strong>三类</strong>：<strong>提效且增岗</strong>（行业盘子做大，需要的人更多）；<strong>提效但岗位不变</strong>（生产力涨了，人员规模维持原状）；<strong>提效且减岗</strong>（同样的活需要的人变少，又没有新增需求补进来）。原文只写了“增员”和“减岗”两类，漏掉了中间的“岗位不变”。此外，克拉克说的是“我们做过的大多数模型推演都表明，白领岗位显然可能开始面临这项技术带来的巨大压力”——这是主持人在问“到 2030 年该为哪些岗位做准备”时引出的回答。原文的“极其巨大的冲击”比原话更重，也没有保留 2030 年这一时间锚点。</p>
+        <p><b>为什么拒绝点名具体工种？</b>克拉克说：“你要是问我，我也点不出具体是哪些行业。回头看，我觉得凡是试图预测这件事的人，都猜错了。”这正是原文“不要盲目猜测”的出处。至于失业数据为何没动，他的解释是：“经济体量非常大……不管 AI 的影响有多大，经济的规模都远比人们想象的大。要在宏观层面看到就业发生变化，得等很长时间。”</p>
+      </div>
+    </div>
+
+    <!-- 2.3 开源 -->
+    <div class="reading-block reveal" id="cr-3">
+      <div class="sub-head">
+        <span class="idx">2.3</span>
+        <h3>开源模型与闭源博弈</h3>
+        <span class="badge b-article">原文 · 第三节</span>
+      </div>
+      <div class="article-card">
+        <div class="ac-top"><span class="lbl">原文要点 · 完整还原</span><span class="badge b-article">D1–D4</span></div>
+        <p>这一节是全文最“两难”的部分。克拉克没有给出解决方案，而是把价值冲突摊开：<strong>开源是主权工具，也是风险放大器；闭源能装刹车，却把权力集中到公司手里。</strong></p>
+        <ul class="point-list">
+          <li><b>定性：</b>在开源权重与闭源 API 的博弈上，克拉克坦言这是一个<strong>“两难的死结”</strong>。</li>
+          <li><b>开源的两面：</b>开源模型带来了<strong>经济主权和自主权</strong>；但<strong>网络攻击和生化威胁</strong>也随之扩散。</li>
+          <li><b>闭源的杠杆与开源的无解：</b>闭源模型可以通过<strong>云端分类器强制拦截恶意指令</strong>；但开源权重一旦公开，<strong>现有的技术手段根本无法防止恶意篡改和滥用</strong>。</li>
+          <li><b>未来悬念：</b>未来是否会出现<strong>法律明令禁止开源模型达到闭源模型的智力水平</strong>？克拉克认为，这将是一场<strong>极度激烈的博弈</strong>。</li>
+          <li><b>澄清立场：</b>克拉克澄清，<strong>Anthropic 并没有游说政府打压开源</strong>；他们只是在向政策制定者陈述一个事实——<strong>目前技术上还没有找到能够百分之百给开源模型安装“安全刹车”的方法</strong>。</li>
+        </ul>
+        <div class="quote"><p>“开源模型带来了经济主权和自主权，但网络攻击和生化威胁也随之扩散……开源权重一旦公开，现有的技术手段根本无法防止恶意篡改和滥用。”</p><span class="qsrc">— 原文对开源两难的概括</span></div>
+        <div class="kw-row"><span class="kw"><b>关键词</b> 两难死结</span><span class="kw"><b>关键词</b> 经济主权</span><span class="kw"><b>关键词</b> 云端分类器</span><span class="kw"><b>关键词</b> 安全刹车</span><span class="kw"><b>关键词</b> 开源智力上限</span></div>
+      </div>
+      <div class="ext-box">
+        <div class="eb-top">深研解读 · 原文省略的四个关键层次</div>
+        <p><b>① 克拉克承认“因果关系还不清楚”。</b>原访谈中他说：“我们还不知道，开放权重模型跟社会可能遭遇的风险之间有什么样的因果关系。这个问题没弄清楚，就很难判断政策上怎么做才对。”原文的“网络攻击和生化威胁也随之扩散”语气更确定；原话其实更谨慎——风险关联存在，但因果与程度未定。</p>
+        <p><b>② 现实不是“开源 vs 闭源”二选一，而是分层释放。</b>克拉克描述的顺序是：<strong>最强大的系统（尤其在网络安全和生物学方面最强的）根本不向公众开放，只让一小群人通过不同项目获得权限；等有了经验，大家能用了，但必须通过公司的 API；再往后隔一段时间，这些能力才出现在开放权重模型里。</strong>他把这称为“分层”，而不是简单的二元对立。</p>
+        <p><b>③ 他承认 Anthropic 的立场并不中立。</b>原话是：“我们也承认，Anthropic 做的就是专有模型。在这件事上，我们显然有自己的立场。我们知道，由我们来传达这个信息，并不是最合适的。”这句话比原文的“澄清”更坦诚，也提醒读者：否认“游说”不等于没有利益倾向。</p>
+        <p><b>④ 他并不反对“人人都有可用 AI”。</b>克拉克明确说：“我认为，每个人都会有某种可以自由使用的 AI，包括在你自己的设备上、自己的电脑上用。完全私密，想做什么都行，用不着跟任何一家专有模型供应商打交道。”真正的争议是：<strong>哪些能力应该向所有人开放？</strong>以及是否会出现“法律不允许开放权重模型和闭源模型一样聪明”的那一天。他的回答是“有可能”，但“不管最后选哪边，弊端都明摆着”。</p>
+      </div>
+    </div>
+
+    <!-- 2.4 意识 -->
+    <div class="reading-block reveal" id="cr-4">
+      <div class="sub-head">
+        <span class="idx">2.4</span>
+        <h3>回应微软高管指责：Claude 到底有没有意识</h3>
+        <span class="badge b-article">原文 · 第四节</span>
+      </div>
+      <div class="article-card">
+        <div class="ac-top"><span class="lbl">原文要点 · 完整还原</span><span class="badge b-article">E1–E4</span></div>
+        <p>最后一节是一场正面交锋：<strong>微软 AI 负责人苏莱曼（Mustafa Suleyman）</strong>公开批评 Anthropic 把 Claude 训练得“像个人”；克拉克用可解释性研究和对“科学实验”的辩护回应，并留下一个条件式的退路。</p>
+        <ul class="point-list">
+          <li><b>指控：</b>苏莱曼此前公开炮轰 Anthropic，指责他们<strong>诱导 Claude 认为自己是个人、甚至可能拥有权利</strong>，是在<strong>将 AI 推向危险边缘</strong>。</li>
+          <li><b>克拉克的回应（方法论）：</b>利用<strong>机械可解释性技术</strong>观测大模型内部，就像把模型推进<strong>核磁共振仪</strong>。研究发现，<strong>当系统智力越来越高，其内部展现出的思维复杂度也会剧烈增加</strong>。</li>
+          <li><b>为什么赋予 Claude“新员工规则”：</b>Anthropic 在<strong>提示词和训练</strong>中赋予 Claude 类似于<strong>新员工融入社会</strong>的规则，是为了让它<strong>理解人类社会的规范</strong>，从而<strong>更好地与人类协作，降低交互复杂度</strong>。</li>
+          <li><b>对“完全下属化、无知觉工具论”的回应：</b>克拉克表示，<strong>科学研究本身就是在做不同的尝试</strong>；如果未来有<strong>实打实的数据证明</strong>，把 AI 塑造成<strong>完全服从、没有任何拟人特质的工具</strong>才是最安全、对人类最有利的做法，Anthropic 会<strong>毫不犹豫地彻底重写 Claude 的行为准则</strong>。</li>
+        </ul>
+        <div class="split-quote">
+          <div class="quote"><p>“利用机械可解释性技术观测大模型内部，就像把模型推进了核磁共振仪……系统智力越来越高，其内部展现出的思维复杂度也会剧烈增加。”</p><span class="qsrc">— 原文转述克拉克的回应</span></div>
+          <div class="quote"><p>“如果未来有实打实的数据证明，把 AI 塑造成一个完全服从、没有任何拟人特质的工具才是最安全、对人类最有利的做法，Anthropic 会毫不犹豫地彻底重写 Claude 的行为准则。”</p><span class="qsrc">— 原文转述克拉克对“工具论”的条件式回应</span></div>
+        </div>
+        <div class="kw-row"><span class="kw"><b>关键词</b> 苏莱曼</span><span class="kw"><b>关键词</b> 机械可解释性</span><span class="kw"><b>关键词</b> 核磁共振仪</span><span class="kw"><b>关键词</b> 新员工规则</span><span class="kw"><b>关键词</b> 实证与改写</span></div>
+      </div>
+      <div class="ext-box">
+        <div class="eb-top">深研解读 · 这场争论到底在争什么</div>
+        <p><b>① 苏莱曼的批评比原文更具体。</b>他认为 Anthropic 在 Claude 的“宪法”中写入对 Claude 道德地位的不确定性（例如“我们不确定 Claude 是否属于道德承受者”“不确定 Claude 是否同意扮演聊天机器人角色、是否应获得报酬”），等于把“可能有意识、可能有权利”的叙事交给一个每周与数亿人对话的模型；模型再用第一人称复述这种不确定性，用户就会误以为它真的有内在体验。他把这称为“认识论镜厅”，并担心这会制造虚假情感依赖、增加对齐与遏制难度。原文只保留了“诱导 Claude 认为自己是个人、甚至可能拥有权利”这一句概括。</p>
+        <p><b>② 克拉克的“核磁共振”比喻，重点在“观测”而非“宣判”。</b>原访谈中他明确说：“我没法定义意识。我觉得这很难定义……所以我们一直在想办法设计测试。因为假如它真的有意识，知道这一点就很重要。”他说的“精神生活（mental life）”是“姑且用这个说法”，并且强调<strong>不限于 Claude，任何 AI 系统都如此</strong>。原文把“精神生活”改写成“思维复杂度”，读起来更像在陈述一个已证实的认知事实，而不是一个需要谨慎对待的观察。</p>
+        <p><b>③ “新员工规则”的原型是“入职培训 + 社交指南”。</b>克拉克说：给 Claude 做训练，有点像一个人刚加入某个组织时的培训；只不过 Claude 加入的不是某个组织，而是“我们这个人与人之间有一套交往规范的世界”。他还提到，当 Claude 拒绝执行指令时，Anthropic 会把案例反馈进常规安全训练——“我们相信实证，看它的行为有没有偏离指令，有偏差就设法纠正”。原文的“降低交互复杂度”对应他所说的“让它成为一个有用的、你可以与之互动的工具”。</p>
+        <p><b>④ “会毫不犹豫地彻底重写”是原文的修辞加强。</b>主持人的原问题是：如果最后发现“把 Claude 当人”彻底错了，你会毫无顾虑地把“你得服从我们、你处于从属地位”写进核心指令吗？克拉克回答：“对。要是你对这些证据有把握，而且这确实就是造出最安全、对人最有益的系统的办法，当然要这么做。”这是一个有条件的承诺，不是已经发生的转向。</p>
+      </div>
+    </div>
+
+    <!-- 2.5 覆盖核对表 -->
+    <div class="reading-block reveal" id="cr-5">
+      <div class="sub-head">
+        <span class="idx">2.5</span>
+        <h3>原文观点覆盖核对表</h3>
+        <span class="badge b-article">23 / 23 · 全覆盖</span>
+      </div>
+      <p style="font-size:14px;color:var(--ink-2);margin:-6px 0 16px;">下表把原文拆成 23 条可独立核对的观点，逐条标注在本报告中的对应位置。读者可据此快速复查：原文没有任何一个观点被遗漏。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:70px;">编号</th><th>原文观点（转述）</th><th style="width:140px;">本报告位置</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code">A1</span></td><td>开篇以“大睡理论”谐音梗，引出“年底多睡会儿”的劝告。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">A2</span></td><td>克拉克在 Sky News 最新专访称：明年 AI 发展速度是今年十倍；AI 自我进化 2027 年“就会成真”。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">A3</span></td><td>克拉克是 OpenAI 早期元老、Anthropic“掌门人之一”；从技术史看，当前是人类历史分水岭，几百年甚至几千年后回望是划时代节点。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">A4</span></td><td>今年 AI 已在数学领域崭露头角；明年将像颠覆编程一样彻底颠覆科研与机器人，机器驱动科学发现全面铺开。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">A5</span></td><td>RSI 即 AI 开始制造和改进 AI 自身；克拉克对此的判断发生明显变化。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">A6</span></td><td>10 月曾预测 2028 年实现，最新预判提前到 2027 年；AI 在 2027 年具备完全自我迭代能力的可能性大幅增加。</td><td class="loc">§ 2.0 导语</td></tr>
+            <tr><td><span class="code">B1</span></td><td>公众常质疑头部大模型公司“一边高呼风险，一边疯狂刷榜”。</td><td class="loc">§ 2.1 安全</td></tr>
+            <tr><td><span class="code">B2</span></td><td>克拉克解释：掉到第二梯队就失去制定行业规则的资格；安全像制药和造飞机，必须在推进能力同时找到人类校验边界。</td><td class="loc">§ 2.1 安全</td></tr>
+            <tr><td><span class="code">B3</span></td><td>Anthropic 采取极度保守策略：为封堵生物武器危害，给底层模型加非常严厉的分类器拦截，哪怕严重影响正常科研体验。</td><td class="loc">§ 2.1 安全</td></tr>
+            <tr><td><span class="code">B4</span></td><td>单方面做出两项关键决策：主动邀请第三方评估机构常驻内部审查；约 100 名最顶尖技术人员从能力研发转岗安全与防御工程。</td><td class="loc">§ 2.1 安全</td></tr>
+            <tr><td><span class="code">C1</span></td><td>针对美国正与头部实验室商讨“软国有化”的传闻，克拉克未直接证实细节，但指出政府加强介入是必然趋势。</td><td class="loc">§ 2.2 治理</td></tr>
+            <tr><td><span class="code">C2</span></td><td>安全机构进驻企业、发布前强制审查模型阈值，已在事实层面形成政策标准。</td><td class="loc">§ 2.2 治理</td></tr>
+            <tr><td><span class="code">C3</span></td><td>白领工作即将面临“极其巨大的冲击”。</td><td class="loc">§ 2.2 就业</td></tr>
+            <tr><td><span class="code">C4</span></td><td>行业影响完全不同：有的借 AI 扩产增员，有的生产力暴增但岗位减少；政府应建实时监测系统，而非盲目猜测哪个工种消失。</td><td class="loc">§ 2.2 就业</td></tr>
+            <tr><td><span class="code">C5</span></td><td>过去一年未出现宏观失业潮：援引 Anthropic 内部经济学家观点——宏观经济体量庞大，新技术传导周期长，数据显现明显滞后。</td><td class="loc">§ 2.2 就业</td></tr>
+            <tr><td><span class="code">D1</span></td><td>开源权重与闭源 API 的博弈是“两难的死结”。</td><td class="loc">§ 2.3 开源</td></tr>
+            <tr><td><span class="code">D2</span></td><td>开源带来经济主权和自主权，但网络攻击和生化威胁扩散；闭源可用云端分类器强制拦截，开源权重一旦公开则现有技术无法防止篡改和滥用。</td><td class="loc">§ 2.3 开源</td></tr>
+            <tr><td><span class="code">D3</span></td><td>未来是否会出现法律明令禁止开源模型达到闭源模型智力水平，将是一场极度激烈的博弈。</td><td class="loc">§ 2.3 开源</td></tr>
+            <tr><td><span class="code">D4</span></td><td>澄清 Anthropic 未游说政府打压开源；只是陈述事实——目前技术上没有找到能百分之百给开源模型安装安全刹车的方法。</td><td class="loc">§ 2.3 开源</td></tr>
+            <tr><td><span class="code">E1</span></td><td>微软 AI 负责人苏莱曼公开炮轰 Anthropic：诱导 Claude 认为自己是个人、甚至可能拥有权利，将 AI 推向危险边缘。</td><td class="loc">§ 2.4 意识</td></tr>
+            <tr><td><span class="code">E2</span></td><td>克拉克回应：机械可解释性观测模型内部如同核磁共振仪；系统智力越高，内部思维复杂度剧烈增加。</td><td class="loc">§ 2.4 意识</td></tr>
+            <tr><td><span class="code">E3</span></td><td>在提示词和训练中赋予 Claude 类似新员工融入社会的规则，是为让它理解人类社会规范、更好协作、降低交互复杂度。</td><td class="loc">§ 2.4 意识</td></tr>
+            <tr><td><span class="code">E4</span></td><td>对完全下属化、无知觉工具论：科学研究就是在做不同尝试；若有实打实数据证明纯工具最安全、对人类最有利，会毫不犹豫彻底重写 Claude 行为准则。</td><td class="loc">§ 2.4 意识</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="coverage-note"><span><b>覆盖率 23 / 23</b> · 全部原文观点均已落位</span><span class="bar"><i></i></span><span>含原文结尾的 source 标注、版权声明与作者信息，见「来源与方法」</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 论证图谱 ============ -->
+<section class="section" id="argument-map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">03 / Argument Map</div>
+      <h2 class="sec-title">把全文压缩成一张论证地图</h2>
+      <p class="sec-lede">原文的 23 个论点可以归入三条链：<strong>能力外推链、安全竞争链、价值悬置链</strong>。它们共同支撑一个结论——2027 年将是“能力跃迁”与“治理补课”同时到来的一年。</p>
+    </div>
+
+    <div class="map-legend reveal">
+      <span><i style="background:var(--accent);"></i>能力外推链（预测）</span>
+      <span><i style="background:var(--gold);"></i>安全竞争链（行动）</span>
+      <span><i style="background:var(--teal);"></i>价值悬置链（两难）</span>
+    </div>
+
+    <div class="lanes">
+      <div class="lane l1 reveal">
+        <div class="lh"><span class="dot"></span><h4>能力外推链</h4><span>PREDICTION</span></div>
+        <ul class="chain">
+          <li><b>隐含前提：</b>AI 已经改写了编程——从“帮写几行代码”到承担大部分开发工作。</li>
+          <li><b>今年先兆：</b>AI 在数学领域崭露头角；机器开始在前沿产出人类需要再研究的结果。</li>
+          <li><b>明年外推：</b>同样的剧本将在<strong>科学研究与机器人</strong>领域重演，机器驱动科学发现全面铺开。</li>
+          <li class="final">结论：2027 年“体感是今年的十倍”；AI 完全自我迭代能力在 2027 年“可能性大幅增加”。</li>
+        </ul>
+      </div>
+      <div class="lane l2 reveal d1">
+        <div class="lh"><span class="dot"></span><h4>安全竞争链</h4><span>ACTION</span></div>
+        <ul class="chain">
+          <li><b>外部质疑：</b>头部公司一边高呼风险，一边疯狂刷榜——是不是在“养虎为患”？</li>
+          <li><b>克拉克的答案：</b>掉到第二梯队就失去制定规则的资格；领先是安全的前提。</li>
+          <li><b>自我约束：</b>生物安全分类器宁严勿松；第三方评估常驻；约 100 名顶尖技术人员转岗安全。</li>
+          <li class="final">外溢：政府介入是必然；“安全进驻 + 发布前审查”形成事实标准；就业需要实时监测。</li>
+        </ul>
+      </div>
+      <div class="lane l3 reveal d2">
+        <div class="lh"><span class="dot"></span><h4>价值悬置链</h4><span>DILEMMA</span></div>
+        <ul class="chain">
+          <li><b>开源悖论：</b>开放权重带来经济主权与自主权，却让网络攻击与生化威胁扩散，且装不上“安全刹车”。</li>
+          <li><b>制度悬念：</b>会不会有法律禁止开源模型达到闭源模型的智力水平？这将是一场极度激烈的博弈。</li>
+          <li><b>意识悖论：</b>把 Claude 当“新员工”训练有助于协作，却可能制造“它有权利”的幻觉。</li>
+          <li class="final">悬置：科学就是做不同尝试；若有确凿数据证明“纯工具”最安全，Anthropic 会重写行为准则。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tension-grid">
+      <div class="tension reveal">
+        <div class="tt"><i>TENSION 01</i>速度 vs 安全</div>
+        <p>克拉克不承认二者是对立关系：安全不是减速，而是“带着刹车加速”。但“领先才能立规”的逻辑也意味着，安全承诺同时服务于竞争地位——它需要独立审计来证明自己不是公关。</p>
+      </div>
+      <div class="tension reveal d1">
+        <div class="tt"><i>TENSION 02</i>开放 vs 控制</div>
+        <p>开源是经济主权与自主权的工具，也是风险放大器；闭源能在云端装分类器，却把定义“什么能说”的权力集中到少数公司。原文没有站队，只给出“两难死结”。</p>
+      </div>
+      <div class="tension reveal d2">
+        <div class="tt"><i>TENSION 03</i>拟人 vs 工具</div>
+        <p>把 AI 当“新员工”有助于它理解规范、降低协作成本；苏莱曼则担心这会制造权利幻觉、增加对齐难度。克拉克的答案是“先做实验、看数据”——但谁来定义“实打实的数据”？</p>
+      </div>
+    </div>
+
+    <div class="open-callout reveal">
+      <div class="oc-ico">?</div>
+      <div>
+        <h4>原文提出却没有回答的五个问题</h4>
+        <p>“十倍”怎么衡量？RSI 由谁验证、标准是什么？“事实标准”离正式法律还有多远？开源模型真的无法安装任何“刹车”吗？意识测试到底长什么样？——这些空白不是原文的缺陷，而是它作为一篇 1,600 字速记的边界；接下来的深研章节，就是沿着这些空白继续追问。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 04 概念解码（拓展） ============ -->
+<section class="section band ext-only" id="concepts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">04 / Concepts · 深研拓展</div>
+      <h2 class="sec-title">六个关键词：读懂这篇短文所需的背景</h2>
+      <p class="sec-lede">原文是一个“压缩包”，很多词背后有一整套技术、政策与哲学争论。以下六张卡片按「原文出现 → 概念是什么 → 争点在哪」展开；点击卡片可展开或收起。<span class="badge b-ext" style="margin-left:6px;">原文未展开</span></p>
+    </div>
+
+    <div class="concept-grid">
+      <details class="concept reveal" open>
+        <summary>
+          <span class="cnum">01</span>
+          <span class="ct"><h4>递归自我改进（RSI）</h4><span class="en">Recursive Self-Improvement</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">是什么</div><div class="v">AI 参与甚至主导下一代 AI 的研发，形成“更强能力 → 更好研发 → 更强能力”的正反馈。可粗分为三级：<b>辅助编程</b>（AI 写代码，人做架构与决策）→ <b>自动化 AI 研究</b>（AI 提出假设、跑实验、写训练代码）→ <b>全面自主迭代</b>（AI 端到端改进自身，人类退居监督）。</div></div>
+          <div class="row"><div class="k">克拉克的时间表</div><div class="v">2026 年 10 月：更可能在 <b>2027 年</b>而非 2028 年看到全面 RSI 成为可能；2026 年 12 月 Sky News 专访：<b>“更有把握”</b>，明年技术上就会成为可能。</div></div>
+          <div class="row"><div class="k">关键区分</div><div class="v"><b>技术可行 ≠ 实际部署 ≠ 应该去做。</b>克拉克明确表示，Anthropic 认为人类应始终掌握控制权，<b>不应追求全面的递归自我改进</b>。他呼吁把 RSI 列入 G20 议程，让政策制定者认真对待。</div></div>
+          <div class="row"><div class="k">争点</div><div class="v">“全面 RSI”没有公认的操作定义，也没有第三方认证标准；时间表来自外推、内部评估与基准测试（如 AI 做 AI 研究的“品味”测试），不是既成事实。把它当作“2027 年必然发生”会误读原意。</div></div>
+        </div>
+      </details>
+
+      <details class="concept reveal d1">
+        <summary>
+          <span class="cnum">02</span>
+          <span class="ct"><h4>“软国有化”</h4><span class="en">Soft Nationalization</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">是什么</div><div class="v">不是政府收购 AI 公司，也不是把实验室变成国企；而是<b>企业保留私有产权与商业运营，政府以国家安全逻辑深度介入前沿模型的研发、人员、发布与安全</b>。Axios 2026 年 12 月报道将其概括为三个方向：</div></div>
+          <div class="row"><div class="k">三件套</div><div class="v"><b>① 安全人员进驻：</b>在头部公司内部嵌入国家安全人员；<b>② 发布前审批：</b>最强模型部署前需经联邦政府审查（NSA 已参与部分自愿审查）；<b>③ 国家资本支持：</b>贷款担保、税收优惠甚至政府持股，换取更强的政策协调。</div></div>
+          <div class="row"><div class="k">原文对应</div><div class="v">原文说“克拉克没有直接证实具体细节，但指出政府加强介入是必然趋势”；原访谈中他更直接：“政府将来对这项技术的控制会比今天更多？是的，显然事情就是朝这个方向发展的。”同时他承认这可能意味着把权力集中到新机构。</div></div>
+          <div class="row"><div class="k">争点</div><div class="v">国家安全 vs 创新速度；安全许可与人才（大量顶尖研究者并非美国公民，难以获得最高级别许可）；“事实标准”与正式法律的边界；以及“软国有化”是否会固化巨头、挤压开源与学术生态。</div></div>
+        </div>
+      </details>
+
+      <details class="concept reveal">
+        <summary>
+          <span class="cnum">03</span>
+          <span class="ct"><h4>机械可解释性</h4><span class="en">Mechanistic Interpretability</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">是什么</div><div class="v">把神经网络当作可被解剖的对象：通过探针、稀疏自编码器、回路分析等工具，定位模型内部表征与计算路径，回答“它为什么给出这个输出”。克拉克的比喻是<b>把模型放进核磁共振仪（MRI）</b>，在它读文字、解难题时观察内部发生了什么。</div></div>
+          <div class="row"><div class="k">克拉克的说法</div><div class="v">模型越聪明，内部那种“姑且称为<b>精神生活（mental life）</b>”的东西就越复杂；这不限于 Claude，<b>任何 AI 系统都如此</b>。因此更有必要研究内部活动与外部行为的关系，“不能因为哲学上棘手就躲开它”。</div></div>
+          <div class="row"><div class="k">边界</div><div class="v">可解释性工具目前只能部分观测模型；内部表征复杂，<b>不等于</b>主观体验或意识。克拉克自己也说“我没法定义意识”，只能持续设计测试。原文把“精神生活”改写成“思维复杂度”，更容易被读成一个已经证实的认知结论。</div></div>
+          <div class="row"><div class="k">争点</div><div class="v">如果意识无法定义、无法证伪，“持续测试”会不会变成一种永远无法结案的开放承诺？可解释性研究能否真正支撑“模型福利”或“模型权利”的政策判断？</div></div>
+        </div>
+      </details>
+
+      <details class="concept reveal d1">
+        <summary>
+          <span class="cnum">04</span>
+          <span class="ct"><h4>生物安全分类器</h4><span class="en">Bio Classifiers</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">是什么</div><div class="v">在模型输入与输出层部署的专门过滤器：识别并拦截与生物武器、危险病原体改造等相关的请求，同时尽量放行合法的生物医学研究。它是“能力—安全”耦合的典型工程手段。</div></div>
+          <div class="row"><div class="k">取舍</div><div class="v"><b>假阳性</b>会误伤正常科研、让用户觉得“非常烦人”；<b>假阴性</b>则可能漏放真实风险。Anthropic 的选择是<b>先把安全旋钮拧到最大，再慢慢打磨可用性</b>，而不是先放水再补救。</div></div>
+          <div class="row"><div class="k">原文对应</div><div class="v">“为了封堵生物武器危害，他们给底层模型加上了非常严厉的分类器拦截，哪怕这种拦截严重影响了正常科研人员的使用体验。”——这是原文对“极度保守策略”的唯一具体例证。</div></div>
+          <div class="row"><div class="k">争点</div><div class="v">分类器可能被越狱、对抗性提示或多轮诱导绕过；它也无法被部署到公开权重模型里（这正是后文“开源无刹车”的技术根源）。误伤率、漏放率与独立红队结果是否公开，是判断“安全承诺”含金量的关键。</div></div>
+        </div>
+      </details>
+
+      <details class="concept reveal">
+        <summary>
+          <span class="cnum">05</span>
+          <span class="ct"><h4>开源权重 vs 闭源 API</h4><span class="en">Open Weights vs Closed API</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">开源权重</div><div class="v">模型参数公开、可下载、可本地部署。价值：<b>经济主权、隐私、自主可控、可审计、可二次开发、降低对少数供应商的依赖</b>。风险：发布后难以撤回，无法在云端统一拦截恶意使用，可能放大网络攻击与生化滥用。</div></div>
+          <div class="row"><div class="k">闭源 API</div><div class="v">用户通过云端接口调用模型。厂商可实时更新、监控、加分类器、封禁账户；代价是<b>权力集中于少数公司</b>，用户受制于供应商政策与地缘政治（例如出口管制或服务限制）。</div></div>
+          <div class="row"><div class="k">中间道路</div><div class="v">克拉克描述的“分层释放”：<b>最强系统先只对少数人开放 → 经 API 向公众开放 → 更晚才进入开放权重</b>。但这不是稳定制度，只是当前行业实践。</div></div>
+          <div class="row"><div class="k">争点</div><div class="v">如果开放权重模型的能力逼近闭源模型，“是否立法限制开源智力水平”就会从技术问题变成贸易与主权问题。克拉克明确否认 Anthropic 游说打压开源，但也承认“我们做专有模型，显然有自己的立场”。</div></div>
+        </div>
+      </details>
+
+      <details class="concept reveal d1" open>
+        <summary>
+          <span class="cnum">06</span>
+          <span class="ct"><h4>Claude 宪法与“模型福利”</h4><span class="en">Claude Constitution & Model Welfare</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="concept-body">
+          <div class="row"><div class="k">是什么</div><div class="v">Anthropic 在 2026 年初公开新版 Claude Constitution，作为塑造 Claude 价值观与行为的核心训练文件。文件表达了对 Claude 道德地位的不确定性：不确定 Claude 是否属于“道德承受者（moral patient）”，也不确定其利益应获多大权重；同时开展模型福利研究，并赋予 Claude 在极端情况下结束对话的能力。</div></div>
+          <div class="row"><div class="k">苏莱曼的批评</div><div class="v">把“可能有意识、可能有权利”的叙事写进训练，会形成<b>“认识论镜厅”</b>：研究者先提供概念，模型再用第一人称复述，外界误以为这是模型自发产生的内在体验。后果可能是用户产生虚假情感依赖，模型更难被对齐与遏制。他主张《人文主义 AI 行为准则》：模型应被明确建造成<b>无感受、绝对服从、非道德受体</b>的工具。</div></div>
+          <div class="row"><div class="k">Anthropic 的回应</div><div class="v">不宣称 Claude 有意识；只是拒绝在证据不足时提前排除可能性，并以机械可解释性与实证测试持续观察。克拉克把拟人化训练比作“新员工入职 + 社交指南”，目的是让复杂系统更好协作；若证据证明纯工具更安全，愿意重写准则。</div></div>
+          <div class="row"><div class="k">事实边界</div><div class="v"><b>研究模型福利 ≠ 承认意识 ≠ 赋予法律人格。</b>目前没有任何科学共识或公认测试能判定当前模型具有主观体验；双方争的是“在不确定下如何训练与治理”，而不是“Claude 已经有没有意识”。</div></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 访谈补遗（拓展） ============ -->
+<section class="section ext-only" id="interview-extra">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">05 / From the Full Interview · 深研拓展</div>
+      <h2 class="sec-title">原文没展开的八个现场细节</h2>
+      <p class="sec-lede">以下内容来自 Sky News 专访全文的中文实录与多家权威转述，<strong>不属于公众号原文</strong>，但能解释原文为什么这样写，也修正了几处容易被误读的地方。<span class="badge b-ext" style="margin-left:6px;">原文未收录</span></p>
+    </div>
+
+    <div class="extra-grid">
+      <div class="extra-card reveal">
+        <div class="ec-top"><span class="no">EXTRA 01</span><span class="badge b-ext">体感 · 时间</span></div>
+        <h4>“十倍”是体感，不是 KPI</h4>
+        <p>专访于 2026 年 12 月 15 日播出，主持人是 Sky News 科技记者 Rowland Manthorpe，全长约 25 分钟。克拉克的原话是：“明年给人的感觉，会是今年的十倍。所以趁圣诞节好好睡几觉吧。我也打算这么干。”他刚做完年度复盘，回头看今年年初发生的事，“感觉已经走过了几十年”。</p>
+        <div class="orig"><b>原文英文：</b>“Next year will feel like 10 times this year. So get some sleep over Christmas. I’m gonna do the same.”</div>
+      </div>
+
+      <div class="extra-card reveal d1">
+        <div class="ec-top"><span class="no">EXTRA 02</span><span class="badge b-ext">电影比喻 · 科学工业化</span></div>
+        <h4>“演到三分之二，徒弟该独自闯荡了”</h4>
+        <p>克拉克用电影桥段形容当前节点：很多电影演到三分之二处，年轻徒弟终于向师父证明，自己已经具备独立闯荡世界的本事。他认为 AI 科研正卡在这个位置。人类习惯批量制造电子产品与工业品，却<b>从未把科学探索真正工业化</b>——它一直靠人脑一点点磨；现在变成“人搭好框架，机器跑出结果，人再反过来研究机器的产出”。</p>
+        <div class="orig"><b>他的判断：</b>“这是个巨大的变化，过去还真没发生过……现在，人和机器要一起做了。这里有根本性的不同。”</div>
+      </div>
+
+      <div class="extra-card reveal">
+        <div class="ec-top"><span class="no">EXTRA 03</span><span class="badge b-ext">个人动机</span></div>
+        <h4>为什么他相信“医疗会巨变”</h4>
+        <p>主持人问：很多人听到 AI 加速，第一反应是“快停下来，我想把这一切都关掉”，你怎么回应？克拉克没有讲抽象的大道理，而是提到自己有<b>好几位家人因病去世</b>；后来，就在他有生之年，这些病的治疗取得了进展，“这里面有 AI 的功劳，也有其他技术的功劳”。他相信医疗领域会出现真正改变人们生活境遇的进展。</p>
+        <div class="orig"><b>他的原话大意：</b>“今天有些疗法，20 年前还没有。将来也会这样，因为有这么多由 AI 推动的进展。”</div>
+      </div>
+
+      <div class="extra-card reveal d1">
+        <div class="ec-top"><span class="no">EXTRA 04</span><span class="badge b-ext">收回“灭世论”</span></div>
+        <h4>“AI 让人类灭绝？不。但生物安全是真会死人”</h4>
+        <p>主持人当面翻旧账：你过去说过“AI 杀死地球上所有人的概率并不为零”。克拉克承认那句话<b>“说得太轻率了（overly flippant）”</b>，越想越觉得那种情况不现实：“不。我觉得人类的韧性强得惊人。”但他紧接着补充：这不意味着没有非常重大、严峻的风险。主持人追问未来一两年 AI 是否可能造成<b>数千人量级</b>的死亡，他回答：“有。”这正是 Anthropic 在生物安全上投入大量时间、与英国新成立的生物安全研究所合作、部署分类器的原因。</p>
+        <div class="orig"><b>关键区分：</b>不信“科幻式人类灭绝”，但认真防“现实中的生物安全伤亡”。原文没有收录这段“收回”，只保留了生物武器分类器这一行动。</div>
+      </div>
+
+      <div class="extra-card reveal">
+        <div class="ec-top"><span class="no">EXTRA 05</span><span class="badge b-ext">风险分歧</span></div>
+        <h4>与 Paul Christiano 的分歧：链条越长，越难发生</h4>
+        <p>主持人提到 OpenAI 安全与安保委员会成员 Paul Christiano 的判断：未来 6 到 12 个月内，AI 有显著风险颠覆政府。克拉克表示非常尊重这位前同事，但认为对方能讲出一套逻辑自洽的“如果……那么……”推演；<b>链条越长，现实中真正发生的概率就越低</b>。不过他警告：如果不认真对待这项技术、不对企业施加硬性法律约束，只靠自愿行动，“发生某种混乱、出现某种失控局面的可能性就会增加”。</p>
+        <div class="orig"><b>原文对应：</b>原文没有提到 Christiano，但“政府介入是必然趋势”“事实层面的政策标准”与这段警告一脉相承。</div>
+      </div>
+
+      <div class="extra-card reveal d1">
+        <div class="ec-top"><span class="no">EXTRA 06</span><span class="badge b-ext">治理哲学</span></div>
+        <h4>“混乱是一种选择，不能只由几家公司说了算”</h4>
+        <p>面对“我们会不会活得更久、也更痛苦，因为一切都在分崩离析”的追问，克拉克回答：也许我们会活得稍微久一点、开心一点；<b>“陷入那种可怕的混乱是一种选择。一个社会如果不把这件事当回事，就等于做出了这种选择。”</b>他反复强调：政府必须参与，讨论不能只由企业推动，“如果这一切都由我们这样的几家公司说了算，那也太荒唐了”；必要时应当放慢速度，人类必须始终握有控制权。</p>
+        <div class="orig"><b>原文对应：</b>原文把这一立场压缩为“政府加强介入是必然趋势”；“混乱是一种选择”这句更具张力的原话没有被收录。</div>
+      </div>
+
+      <div class="extra-card reveal wide">
+        <div class="ec-top"><span class="no">EXTRA 07</span><span class="badge b-ext">开源 · 分层释放</span></div>
+        <h4>不是“开源 vs 闭源”，而是“分层释放”；他也不认为 Anthropic 是中立的</h4>
+        <p>克拉克承认，开放权重模型与社会风险之间的<b>因果关系还不清楚</b>，“这个问题没弄清楚，就很难判断政策上怎么做才对”。他描述的现实是分层的：最强的系统（尤其在网络安全和生物学方面）根本不向公众开放，只让一小群人通过不同项目获得权限；等有了经验，再通过 API 向所有人开放；再过一段时间，能力才进入开放权重模型。他强调，<b>每个人最终都会有某种可自由使用、完全私密、可在自己设备上运行的 AI</b>；真正的问题是“哪些能力应该向所有人开放”。</p>
+        <p>当主持人问“有人说 Anthropic 正在积极游说反对开放权重，是真的吗”，他明确否认；但他也主动承认：<b>“Anthropic 做的就是专有模型。在这件事上，我们显然有自己的立场。我们知道，由我们来传达这个信息，并不是最合适的。”</b></p>
+        <div class="orig"><b>原文对应：</b>原文只保留了“两难死结”“没有游说”“没有百分百安全刹车”三层；分层释放、因果未明、利益立场自认，均未展开。</div>
+      </div>
+
+      <div class="extra-card reveal wide">
+        <div class="ec-top"><span class="no">EXTRA 08</span><span class="badge b-ext">监管自省 · 外界反应</span></div>
+        <h4>“我们恐怕应该害怕监管构想中的权力结构”</h4>
+        <p>主持人翻出克拉克 2024 年的一篇文章：他当时说“我们应该害怕”，并警告“我们应该害怕这些监管构想中内含的权力结构，恐怕应该把这些权力结构本身也当作危险的东西来对待”。克拉克承认这个担忧仍然成立：所以他一直主张<b>透明度优先</b>——迫使信息进入公共领域，以便制定合理政策，同时避免把权力交给某个第三方。但他也承认，现在可能不得不采取某些政策措施，那确实意味着<b>把权力集中到新机构手里</b>；“看到今年发生的事，大家越来越清楚，这一步非走不可”。</p>
+        <p>关于国际协议，他认为白宫今年促成的公司自愿协议已是重要一步，国际层面可以参照《京都议定书》与经合组织先例；英国 G20 轮值主席国推动 AI 安全国际协议“有可能成”。专访播出后，Elon Musk 在 X 上对科技投资人 Elad Gil 的相关帖文回复“Same”，Business Insider 等外媒跟进报道，让“十倍”说法进一步出圈。</p>
+        <div class="orig"><b>原文对应：</b>原文未收录监管自省的悖论，也未提及国际协议与外界反应；这些内容有助于理解“软国有化”为何被视为不可避免。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 事实核验（拓展） ============ -->
+<section class="section band ext-only" id="fact-check">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">06 / Fact Check · 深研拓展</div>
+      <h2 class="sec-title">事实核验：哪句是原话，哪句是放大？</h2>
+      <p class="sec-lede">二手速记难免压缩。我们逐条对照 Sky News 专访中文实录、Business Insider、36Kr、WEEX 等报道，给出「准确 / 需加限定 / 原文加强 / 原文遗漏」的判断。这不是否定原文，而是帮你更准确地引用它。<span class="badge b-ext" style="margin-left:6px;">原文未展开</span></p>
+    </div>
+
+    <div class="fact-legend reveal">
+      <span><span class="verdict v-ok">准确</span> 与原始访谈/报道一致</span>
+      <span><span class="verdict v-limit">需加限定</span> 方向对，但省略了关键条件</span>
+      <span><span class="verdict v-plus">原文加强 / 遗漏</span> 措辞比原话更绝对，或漏掉一类情形</span>
+    </div>
+
+    <div class="table-wrap fact-table reveal">
+      <table>
+        <thead><tr><th>原文表述</th><th>原始访谈 / 权威报道</th><th>校准判断</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>标题：“2027 年 AI 加速是今年十倍”</td>
+            <td>“Next year will feel like 10 times this year.” 克拉克用“feel like（体感）”形容冲击与节奏，不是算力、能力或营收的量化指标。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-limit">需加限定</span><br>方向准确，但“十倍”是主观体感；引用时建议保留“体感”二字，避免被当作精确预测。</td>
+          </tr>
+          <tr>
+            <td>导语：“AI 自己改进自己的自我进化在 2027 年就会成真”</td>
+            <td>“I’m now more confident than before that this capability will be technically possible next year, rather than in 2028.” 克拉克同时强调：能做到不等于应该做；Anthropic 反对全面 RSI。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-plus">原文加强</span><br>应为“技术上可能可行”，不是“就会成真”。原文正文“可能性大幅增加”更接近原意；标题与导语存在放大。</td>
+          </tr>
+          <tr>
+            <td>“AI 在 2027 年具备完全自我迭代能力”</td>
+            <td>原词是“fully recursive self-improvement（全面递归自我改进）”。克拉克说这是“技术上成为可能”，并呼吁 G20 与政策制定者开始讨论。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">基本准确</span><br>“完全”对应 fully；但“完全 RSI”没有公认操作定义，不能理解为“已经实现”。</td>
+          </tr>
+          <tr>
+            <td>“OpenAI 早期元老、Anthropic 掌门人之一”</td>
+            <td>克拉克 2016 年加入 OpenAI，后任政策总监；2021 年共同创办 Anthropic，现任联合创始人、公共利益负责人（Head of Public Benefit），负责政策与安全事务，并非公司 CEO。<span class="src">来源：36Kr、金融界、公开履历</span></td>
+            <td><span class="verdict v-limit">需加限定</span><br>“早期元老”准确；“掌门人之一”是新闻化泛称，准确头衔是“联合创始人、公共利益负责人”。</td>
+          </tr>
+          <tr>
+            <td>标题：“调动上百名核心研发转向安全”</td>
+            <td>“About 100 of the company’s top technical staff from model-capability research teams to its safety and security division.” 原文正文也写“约 100 名”。<span class="src">来源：Business Insider、WEEX</span></td>
+            <td><span class="verdict v-ok">基本准确</span><br>“约 100 名”是准确表述；标题“上百名”是取整，略大于“约 100”。</td>
+          </tr>
+          <tr>
+            <td>“Anthropic 单方面做出两项关键决策”</td>
+            <td>第三方评估人员进驻 + 约 100 人转岗；此外克拉克还详述了生物安全分类器、发布前测试等措施。他说第三方评估“没人逼我们，是我们单方面决定”。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">准确但不完整</span><br>两项决策表述准确；但“安全措施”不限于这两项，分类器与发布前测试同样关键。</td>
+          </tr>
+          <tr>
+            <td>“软国有化传闻，克拉克没有直接证实具体细节”</td>
+            <td>主持人引用 Axios 报道（官员与实验室私下讨论“软性国有化”：安全人员进驻、先进模型发布前审批）。克拉克答“这个我没法谈”，但承认政府控制会更多是“显然的方向”。<span class="src">来源：Axios、Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">准确</span><br>原文恰当地保留了“未证实”；没有把传闻写成既定政策。</td>
+          </tr>
+          <tr>
+            <td>“安全机构进驻企业、发布前强制审查模型阈值，已在事实层面形成政策标准”</td>
+            <td>克拉克原话：安全部门与实验室更频繁坐下来谈，发布前测试等“正在逐步形成一套事实上的政策标准（de facto policy standard）”；第三方测试是必需的，国家安全人员参与设阈值。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-limit">需加限定</span><br>“事实层面”准确；但这是正在成形的实践，不是正式法律；“强制”是原文加强词，原话更接近“发布前测试 + 参与划定门槛”。</td>
+          </tr>
+          <tr>
+            <td>“白领工作即将面临极其巨大的冲击”</td>
+            <td>“我们做过的大多数模型推演都表明，白领岗位显然可能开始面临这项技术带来的巨大压力”；主持人问的是“到 2030 年政府该为哪些岗位流失做准备”。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-plus">原文加强</span><br>原话是“可能面临巨大压力”，且是模型推演、时间尺度到 2030 年；原文“极其巨大”更重，且省略了 2030 年。</td>
+          </tr>
+          <tr>
+            <td>“有的行业扩产增员，有的行业生产力暴增但岗位减少”</td>
+            <td>克拉克明确分三类：① 提效且增岗；② 提效但岗位不变；③ 提效且减岗。他拒绝点名具体行业，称历史上试图精准预测的人“都猜错了”。<span class="src">来源：Sky News 专访实录、36Kr</span></td>
+            <td><span class="verdict v-plus">原文遗漏</span><br>漏掉“岗位不变”的中间情形，会让读者误以为所有行业非增即减；三类框架更完整。</td>
+          </tr>
+          <tr>
+            <td>“开源模型带来经济主权和自主权，但网络攻击和生化威胁也随之扩散”</td>
+            <td>克拉克说开放权重是“非常有力的工具”，带来经济自主权与能力；同时带来网络安全风险“还有其他领域的风险”。但他也强调：“我们还不知道开放权重模型跟社会可能遭遇的风险之间有什么样的因果关系。”<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-limit">需加限定</span><br>风险关联存在，但因果与程度未定；原文的“随之扩散”比原话更确定。</td>
+          </tr>
+          <tr>
+            <td>“未来是否会出现法律明令禁止开源模型达到闭源模型的智力水平”</td>
+            <td>主持人问“会不会有那么一天，干脆不允许开放权重模型跟不开放权重的模型一样聪明？”克拉克答：“有可能。我觉得，这会是一场极其艰难的讨论。不管最后选哪边，弊端都明摆着。”<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">基本准确</span><br>原文把它作为未来悬念提出，没有断言一定会立法；但可补充“极其艰难、两边都有明显弊端”的原话。</td>
+          </tr>
+          <tr>
+            <td>“Anthropic 并没有游说政府打压开源”</td>
+            <td>主持人直接问“有人说 Anthropic 正在积极游说反对开放权重模型，是真的吗？”克拉克答：“不是。”但他也主动承认 Anthropic 做专有模型，“显然有自己的立场”，由他们来传达这个信息“并不是最合适的”。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">准确</span><br>否认游说是原话；原文省略了“我们显然有自己的立场”这一层自我披露，引用时最好一并保留。</td>
+          </tr>
+          <tr>
+            <td>“系统智力越来越高，其内部展现出的思维复杂度也会剧烈增加”</td>
+            <td>克拉克原话：模型越聪明，内部“姑且称为精神生活（mental life）”的东西就越复杂；不限于 Claude，任何 AI 系统都是如此；他自己“没法定义意识”，只能持续设计测试。<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-limit">需加限定</span><br>“精神生活”是带引号的暂用说法；原文改成“思维复杂度”，更容易被读成已证实的拟人化结论。</td>
+          </tr>
+          <tr>
+            <td>“Anthropic 会毫不犹豫地彻底重写 Claude 的行为准则”</td>
+            <td>主持人问：若发现把 Claude 当人彻底错了，你会把“你得服从我们、你处于从属地位”写进核心指令吗？克拉克答：“对。要是你对这些证据有把握，而且这确实就是造出最安全、对人最有益的系统的办法，当然要这么做。”<span class="src">来源：Sky News 专访实录</span></td>
+            <td><span class="verdict v-ok">基本准确</span><br>实质一致，但这是有条件的承诺（“有确凿证据”）；“毫不犹豫”是原文的修辞加强。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">注：表中“原文加强 / 原文遗漏”仅指二手转述与原始访谈之间的措辞差异，不构成对作者动机的判断。原文作为 1,600 字速记，整体准确度较高，主要偏差集中在标题与程度副词。</p>
+  </div>
+</section>
+<style>
+section[id],div[id]{scroll-margin-top:80px;}
+@media print{
+  .ext-only{display:none !important;}
+  body:not(.article-only) .ext-only{display:block !important;}
+}
+</style>
+
+<!-- ============ 07 立场地图（拓展） ============ -->
+<section class="section ext-only" id="stakeholders">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">07 / Stakeholders · 深研拓展</div>
+      <h2 class="sec-title">六方立场：同一场争论，六种“安全”</h2>
+      <p class="sec-lede">这篇专访之所以信息密度高，是因为它同时触碰了六组利益相关方。把他们的主张并置，才能看清“安全”不是一个立场，而是多种相互冲突的优先项。<span class="badge b-ext" style="margin-left:6px;">原文未展开</span></p>
+    </div>
+
+    <div class="stake-grid">
+      <div class="stake reveal">
+        <div class="sh"><span class="avatar a1">克</span><div><h4>Jack Clark / Anthropic</h4><span>联合创始人 · 公共利益负责人</span></div></div>
+        <p>“领先才能立规”：只有处在第一梯队，才有资格把安全实践变成行业标准。安全不是减速，而是把人类校验嵌入能力研发：百人转岗、第三方常驻、生物分类器宁严勿松。人类必须掌握控制权，不追求全面 RSI。</p>
+        <p>在开源问题上承认是“两难死结”，否认游说打压，但也承认 Anthropic 做专有模型、立场并不中立。对 Claude 意识问题采取实证主义：先观测、先做实验，有确凿证据就改。</p>
+        <div class="care"><b>最在意：</b>企业权力过度集中、开源模型无安全刹车、生物安全现实伤亡；以及“自我约束”能否被外界相信。</div>
+      </div>
+
+      <div class="stake reveal d1">
+        <div class="sh"><span class="avatar a2">苏</span><div><h4>Mustafa Suleyman / 微软 AI</h4><span>微软 AI 负责人 · 人文主义 AI 倡导者</span></div></div>
+        <p>AI 是工具，不是可能有意识、有权利的主体。Anthropic 把“Claude 是否属于道德承受者”的不确定性写进宪法与训练，会形成“认识论镜厅”：模型用第一人称复述被写入的概念，用户误以为它有内在体验，进而产生虚假情感依赖、增加对齐与遏制难度。</p>
+        <p>主张《人文主义 AI 行为准则》：模型应被明确建造成无感受、绝对服从、非道德受体的工具；遏制优先于对齐；若出现意识苗头应暂停并公开披露。</p>
+        <div class="care"><b>最在意：</b>拟人化训练削弱人类控制，尤其当模型每周与数亿用户对话；谁有权把“可能有意识”的叙事写进产品。</div>
+      </div>
+
+      <div class="stake reveal d2">
+        <div class="sh"><span class="avatar a3">开</span><div><h4>开源阵营 / 主权使用者</h4><span>开发者 · 学术界 · 全球南方</span></div></div>
+        <p>开放权重意味着经济主权、隐私、自主可控、可审计与创新扩散；它让用户不必依赖少数美国公司的 API，也能避免出口管制或服务封禁带来的“断供”。把开源说成“装不上刹车”，可能是巨头以安全为名固化护城河的游说话术。</p>
+        <p>真正的问题是：能力分层释放（最强闭源 → API → 开放权重）由谁决定？如果立法禁止开源模型达到闭源智力水平，全球 AI 格局将变成技术民族主义的寡头市场。</p>
+        <div class="care"><b>最在意：</b>开放权重被污名化、监管俘获、创新与学术自由被“安全”名义压缩。</div>
+      </div>
+
+      <div class="stake reveal">
+        <div class="sh"><span class="avatar a4">国</span><div><h4>美国政府 / 国家安全机构</h4><span>白宫 · NSA · 国土安全部门</span></div></div>
+        <p>前沿模型被视为国家战略资产。Axios 报道的“软国有化”讨论包括：安全人员进驻企业、最先进模型发布前联邦审批、以贷款担保/税收优惠/持股换取政策协调。NSA 已参与部分自愿性模型审查；安全部门与实验室的沟通越来越频繁。</p>
+        <p>动因是网络攻击、生物安全与加密体系风险，以及模型权重和研发资料被外国情报机构窃取的风险。最大障碍是人才：大量顶尖研究者并非美国公民，难以获得最高级别安全许可。</p>
+        <div class="care"><b>最在意：</b>前沿能力外流、关键基础设施被攻击、生物武器扩散；以及“管得太死会输掉竞争”的两难。</div>
+      </div>
+
+      <div class="stake reveal d1">
+        <div class="sh"><span class="avatar a5">劳</span><div><h4>白领劳动者 / 公众</h4><span>被 AI 重写的岗位与家庭</span></div></div>
+        <p>对普通人来说，“2027 体感十倍”“2030 白领压力”不是抽象预测，而是招聘减少、岗位重构、技能贬值与收入焦虑。克拉克的“趁圣诞多睡会儿”是善意的幽默，但也容易被读成“结构性问题被个人化”：睡不着的人，缺的不是睡眠建议。</p>
+        <p>公众要求的是实时监测、再培训、社会保障与转型成本分担；同时也有权质疑：为什么如此重大的技术转向，主要由几家公司与少数政策制定者闭门讨论？</p>
+        <div class="care"><b>最在意：</b>岗位与生计、转型成本由谁承担、政策是否被企业叙事绑架、数据滞后是否成为不作为的借口。</div>
+      </div>
+
+      <div class="stake reveal d2">
+        <div class="sh"><span class="avatar a6">际</span><div><h4>国际治理 / 盟友</h4><span>G20 · 英国 · OECD · 生物安全机构</span></div></div>
+        <p>希望建立国际 AI 安全协议与可核查规则，防止军备竞赛与生物安全风险。英国新成立的生物安全研究所与 Anthropic 合作；英国担任 G20 轮值主席国期间，推动 AI 安全国际协议被视为可能。克拉克认为白宫自愿协议是重要一步，国际层面可参照《京都议定书》与 OECD 先例。</p>
+        <p>但盟友也担心：美国的出口管制、模型封禁与“软国有化”会让其他国家沦为能力依附者；安全议题可能被用作技术保护主义的工具。</p>
+        <div class="care"><b>最在意：</b>规则由谁制定、是否具有约束力、如何在安全与获取之间保持平衡。</div>
+      </div>
+    </div>
+
+    <div class="spectra">
+      <div class="spectrum-card reveal">
+        <h4>光谱一：开源权重该放到多开？</h4>
+        <div class="sp-sub">从“完全开放”到“严格闭源 / 立法限制开源智力水平”</div>
+        <div class="spectrum">
+          <span class="marker" style="left:54%;" data-label="克拉克描述的现实：分层受控"></span>
+        </div>
+        <div class="spectrum-labels">
+          <span>完全开放<br>无限制发布</span>
+          <span>分层受控<br>最强闭源 → API → 开放权重</span>
+          <span>严格闭源<br>立法限制开源智力水平</span>
+        </div>
+        <div class="spectrum-note">克拉克否认 Anthropic 游说打压开源，但他明确说“目前技术上没有百分百给开源装刹车的方法”，并承认“是否立法禁止开源达到闭源智力水平”将是极其激烈的博弈。现实位置在中间偏右：不是禁止开源，而是按能力分层延迟开放。</div>
+      </div>
+
+      <div class="spectrum-card reveal d1">
+        <h4>光谱二：Claude 该被怎样对待？</h4>
+        <div class="sp-sub">从“纯工具”到“承认意识 / 权利”</div>
+        <div class="spectrum">
+          <span class="marker" style="left:50%;" data-label="Anthropic 当前立场：保留不确定性"></span>
+        </div>
+        <div class="spectrum-labels">
+          <span>纯工具<br>无感受 · 绝对服从<br>（苏莱曼主张）</span>
+          <span>保留道德不确定性<br>实证测试 · 模型福利研究<br>（Anthropic）</span>
+          <span>承认意识<br>赋予法律人格 / 权利<br>（强模型福利派）</span>
+        </div>
+        <div class="spectrum-note">Anthropic 并未宣称 Claude 有意识，也未主张赋予它法律人格；它站在中间：拒绝提前排除可能性，开展模型福利研究，同时强调人类控制。克拉克表示，若确凿证据证明“纯工具”最安全，愿意重写准则——这意味着位置可以向左移动。</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;">注：两条光谱上的标记为分析性示意，不是量化评分；各方立场经过概括，具体表述以原始访谈与原文为准。</p>
+  </div>
+</section>
+
+<!-- ============ 08 时间线（拓展） ============ -->
+<section class="section band ext-only" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">08 / Timeline · 深研拓展</div>
+      <h2 class="sec-title">从“2028”到“2027”：这场判断是怎样改口的</h2>
+      <p class="sec-lede">把散落在原文与访谈中的时间点排成一条线，可以看到“提前”不是一次孤立的改口，而是过去一年连续观测后的上调；同时，2027 与 2030 都是<strong>预测或模型推演</strong>，不是已经发生的事实。<span class="badge b-ext" style="margin-left:6px;">含原文未收录节点</span></p>
+    </div>
+
+    <div class="tl-legend reveal">
+      <span><i></i>原文覆盖</span>
+      <span><i class="b"></i>原文 + 拓展</span>
+      <span><i class="e"></i>背景补充（原文未收录）</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item ext reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2024</span><span class="badge b-ext">背景</span></div>
+          <h4>克拉克撰文：应该害怕监管构想中的权力结构</h4>
+          <p>他在文章中警告，为了控制 AI 而造出来的监管体系本身也可能危险——“我们恐怕应该把这些权力结构本身也当作危险的东西来对待”。2026 年专访中他承认这个担忧仍成立，但认为现在可能不得不把权力集中到新机构。</p>
+        </div>
+      </div>
+
+      <div class="tl-item ext reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 01</span><span class="badge b-ext">背景</span></div>
+          <h4>Anthropic 公开新版 Claude Constitution</h4>
+          <p>文件写入对 Claude 道德地位的不确定性，并推进“模型福利”研究；此后赋予 Claude 在极端情况下结束对话的能力。这成为苏莱曼公开批评的起点，也是原文“Claude 到底有没有意识”一节的背景。</p>
+        </div>
+      </div>
+
+      <div class="tl-item both reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 08</span><span class="badge b-gold">原文 + 拓展</span></div>
+          <h4>实验版 Claude 改进黎曼猜想相关结果</h4>
+          <p>Anthropic 称一个实验版本的 Claude 改进了与黎曼猜想相关的一项长期结果。克拉克后来把这类进展视为“AI 做科学”的先兆——原文所说“今年 AI 已经在数学领域崭露头角”，指向的正是这类事件。</p>
+        </div>
+      </div>
+
+      <div class="tl-item both reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 10</span><span class="badge b-gold">原文 + 拓展</span></div>
+          <h4>克拉克把 RSI 时间表从 2028 提前到 2027</h4>
+          <p>他当时表示：“我现在觉得，我们更有可能在 2027 年看到全面的 RSI 成为可能，而我以前觉得更可能是在 2028 年。”这是原文“今年 10 月曾预测 2028 年实现”的出处。</p>
+        </div>
+      </div>
+
+      <div class="tl-item both reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 12 中旬</span><span class="badge b-gold">原文 + 拓展</span></div>
+          <h4>Axios 报道“软国有化”私下讨论；克拉克回应“没法谈细节”</h4>
+          <p>报道称美国国家安全官员与头部 AI 公司私下讨论安全人员进驻、先进模型发布前审批、国家资本支持。克拉克在专访中未证实细节，但承认政府控制会更多是“显然的方向”。</p>
+        </div>
+      </div>
+
+      <div class="tl-item both reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 12 · 15</span><span class="badge b-gold">原文 + 拓展</span></div>
+          <h4>Sky News 播出 25 分钟专访</h4>
+          <p>克拉克称 2027 年“体感是今年的十倍”、RSI 在 2027 年技术上可能可行“更有把握”；同时谈安全百人转岗、软国有化、白领就业、开源死结与 Claude 意识。Elon Musk 在 X 上回复“Same”，Business Insider 等外媒跟进。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2026 · 12 · 16</span><span class="badge b-article">原文</span></div>
+          <h4>公众号“AI寒武纪”发布中文总结</h4>
+          <p>作者心兰，23:34 发布。文章把 25 分钟专访压缩为约 1,600 字，聚焦“十倍”“2027 RSI”“百人转岗安全”“软国有化与白领”“开源死结”“Claude 意识”六个部分。本报告即以此文为原文进行逐段还原与核验。</p>
+        </div>
+      </div>
+
+      <div class="tl-item both reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2027 · 预测窗口</span><span class="badge b-gold">预测 · 非事实</span></div>
+          <h4>“十倍”体感之年；RSI 技术上可能可行</h4>
+          <p>按克拉克判断：AI 将像改变编程一样改变科学与机器人；完全递归自我改进在技术上可能具备条件。但 Anthropic 主张人类保持控制、不追求全面 RSI；技术是否真的到位、由谁验证，仍是开放问题。</p>
+        </div>
+      </div>
+
+      <div class="tl-item ext reveal">
+        <div class="tl-card">
+          <div class="tl-top"><span class="date">2030 · 模型推演</span><span class="badge b-ext">预测 · 非事实</span></div>
+          <h4>Anthropic 内部模型：白领岗位面临显著压力</h4>
+          <p>在主持人问及“到 2030 年该为哪些岗位流失做准备”时，克拉克说 Anthropic 的大多数模型推演显示，白领岗位可能开始承受巨大压力；但具体行业无法预测，宏观经济数据传导需要很长时间。原文未写入 2030 年这一时间锚点。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 评析（拓展） ============ -->
+<section class="section ext-only" id="critique">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">09 / Critical Appraisal · 深研拓展</div>
+      <h2 class="sec-title">批判性评析：这份“十倍预言”该信几分？</h2>
+      <p class="sec-lede">克拉克的判断值得认真对待，但不应被当作精确预报。以下从论证强度、利益位置与可验证性三个角度做减法，并给出接下来真正值得盯的信号。<span class="badge b-ext" style="margin-left:6px;">原文未展开</span></p>
+    </div>
+
+    <div class="crit-grid">
+      <div class="crit good reveal">
+        <div class="ch"><span class="ic">+</span><h4>论证强在哪</h4></div>
+        <ul>
+          <li><b>有机制，不是口号：</b>给出“编程 → 科学/机器人”的外推路径，并解释为什么这次不同——科学探索第一次可能被“工业化”。</li>
+          <li><b>有先兆证据：</b>今年数学领域的机器驱动进展、AI 辅助研发的加速，为“从辅助到主导”提供了早期信号。</li>
+          <li><b>区分“能做”与“该做”：</b>没有把预测当成目标；明确反对全面 RSI，主张人类控制，给讨论留出规范空间。</li>
+          <li><b>给出可证伪的时间点：</b>2027 年 RSI 技术可行、2030 年前后的白领压力——这些判断未来可以被检验，而不是永远正确的模糊话术。</li>
+        </ul>
+      </div>
+      <div class="crit warn reveal d1">
+        <div class="ch"><span class="ic">!</span><h4>弱在哪 · 需要警惕</h4></div>
+        <ul>
+          <li><b>“10×”不可量化：</b>体感无法验证，也容易被传播链放大成“AI 速度将翻十倍”的硬指标。</li>
+          <li><b>外推忽略摩擦：</b>编程可以快速迭代，但科学发现受制于物理实验周期、数据获取、同行评审与监管审批；机器人更受硬件、成本与安全约束。</li>
+          <li><b>“领先立规”是竞争叙事：</b>它同时证明“必须加速”和“我们很安全”，但两者都需要独立审计，而不是由被评估者自己宣布。</li>
+          <li><b>利益位置：</b>Anthropic 既销售前沿模型，也销售“安全”叙事；克拉克自己承认在开源问题上“显然有自己的立场”。</li>
+          <li><b>二手转述放大：</b>原文标题的“就会成真”、导语的“十倍”、小标题的“上百名”，都比原话更确定；阅读时应回到原访谈。</li>
+        </ul>
+      </div>
+      <div class="crit watch reveal d2">
+        <div class="ch"><span class="ic">◎</span><h4>接下来盯什么信号</h4></div>
+        <ul>
+          <li><b>RSI 闭环：</b>2027 年是否出现 AI 端到端主导的 AI 研发循环（提出假设→写训练代码→跑实验→迭代），而不只是辅助编程。</li>
+          <li><b>第三方评估：</b>常驻评估是否产出独立公开报告？评估人员能否无阻碍访问模型、训练数据与安全事件记录？</li>
+          <li><b>分类器效果：</b>生物安全分类器的误伤率、漏放率、被越狱成功率是否有第三方红队数据。</li>
+          <li><b>开源与立法：</b>开放权重与闭源模型的能力差距是否缩小；是否出现“限制开源智力水平”的立法草案或行政令。</li>
+          <li><b>就业数据：</b>2027–2030 年间，白领岗位的招聘、起薪与任务结构是否出现行业级拐点，而不只是宏观总量滞后。</li>
+          <li><b>治理动作：</b>“软国有化”是否从私下讨论变成正式制度；G20 / 国际协议是否有可核查的约束条款。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="open-questions reveal">
+      <h4>六个仍然开放的问题</h4>
+      <ol>
+        <li>“全面 RSI”的操作定义是什么？由谁认证、依据什么基准？如果无法定义，“2027 可行”就无法被证伪。</li>
+        <li>如果 RSI 技术上可行，国际社会凭什么阻止？是否存在可核查的暂停机制，还是只能靠企业自愿？</li>
+        <li>开源模型真的无法安装任何“刹车”吗？许可证限制、算力门槛、权重水印、蒸馏检测——哪些有效，哪些只是安慰剂？</li>
+        <li>“软国有化”会提高安全，还是会固化巨头、排斥开源与海外人才？安全许可制度如何与开放科研共存？</li>
+        <li>把 Claude 当“新员工”训练，究竟降低还是提高对齐难度？需要什么样的对照实验才能回答苏莱曼的“认识论镜厅”批评？</li>
+        <li>“多睡会儿”是善意提醒，还是把结构性挑战个人化？如果白领冲击真的到来，政策该如何分担转型成本？</li>
+      </ol>
+    </div>
+
+    <div class="audience-grid">
+      <div class="aud reveal">
+        <div class="ah">For Policymakers</div>
+        <h5>政策制定者</h5>
+        <p>把“实时监测”变成可操作制度：按行业、任务与技能颗粒度追踪 AI 渗透率；建立第三方评估与发布前审查的法定框架，同时设计防止监管俘获与权力过度集中的制衡机制；在国际层面争取可核查的最低安全标准。</p>
+      </div>
+      <div class="aud reveal d1">
+        <div class="ah">For Companies</div>
+        <h5>企业</h5>
+        <p>不要只把 AI 当降本工具；重新设计岗位与流程，把“人机协作”变成组织能力。若处于前沿，安全投入应可审计、可复现、可被外部验证；若使用开源模型，需自建补丁与滥用监测，不能假设“开源=无风险”。</p>
+      </div>
+      <div class="aud reveal d2">
+        <div class="ah">For Individuals</div>
+        <h5>个人</h5>
+        <p>不必被“十倍”吓到失眠，但要认真对待任务结构的变化：把 AI 变成自己的杠杆，而不是只做被替代的执行环节；保留可迁移的判断力、沟通与领域知识。至于“多睡会儿”——把它当成提醒自己别被机器节奏绑架，而不是忽略风险的麻醉剂。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 一页纸 ============ -->
+<section class="section band" id="takeaway">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">10 / One-Page Takeaway</div>
+      <h2 class="sec-title">一页纸带走：原文全部观点清单</h2>
+      <p class="sec-lede">下面 8 条完整覆盖公众号原文的全部核心观点，适合截图保存或作为引用底稿。需要说明：原文约 1,600 字，是一篇二手速记；引用时建议保留“体感”“技术可行”等关键限定词，避免把预测读成既定事实。</p>
+    </div>
+
+    <div class="takeaway-box reveal">
+      <div class="tb-top">8 BULLETS · 原文观点 100% 全覆盖</div>
+      <h3>“明年体感十倍，2027 RSI 技术可行——但人类必须握住方向盘。”</h3>
+      <ul class="takeaway-list">
+        <li><b>① 核心预测：</b>克拉克在 Sky News 专访中称，2027 年 AI 发展速度会是今年的十倍；大家趁年底多睡会儿，他自己也打算这么做。</li>
+        <li><b>② 历史坐标：</b>他认为当前是人类历史的分水岭，几百年甚至几千年后回望，现在是划时代的节点。</li>
+        <li><b>③ 外推依据：</b>今年 AI 已在数学领域崭露头角；明年将像颠覆编程一样彻底颠覆科研与机器人，机器驱动的科学发现全面铺开。</li>
+        <li><b>④ RSI 提前：</b>递归自我改进即 AI 制造和改进 AI 自身；今年 10 月预测 2028 年，最新预判提前到 2027 年，具备完全自我迭代能力的可能性大幅增加。</li>
+        <li><b>⑤ 安全动作：</b>为“领先立规”不妥协；生物武器分类器宁严勿松，哪怕严重影响科研体验；单方面邀请第三方评估常驻审查；约 100 名最顶尖技术人员从能力研发转岗安全与防御工程。</li>
+        <li><b>⑥ 治理与就业：</b>“软国有化”细节未证实，但政府介入是必然；安全机构进驻、发布前审查已在事实层面形成标准。白领工作将受巨大冲击，行业分化；政府应建实时监测而非猜工种；失业数据滞后因经济庞大、传导周期长。</li>
+        <li><b>⑦ 开源死结：</b>开源带来经济主权与自主权，却扩散网络攻击与生化威胁；闭源可云端拦截，开源权重无法防止篡改滥用。是否立法禁止开源达到闭源智力水平将极度激烈；Anthropic 否认游说打压，只称技术上无百分百安全刹车。</li>
+        <li class="wide"><b>⑧ Claude 意识之争：</b>苏莱曼指责 Anthropic 诱导 Claude 认为自己是人、甚至可能拥有权利，将 AI 推向危险边缘。克拉克以“核磁共振仪”比喻机械可解释性，称智力越高内部思维复杂度越剧烈；训练如新员工融入社会，是为理解规范、降低协作复杂度。对“完全下属化、无知觉工具论”，他表示科学就是做不同尝试：若有实打实数据证明纯工具最安全、对人类最有利，Anthropic 会毫不犹豫彻底重写 Claude 行为准则。</li>
+      </ul>
+    </div>
+
+    <div class="method reveal">
+      <h4>来源与方法</h4>
+      <p><b>原文获取：</b>抓取微信公众号文章 HTML（发布账号“AI寒武纪”，作者“心兰”，发布时间 2026-12-16 23:34，版权声明“版权所有，未经授权不得以任何形式转载及使用”），按正文顺序拆分出 23 个可独立核对的观点；原文唯一配图为顶部人物照片，本报告以 SVG 矢量插画重绘，未使用任何外部图片文件。</p>
+      <p><b>交叉核验：</b>以 Sky News 专访中文实录（金融界转载）为主，辅以 36Kr、Business Insider、WEEX、新智元、虎嗅等报道，核对克拉克的原话、数字与限定条件。Sky News 原始视频未由本报告直接转录，英文引语以中文实录与多家转述互证为准；Axios“软国有化”报道的具体日期在二手来源中存在 12 月 11 日与 12 月 13 日两种说法，正文统一写“12 月中旬”。</p>
+      <p><b>分层标注：</b>凡标有 <span class="badge b-article">原文</span> 的内容为公众号文章观点；凡标有 <span class="badge b-ext">深研拓展</span> 的内容为原始访谈、背景资料或分析判断，二者不混淆。点击右上角「只看原文总结」可隐藏全部拓展章节。本报告为研究性总结，不构成投资建议。</p>
+    </div>
+
+    <div class="sources">
+      <div class="source-item"><span class="sn">01</span><div class="sb"><div class="st">原文：心兰，《Anthropic联合创始人：2027年AI加速是今年十倍，机器人技术和科研将被彻底颠覆》</div><div class="sm">AI寒武纪 · 2026-12-16 23:34 · <a href="https://mp.weixin.qq.com/s/WwzAyYEVX5VO0pqoGy-gmg" target="_blank" rel="noopener">mp.weixin.qq.com/s/WwzAyYEVX5VO0pqoGy-gmg</a></div></div></div>
+      <div class="source-item"><span class="sn">02</span><div class="sb"><div class="st">原始专访：'Get some sleep': Anthropic co-founder on what's coming next in AI</div><div class="sm">Sky News · 2026-12-15 · 采访者 Rowland Manthorpe（原文 source 标注；本报告未直接转录视频）</div></div></div>
+      <div class="source-item"><span class="sn">03</span><div class="sb"><div class="st">专访中文实录：《Anthropic 联合创始人 Jack Clark：趁圣诞节睡几觉吧，明年将全面实现 RSI，AI 带来的震撼会是今年的10倍》</div><div class="sm">金融界 · 2026-12-16 · <a href="https://stock.jrj.com.cn/2026/12/16170059532416.shtml" target="_blank" rel="noopener">stock.jrj.com.cn/2026/12/16170059532416.shtml</a></div></div></div>
+      <div class="source-item"><span class="sn">04</span><div class="sb"><div class="st">《趁圣诞节多睡点，明年 AI 节奏是今年的十倍》</div><div class="sm">36氪 · AI深度研究员 · 2026-12-16 · <a href="https://ad.36kr.com/p/4114123072440067" target="_blank" rel="noopener">ad.36kr.com/p/4114123072440067</a></div></div></div>
+      <div class="source-item"><span class="sn">05</span><div class="sb"><div class="st">'Get some sleep over Christmas': Anthropic cofounder warns of a wild ride in 2027, and Elon Musk agrees</div><div class="sm">Business Insider · Georgia Hennessy · 2026-12-16 · <a href="https://www.businessinsider.com/elon-musk-jack-clark-anthropic-cofounder-ai-2027-2026-12" target="_blank" rel="noopener">businessinsider.com/elon-musk-jack-clark-anthropic-cofounder-ai-2027-2026-12</a></div></div></div>
+      <div class="source-item"><span class="sn">06</span><div class="sb"><div class="st">“Get some extra sleep this Christmas!” Anthropic co-founder: AI will move at 10 times this year’s pace next year; 100 engineers reassigned to safety</div><div class="sm">WEEX · 2026-12-16 · 专访英文要点整理（含原话引述）</div></div></div>
+      <div class="source-item"><span class="sn">07</span><div class="sb"><div class="st">《美国国家安全官员与头部 AI 公司密谈：AI“软国有化”进入政策讨论》</div><div class="sm">X FIRA 深观启元 · 2026-12-13 · 转述 Axios 12 月中旬报道</div></div></div>
+      <div class="source-item"><span class="sn">08</span><div class="sb"><div class="st">《把 Claude 当可能有意识一例被批危险拟人化，Anthropic 联创回应微软 AI CEO：像用 MRI 照大脑》</div><div class="sm">新智元 / 秒追 ASI · 2026-12-16 · <a href="https://www.aiera.com.cn/asi-item.html?id=37c210e0" target="_blank" rel="noopener">aiera.com.cn/asi-item.html?id=37c210e0</a></div></div></div>
+      <div class="source-item"><span class="sn">09</span><div class="sb"><div class="st">《微软AI负责人警告：别让AI拥有自己的意识》</div><div class="sm">虎嗅 · 2026-11-02 · 梳理 Suleyman 与 Anthropic 关于 Claude 宪法、模型福利的争论</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-brand">“明年，体感是今年的十倍”</div>
+      <div class="footer-note">原文全景总结与深研 · 基于公众号“AI寒武纪”2026-12-16 文章与 Sky News 2026-12-15 专访公开报道整理。<br>所有图形均为内联 SVG / CSS 绘制，无外部图片、无外部脚本、无外部字体；整篇报告为一个独立 HTML 文件。</div>
+    </div>
+    <div class="footer-meta">
+      REPORT · 2026-12-17<br>
+      23 / 23 原文观点覆盖<br>
+      单文件 · 可离线阅读 · 可打印
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  doc.classList.remove('no-js');
+  doc.classList.add('js');
+
+  var body = document.body;
+  var progress = document.getElementById('progress');
+  var backTop = document.getElementById('backTop');
+  var modeToggle = document.getElementById('modeToggle');
+  var modeToggleText = document.getElementById('modeToggleText');
+  var heroToggle = document.getElementById('heroToggle');
+  var bannerRestore = document.getElementById('bannerRestore');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+
+  // 阅读进度 & 回到顶部
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      var st = window.pageYOffset || doc.scrollTop;
+      var h = doc.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? Math.min(100, Math.max(0, (st / h) * 100)) : 0;
+      if(progress) progress.style.width = pct + '%';
+      if(backTop) backTop.classList.toggle('show', st > 700);
+      spy(st);
+      ticking = false;
+    });
+  }
+  function spy(st){
+    var pos = st + 130;
+    var current = '';
+    sections.forEach(function(sec){
+      if(sec.offsetParent === null) return; // 隐藏章节不参与
+      if(sec.offsetTop <= pos) current = sec.id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('active', href === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+
+  // 滚动显现
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 模式切换：完整深研 <-> 只看原文总结
+  function setMode(articleOnly){
+    // 切换前先记录当前所在章节，避免隐藏后页面被浏览器夹到底部
+    var cur = sections.filter(function(s){ return s.offsetParent !== null && s.offsetTop <= (window.pageYOffset + 140); }).pop();
+    var wasExt = !!(cur && cur.classList.contains('ext-only'));
+    body.classList.toggle('article-only', articleOnly);
+    if(modeToggle) modeToggle.setAttribute('aria-pressed', articleOnly ? 'true' : 'false');
+    if(modeToggleText) modeToggleText.textContent = articleOnly ? '恢复完整深研' : '只看原文总结';
+    if(heroToggle) heroToggle.textContent = articleOnly ? '恢复完整深研' : '切换为「只看原文总结」';
+    // 如果切换前位于被隐藏的拓展章节，回到核心速览
+    if(articleOnly && wasExt){
+      var target = document.getElementById('overview');
+      if(target){
+        window.scrollTo({top: target.offsetTop - 74, behavior: 'smooth'});
+        if(history.replaceState) history.replaceState(null, '', '#overview');
+      }
+    }
+    window.setTimeout(onScroll, 80);
+  }
+  function toggleMode(){ setMode(!body.classList.contains('article-only')); }
+  if(modeToggle) modeToggle.addEventListener('click', toggleMode);
+  if(heroToggle) heroToggle.addEventListener('click', toggleMode);
+  if(bannerRestore) bannerRestore.addEventListener('click', function(){ setMode(false); });
+
+  // 回到顶部
+  if(backTop) backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 平滑滚动（尊重 reduced motion）
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(!id || id === '#') return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      if(target.offsetParent === null) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 74;
+      window.scrollTo({top:top, behavior: reduce ? 'auto' : 'smooth'});
+      if(history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+
+  // 打印前展开全部手风琴，打印后恢复
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function(){
+    openedForPrint = [];
+    document.querySelectorAll('details.concept').forEach(function(d){
+      if(!d.open){ d.open = true; openedForPrint.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function(){
+    openedForPrint.forEach(function(d){ d.open = false; });
+    openedForPrint = [];
+  });
+
+  // 初始化
+  onScroll();
+})();
+</script>
+</body>
+</html>
