@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 资本狂潮：1880 年代以来最大规模的资本动员 · 深度研读</title>
+<meta name="description" content="迈克尔·森巴莱斯特（Michael Cembalest）对话全文深度总结：AI 资本开支、融资拐点、就业冲击、2031 美国财政交叉点与投资预测。">
+<meta name="report-title" content="AI 资本狂潮：1880 年代以来最大规模的资本动员">
+<meta name="report-date" content="2026-12-07">
+<meta name="report-category" content="人物访谈">
+<meta name="report-cover" content="CAPEX">
+<meta name="report-tags" content="AI资本开支,财政,就业,投资预测">
+<style>
+:root{
+  --paper:#f4f0e6;
+  --paper2:#ebe4d6;
+  --card:#fffdf8;
+  --ink:#15181d;
+  --ink2:#3a3f47;
+  --muted:#767168;
+  --line:#d9d0be;
+  --line2:#e7e0d2;
+  --blue:#1e4fd6;
+  --blue-d:#143588;
+  --blue-s:#e7edfc;
+  --red:#c8422b;
+  --red-s:#f8e5df;
+  --gold:#a2742a;
+  --gold-s:#f5ecd8;
+  --up:#c8422b;
+  --down:#1c7a5a;
+  --down-s:#e2f0e9;
+  --serif:"Songti SC","Noto Serif SC","STSong","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono","DIN Alternate","Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -26px rgba(20,24,30,.35);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:24px;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(circle at 12% 0%,rgba(30,79,214,.05),transparent 42%),radial-gradient(circle at 88% 18%,rgba(200,66,43,.045),transparent 40%);
+}
+::selection{background:#1e4fd6;color:#fff;}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#1e4fd6,#7ea2ff 55%,#c8422b);z-index:200;transition:width .12s linear;}
+a{color:var(--blue);text-decoration:none;}
+img,svg{max-width:100%;display:block;}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px;}
+
+/* ============ HERO ============ */
+.hero{position:relative;background:#0c1322;color:#f2eee4;overflow:hidden;padding:46px 0 0;}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(720px 420px at 78% 18%,rgba(46,102,255,.28),transparent 62%),
+  radial-gradient(520px 320px at 8% 88%,rgba(200,66,43,.16),transparent 65%),
+  linear-gradient(180deg,#0b1120 0%,#0e1729 100%);}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 88%);}
+.hero .wrap{position:relative;z-index:2;}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,236,226,.62);font-family:var(--mono);}
+.hero-top .brand{display:flex;align-items:center;gap:10px;}
+.hero-top .dot{width:7px;height:7px;border-radius:50%;background:#5b86ff;box-shadow:0 0 0 4px rgba(91,134,255,.18);}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:30px;align-items:center;padding:52px 0 34px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:#a9c0ff;border:1px solid rgba(122,155,255,.35);background:rgba(46,102,255,.12);padding:5px 12px;border-radius:99px;margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(34px,4.6vw,60px);line-height:1.22;margin:0 0 20px;letter-spacing:-.01em;}
+.hero h1 em{font-style:normal;color:#8fb0ff;position:relative;white-space:nowrap;}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;background:rgba(46,102,255,.28);z-index:-1;}
+.hero-sub{font-size:17px;line-height:1.85;color:rgba(238,234,224,.78);max-width:640px;margin:0 0 26px;}
+.hero-sub b{color:#fff;font-weight:600;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(240,236,226,.82);}
+.chip b{color:#fff;font-weight:600;}
+.hero-art{position:relative;}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35));}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(255,255,255,.12);}
+.hstat{padding:20px 18px 24px;border-right:1px solid rgba(255,255,255,.09);}
+.hstat:last-child{border-right:0;}
+.hstat .num{font-family:var(--mono);font-size:clamp(21px,2.2vw,30px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;}
+.hstat .num small{font-size:.55em;font-weight:600;color:#9db5ff;margin-left:2px;}
+.hstat .lab{font-size:11.5px;color:rgba(238,234,224,.58);line-height:1.55;margin-top:8px;}
+
+/* ============ LAYOUT ============ */
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:46px;align-items:start;padding-top:20px;padding-bottom:60px;}
+.layout > main{min-width:0;}
+.chapter{min-width:0;}
+.toc{position:sticky;top:22px;padding:22px 0;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin;}
+.toc-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;padding-left:12px;}
+.toc a{display:flex;gap:9px;align-items:baseline;padding:7px 8px 7px 12px;border-left:2px solid transparent;color:var(--ink2);font-size:12.5px;line-height:1.45;border-radius:0 6px 6px 0;transition:.18s;}
+.toc a .n{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;width:18px;}
+.toc a:hover{background:rgba(30,79,214,.06);color:var(--ink);}
+.toc a.active{border-left-color:var(--blue);background:rgba(30,79,214,.07);color:var(--blue-d);font-weight:600;}
+.toc a.active .n{color:var(--blue);}
+.toc-foot{margin-top:18px;padding:14px 12px 0;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* ============ CHAPTER ============ */
+.chapter{padding:54px 0 20px;border-top:1px solid var(--line);}
+.chapter:first-of-type{border-top:0;padding-top:34px;}
+.ch-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:26px;}
+.ch-num{font-family:var(--serif);font-size:66px;line-height:.86;font-weight:800;color:transparent;-webkit-text-stroke:1.4px rgba(30,79,214,.42);flex:none;letter-spacing:-.04em;padding-top:4px;}
+.ch-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:0 0 8px;font-weight:600;}
+.ch-head h2{font-family:var(--serif);font-size:clamp(25px,3vw,36px);line-height:1.3;margin:0;font-weight:800;letter-spacing:-.01em;}
+.ch-deck{font-size:14px;color:var(--muted);margin:8px 0 0;}
+.lede{font-family:var(--serif);font-size:19.5px;line-height:1.85;color:var(--ink);border-left:3px solid var(--blue);padding:2px 0 2px 20px;margin:0 0 28px;}
+.lede b{color:var(--blue-d);font-weight:700;}
+.prose p{margin:0 0 18px;color:var(--ink2);font-size:16.5px;line-height:1.92;}
+.prose p b,.prose li b{color:var(--ink);font-weight:700;}
+.prose p .hl{background:linear-gradient(transparent 62%,rgba(30,79,214,.16) 0);padding:0 2px;color:var(--ink);font-weight:600;}
+h3.sub{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:800;margin:34px 0 14px;line-height:1.4;color:var(--ink);}
+h3.sub::before{content:"";width:7px;height:7px;background:var(--red);border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(200,66,43,.13);}
+h4.mini{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink);letter-spacing:.01em;}
+ul.points{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;}
+ul.points li{position:relative;padding-left:20px;color:var(--ink2);font-size:16px;line-height:1.85;}
+ul.points li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:1px;background:var(--blue);transform:rotate(45deg);}
+ul.points li b{color:var(--ink);}
+.quote{margin:26px 0;padding:22px 26px 22px 28px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 14px 14px 0;position:relative;box-shadow:var(--shadow);}
+.quote::before{content:"“";position:absolute;left:16px;top:-12px;font-family:Georgia,serif;font-size:64px;color:rgba(200,66,43,.2);line-height:1;}
+.quote p{font-family:var(--serif);font-size:19px;line-height:1.75;color:var(--ink);margin:0 0 8px;font-weight:600;}
+.quote cite{font-style:normal;font-size:12.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.03em;}
+
+/* ============ CARDS / GRIDS ============ */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0;}
+.grid-2 > *,.grid-3 > *,.grid-4 > *,.kp-grid > *,.duo > *{min-width:0;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:var(--shadow);}
+.card .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--blue-s);padding:3px 8px;border-radius:5px;margin-bottom:10px;font-weight:600;}
+.card h4{margin:0 0 7px;font-size:16px;font-weight:700;line-height:1.45;}
+.card p{margin:0;font-size:14px;line-height:1.75;color:var(--ink2);}
+.card.red .tag{color:var(--red);background:var(--red-s);}
+.card.gold .tag{color:var(--gold);background:var(--gold-s);}
+.card.down .tag{color:var(--down);background:var(--down-s);}
+.statbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);}
+.statbox .big{font-family:var(--mono);font-size:clamp(24px,2.15vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:var(--ink);overflow-wrap:anywhere;}
+.statbox .big small{font-size:.5em;font-weight:700;color:var(--muted);margin-left:2px;}
+.statbox .big.up{color:var(--up);}
+.statbox .big.down{color:var(--down);}
+.statbox .big.blue{color:var(--blue);}
+.statbox .cap{font-size:13px;color:var(--ink2);line-height:1.6;margin-top:7px;}
+.statbox .src{font-size:11px;color:var(--muted);margin-top:5px;}
+
+/* key-points cards */
+.kp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 8px;}
+.kp{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow);}
+.kp .k{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--blue);width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px;}
+.kp:nth-child(3n+2) .k{background:var(--red);}
+.kp:nth-child(3n) .k{background:var(--gold);}
+.kp h4{margin:0 0 4px;font-size:15.5px;line-height:1.45;}
+.kp p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink2);}
+
+/* ============ VIZ ============ */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 18px;margin:26px 0;box-shadow:var(--shadow);}
+.viz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.viz-head .t{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;}
+.viz-head .t span{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px;}
+.viz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-s);border-radius:99px;padding:4px 9px;white-space:nowrap;flex:none;font-weight:600;}
+.viz-tag.red{color:var(--red);background:var(--red-s);}
+.viz-tag.green{color:var(--down);background:var(--down-s);}
+.viz-note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line2);}
+.viz svg{width:100%;height:auto;overflow:visible;}
+.viz svg text{font-family:var(--sans);}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--ink2);}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:22px 0;}
+.flow .step{flex:1 1 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 12px;position:relative;min-width:0;}
+.flow .step .n{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;}
+.flow .step b{display:block;font-size:14px;margin:3px 0 4px;line-height:1.4;}
+.flow .step span{font-size:12px;color:var(--ink2);line-height:1.6;display:block;}
+.flow .arrow{flex:none;width:20px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:15px;}
+.flow .step.hot{border-color:rgba(200,66,43,.45);background:linear-gradient(180deg,#fffdf8,#fdf3ef);}
+.flow .step.hot .n{color:var(--red);}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:22px 0;}
+.compare .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);}
+.compare .box.now{border-color:rgba(30,79,214,.4);background:linear-gradient(160deg,#fffdf8,#eef2fd);}
+.compare .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+.compare .box .v{font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px;color:var(--ink);}
+.compare .box.now .v{color:var(--blue);}
+.compare .box p{font-size:13px;color:var(--ink2);line-height:1.65;margin:0;}
+.compare .mid{font-size:22px;color:var(--muted);}
+
+/* matrix */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;}
+.mx{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);}
+.mx .h{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.mx .h i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.mx .items{display:flex;flex-wrap:wrap;gap:6px;}
+.mx .items span{font-size:12px;padding:4px 9px;border-radius:6px;background:var(--paper);border:1px solid var(--line2);color:var(--ink2);}
+.mx.slow{background:linear-gradient(160deg,#fffdf8,#eef2fd);}
+.mx.slow .h i{background:var(--blue);}
+.mx.fast{background:linear-gradient(160deg,#fffdf8,#fdf1ec);}
+.mx.fast .h i{background:var(--red);}
+
+/* tags */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px;}
+.pill{font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink2);}
+.pill.red{background:var(--red-s);border-color:rgba(200,66,43,.25);color:#8f2a18;}
+.pill.blue{background:var(--blue-s);border-color:rgba(30,79,214,.22);color:var(--blue-d);}
+.pill.green{background:var(--down-s);border-color:rgba(28,122,90,.22);color:#145a42;}
+.pill.gold{background:var(--gold-s);border-color:rgba(162,116,42,.25);color:#755018;}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:24px 0;border-top:2px solid var(--line);padding-top:0;}
+.tl{position:relative;padding:18px 14px 0 0;}
+.tl::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--card);border:2.5px solid var(--blue);}
+.tl.red::before{border-color:var(--red);}
+.tl .yr{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em;}
+.tl.red .yr{color:var(--red);}
+.tl b{display:block;font-size:14px;margin:4px 0 4px;line-height:1.4;}
+.tl span{font-size:12px;color:var(--ink2);line-height:1.6;display:block;}
+
+/* tables */
+.table-wrap{overflow-x:auto;max-width:100%;margin:22px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px;}
+thead th{background:var(--paper2);color:var(--ink);font-weight:700;font-size:12.5px;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);letter-spacing:.02em;white-space:nowrap;}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.7;color:var(--ink2);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:hover{background:rgba(30,79,214,.025);}
+td b{color:var(--ink);}
+.tag-inline{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;}
+.tag-inline.bull{background:var(--red-s);color:#8f2a18;}
+.tag-inline.bear{background:var(--down-s);color:#145a42;}
+.tag-inline.neu{background:var(--blue-s);color:var(--blue-d);}
+
+/* callout */
+.callout{margin:22px 0;padding:16px 20px;border-radius:12px;background:var(--gold-s);border:1px solid rgba(162,116,42,.22);font-size:14px;line-height:1.8;color:#4d3a18;}
+.callout b{color:#3a2a0e;}
+.callout.blue{background:var(--blue-s);border-color:rgba(30,79,214,.2);color:#16295e;}
+.callout.blue b{color:#0e1d48;}
+
+/* footer */
+.footer{background:#0c1322;color:rgba(238,234,224,.72);padding:44px 0 50px;margin-top:20px;}
+.footer .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;}
+.footer h3{font-family:var(--serif);font-size:22px;color:#fff;margin:0 0 12px;}
+.footer p{font-size:13px;line-height:1.8;margin:0 0 8px;}
+.footer .srcbox{border-left:2px solid rgba(122,155,255,.5);padding-left:16px;font-size:12.5px;}
+.footer .srcbox b{color:#fff;}
+.top-link{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:0;pointer-events:none;transition:.25s;z-index:150;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.top-link.show{opacity:.92;pointer-events:auto;}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:0;}
+  .toc{display:none;}
+  .hero-grid{grid-template-columns:1fr;padding:40px 0 26px;}
+  .hero-art{max-width:520px;margin:0 auto;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+  .hstat:nth-child(3){border-right:0;}
+  .hstat:nth-child(-n+3){border-bottom:1px solid rgba(255,255,255,.09);}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .hstat{border-right:0;border-bottom:1px solid rgba(255,255,255,.09);padding:16px 12px;}
+  .hstat:nth-child(odd){border-right:1px solid rgba(255,255,255,.09);}
+  .ch-head{gap:12px;}
+  .ch-num{font-size:44px;}
+  .grid-2,.grid-3,.grid-4,.kp-grid{grid-template-columns:1fr;}
+  .compare{grid-template-columns:1fr;}
+  .compare .mid{transform:rotate(90deg);text-align:center;}
+  .matrix{grid-template-columns:1fr;}
+  .timeline{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line);padding-left:4px;margin-left:6px;}
+  .tl{padding:0 0 20px 18px;}
+  .tl::before{top:4px;left:-7px;}
+  .flow{flex-direction:column;}
+  .flow .arrow{width:auto;height:22px;transform:rotate(90deg);}
+  .footer .wrap{grid-template-columns:1fr;}
+  .lede{font-size:17.5px;padding-left:14px;}
+  .quote p{font-size:17px;}
+  .viz{padding:16px 14px;}
+}
+@media print{
+  .toc,.progress,.top-link,.hero-art{display:none;}
+  body{background:#fff;}
+  .chapter{break-inside:avoid-page;}
+  .viz,.card,.quote{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="dot"></span><span>DEEP READ · 深度研读</span></div>
+      <div>THE DIARY OF A CEO × MICHAEL CEMBALEST</div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">播客对话全文精编 · 2026.12</div>
+        <h1>AI 资本狂潮：<br>1880 年以来<em>最大规模的资本动员</em></h1>
+        <p class="hero-sub">摩根大通资产与财富管理市场与投资策略主席 <b>迈克尔·森巴莱斯特（Michael Cembalest）</b> 做客《The Diary Of A CEO》。这场“1880 年以来最大规模的资本动员”正在吸干其他行业的血液：当最赚钱的公司开始用别人的钱——退休金、保险公司的钱——来下注，整个经济的资本成本被抬高，最终买单的是普通人的储蓄、退休账户，以及年轻人的第一份工作。</p>
+        <div class="hero-meta">
+          <span class="chip">原文公众号 <b>AI原声</b></span>
+          <span class="chip">发布 <b>2026.12.07</b></span>
+          <span class="chip">播客 <b>The Diary Of A CEO</b></span>
+          <span class="chip">录制发布 <b>2026.12.03</b></span>
+          <span class="chip">时长 <b>约 2 小时</b></span>
+          <span class="chip">金融从业 <b>38 年</b></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6f9bff" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#1e4fd6" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rail" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#5b86ff" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="#9db9ff" stop-opacity=".95"/>
+            </linearGradient>
+            <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8fb0ff"/>
+              <stop offset="100%" stop-color="#2e66ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="330" cy="148" r="120" fill="url(#glow)"/>
+          <g stroke="#5b86ff" stroke-opacity=".34" stroke-width="1.4">
+            <line x1="115" y1="404" x2="545" y2="404"/>
+            <line x1="155" y1="370" x2="505" y2="370"/>
+            <line x1="188" y1="340" x2="472" y2="340"/>
+            <line x1="215" y1="314" x2="445" y2="314"/>
+            <line x1="238" y1="292" x2="422" y2="292"/>
+            <line x1="256" y1="273" x2="404" y2="273"/>
+            <line x1="271" y1="257" x2="389" y2="257"/>
+            <line x1="283" y1="243" x2="377" y2="243"/>
+            <line x1="293" y1="231" x2="367" y2="231"/>
+            <line x1="301" y1="221" x2="359" y2="221"/>
+            <line x1="307" y1="212" x2="353" y2="212"/>
+            <line x1="312" y1="205" x2="348" y2="205"/>
+            <line x1="316" y1="199" x2="344" y2="199"/>
+          </g>
+          <line x1="105" y1="418" x2="325" y2="160" stroke="url(#rail)" stroke-width="2.6"/>
+          <line x1="555" y1="418" x2="335" y2="160" stroke="url(#rail)" stroke-width="2.6"/>
+          <g>
+            <circle cx="182" cy="318" r="3.2" fill="#8fb0ff"/>
+            <circle cx="182" cy="318" r="10" fill="none" stroke="#8fb0ff" stroke-opacity=".3"/>
+            <circle cx="452" cy="300" r="2.6" fill="#ff9d86"/>
+            <circle cx="452" cy="300" r="9" fill="none" stroke="#ff9d86" stroke-opacity=".3"/>
+            <circle cx="246" cy="226" r="2.4" fill="#8fb0ff"/>
+            <circle cx="410" cy="240" r="3" fill="#8fb0ff"/>
+            <circle cx="372" cy="196" r="2" fill="#ffd28a"/>
+          </g>
+          <g transform="translate(330 146) rotate(45)">
+            <rect x="-38" y="-38" width="76" height="76" rx="12" fill="rgba(12,19,34,.85)" stroke="url(#chip)" stroke-width="2.4"/>
+            <rect x="-22" y="-22" width="44" height="44" rx="7" fill="rgba(46,102,255,.22)" stroke="#8fb0ff" stroke-width="1.2"/>
+            <g stroke="#8fb0ff" stroke-width="1.6" stroke-opacity=".75">
+              <line x1="-38" y1="-18" x2="-50" y2="-18"/><line x1="-38" y1="0" x2="-50" y2="0"/><line x1="-38" y1="18" x2="-50" y2="18"/>
+              <line x1="38" y1="-18" x2="50" y2="-18"/><line x1="38" y1="0" x2="50" y2="0"/><line x1="38" y1="18" x2="50" y2="18"/>
+              <line x1="-18" y1="-38" x2="-18" y2="-50"/><line x1="0" y1="-38" x2="0" y2="-50"/><line x1="18" y1="-38" x2="18" y2="-50"/>
+              <line x1="-18" y1="38" x2="-18" y2="50"/><line x1="0" y1="38" x2="0" y2="50"/><line x1="18" y1="38" x2="18" y2="50"/>
+            </g>
+          </g>
+          <text x="26" y="392" fill="#8fa6d9" font-size="10" font-family="monospace" letter-spacing="1.6">1880s · RAILWAYS</text>
+          <text x="432" y="392" fill="#8fa6d9" font-size="10" font-family="monospace" letter-spacing="1.6" text-anchor="end">2020s · AI CAPEX</text>
+          <text x="330" y="96" fill="#c7d6ff" font-size="9.5" font-family="monospace" letter-spacing="2" text-anchor="middle">CAPITAL MOBILIZATION</text>
+          <g font-family="monospace" font-size="9" fill="#8fa6d9">
+            <text x="120" y="342">DEBT</text>
+            <text x="470" y="322">POWER</text>
+            <text x="252" y="210">GPU</text>
+            <text x="398" y="222">CLOUD</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">1/3</div><div class="lab">AI 资本开支对 GDP 增长的贡献（过去 3–4 个季度）</div></div>
+      <div class="hstat"><div class="num">3–4<small>%</small></div><div class="lab">三年前占 GDP 比重——彼时 GDP 报告里无人讨论</div></div>
+      <div class="hstat"><div class="num">40–70<small>%</small></div><div class="lab">AI 相关资产已经历的回调幅度（标普 −12%）</div></div>
+      <div class="hstat"><div class="num">85<small>%</small> <span style="font-size:.45em;color:#8fa6d9">vs</span> 30–35<small>%</small></div><div class="lab">英伟达收入份额 vs 前沿实验室算力采购占比</div></div>
+      <div class="hstat"><div class="num">3.5<small>×</small></div><div class="lab">法定福利支出相对非国防可自由支配支出的倍数</div></div>
+      <div class="hstat"><div class="num">5–7<small>%</small></div><div class="lab">普通人应达到的税前储蓄率（而非 3%+1.5%）</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <!-- ================= TOC ================= -->
+  <aside class="toc" aria-label="目录">
+    <div class="toc-title">Contents</div>
+    <nav id="toc-nav">
+      <a href="#ch0"><span class="n">00</span><span>导读 · 人物与核心论点</span></a>
+      <a href="#ch1"><span class="n">01</span><span>一场从未有过的资本开支狂潮</span></a>
+      <a href="#ch2"><span class="n">02</span><span>就业冲击已经发生</span></a>
+      <a href="#ch3"><span class="n">03</span><span>那张“蜘蛛图”有点耸人听闻</span></a>
+      <a href="#ch4"><span class="n">04</span><span>软件股恐慌与自动驾驶</span></a>
+      <a href="#ch5"><span class="n">05</span><span>青年失业、UBI 与欧洲失落</span></a>
+      <a href="#ch6"><span class="n">06</span><span>欧洲的“自保”与“自伤”</span></a>
+      <a href="#ch7"><span class="n">07</span><span>2031：美国财政的交叉点</span></a>
+      <a href="#ch8"><span class="n">08</span><span>不平等、租金管制与试验</span></a>
+      <a href="#ch9"><span class="n">09</span><span>预测一、二与泡沫的靴子</span></a>
+      <a href="#ch10"><span class="n">10</span><span>医疗、英伟达与护城河转移</span></a>
+      <a href="#ch11"><span class="n">11</span><span>预测五、六与看空清单</span></a>
+      <a href="#ch12"><span class="n">12</span><span>看多清单：便宜才是硬道理</span></a>
+      <a href="#ch13"><span class="n">13</span><span>普通人的储蓄与退休</span></a>
+      <a href="#ch14"><span class="n">14</span><span>结语：供应链与年轻人的功课</span></a>
+      <a href="#app"><span class="n">A</span><span>附录：数据、预测与多空总表</span></a>
+    </nav>
+    <div class="toc-foot">全文约 2.6 万字对话精编<br>阅读时长约 25 分钟<br><br>图表依据文中数据与描述重绘，部分为示意，均已标注。</div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+  <!-- ============ CH 00 ============ -->
+  <section class="chapter" id="ch0">
+    <div class="ch-head">
+      <div class="ch-num">00</div>
+      <div>
+        <p class="ch-kicker">PROLOGUE · PEOPLE & THESIS</p>
+        <h2>导读：一场重新分配赢家、抬高所有人成本的转折</h2>
+        <p class="ch-deck">编者按、人物背景与八个核心观点</p>
+      </div>
+    </div>
+
+    <p class="lede">这不是又一轮风口的简单重演，而是一场会<b>重新分配赢家、抬高所有人成本</b>的结构性转折。过去三年，AI 资本开支从一个 GDP 报告里无人讨论的小数字，一路蹿升到<b>贡献 GDP 增长的三分之一</b>。</p>
+
+    <div class="prose">
+      <p><b>编者按的核心问题：</b>一股从未有过的资本动员发动之后，它对“其余所有人”意味着什么？当最赚钱的公司开始抢退休金、保险公司的钱，整个经济的资本成本被抬高，最终买单的是普通人的储蓄、退休账户，以及年轻人的第一份工作。</p>
+      <p><b>这场对话的来历：</b>内容来自播客《The Diary Of A CEO》。主持人 <b>史蒂文·巴特利特（Steven Bartlett）</b> 是英国成长最快的创业者之一，长期与全球顶尖企业家、投资人做长访谈，擅长把复杂话题拉回到普通人的切身关切上。</p>
+      <p><b>嘉宾的分量：</b><b>迈克尔·森巴莱斯特（Michael Cembalest）</b> 是 J.P. Morgan 资产与财富管理市场与投资策略主席，在金融系统已工作 <b>38 年</b>，每周仍阅读 <b>1500 到 2000 页</b>研究报告。此前他对市场做出的 <b>12 项预判</b>绝大多数已被验证；这次他又带来了 <b>5 项新预判</b>（对话中另有一个“额外的第六个”）。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">GUEST · 嘉宾</span>
+        <h4>迈克尔·森巴莱斯特</h4>
+        <p>J.P. Morgan 资产与财富管理市场与投资策略主席。金融系统 38 年，每周阅读 1500–2000 页研究报告；文章/播客《Eye on the Market》每月 1–2 期。以“没有噱头、紧跟数据、敢于逆主流”著称。</p>
+      </div>
+      <div class="card gold">
+        <span class="tag">HOST · 主持人</span>
+        <h4>史蒂文·巴特利特</h4>
+        <p>英国成长最快的创业者之一，播客《The Diary Of A CEO》主理人。擅长把宏观、市场与投资议题翻译成普通人听得懂、用得上的语言。</p>
+      </div>
+      <div class="card red">
+        <span class="tag">SOURCE · 来源</span>
+        <h4>约 2 小时的对话实录</h4>
+        <p>播客原题《He Made 12 Predictions, Most Came True: Prepare For The Great AI Reckoning!》，2026 年 12 月 3 日发布；公众号“AI原声”2026 年 12 月 7 日刊出精编，原文注明“为方便阅读，AI原声对原文做了一定编辑”。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">本期八个核心观点</h3>
+    <div class="kp-grid">
+      <div class="kp"><span class="k">01</span><div><h4>规模：1880 年铁路以来最大的资本动员</h4><p>AI 资本开支不是普通风口，而是 1880 年投资铁路以来最大规模的资本动员；当这么多钱集中涌向一件事，它必然饿死其他行业、推高所有人的资本成本。</p></div></div>
+      <div class="kp"><span class="k">02</span><div><h4>拐点：从花自己的钱，到花别人的钱</h4><p>真正的转折点不是“模型有没有变强”，而是最大最赚钱的公司开始用退休金、保险公司的钱来融资，而不是自己的现金流。</p></div></div>
+      <div class="kp"><span class="k">03</span><div><h4>就业：冲击已经在发生</h4><p>生成式 AI 对就业的冲击不是“会不会来”，而是“已经在发生”：年轻大学毕业生找工作的难度，比三年前大得多。</p></div></div>
+      <div class="kp"><span class="k">04</span><div><h4>节奏：犯错代价越高，渗透越慢</h4><p>空中交通管制、医学影像解读不会很快交给 AI；但医疗理赔、法律文书初稿这类“错了可以改”的工作会快得多。</p></div></div>
+      <div class="kp"><span class="k">05</span><div><h4>再工业化：真金白银的投资主题</h4><p>美国“再工业化”不是空话：国防、无人机、电网、航运、原料药的回流，构成未来十年最值得研究的资产池。</p></div></div>
+      <div class="kp"><span class="k">06</span><div><h4>分化：造“铲子”的赚钱，用 AI 的还没赚到</h4><p>电力设备、燃气轮机、光模块等“造铲子”的公司利润在飙升；而真正使用 AI 的公司，利润还没显现出来。</p></div></div>
+      <div class="kp"><span class="k">07</span><div><h4>社会代价：永远在线的诱惑</h4><p>线上体育博彩合法化之后，国家层面的破产、离婚、抑郁数据都在恶化，监管反弹不可避免；年轻男性正在为此付出真实代价。</p></div></div>
+      <div class="kp"><span class="k">08</span><div><h4>退休：3% 的储蓄率被系统性高估</h4><p>只靠 3% 的自动认缴率加一点公司配比，撑不起一个充满意外的晚年；你必须把储蓄率提到 5% 到 7%。</p></div></div>
+    </div>
+
+    <div class="quote">
+      <p>“有些事只有在你身处其中时才难看清，但我们现在正处于一场自 1880 年代以来从未有过的资本开支热潮。这比铁路时代以来任何一次都要大。”</p>
+      <cite>—— 迈克尔·森巴莱斯特</cite>
+    </div>
+  </section>
+
+  <!-- ============ CH 01 ============ -->
+  <section class="chapter" id="ch1">
+    <div class="ch-head">
+      <div class="ch-num">01</div>
+      <div>
+        <p class="ch-kicker">THE CAPEX SUPER-CYCLE</p>
+        <h2>一场从未有过的资本开支狂潮</h2>
+        <p class="ch-deck">规模、融资方式的逆转，以及为什么它不同于互联网泡沫</p>
+      </div>
+    </div>
+
+    <p class="lede">对普通人来说，现在世界上最重要的事是什么？森巴莱斯特的回答很难绕开：<b>AI 资本开支狂潮</b>。当这么多资本被集中动员、投到一件事上，它往往会饿死其他行业、推高其他行业的资本成本——甚至影响到美国财政部，因为财政部现在要和超级云厂商、和其他科技巨头抢钱了。</p>
+
+    <h3 class="sub">规模：从“无人讨论”到“贡献三分之一”</h3>
+    <div class="prose">
+      <p>三年前看 GDP 报告里的资本开支，根本没人讨论，因为它可能只占 <b>3% 到 4%</b>；而过去三四个季度，它已经贡献了 <b>GDP 增长的三分之一</b>。科技在软件和硬件上的支出占 GDP 的比重，<b>早已超过 1999 年的峰值</b>。就投入到这场资本开支扩张里的资金规模而言，“我们正在驶入一片从未有过的水域”。</p>
+    </div>
+
+    <div class="compare">
+      <div class="box">
+        <div class="k">三年前 · BEFORE</div>
+        <div class="v">3%–4%</div>
+        <p>资本开支占 GDP 比重。GDP 报告里没人讨论它，规模小到几乎不可见。</p>
+      </div>
+      <div class="mid">→</div>
+      <div class="box now">
+        <div class="k">过去 3–4 个季度 · NOW</div>
+        <div class="v">1/3</div>
+        <p>AI 资本开支对 GDP 增长的贡献。科技软硬件支出占 GDP 的比重已超过 1999 年互联网泡沫峰值。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">融资方式的逆转：38 年未见</h3>
+    <div class="prose">
+      <p>这件事的头两三年，被称为“超级云厂商”的大公司部署的所有资本开支，<b>几乎全部来自它们自己内部产生的现金流</b>。但最近几个月，情况变了：自由现金流（扣除资本开支之后的数字）下降乃至转负，就意味着必须去债务市场借钱。</p>
+      <p>“我干这行 38 年了，从没见过一个行业从全市场最赚钱的公司、完全用自己的钱融资，突然就转向用别人的钱、以同样的甚至更快的速度去融资。”森巴莱斯特说，这件事他们一年多前就开始写，但人们低估了当全市场最大的公司突然从花自己的钱转向花别人的钱时会带来的风险——<span class="hl">这恰恰是今年市场波动和回调最大的催化剂之一</span>。</p>
+      <p>在 40 年的职业生涯里，这没有先例。航空业、赌场、有线电视、天然气管网扩建，都有一点点类似的影子，但<b>没有哪一次接近这个量级</b>。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">从“内部现金流”到“别人的钱”：风险传导链<span>融资方式一变，游戏规则就变了</span></div>
+        <span class="viz-tag">机制图</span>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="n">STEP 01</div><b>内部现金流</b><span>头两三年，超级云厂商的资本开支几乎全部来自自身经营现金流。</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 02</div><b>自由现金流转负</b><span>资本开支增速超过经营现金流，自由现金流下降甚至为负。</span></div>
+        <div class="arrow">→</div>
+        <div class="step hot"><div class="n">STEP 03</div><b>转向债务市场</b><span>向养老金计划、保险公司借钱；做结构化信用；把东西移出资产负债表。</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 04</div><b>信用利差上行</b><span>企业版“信用卡利率”上升：融资更贵、侵蚀利润。</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 05</div><b>全社会资本成本抬升</b><span>连美国财政部都要和超级云厂商、科技巨头抢钱。</span></div>
+      </div>
+      <p class="viz-note">依据文中表述整理。森巴莱斯特强调：用内部现金流时不会推高整个经济的资本成本；一旦开始用别人的钱，就会“以过去没有的方式”推高所有人的资本成本。</p>
+    </figure>
+
+    <h3 class="sub">为什么这次不是互联网泡沫的重演</h3>
+    <div class="prose">
+      <p>谷歌、微软、亚马逊、Meta，这些是<b>公司金融史上最赚钱的一批公司</b>，这也正是它和互联网泡沫不同的一个关键点——泡沫时代是袜子玩偶宠物店、Pets.com 这类不赚钱的公司。</p>
+      <p>但“当它们开始用别人的钱，游戏规则就变了”：它们开始向养老金计划借钱、向保险公司借钱、做结构化信用、试图把一些东西移出资产负债表。<span class="hl">这会催生一些不太好的行为。</span></p>
+    </div>
+
+    <h3 class="sub">2008 的阴影：债务市场会勾出人性最坏的一面</h3>
+    <div class="prose">
+      <p>回想 2008 年金融危机，“那很可怕”。森巴莱斯特在金融系统干了整个职业生涯，回头看那些当初不知道的事“让人不寒而栗”：到 2010 年我们才知道，但 2007 年正在发生而我们不知道的事情多得惊人——<b>场外衍生品</b>，后来被移到了中央交易所；<b>房利美和房地美</b>一边说自己没参与，一边实际在为次级贷款和 Alt-A 贷款背书，最后被送进了接管程序。</p>
+      <p>“债务市场会把人最坏的一面勾出来，因为人们会试图隐藏、把东西移出资产负债表。”这正是几个月前开始让他紧张的原因。</p>
+    </div>
+
+    <div class="quote">
+      <p>“我这辈子见过的每一件坏事，最终都源自某种债务相关的问题。”</p>
+      <cite>—— 迈克尔·森巴莱斯特</cite>
+    </div>
+
+    <h3 class="sub">紧张必须与价格挂钩：2027 年还有一堆靴子没落地</h3>
+    <div class="prose">
+      <p>“作为投资人，你的紧张必须和价格挂钩。”有时基本面变好或变坏，有时基本面没变、只是价格跌了一大截——这种情况下就得做好承担更多风险的准备。他很高兴有些一直关注的东西有了更好的入场点，但依然认为：<b>2027 年围绕 AI 这件事，还有一堆靴子没落地</b>。</p>
+      <p>“靴子没落地”不是指会有很多公司破产，而是<b>还有很多关键问题没有答案</b>：</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">QUESTION 01</span>
+        <h4>“新云”能靠增长走出来吗？</h4>
+        <p>所谓“新云”（neoclouds），就是那些买 GPU、建数据中心的公司。它们的盈利能力极差，必须靠增长走出来——它们能拿到那个机会吗？</p>
+      </div>
+      <div class="card">
+        <span class="tag">QUESTION 02</span>
+        <h4>开放权重 vs 闭源权重</h4>
+        <p>Anthropic 和 OpenAI 都在拼命专注收窄护城河，让摩根大通这样的企业更难用上开放权重模型。这场竞争会怎么走？</p>
+      </div>
+      <div class="card">
+        <span class="tag">QUESTION 03</span>
+        <h4>信用利差会涨到多高？</h4>
+        <p>随着这些公司继续在债务市场融资，信用利差一路上涨、涨、涨。它最终会停在什么水平？</p>
+      </div>
+    </div>
+
+    <h3 class="sub">信用利差：企业版的“信用卡利率”</h3>
+    <div class="prose">
+      <p>美国国债被视为<b>无风险利率</b>——买美国国债没有风险。先假设一支 10 年期国债收益率是 <b>5%</b>；信用利差就是一家公司在同样期限下借钱，要在这个基准之上多付的那部分。如果国债收益率是 5%，Meta 是 <b>6.5%</b>，那利差就是 <b>1.5%</b>，也就是 <b>150 个基点</b>。</p>
+      <p>随着利差一路走高——这本质上是企业版的、相当于消费者信用卡利率上升——它会让融资更贵、侵蚀利润，并推高其他行业的资本成本。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">信用利差怎么算：以 10 年期国债 5%、Meta 6.5% 为例<span>利差 = 企业借款利率 − 同期限无风险利率</span></div>
+        <span class="viz-tag">示意</span>
+      </div>
+      <svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="信用利差示意：10年期国债5%加1.5%利差等于Meta 6.5%">
+        <defs>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2e66ff"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+          <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e06a52"/><stop offset="100%" stop-color="#c8422b"/></linearGradient>
+        </defs>
+        <g font-size="11" fill="#767168">
+          <text x="40" y="22">0%</text><text x="165" y="22">2%</text><text x="290" y="22">4%</text><text x="415" y="22">6%</text><text x="540" y="22">8%</text><text x="655" y="22">10%</text>
+        </g>
+        <g stroke="#e7e0d2" stroke-width="1">
+          <line x1="40" y1="30" x2="40" y2="112"/><line x1="165" y1="30" x2="165" y2="112"/><line x1="290" y1="30" x2="290" y2="112"/><line x1="415" y1="30" x2="415" y2="112"/><line x1="540" y1="30" x2="540" y2="112"/><line x1="655" y1="30" x2="655" y2="112"/>
+        </g>
+        <rect x="40" y="42" width="307.5" height="34" rx="6" fill="url(#gBlue)"/>
+        <rect x="347.5" y="42" width="92.25" height="34" rx="6" fill="url(#gRed)"/>
+        <rect x="40" y="42" width="399.75" height="34" rx="6" fill="none" stroke="#15181d" stroke-opacity=".18"/>
+        <text x="193" y="64" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">10 年期美债 5.0%</text>
+        <text x="394" y="64" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">+1.5%</text>
+        <line x1="439.75" y1="42" x2="439.75" y2="112" stroke="#15181d" stroke-dasharray="3 3"/>
+        <text x="448" y="64" fill="#15181d" font-size="13" font-weight="700">= Meta 借款利率 6.5%</text>
+        <text x="394" y="98" text-anchor="middle" fill="#c8422b" font-size="11.5" font-weight="700">信用利差 150bp</text>
+        <text x="40" y="136" fill="#767168" font-size="11.5">无风险利率（基准）</text>
+        <text x="680" y="136" text-anchor="end" fill="#767168" font-size="11.5">信用利差：企业要多付的部分</text>
+      </svg>
+      <p class="viz-note">示例数字取自文中原话。利差走高 → 融资更贵 → 侵蚀利润 → 推高其他行业资本成本。</p>
+    </figure>
+
+    <h3 class="sub">市场已经锤掉了多少乐观情绪</h3>
+    <div class="prose">
+      <p>截至谈话前的上周五：<b>标普已经回调 12%</b>，但半导体股票的跌幅要大得多，跌了 <b>40%</b>；提到的一些新云股票跌了 <b>70%</b>；超级云厂商——那些大 AI 公司——跌了 <b>40%</b>。“很大一部分乐观情绪已经被从市场里锤掉了。有些东西明年会修复，但有些东西会继续恶化。”</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">AI 相关资产回调幅度（截至访谈前一周五）<span>标普 500 仅 −12%，但 AI 链内部已是另一番景象</span></div>
+        <span class="viz-tag green">跌幅 · 绿</span>
+      </div>
+      <svg viewBox="0 0 720 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回调幅度横向柱状图：标普500跌12%，超级云厂商40%，半导体40%，新云70%">
+        <defs>
+          <linearGradient id="gDown" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1c7a5a"/><stop offset="100%" stop-color="#3aa37e"/></linearGradient>
+        </defs>
+        <g stroke="#e7e0d2" stroke-width="1">
+          <line x1="190" y1="20" x2="190" y2="248"/><line x1="315" y1="20" x2="315" y2="248"/><line x1="440" y1="20" x2="440" y2="248"/><line x1="565" y1="20" x2="565" y2="248"/><line x1="690" y1="20" x2="690" y2="248"/>
+        </g>
+        <g font-size="11" fill="#767168" text-anchor="middle">
+          <text x="190" y="268">0</text><text x="315" y="268">−20%</text><text x="440" y="268">−40%</text><text x="565" y="268">−60%</text><text x="690" y="268">−80%</text>
+        </g>
+        <g font-size="13" fill="#15181d" font-weight="600">
+          <text x="176" y="50" text-anchor="end">标普 500</text>
+          <text x="176" y="108" text-anchor="end">超级云厂商</text>
+          <text x="176" y="166" text-anchor="end">半导体</text>
+          <text x="176" y="224" text-anchor="end">新云 neoclouds</text>
+        </g>
+        <rect x="190" y="34" width="75" height="30" rx="6" fill="url(#gDown)"/>
+        <rect x="190" y="92" width="250" height="30" rx="6" fill="url(#gDown)"/>
+        <rect x="190" y="150" width="250" height="30" rx="6" fill="url(#gDown)"/>
+        <rect x="190" y="208" width="437.5" height="30" rx="6" fill="url(#gDown)"/>
+        <g font-size="14" font-weight="800" fill="#145a42">
+          <text x="275" y="55">−12%</text>
+          <text x="450" y="113">−40%</text>
+          <text x="450" y="171">−40%</text>
+          <text x="637" y="229">−70%</text>
+        </g>
+      </svg>
+      <p class="viz-note">数据取自文中原话（“截至我们谈话的上周五”）。文中还提到：半导体 −40%、新云 −70%、超级云厂商 −40%，意味着很大一部分乐观情绪已被“锤掉”。</p>
+    </figure>
+
+    <div class="callout blue"><b>本节要点：</b>规模空前（1880 年代以来最大）、融资方式逆转（内部现金流 → 债务市场）、风险机制（信用利差与资本成本）、市场已大幅重定价（12%–70%）、2027 年仍有关键问题待解（新云盈利、开放权重、信用利差）。</div>
+  </section>
+<style>
+/* extra components for later chapters */
+.bars{display:grid;gap:14px;margin:8px 0 4px;}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 74px;align-items:center;gap:12px;}
+.bar-row .bl{font-size:13px;color:var(--ink);font-weight:600;text-align:right;line-height:1.35;}
+.bar-row .bt{height:22px;background:var(--paper2);border-radius:6px;overflow:hidden;position:relative;}
+.bar-row .bf{height:100%;border-radius:6px;background:linear-gradient(90deg,#2e66ff,#7ea2ff);}
+.bar-row .bf.red{background:linear-gradient(90deg,#c8422b,#e8785f);}
+.bar-row .bf.green{background:linear-gradient(90deg,#1c7a5a,#42a582);}
+.bar-row .bf.gold{background:linear-gradient(90deg,#a2742a,#d0a44f);}
+.bar-row .bv{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;}
+.bar-row .bv small{font-weight:500;color:var(--muted);font-size:11px;}
+.stackbar{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:6px 0 10px;}
+.stackbar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;min-width:0;overflow:hidden;white-space:nowrap;}
+@media (max-width:760px){.stackbar{height:auto;min-height:44px;}.stackbar div{white-space:normal;padding:10px 8px;line-height:1.45;text-align:center;font-size:11.5px;}}
+.stacklegend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ink2);margin-top:6px;}
+.stacklegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.spectrum{margin:10px 0 4px;}
+.spectrum .track{height:8px;border-radius:99px;background:linear-gradient(90deg,#c8422b,#e8b06a 45%,#9fb6e8 75%,#1e4fd6);position:relative;margin:26px 0 10px;}
+.spectrum .mark{position:absolute;top:-24px;transform:translateX(-50%);font-size:11px;color:var(--ink2);white-space:nowrap;text-align:center;line-height:1.35;}
+.spectrum .mark::after{content:"";position:absolute;left:50%;bottom:-9px;width:1px;height:8px;background:var(--ink2);}
+.spectrum .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+.duo .box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);box-shadow:var(--shadow);}
+.duo .box h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;}
+.duo .box h4 i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.duo ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--ink2);}
+@media (max-width:760px){.duo{grid-template-columns:1fr;}.bar-row{grid-template-columns:96px minmax(0,1fr) 62px;}.bar-row .bl{font-size:12px;}}
+.table-hint{display:none;font-size:11.5px;color:var(--muted);margin:18px 0 -12px;letter-spacing:.02em;}
+@media (max-width:760px){.table-hint{display:block;}}
+</style>
+
+  <!-- ============ CH 02 ============ -->
+  <section class="chapter" id="ch2">
+    <div class="ch-head">
+      <div class="ch-num">02</div>
+      <div>
+        <p class="ch-kicker">LABOUR MARKET · THE HIT HAS LANDED</p>
+        <h2>就业冲击已经发生，而年轻人首当其冲</h2>
+        <p class="ch-deck">不是“会不会来”，而是“已经在发生”</p>
+      </div>
+    </div>
+
+    <p class="lede">“冲击已经发生了。”森巴莱斯特说。对年轻大学毕业生来说，<b>如今的就业市场比三年前难得多</b>——这不是预测，而是几位认真测量劳动力市场的学者几乎一致找到的确凿证据。</p>
+
+    <h3 class="sub">三位学者与一个共识</h3>
+    <div class="prose">
+      <p>森巴莱斯特把自己工作的一部分比作“博物馆的策展人”：基于信息的质量、以及做这些研究的人的质量来“策展信息”。他点名了三位真正在认真测量 AI 对劳动力市场影响的人：<b>MIT 的 David Autor、MIT 的 Daron Acemoglu、斯坦福的 Nicholas Bloom</b>。他们几乎一致地找到了确凿证据：对年轻大学毕业生来说，如今的就业市场比三年前难得多。</p>
+      <p>主持人提到，上周有一个模型攻克了人类最难解的数学难题之一——这对美国经济、尤其是对就业冲击意味着什么？森巴莱斯特的回答很直接：冲击已经发生。</p>
+    </div>
+
+    <h3 class="sub">数据藏在微观结构里</h3>
+    <div class="prose">
+      <p>它体现在微观数据里。换句话说，你看失业率时，上涨的失业来自哪里？如果把数据拆开深挖，就能看到<b>哪些年龄段在被雇佣、哪些没有，工资增长往哪里去</b>。你也能从“AI 暴露型”岗位里看到：<b>某些蓝领岗位、护理类岗位没受影响</b>。</p>
+      <p>“所以任何时候看一个全国性的数字，你都得想想——等等，对 AI 暴露的行业到底是什么影响？在那里你才能真正看清。这将会是个大问题。”</p>
+    </div>
+
+    <h3 class="sub">亚历山大·王的“超级智能”警告</h3>
+    <div class="prose">
+      <p>就在上周末，Scale AI 的创始人<b>亚历山大·王（Alexander Wang）</b>发了一条“非常复杂的推文”。他的意思概括起来就是：<b>超级智能正在到来</b>；既然科学和技术层面的能力进度问题基本已经解决，我们不仅要在安全、对齐、安全防护这些极其紧迫的领域做出进展，还必须开始认真思考如何审慎地推进其他所有事情。</p>
+      <p>主持人补充：他不是一个像行业里某些同行那样爱夸大模型能力的人，所以他做这件事是非常审慎、经过深思熟虑的。森巴莱斯特回应：<b>他以前从没说过这种话</b>——他观察到的是某些模型的内测表现。</p>
+    </div>
+
+    <h3 class="sub">《补丁浩劫》：从 16 步到 32 步</h3>
+    <div class="prose">
+      <p>去年发布的 <b>Mythos</b>——来自 Claude 的 AI 模型——他们在八月一份叫《补丁浩劫》（Patchmageddon）的长文里专门写过。当时已经很惊人了：在那之前，最好的模型（“前沿模型”）最多只能完成一家公司及其系统内部接管所需的 <b>32 步流程的一半（约 16 步）</b>；而 Mythos 一夜之间把这个数字从 16 步推到了 32 步，<b>能以前所未见的方式全程独立完成整件事</b>。这敲响了很多警钟，而且理由充分。企业层面每天都在做大量工作去修补这些漏洞。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">“接管一家公司及其系统”所需的 32 步流程<span>前沿模型 vs Mythos：一夜之间从一半到全部</span></div>
+        <span class="viz-tag red">能力跃迁</span>
+      </div>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bl">此前的前沿模型</div>
+          <div class="bt"><div class="bf" style="width:50%"></div></div>
+          <div class="bv">16 / 32 <small>步</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bl">Mythos（Claude 模型）</div>
+          <div class="bt"><div class="bf red" style="width:100%"></div></div>
+          <div class="bv">32 / 32 <small>步</small></div>
+        </div>
+      </div>
+      <p class="viz-note">数据取自文中对《补丁浩劫》（Patchmageddon）的描述。森巴莱斯特：Mythos 能“全程独立完成整件事”，这敲响了很多警钟，企业每天都在修补漏洞。</p>
+    </figure>
+
+    <div class="callout blue"><b>本节要点：</b>就业冲击已在微观数据中显现（年轻大学毕业生最难，蓝领与护理岗相对不受影响）；AI 领袖人物开始公开谈“超级智能”；模型在长流程自主任务上的能力出现台阶式跃升（16→32 步）。</div>
+  </section>
+
+  <!-- ============ CH 03 ============ -->
+  <section class="chapter" id="ch3">
+    <div class="ch-head">
+      <div class="ch-num">03</div>
+      <div>
+        <p class="ch-kicker">THE SPIDER CHART DEBATE</p>
+        <h2>那张“蜘蛛图”有点耸人听闻</h2>
+        <p class="ch-deck">AI 能做什么 vs 人们实际在用什么；犯错代价决定渗透速度</p>
+      </div>
+    </div>
+
+    <p class="lede">Anthropic 发布了一张极坐标“蜘蛛图”：蓝色区域是 AI 现在就能做的（编程、金融、行政、法律等大部分办公室工作），红色区域是人们实际在用的（主要集中在编程和办公行政）。蓝红之间的差距，被解读为“将要到来的颠覆”。森巴莱斯特的评价只有一句：<b>“我觉得它有点耸人听闻。”</b></p>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">Anthropic“蜘蛛图”示意重绘：能力边界 vs 实际使用<span>蓝色 = 模型现在能做的；红色 = 人们实际在用的（3 月版本）</span></div>
+        <span class="viz-tag">示意重绘</span>
+      </div>
+      <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蜘蛛图示意：蓝色能力区域覆盖编程金融行政法律等，红色实际使用区域集中在编程与行政">
+        <g fill="none" stroke="#d9d0be" stroke-width="1">
+          <polygon points="260,60 402.66,163.65 348.17,331.35 171.83,331.35 117.34,163.65"/>
+          <polygon points="260,97.5 367.0,175.24 326.13,301.01 193.87,301.01 153.0,175.24"/>
+          <polygon points="260,135 331.33,186.83 304.08,270.68 215.92,270.68 188.67,186.83"/>
+          <polygon points="260,172.5 295.67,198.41 282.04,240.34 237.96,240.34 224.33,198.41"/>
+        </g>
+        <g stroke="#d9d0be" stroke-width="1">
+          <line x1="260" y1="210" x2="260" y2="60"/>
+          <line x1="260" y1="210" x2="402.66" y2="163.65"/>
+          <line x1="260" y1="210" x2="348.17" y2="331.35"/>
+          <line x1="260" y1="210" x2="171.83" y2="331.35"/>
+          <line x1="260" y1="210" x2="117.34" y2="163.65"/>
+        </g>
+        <polygon points="260,67.5 367.0,175.24 339.35,319.22 191.23,304.65 160.13,177.55" fill="rgba(30,79,214,.20)" stroke="#1e4fd6" stroke-width="2.2"/>
+        <polygon points="260,120 274.27,205.37 297.03,261.03 253.0,219.7 242.88,204.44" fill="rgba(200,66,43,.26)" stroke="#c8422b" stroke-width="2.2"/>
+        <g font-size="11.5" fill="#3a3f47" font-weight="600">
+          <text x="260" y="42" text-anchor="middle">编程</text>
+          <text x="416" y="158" text-anchor="start">金融</text>
+          <text x="356" y="352" text-anchor="start">行政</text>
+          <text x="164" y="352" text-anchor="end">法律</text>
+          <text x="104" y="158" text-anchor="end">其他办公</text>
+        </g>
+        <g font-size="9.5" fill="#767168">
+          <text x="251" y="78" text-anchor="end">100</text><text x="251" y="112" text-anchor="end">75</text><text x="251" y="150" text-anchor="end">50</text><text x="251" y="187" text-anchor="end">25</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#1e4fd6"></i>蓝色：模型现在就能做的（编程、金融、行政、法律等大部分办公室工作）</span>
+        <span><i style="background:#c8422b"></i>红色：人们实际在用的（主要集中在编程与办公行政）</span>
+      </div>
+      <p class="viz-note">示意图：依据文中对 Anthropic 极坐标图的文字描述重绘，非原始图表数值；蓝色为 3 月版本，文中提到“事情已经又往前走了”。蓝红之间的差距，就是主持人所说的“将要到来的颠覆”。</p>
+    </figure>
+
+    <h3 class="sub">哪部分过头了？关键变量是“犯错代价”</h3>
+    <div class="prose">
+      <p>“AI 不一样的地方在于，当<b>犯错代价极低</b>时，你才可以相信那蓝色的面积。但当场代价很高时——”森巴莱斯特举了两个例子：</p>
+    </div>
+    <ul class="points">
+      <li><b>空中交通管制：</b>短期内不可能把空管系统交给 AI。</li>
+      <li><b>乳腺 X 光（mammogram）解读：</b>女性不应该只靠 AI 模型去解读她们的乳腺 X 光，因为“<b>医生加乳腺 X 光</b>”仍然大幅优于任何单独的 AI 系统。</li>
+    </ul>
+    <div class="prose">
+      <p>只要从社会成本收益的角度看犯错代价太高，这一转变所需的时间就会久得多。而在<b>医疗医保理赔处理、法律文书起草</b>这类事情上，人们事后还能编辑、修饰、修正错误，那也许进展会快一些。</p>
+    </div>
+
+    <div class="duo">
+      <div class="box">
+        <h4><i style="background:#1e4fd6"></i>高犯错代价 · 慢渗透</h4>
+        <ul>
+          <li>空中交通管制：任何一次错误都会被放大到无法承受</li>
+          <li>医学影像解读：医生 + AI 仍大幅优于单独 AI</li>
+          <li>自动驾驶 / 机器人出租车：一次致命事故就能拖慢项目数年</li>
+          <li>完全自主武器：伦理与军事争议，社会难以“扣动扳机”</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4><i style="background:#c8422b"></i>低犯错代价 · 快渗透</h4>
+        <ul>
+          <li>编程与办公行政：实际使用最集中的两块</li>
+          <li>医疗医保理赔处理：错了可以事后修改</li>
+          <li>法律文书初稿：可编辑、修饰、修正</li>
+          <li>律所初级工作：案情摘要、质询书、即决判决申请</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">100 个空管员会变成 2 个吗？</h3>
+    <div class="prose">
+      <p>主持人问：假设现在全国有 100 个人在监控空管，将来还会是 100 个，还是会变成两个人？森巴莱斯特没有给数字，而是给出判断标准：“任何一旦出错就会呈几何级数、或近乎渐近式放大的负面后果，我认为那就是壁垒更高的地方。我们讨论的是实施上最难啃的挑战。<b>把东西画在纸上是容易的，但要一个社会真去扣动扳机，那是另一回事。</b>”</p>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>“蜘蛛图”展示了能力与使用之间的巨大缺口，但森巴莱斯特认为它夸大了短期颠覆速度。决定 AI 渗透节奏的不是模型分数，而是<b>犯错的代价</b>：代价越高、越不可逆，社会越慢；代价低、可事后修改的工作，渗透会快得多。</div>
+  </section>
+
+  <!-- ============ CH 04 ============ -->
+  <section class="chapter" id="ch4">
+    <div class="ch-head">
+      <div class="ch-num">04</div>
+      <div>
+        <p class="ch-kicker">SOFTWARE PANIC & AUTONOMOUS DRIVING</p>
+        <h2>三月的“软件股恐慌”与自动驾驶</h2>
+        <p class="ch-deck">同一个规律的两次验证：高代价领域，社会有很高的规避本能</p>
+      </div>
+    </div>
+
+    <p class="lede">今年三月，一篇 Katrini 的论文宣称“智能体 AI（Agentic AI）将彻底取代所有大软件厂商的关系”，软件行业被碾碎。森巴莱斯特当时<b>反而加仓了软件敞口</b>——因为那场恐慌的换手量是 2001 年以来都没见过的。</p>
+
+    <h3 class="sub">三月：一场“互联网泡沫级别”的软件恐慌</h3>
+    <div class="prose">
+      <p>“当时发生的软件换手量是 2001 年以来都没见过的，那是软件行业里一场互联网泡沫级别的恐慌，就发生在今年三月。”他们当时有这个敞口，事后证明这是个好主意，因为此后软件股就涨回来了。</p>
+      <p>但几个月过去，当你问大型企业“你在多少比例上正在用 vibe coding 把你们的软件供应商关系写没掉”，答案通常是<b>个位数，有时是零</b>。因为董事会、技术团队和 CEO 都清楚：其中一些系统花了 <b>15 到 20 年</b>才建起来，它们和国税局、证监会、客户都有千丝万缕的连接，<b>没那么容易被替换掉</b>。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big blue">2001</div><div class="cap">软件换手量是 2001 年以来都没见过的水平——互联网泡沫级别的恐慌</div></div>
+      <div class="statbox"><div class="big">个位数 / 零</div><div class="cap">大型企业用 vibe coding 真正“写没掉”软件供应商关系的比例</div></div>
+      <div class="statbox"><div class="big">15–20 <small>年</small></div><div class="cap">许多企业核心系统建成的时间；与 IRS、SEC、客户深度连接</div></div>
+    </div>
+
+    <h3 class="sub">例外：航空航天与国防会更快</h3>
+    <div class="prose">
+      <p>主持人插话：其中一部分会比人们预想的更快发生，尤其是航空航天和国防，军事应用会急剧加速；军队内部已经在争论，是否应该允许完全自主、能做出与人类无关的独立决策的武器。森巴莱斯特的回应是：<b>但其他事情会慢得多。</b></p>
+    </div>
+
+    <h3 class="sub">自动驾驶：一次死亡就能拖慢数年</h3>
+    <div class="prose">
+      <p>主持人把空管的类比延伸到自动驾驶汽车。森巴莱斯特：<b>“出错代价很高。”</b>特斯拉全自动驾驶、这些新特斯拉出租车，只要撞一次出人命——任何地方一个人因为一次事故死了——你想想通用汽车和 Waymo 几年前发生了什么：<b>一次事故、一起死亡，就把那个项目拖了好几年</b>。当事情真的出问题时，人类有很高的规避本能。</p>
+      <p>主持人认为历史会表明每一种技术都是这样，从马车到汽车。森巴莱斯特补充了一个有意思的反差：<b>保险业相信</b>，一旦自动驾驶更广泛地普及，保费会暴跌，因为当所有自动驾驶汽车彼此交互，它们会按照被训练出来的方式运作，碰撞率会下降。</p>
+      <p>主持人提到：自动驾驶每英里的致死率要安全 4 倍还是 8 倍；马斯克说欧洲不采用全自动驾驶实际上是在杀人。森巴莱斯特的回应不客气：<b>“马斯克就是个‘事实核查工厂’。”</b>那些关于电动车的数据，有些是在实验室设定的英里数上做的，处于非常受控、计算机模拟的环境，解读时得小心。</p>
+      <p>他手上的是 Waymo 的数据，而且 Waymo 自己也承认是<b>自报数据</b>：在同样的城市、同样的里程里，严重受伤事故比人类司机少 <b>95%</b>，也就是大约少 <b>20 倍</b>。主持人表示相信。森巴莱斯特追问：但它们在哪儿运营？<b>阳光充足、几乎不下雨、大多数是白天的地方。</b>“所以到目前为止还不错……所以有意思。”</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="statbox"><div class="big down">−95<small>%</small></div><div class="cap">Waymo 自报：同样城市、同样里程，严重受伤事故比人类司机少 95%</div><div class="src">约相当于少 20 倍</div></div>
+      <div class="statbox"><div class="big">4–8<small>×</small></div><div class="cap">主持人的说法：自动驾驶每英里致死率安全 4 倍还是 8 倍</div><div class="src">森巴莱斯特提醒：部分数据来自实验室/模拟环境</div></div>
+      <div class="statbox"><div class="big">1 <small>次</small></div><div class="cap">通用汽车 / Waymo 几年前的一次事故、一起死亡，把项目拖了好几年</div></div>
+      <div class="statbox"><div class="big blue">白天 · 少雨</div><div class="cap">Waymo 当前运营环境：阳光充足、几乎不下雨、大多数是白天</div></div>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>软件股恐慌证明了市场会高估替换速度，真实企业的替换比例只有个位数甚至为零；自动驾驶则证明“高代价 + 不可逆”会触发社会规避本能。两者的共同规律是：技术能力不等于社会采纳速度。</div>
+  </section>
+
+  <!-- ============ CH 05 ============ -->
+  <section class="chapter" id="ch5">
+    <div class="ch-head">
+      <div class="ch-num">05</div>
+      <div>
+        <p class="ch-kicker">YOUTH UNEMPLOYMENT, UBI & EUROPE</p>
+        <h2>青年失业、全民基本收入与欧洲的失落</h2>
+        <p class="ch-deck">当失业的年轻人变多，社会、文化与政治都会发生变化</p>
+      </div>
+    </div>
+
+    <p class="lede">失业率会不会飙高？政府最终得搞全民基本收入（UBI）、直接发钱？森巴莱斯特说这是“鸡尾酒会上流行的说法”，但真相大概就在那附近——因为<b>无论威权社会还是民主社会，失业的年轻人对社会的、文化的健康都是有毒的</b>。</p>
+
+    <h3 class="sub">政治拐点已经出现</h3>
+    <div class="prose">
+      <p>“我不认为各国能坐在那里看青年失业率上升，而资本配置和一小撮人的财富创造因为财富转移而一飞冲天。我认为这条路走不通。”他说，<b>2026 年美国中期选举已经在告诉你</b>，人们对你所描述的那种未来的舒适度，已经触到了某个拐点。</p>
+      <p>主持人提出一个尖锐的问题：如果 AI 的领先者是美国和中国，而中国大概率会把成果留给自己；那么像英国这样的国家，岂不是会遭遇同样的失业问题，却分不到任何收益？在美国人们还可以去 AI 大公司工作、做数据标注，但在英国，工作输给了 Claude、输给了 Anthropic，自己却没有多少东西来替代。</p>
+      <p>森巴莱斯特的回答是：“<b>这早就是事实了。</b>”</p>
+    </div>
+
+    <h3 class="sub">德拉吉报告：欧洲的 60% 创业公司外迁</h3>
+    <div class="prose">
+      <p>他提到前欧洲央行行长、意大利人马里奥·德拉吉（Mario Draghi）两三年前写的一份报告：报告恳求欧洲跃入一个拥抱创业精神、拥抱变革和本土投资的新时代。欧洲人创办的公司里，<b>大概有 60% 最终会迁到亚洲或美国去</b>，因为那里监管负担更轻、电价更低、劳动力成本更低、雇佣和解雇成本更低。</p>
+      <p>“所以欧洲为这件事已经纠结了好几年——按人均来算，欧洲的初创公司数量与其他地区相比简直相形见绌。欧洲现在头上压着一大堆东西。”</p>
+      <p>他顺带提到一个反差：欧洲正对中国进口的汽车征收 <b>20% 到 40%</b> 的关税，可车还在涌入，德国尤其如此。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="statbox"><div class="big down">60<small>%</small></div><div class="cap">欧洲人创办的公司最终迁往亚洲或美国的比例</div><div class="src">原因：监管、电价、劳动力与雇佣成本更低</div></div>
+      <div class="statbox"><div class="big down">20–40<small>%</small></div><div class="cap">欧洲对中国进口汽车征收的关税——车仍在涌入，德国尤甚</div></div>
+      <div class="statbox"><div class="big">85<small>%</small> → 20<small>%+</small></div><div class="cap">森巴莱斯特入职摩根大通时美国三大车企的市场份额 → 后来</div></div>
+      <div class="statbox"><div class="big">1<small>%</small></div><div class="cap">法国过去几年的增长率——危险的低增长</div><div class="src">近百年（除两次世界大战）基本维持在这一水平</div></div>
+    </div>
+
+    <h3 class="sub">为什么说“这很糟”：能源成本与制造业下滑</h3>
+    <div class="prose">
+      <p>“这很糟。”欧洲整体的能源密集型制造业一直在下滑，因为它有更高的能源成本，原因有很多。欧洲是<b>能源转型速度上的领先者</b>——如果画一张“最终能源消费中可再生能源占比”的图，欧洲排第一；但它在为此付出代价，因为这是一种更贵的做法。</p>
+      <p>欧洲还有<b>碳边境调节税</b>：如果你把一项能源密集、高碳排放的活动外包到土耳其或者欧盟以外的地方，再把商品进口回来，你就得额外缴一笔关税，来反映那些二氧化碳排放没有缴纳欧洲碳税的事实。所有这些加起来，让欧洲成了一个做能源密集型制造很贵的地方——其中一项就是造汽车。</p>
+      <p>底特律的身份就是汽车。森巴莱斯特加入摩根大通时，美国三大车企还有 85% 的市场份额，后来一路滑到 20% 几。汽车也是德国身份认同的很大一部分。他认为，<b>德国和欧洲其他地方出现政治动荡，与本土制造业基础的衰退所带来的压力，绝非巧合</b>。</p>
+    </div>
+
+    <div class="callout blue"><b>本节要点：</b>青年失业是政治与社会稳定的高压线；UBI 虽非必然，但“不能让失业年轻人承担全部代价”是跨体制的共识；欧洲的困境在于高成本、低增长与创业外流（60% 迁往亚洲或美国），制造业衰退与政治动荡相互强化。</div>
+  </section>
+
+  <!-- ============ CH 06 ============ -->
+  <section class="chapter" id="ch6">
+    <div class="ch-head">
+      <div class="ch-num">06</div>
+      <div>
+        <p class="ch-kicker">EUROPE'S SELF-HARM</p>
+        <h2>欧洲的“自保”其实是“自伤”</h2>
+        <p class="ch-deck">每一个选择都有代价：从食品添加剂、水力压裂到 CEO 薪酬封顶</p>
+      </div>
+    </div>
+
+    <p class="lede">“社会是要做选择的。”欧洲的很多选择是<b>“共识型选择”</b>，代表着大量人口的意愿。问题不在于选择本身的对错，而在于这些选择叠加起来，让欧洲付出了增长与机会的代价。</p>
+
+    <h3 class="sub">一张“选择与代价”的清单</h3>
+    <div class="table-hint">← 左右滑动查看完整表格 →</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:34%">欧洲的选择</th><th>代价与结果</th></tr></thead>
+        <tbody>
+          <tr><td><b>更少的食品添加剂</b><br><span style="color:var(--muted);font-size:12.5px">美国食物里有几百种化学品，欧洲只有四十来种</span></td><td>“那边的食物更好吃”，但保质期没那么长——对囤货的人来说不是好地方。</td></tr>
+          <tr><td><b>不允许水力压裂</b></td><td>有些地方地下就有天然气，但担心压裂对含水层的影响；加上人口密集，宁愿从别处进口——俄罗斯管道气，或美国液化天然气（LNG）。</td></tr>
+          <tr><td><b>加速能源转型</b><br><span style="color:var(--muted);font-size:12.5px">风电、光伏、水电、电池</span></td><td>可再生能源占最终能源消费比例排第一，但这是一场昂贵的转型。</td></tr>
+          <tr><td><b>把 CEO 薪酬相对中位数收入封顶</b></td><td>森巴莱斯特对此“相当同情”，但在边际上，某些创始人会把公司搬出欧洲，因为他们不想受这种约束。</td></tr>
+          <tr><td><b>抑制基尼系数、维持社会福利</b></td><td>想阻止不平等失控——不像亚洲部分地区、新兴市场和美国——但为此要付出代价。</td></tr>
+          <tr><td><b>福岛事故后关停核电</b><br><span style="color:var(--muted);font-size:12.5px">福岛本身是一次人祸；德国第二年是决定关停既有核电站</span></td><td>既花大价钱退役这些核电站，又进口更贵的液化天然气（LNG）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">法国：1% 的增长与“国民阵线”的崛起</h3>
+    <div class="prose">
+      <p>“法国是个好例子。”法国这个夏天有段时间闹得不可开交；过去几年一直以 <b>1%</b> 的速度增长。</p>
+      <p>主持人说：1% 是个危险的增长率——以经验看，每次看到一个国家卡在 1% 的增速上，坏事就会发生，因为这点增速不足以激发创业精神，不足以提高人们生育、扩大人口的意愿，它会在企业部门制造大量停滞。要再找一个法国 1% 增长率的时期，得回到 19 世纪末；所以除了两次世界大战期间，法国近百年基本一直维持在 1% 的水平上。</p>
+      <p>森巴莱斯特补充：随着法国过去 25 年增长率下滑，<b>“国民阵线”的得票率几乎一比一地同步上升</b>。国民阵线就是勒庞的右翼——最右翼的政党。“所以你一旦陷入低增长的循环，那些事情就会发生。”</p>
+      <p>主持人追问：整个欧洲现在都在发生这种事——右翼崛起、围绕移民的叙事、社会动荡？森巴莱斯特回答：是的。但真正去诊断问题根源，<b>欧洲潜在增长率和实际增长率的下降，其实与移民问题并无明确关联</b>；它关联的是国内——多少钱花在什么项目上、多少钱花在激励人们投资、工作、创业、在欧洲做生意上。</p>
+    </div>
+
+    <h3 class="sub">“缩短每周工时”与市场的清算</h3>
+    <div class="prose">
+      <p>主持人问：所以可能是太多钱花在了社会福利项目上？森巴莱斯特不想说“太多”，因为那是他们做的选择。但即便在法国因为对本国债务可持续性的担忧而闹到不可开交的时候，<b>法国大多数候选人主张的解决方案，竟然还是“把每周工作时间进一步缩短”</b>。“所以那里的决策逻辑与世界其他地方不同。遗憾的是，市场最终会迫使他们做出某些与众多政客的承诺相悖的选择。同样的事情到 2031 年也会在美国发生。”</p>
+      <p>主持人总结：欧洲把重心放在社会福利、抑制不平等、加上大量共识驱动的决策上，结果导致了某种短期化决策，阻碍了国家的增长和机会，最终要为此付出代价。森巴莱斯特同意，并指出德拉吉——这位终身的欧洲公职人员——在一份<b>七八十页</b>的报告里做了完全一样的论证，还开出了一堆处方，其中大部分如今都成了某人办公桌上的一本“茶几书”，因为那些给欧洲的处方，<b>永远不可能在政治上是合宜的</b>。</p>
+    </div>
+
+    <h3 class="sub">为什么改革这么难：选举周期与“需要一场危机”</h3>
+    <div class="prose">
+      <p>主持人说，四年一届的选举周期让政客天然短视；要让经济增长、创造机会所需做出的艰难决策，在欧洲永远卖不到选票上——如果你说“我们要削减所有这些社会项目开支，我们要确保企业家能创业”，那不认为能赢得选举。</p>
+      <p>森巴莱斯特：赢不了选举，而且你得用一种看起来公平的方式去做。“如果你一开始就太倾斜，就没有足够多的人在结果里有切身利害，也就推不动。<b>通常这种事，你得先有一场危机。</b>”</p>
+      <p>他举了阿根廷的例子：阿根廷自 <b>1826 年独立以来已经违约七次</b>，又经历了一次彻底的危机之后，新人才得以凝聚起社会共识说“好，我们试一点不一样的东西，在增长与社会福利之间换个配比”。到目前为止还不错，但这是一条艰难的路。</p>
+      <p>欧洲需要一场危机吗？他说：2012 年他们处理希腊违约和国际收支问题时就需要过一场。<b>危机有时能让人们放下政治分歧，做出更艰难的选择。</b></p>
+    </div>
+
+    <h3 class="sub">出路：把开支转向增长与生产率</h3>
+    <div class="prose">
+      <p>危机之后，可以把政府开支转向企业园区，去激励企业投资；可以花钱搞基础设施——意大利的公路网糟透了；花钱在能加速增长和生产率的基建上。</p>
+      <p>他举了美国的历史：二战后美国背着巨额债务，占 GDP 的 <b>100%</b>，和现在类似；到艾森豪威尔卸任时，债务降到 GDP 的约 <b>50% 到 60%</b>，几乎砍掉一半。<b>没有大规模加税，也没有大规模削减开支</b>，靠的是州际公路系统和那些与生产率相关的投资，它们承担了大部分重活。美国 <b>1% 的公路承载了 25% 的交通量</b>。所以有些事是可以做的，它们能赢得更多公众支持，同时又有增长和生产率的收益。</p>
+      <p>这也是为什么美国围绕《芯片法案》会有那么多共识——美国四五十年前本是自己既设计又制造芯片的。所以《芯片法案》和基建法案有大量共识，公共资金会花在这些事上。</p>
+      <p>主持人最后问：有没有哪个国家能在“增长”与“照顾好自己国民”之间取得很好的平衡？森巴莱斯特：<b>全都是权衡，而且有时要靠点运气。</b>他引用俾斯麦的话——德国地处一个非常糟糕的街区，而美国有墨西哥、加拿大，还有两大洋。拥有某些自然资源是有帮助的：一些斯堪的纳维亚国家，绝大部分电力来自几乎免费的水电。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big">7 <small>次</small></div><div class="cap">阿根廷自 1826 年独立以来的违约次数</div></div>
+      <div class="statbox"><div class="big blue">100% → 50–60%</div><div class="cap">美国二战后债务/GDP → 艾森豪威尔卸任时</div><div class="src">没有大规模加税或削减开支，靠州际公路与生产率投资</div></div>
+      <div class="statbox"><div class="big">1% → 25%</div><div class="cap">美国 1% 的公路承载了 25% 的交通量</div></div>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>欧洲的“共识型选择”在食品、能源、薪酬、福利上各有代价；低增长（法国 1%）与右翼崛起几乎同步；改革需要危机才能凝聚共识（阿根廷 7 次违约、2012 希腊）；出路是把开支转向基础设施、企业与生产率，美国二战后债务减半就是先例。</div>
+  </section>
+  <!-- ============ CH 07 ============ -->
+  <section class="chapter" id="ch7">
+    <div class="ch-head">
+      <div class="ch-num">07</div>
+      <div>
+        <p class="ch-kicker">THE 2031 FISCAL CROSSOVER</p>
+        <h2>2031 年：美国财政的“交叉点”</h2>
+        <p class="ch-deck">“大家都讨厌这张图。”——从 1970 年的两条线，到 2031 年的全部收入</p>
+      </div>
+    </div>
+
+    <p class="lede">“要聊这个我得先喝口水。那张带番茄的图在哪儿？”——森巴莱斯特说的，是一张<b>人人都想冲它扔番茄</b>的图。它记录的是美国财政的两条线：一条是法定福利支出，一条是花在“未来”上的非国防可自由支配支出。1970 年它们持平；今天，前者是后者的 <b>3.5 倍</b>。</p>
+
+    <h3 class="sub">“番茄图”的来历：1960 年代的安全网</h3>
+    <div class="prose">
+      <p>在 1960 年代，美国其实没什么安全网，<b>60 多岁的老人里有大约三分之一生活在贫困中</b>。贫困问题很严重，从约翰·斯坦贝克笔下“尘暴年代”以来就没怎么改善过。最终，政治共识才凝聚起来，支持建立联邦医疗保险（Medicare）和医疗补助（Medicaid）。</p>
+      <p>里根当年还录过一张唱片，叫《社会化医疗的危险》；罗斯福和杜鲁门也因为想搞某种 Medicare/Medicaid 项目，被政敌扣上“共产主义同情者”的帽子。但终于在 <b>1970 年</b>，这件事成了。</p>
+      <p>当时 Medicaid 和 Medicare 建立时，法定福利支出占 GDP 的比重大致和另一条线持平——那条线叫“非国防可自由支配支出”。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card red">
+        <span class="tag">MANDATORY · 法定福利支出</span>
+        <h4>Medicare + Medicaid + 社会保障 + 退伍军人事务等</h4>
+        <p>Medicare 是给老人的，Medicaid 是给穷人的。这些支出没有上限，每次有人想调整，它只是继续上涨。</p>
+      </div>
+      <div class="card">
+        <span class="tag">DISCRETIONARY · 非国防可自由支配支出</span>
+        <h4>基础设施、职业培训、效率、生产率、交通</h4>
+        <p>“那是未来。”国家花在穷人和老人福利上的钱，曾经和花在年轻人身上的钱一样多。</p>
+      </div>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">两条线的分岔：法定福利支出从 1 倍涨到 3.5 倍<span>1970 年两者大致持平；今天法定福利是“未来支出”的 3.5 倍</span></div>
+        <span class="viz-tag red">财政剪刀差</span>
+      </div>
+      <svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柱状图：1970年法定福利与非国防可自由支配支出均为1倍；今天法定福利为3.5倍，非国防可自由支配为1倍">
+        <defs>
+          <linearGradient id="gMand" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#c8422b"/><stop offset="100%" stop-color="#e8785f"/></linearGradient>
+          <linearGradient id="gDisc" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#1e4fd6"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+        </defs>
+        <!-- legend -->
+        <rect x="100" y="14" width="11" height="11" rx="2" fill="#c8422b"/>
+        <text x="118" y="24" font-size="11.5" fill="#3a3f47">法定福利支出</text>
+        <rect x="390" y="14" width="11" height="11" rx="2" fill="#1e4fd6"/>
+        <text x="408" y="24" font-size="11.5" fill="#3a3f47">非国防可自由支配支出</text>
+        <!-- 1x dashed baseline -->
+        <line x1="80" y1="175" x2="690" y2="175" stroke="#767168" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="80" y="168" font-size="10" fill="#767168">1.0× 基准线</text>
+        <!-- 1970 group -->
+        <rect x="170" y="175" width="48" height="40" rx="5" fill="url(#gMand)"/>
+        <rect x="228" y="175" width="48" height="40" rx="5" fill="url(#gDisc)"/>
+        <text x="194" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#c8422b">1.0×</text>
+        <text x="252" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4fd6">1.0×</text>
+        <text x="223" y="242" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15181d">1970 年 · 建立时</text>
+        <text x="223" y="258" text-anchor="middle" font-size="10.5" fill="#767168">两条线大致持平</text>
+        <!-- arrow -->
+        <line x1="310" y1="120" x2="408" y2="120" stroke="#15181d" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <polygon points="408,120 400,115 400,125" fill="#15181d" fill-opacity=".45"/>
+        <text x="359" y="110" text-anchor="middle" font-size="11" fill="#767168">半个世纪后</text>
+        <!-- today group -->
+        <rect x="450" y="75" width="48" height="140" rx="5" fill="url(#gMand)"/>
+        <rect x="508" y="175" width="48" height="40" rx="5" fill="url(#gDisc)"/>
+        <text x="474" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#c8422b">3.5×</text>
+        <text x="532" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4fd6">1.0×</text>
+        <text x="503" y="242" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15181d">今天</text>
+        <text x="503" y="258" text-anchor="middle" font-size="10.5" fill="#767168">“比花在年轻人和未来上的钱大 3.5 倍”</text>
+        <!-- axis -->
+        <line x1="80" y1="215" x2="690" y2="215" stroke="#d9d0be" stroke-width="1"/>
+      </svg>
+      <p class="viz-note">数据取自文中原话（“从 1 倍涨到了 3.5 倍”）。法定福利 = Medicare、Medicaid、社会保障，加上退伍军人事务等少数几项。</p>
+    </figure>
+
+    <h3 class="sub">2031：每一分联邦收入都将被“福利 + 利息”吃掉</h3>
+    <div class="prose">
+      <p>“这不可持续。大家都讨厌这张图，因为要修好它，得做非常痛苦的事。”这就引到另一张图——<b>交叉点</b>。到 <b>2031 年或 2030 年</b>，美国联邦政府全部收入都会被法定福利支出和债务利息吃掉。进华盛顿的每一分联邦收入，都将只够用来偿付债务利息和福利。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">2030/2031 年：联邦收入的全部去向<span>“进华盛顿的每一分联邦收入，都将只够用来偿付债务利息和福利。”</span></div>
+        <span class="viz-tag red">交叉点</span>
+      </div>
+      <div class="stackbar">
+        <div style="width:100%;background:repeating-linear-gradient(135deg,#143588,#143588 12px,#1e4fd6 12px,#1e4fd6 24px)">全部联邦收入 ＝ 法定福利支出 ＋ 债务利息</div>
+      </div>
+      <div class="stacklegend">
+        <span><i style="background:#1e4fd6"></i>法定福利支出（Medicare、Medicaid、社会保障等）</span>
+        <span><i style="background:#143588"></i>债务利息</span>
+        <span style="color:var(--muted)">示意：文中未给出两者具体拆分比例</span>
+      </div>
+      <p class="viz-note">“一个国家不能把所有的钱都花在福利和利息上，却指望一切安然无恙。所以在那之前，围绕税收和公共开支，注定要有一次清算。”</p>
+    </figure>
+
+    <div class="quote">
+      <p>“一个国家不能把所有的钱都花在福利和利息上，却指望一切安然无恙。所以在那之前，围绕税收和公共开支，注定要有一次清算。”</p>
+      <cite>—— 迈克尔·森巴莱斯特</cite>
+    </div>
+
+    <h3 class="sub">清算会怎么发生：一场债券市场的“撞车”</h3>
+    <div class="prose">
+      <p>森巴莱斯特预测这出戏会这样演：<b>你必须在债券市场里撞一次车。</b>第一步，你会看到利率往上漂，但不是因为通胀，而是因为国内外的买家在流失；然后评级机构威胁要给美国降级，除非他们在 <b>六到九个月</b>内对预算赤字做点什么。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step"><div class="n">STEP 01</div><b>债市撞车</b><span>围绕税收与公共开支的清算，必须先经过债券市场。</span></div>
+      <div class="arrow">→</div>
+      <div class="step hot"><div class="n">STEP 02</div><b>利率上漂</b><span>不是因为通胀，而是国内外买家在流失。</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">STEP 03</div><b>评级机构施压</b><span>威胁降级，除非 6–9 个月内对预算赤字采取行动。</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">STEP 04</div><b>“大清算”</b><span>增税 + 削减强制性开支；只干一届的政客不得不做极不受欢迎的事。</span></div>
+    </div>
+
+    <h3 class="sub">第一张多米诺：10 年期国债收益率</h3>
+    <div class="prose">
+      <p>主持人问：再把我带回第一张倒下的多米诺骨牌，第一张牌是什么？森巴莱斯特：第一张牌通常是 <b>10 年期国债收益率的变动</b>，它和增长、通胀的变化紧密相连。经济衰退时利率往往下行，经济增长、资本竞争加剧时利率上行；然后大家关注的是美联储如何在收益率曲线短端管理通胀风险。</p>
+      <p>但美国其实已经预演过一小段了：过去几年，特朗普政府做到了一件前所未有的“负面成就”——<b>预算赤字超过 GDP 的 5%，而且还在恶化</b>。他列出的条件包括：赤字水平在 <b>5% 或更糟</b>；它在<b>变大而不是变小</b>；而且你正处在一轮<b>经济扩张</b>之中——这一点最关键，因为如果在扩张期，税收本应是在削减债务的，而不应该是在上升。“所以我们已经有这么一个诡异局面：赤字在恶化，而我们在扩张期，这也是利率一路往上漂的原因之一。”</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big down">≥5<small>% of GDP</small></div><div class="cap">预算赤字水平——且还在恶化</div></div>
+      <div class="statbox"><div class="big down">扩张期</div><div class="cap">最关键的条件：扩张期税收本应削减债务，而不是上升</div></div>
+      <div class="statbox"><div class="big down">+1–1.5<small>%</small></div><div class="cap">若 10 年期国债收益率突然上涨 1%–1.5%，“那会是个冲击”</div><div class="src">股市轻松跌 10%–15%</div></div>
+    </div>
+
+    <div class="prose">
+      <p>“这场危机的第一部分，就是你会‘加倍’地看到这一幕：增长和通胀该怎样就怎样，突然 10 年期国债收益率涨了 1% 或 1.5%。那会是个冲击，对吧？<b>那样股市轻松跌个 10% 到 15%。</b>”</p>
+      <p>主持人复述：经济增长、AI 和新技术推动股市上涨，但债务也在涨，因为开支完全没有被收紧；债务上升让买家基础开始萎缩。当三四年后到达“所有税收都要花在福利和利息上”的交叉点时，市场会紧张得多，于是会开始看到<b>亚洲和中东的主权财富基金放慢购买美债的速度</b>。</p>
+      <p>森巴莱斯特：因为他们正在对美国的信心下降。现在还没有证据表明这正在发生，但他想稍后谈谈这个。“我描述的东西，听起来很像一场新兴市场危机——我 80 年代和 90 年代就是管理新兴市场资金的。我描述的这些确实有点那个味道：收益率上行，买家基础萎缩，美联储面临巨大压力去<b>‘货币化债务’</b>——也就是印钱买债来压低利率。但在三四年后我们面对的那些动态下，我认为这么做会越来越难。”</p>
+    </div>
+
+    <h3 class="sub">AI 会改变这幅图景吗：两种“生产率繁荣”</h3>
+    <div class="prose">
+      <p>“这是那个梦想。梦想就是 AI 释放出一场生产率繁荣，让经济靠自己的力量增长。我不知道。”森巴莱斯特说，生产率繁荣有不同类型。</p>
+      <p><b>最好的那种</b>，有个东西叫“<b>全要素生产率</b>”，人人都因此过得更好。他讲了一个地方——“巴茨瓦纳”（在非洲，大概是赞比亚、莫桑比克、南非三国交界的一点）：那里有条河，卡车排了数英里，一艘渡轮一次只渡一辆卡车，因为这几个国家就是没法就怎么修桥达成一致。后来他们终于修了座桥，于是所有人的日子都变好了——<b>那就是全要素生产率的改善</b>。</p>
+      <p><b>另一种情况</b>，则基本是“<b>同样的产出、更少的人</b>”。他担心的是：这场 AI 生产率繁荣，会不会有某些方面本质上高度偏向了“同样的产出、更少的人”？</p>
+      <p>主持人问：在“人更少、产出相同”的情况下，谁获益？会不会只是把不平等拉得更大？森巴莱斯特：“哦是的。<b>资本所有者</b>——具体说是那些驱动效率提升的资本的所有者——赚走了很多收益。我们其实已经深陷在这一过程的早期阶段了，这相当明显。”</p>
+      <p>他继续推演：美国 GDP 的 <b>60% 到 70% 是消费</b>，所以 <b>7.5% 的利率是不可持续的</b>。你会有一个债务危机、一场股市崩盘，那将迫使“大清算”到来，许多只干一届的政客将不得不做一些非常不得人心的事。</p>
+    </div>
+
+    <h3 class="sub">“大清算”工具箱：先对富人动手</h3>
+    <div class="prose">
+      <p>那些不得人心的事，就是削减？森巴莱斯特说：遗憾的是，<b>非国防可自由支配开支已经没什么可削的了</b>，过去 15 年已经被削过好几轮。所以你要面对的是各种各样的增税，以及削减不同类型的强制性开支（比如福利开支）。顺序必须是：<b>先对富人动手，之后才能去动那些影响中等收入人群的事情。</b></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card red">
+        <span class="tag">TOOL 01 · 资产审查</span>
+        <h4>Medicare 资产审查</h4>
+        <p>现在，森巴莱斯特在摩根大通干了 38 年，他能拿到的 Medicare 福利和邻居一样——邻居可能没他这样的职业生涯，但两人往 Medicare 体系里缴的钱差不多。将来他拿不到同样的福利：要付更高的共付额、更大额的免赔额，某些药品或手术可能没资格享受。<b>资产审查就是让富人的福利变少。</b></p>
+      </div>
+      <div class="card red">
+        <span class="tag">TOOL 02 · 退休储蓄</span>
+        <h4>401k 税前供款资格限制</h4>
+        <p>现在还能往 401k 计划里做税前供款，但以他的收入水平，可能就不该再有这个资格了——税前供款这类合格储蓄计划，本来就不是为高收入者设计的，是为中等收入的人攒未来设计的。</p>
+      </div>
+      <div class="card red">
+        <span class="tag">TOOL 03 · 市政债</span>
+        <h4>对高收入者征联邦市政债券税</h4>
+        <p>通常州、县、市发行的市政债券免联邦税；可能得对它征个 <b>5% 到 7%</b> 的税。这其实是奥巴马早年在某个预算案里提过的。</p>
+      </div>
+      <div class="card red">
+        <span class="tag">TOOL 04 · 工资税</span>
+        <h4>“工资税甜甜圈洞”</h4>
+        <p>美国工资税在收入到一定水平（比如前 <b>13 万美元</b>）要缴进社会保障和保险体系，超过的部分就封顶了。新方案可能是：13 万之前正常缴，<b>13 万到 30、40 万之间不缴</b>，但从 <b>40 万往上，工资税重新生效</b>。</p>
+      </div>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">“工资税甜甜圈洞”示意：中间一段不缴，高收入段重新生效<span>文中举例：13 万美元以下正常缴；13 万–30/40 万美元不缴；40 万美元以上重新缴</span></div>
+        <span class="viz-tag">示意</span>
+      </div>
+      <svg viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工资税甜甜圈洞示意：0到13万美元缴纳，13万到40万美元不缴，40万美元以上重新缴纳">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#f4f0e6"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#c8422b" stroke-width="2.5"/>
+          </pattern>
+          <linearGradient id="gTax" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2e66ff"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+        </defs>
+        <rect x="40" y="22" width="130" height="42" rx="6" fill="url(#gTax)"/>
+        <rect x="170" y="22" width="270" height="42" fill="url(#hatch)" stroke="#c8422b" stroke-opacity=".45"/>
+        <rect x="440" y="22" width="200" height="42" rx="6" fill="url(#gTax)"/>
+        <text x="105" y="48" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">正常缴纳</text>
+        <text x="305" y="48" text-anchor="middle" fill="#8f2a18" font-size="12.5" font-weight="700">不缴（甜甜圈洞）</text>
+        <text x="540" y="48" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">工资税重新生效</text>
+        <g font-size="11.5" fill="#3a3f47" font-weight="600">
+          <text x="40" y="88" text-anchor="middle">0</text>
+          <text x="170" y="88" text-anchor="middle">13 万美元</text>
+          <text x="440" y="88" text-anchor="middle">30–40 万美元</text>
+          <text x="640" y="88" text-anchor="middle">60 万美元+</text>
+        </g>
+        <g stroke="#d9d0be" stroke-width="1">
+          <line x1="170" y1="66" x2="170" y2="76"/><line x1="440" y1="66" x2="440" y2="76"/><line x1="640" y1="66" x2="640" y2="76"/>
+        </g>
+        <text x="40" y="118" font-size="11" fill="#767168">横轴：个人收入（示意刻度）</text>
+      </svg>
+      <p class="viz-note">文中原话：“前 13 万美元要缴进社会保障和保险体系，超过的部分就封顶了……13 万到 30、40 万之间不缴，但从 40 万往上，工资税重新生效。”</p>
+    </figure>
+
+    <div class="callout"><b>本节要点：</b>1970 年建立的法定福利如今是“未来支出”的 3.5 倍；2030/2031 年全部联邦收入将被福利与利息吃掉；清算路径是债市撞车 → 利率上漂 → 评级施压 → 大清算；AI 生产率若是“同样产出更少人”，收益将流向资本所有者，并加剧不平等；财政修复工具箱包括资产审查、401k 限制、市政债税、工资税甜甜圈洞，顺序是先富人后中产。</div>
+  </section>
+
+  <!-- ============ CH 08 ============ -->
+  <section class="chapter" id="ch8">
+    <div class="ch-head">
+      <div class="ch-num">08</div>
+      <div>
+        <p class="ch-kicker">INEQUALITY, RENT CONTROL & POLICY EXPERIMENTS</p>
+        <h2>美国的不平等，与“全民基本收入”式的试验</h2>
+        <p class="ch-deck">从 32% vs 2% 的财富分布，到 0.3% 市值的 RAND 提案与纽约租金管制</p>
+      </div>
+    </div>
+
+    <p class="lede">“我不知道你怎么能说‘不’而不脸红。”——谈到美国的不平等，森巴莱斯特没有回避。衡量标准是基尼系数之类的指标、看财富占比：<b>美国最富有的 1% 拥有约 32% 的财富，而最穷的一半只拥有 2%</b>。</p>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">美国财富分布：最富 1% vs 最穷 50%<span>“最富有的 1% 拥有约 32% 的财富，最穷的一半只拥有 2%。”</span></div>
+        <span class="viz-tag">财富占比</span>
+      </div>
+      <div class="stackbar" style="height:48px">
+        <div style="width:32%;background:linear-gradient(90deg,#c8422b,#e06a52)">最富 1% · 32%</div>
+        <div style="width:66%;background:#d9c9a8;color:#4a3a1c">其余 49% 人群 · 约 66%</div>
+        <div style="width:2%;background:#1e4fd6;min-width:0"></div>
+      </div>
+      <div class="stacklegend">
+        <span><i style="background:#c8422b"></i>最富有的 1%：约 32%</span>
+        <span><i style="background:#d9c9a8"></i>其余 49% 人群：约 66%（按 100% 推算）</span>
+        <span><i style="background:#1e4fd6"></i>最穷的 50%：2%</span>
+      </div>
+      <p class="viz-note">数据取自文中原话。中间人群 66% 为按 100% 减去 32% 与 2% 后的推算值，仅用于可视化。</p>
+    </figure>
+
+    <div class="prose">
+      <p>当然，税务基金会的人会说这很公平，因为富人缴的税占总税收的比例，大致等于他们的收入占比。“这说服了一部分人，也说服不了另一部分人。”</p>
+      <p>主持人提到，美国从最顶端到最底端的不平等比欧洲国家严重得多——欧洲可能没有那个增长，但仍然有不平等问题，只是没有美国那么严重。</p>
+    </div>
+
+    <h3 class="sub">RAND 的提案：上市公司每年缴 0.3% 市值</h3>
+    <div class="prose">
+      <p>森巴莱斯特最近看到一个挺有意思的提议：作为一家美国上市公司、在美国交易所上市，有巨大的好处。他读到一篇论文，<b>兰德研究所（RAND）</b>算了笔账：上市公司每年要把约市值的 <b>30 个基点（0.3%）</b>缴进某种账户，给财富或收入低于某个门槛的人。</p>
+      <p>主持人一度听成“30% 的市值”，森巴莱斯特纠正：不，是 30 个基点，0.3%。</p>
+      <p>“这是一种办法，让普通中低收入家庭与资本主义企业体系的成功建立更强的联系，同时也要求企业对自己所在社区人们的财富、生存能力和命运承担更大的责任。”</p>
+    </div>
+
+    <div class="callout blue"><b>0.3% 的含义：</b>不是 30%，是 30 个基点。按一家公司市值每年计提 0.3% 注入某个账户，用于财富或收入低于门槛的人群——把中低收入家庭与企业体系的成功直接挂钩。</div>
+
+    <h3 class="sub">“曼达尼方案”与纽约租金管制</h3>
+    <div class="prose">
+      <p>主持人问：为什么不用“曼达尼方案”？森巴莱斯特（纽约人）笑称：“你在这通对话里把能打开的潘多拉魔盒都打开了。”他评价曼达尼是“一个有魅力、有手腕的政客”，但自称是个“数字人”。</p>
+      <p>他举了纽约的例子：<b>2019 年，纽约市通过了一项限制租金上涨的规定</b>，把涨幅封顶在远低于房东运营成本增幅的水平。</p>
+      <p>以东六街一套出租公寓为例：假设它需要翻新浴室、厨房，状况很糟——纽约这些老破单元真的又老又破。假设要花 <b>15 万美元</b>改造才能住人。房东花这么多钱的回本周期，取决于多少年能靠更高租金赚回来，大约是 <b>23 到 27 年</b>。</p>
+      <p>2019 年法案之后发生了什么？<b>纽约市的建筑改造、公寓修缮、资本开支的数量直接从悬崖上掉了下来。</b>“所以我不知道正确答案。我只能告诉你，这是那种‘曼达尼式’2019 法案带来的后果，而且它似乎没有达到当初预期的效果。结果你会得到一批依旧破败的楼，因为房东不往里投钱了。于是现在它们进入一个新阶段：因为成了公共卫生隐患，这些楼可能会被查封，再以某种结构‘赠送’给租户。可他们从哪儿弄钱修楼？说不清楚。”</p>
+      <p>“我很少见到供需失衡是通过补贴需求而不是增加供给来解决的。在纽约这样的城市，<b>最好的解决办法一定是增加供给</b>。”</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big">15 <small>万美元</small></div><div class="cap">东六街一套出租公寓翻新浴室、厨房的改造成本示例</div></div>
+      <div class="statbox"><div class="big">23–27 <small>年</small></div><div class="cap">房东靠更高租金收回改造成本的周期</div></div>
+      <div class="statbox"><div class="big down">悬崖式下跌</div><div class="cap">2019 年租金管制法案后，纽约建筑改造、公寓修缮、资本开支数量</div></div>
+    </div>
+
+    <div class="callout"><b>节目口播（原文保留）：</b>主持人介绍森巴莱斯特是摩根大通资产与财富管理部市场与投资策略主席、节目赞助方之一；20 多年来，地球上最有影响力的一些投资人、创始人、风险投资家、私募股权公司都在读他写的东西；他的播客叫《Eye on the Market》。主持人称赞他“没有噱头，紧跟数据，哪怕观点和主流相悖也照讲不误”。（此段为赞助与播客推介，原文如此标注。）</div>
+
+    <h3 class="sub">“民主社会主义”流行与政策试验</h3>
+    <div class="prose">
+      <p>主持人：这种“民主社会主义”在美国越来越流行了。森巴莱斯特：从中期选举里已经看到它在显现，而“丹尼”也是这方面的证据。主持人补充：很大比例的国民掏不起一次几百美元的医疗急诊，越来越多的人、越来越多的家庭在现状里没有经济利益，很能理解他们想说“我们试试不一样的东西”。</p>
+      <p>这些“社会主义式”的方案是坏主意吗？森巴莱斯特：“我想看到验证。”他引用了奥巴马总统经济顾问委员会的一篇文章：美国现在有 <b>20 到 30 年</b>关于城市商业和住宅租金管制的经验，效果很差——它<b>缩小了住房存量，降低了劳动力流动性</b>；虽然保护了一些住在那些单元里的既得利益者，但坏处远远超过了这些好处。</p>
+      <p>还有一个正在流传的方案：特朗普谈过要和伊丽莎白·沃伦以及一些参议院民主党人合作，<b>给信用卡利率设一个 10% 的上限</b>。“这么说非常诱人——‘好啊，人们突然就能多花点信用额度，利息成本也降了’。但在每一个局部试过这个的地方，它往往会<b>减少可用信贷量</b>，因为大多数银行承受不起以 10% 的利率发放信用卡贷款——违约的人太多了。”</p>
+      <p>“但你知道，这个国家大概不得不去经历几次这类试验。有的可能效果不错，我们再看看其中哪些政策会生效、哪些不会。现在也许正是该做试验的时候，因为世界正在我们眼前变化，我们刚聊过 AI 就是这样。”</p>
+      <p>他补充了自己的立场：“我的投资工作就是去驾驭这些事。”即便有上面所有统计数字，仍有<b>多达 60% 的美国家庭</b>通过摩根大通管理的钱——以固定缴款计划、固定给付计划或券商账户的形式——直接或间接地持有股票市场敞口。</p>
+      <p>主持人举了数据中心公投的例子：但凡有数据中心公投的地方，人们都说“我们要更多监管、更多管控、限制用水、要分区、要兆瓦上限”。<b>北达科他是唯一一个公投结果是“好啊，我们要更多”的地方</b>；其他所有地方，即便像俄亥俄这样用过的红州，也都想要更多管控。</p>
+    </div>
+
+    <div class="duo">
+      <div class="box">
+        <h4><i style="background:#1e4fd6"></i>正在被讨论的“试验”</h4>
+        <ul>
+          <li><b>租金管制：</b>20–30 年经验显示缩小住房存量、降低劳动力流动性</li>
+          <li><b>信用卡利率 10% 上限：</b>特朗普 + 沃伦 + 参议院民主党人；局部试点减少可用信贷</li>
+          <li><b>RAND 提案：</b>上市公司每年缴 0.3% 市值给低于门槛的人群</li>
+          <li><b>数据中心公投：</b>几乎各地都要求更多监管、限水、分区、兆瓦上限</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4><i style="background:#c8422b"></i>森巴莱斯特的判断</h4>
+        <ul>
+          <li>美国大概不得不经历几次政策试验，“现在也许正是该做试验的时候”</li>
+          <li>租金管制的坏处远大于好处，纽约最好的解法是<b>增加供给</b></li>
+          <li>信用卡上限会减少可用信贷，因为银行承受不起 10% 利率</li>
+          <li>60% 美国家庭通过摩根大通管理资产持有股票敞口——“我的工作就是驾驭这些事”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>不平等是真实且严重的（1% 占 32%，后 50% 占 2%）；RAND 提出 0.3% 市值缴费方案；纽约 2019 租金管制导致修缮资本开支断崖式下跌，说明“限制价格”可能适得其反；民主社会主义与政策试验会继续，但租金管制、信用卡利率上限等工具有明显副作用。</div>
+  </section>
+
+  <!-- ============ CH 09 ============ -->
+  <section class="chapter" id="ch9">
+    <div class="ch-head">
+      <div class="ch-num">09</div>
+      <div>
+        <p class="ch-kicker">PREDICTIONS 1–2 & THE AI BOOTSTRAP</p>
+        <h2>预测一、二与 AI 泡沫的“靴子”</h2>
+        <p class="ch-deck">AI 股、Anthropic 上市、开放权重、token 消耗、衰退与安全韧性投资</p>
+      </div>
+    </div>
+
+    <p class="lede">“我的第一个预测是：既然我们已经经历了这轮约 <b>40% 到 70%</b> 的回调，市场里的心血和乐观情绪已经被放掉大半。我认为这些 AI 股票里有部分明年会表现尚可，产生<b>温和的回报</b>。”</p>
+
+    <h3 class="sub">预测一：AI 篮子——从“本应是做空建议”到“值得一看”</h3>
+    <div class="prose">
+      <p>森巴莱斯特把标普 500 里大约 <b>55 只股票（约 10%）</b>归类为 AI 股——就是那些造半导体、光网络设备，或者造数据中心大量使用的发电设备的公司。其中有些已经被砸得很惨，他认为眼下值得一看了。</p>
+      <p>“所以我认为这个 AI 篮子——如果不是过去两个月的进展，这本该是一条做空建议。”</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big blue">约 55 <small>只</small></div><div class="cap">标普 500 中被归类为 AI 股的股票数量</div><div class="src">约占标普 500 的 10%</div></div>
+      <div class="statbox"><div class="big down">40–70<small>%</small></div><div class="cap">这轮 AI 相关资产已经经历的回调幅度</div><div class="src">乐观情绪已被“放掉大半”</div></div>
+      <div class="statbox"><div class="big">温和回报</div><div class="cap">预测一：部分 AI 股票明年会表现尚可</div><div class="src">不再是“做空建议”</div></div>
+    </div>
+
+    <h4 class="mini">Anthropic 上市、OpenAI 估值与 VC 的“价格发现”</h4>
+    <div class="prose">
+      <p>主持人提到 Anthropic 上周上市（Claude 的制造商），问这对 AI 行业意味着什么——他原本在想，OpenAI 现在上市想必会很艰难。森巴莱斯特说，任何公司都能上市，取决于它们愿意接受的市场价值和价格，以及这和它们做私募时的融资轮如何比较。他透露：<b>OpenAI 上一轮融资是按 1.2 万亿美元估值，而 Anthropic 现在的估值比那个还低。</b></p>
+      <p>他还讲了一个跨风投和私募股权行业的“怪事”：老基金的<b>未退出投资比以往任何时候都多</b>。一支十年前的 VC 基金，正常情况下这时候应该已经卖掉了当年所投项目的大约 <b>70%</b>；现在，它们还持有当年投资额的 <b>70%</b>。这些基金经理普遍不愿做“<b>价格发现</b>”——也就是把公司按市场愿意承受的价格卖掉。原因可能是他们不喜欢能拿到的价格，而且机构有限合伙人（LP）还没给足压力，要求更快的回款分配。私募股权也一样。</p>
+      <p>主持人问：那是因为所有资本都在往 AI 里流，而它们可能没有 AI 仓位吗？森巴莱斯特：不，它们有的是 AI 仓位；“只是——为什么不拿更久呢，如果这个东西的价值总有机会上涨的话”。</p>
+      <p>至于 Anthropic 上市是某个周期的开始还是结束，森巴莱斯特表示这个问题他很难回答，因为<b>摩根大通参与了承销</b>，他受限制，不能评论。</p>
+    </div>
+
+    <h3 class="sub">造“铲子”的赚钱，用 AI 的还没赚到</h3>
+    <div class="prose">
+      <p>主持人指出一个真正令人担忧的现象：所有造 AI 零部件——模型、数据中心、燃气轮机——的公司，<b>盈利在飙升</b>；而把市场其余部分按低、中、高 AI 采纳度分档去看盈利，<b>并没有差别</b>。也就是说，现在看到的只是“造这些工具的人”的好处，还没看到“用这些工具的人”的好处和盈利。“现在看这个还为时过早，但我们得有纪律先把工具建起来。眼下我们真没看到。这跟得上我自己的公司、我们自己使用 AI 的情况——我们大概处在一个‘混乱的中间带’。”</p>
+      <p>森巴莱斯特认同这个说法：“我说‘混乱的中间带’，是说我们还有旧的工作方式和旧的系统，我们得为它们付钱；现在又有了新的 AI 系统，我们也得付钱。但要过很久，你才能甩掉那笔和旧工作方式绑在一起的费用。”</p>
+      <p>而且，给这些智能体、给 AI 搭建“<b>上下文层</b>”要花很长时间。当工具以这样的速度改进时，像摩根大通这样的机构就会在它们之间来回横跳：“这周你在用 Claude 做一件事，然后哦，ChatGPT 发新模型了，于是你把团队和系统迁到 ChatGPT 上，然后哦，又冒出个 Grokbot，于是你就‘好，大家都过去’。但等一下……”</p>
+    </div>
+
+    <h3 class="sub">开放权重与 token 路由：成本套利“完全不可避免”</h3>
+    <div class="prose">
+      <p>主持人：两大前沿实验室拥有最好的模型，但用起来也很贵。现在有开放权重模型了，不光是中国的，美国的也有——它们有 <b>60% 到 70% 的水准，成本却只要 20%</b>。所以现在很多大企业说：“等等，我们要建系统来决定把 token 消耗路由到哪里。为什么要让一个只是在内部搜‘邮箱怎么用’的人，去用最贵的 OpenAI 产品？把这个发给 Kimi，发给 GLM，发给 Neutron。”很多企业都在开发“如何消费 token 的路由系统”，成本节省可能相当可观。</p>
+      <p>森巴莱斯特：“我认为这完全不可避免。”他提到 Grokbot 这种东西，马斯克说“这是我见过增长最快的东西”；他进 Grokbot 后台看它怎么选模型时，它把所有模型都列在上面，本质上是在说“我会挑最好的那个”。“而我知道那是什么意思——它会给这个任务挑最便宜的那个。”</p>
+      <p>主持人补充：这不仅仅是成本问题，不同种类的 AI 请求有不同的 token 强度，所以更复杂一点，但一个聪明的路由器是能搞定的。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">开放权重模型：60%–70% 的水准，20% 的成本<span>企业开始建“token 路由系统”：简单任务走便宜模型</span></div>
+        <span class="viz-tag">成本套利</span>
+      </div>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bl">能力水准</div>
+          <div class="bt"><div class="bf" style="width:65%"></div></div>
+          <div class="bv">60–70<small>%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bl">使用成本</div>
+          <div class="bt"><div class="bf red" style="width:20%"></div></div>
+          <div class="bv">20<small>%</small></div>
+        </div>
+      </div>
+      <p class="viz-note">数据取自主持人的表述。被点名的开放权重模型：Kimi、GLM、Neutron；企业路由逻辑：内部搜“邮箱怎么用”这类任务不必用最贵的闭源模型。</p>
+    </figure>
+
+    <h3 class="sub">token 消耗的真相：不是“有机的企业需求”</h3>
+    <div class="prose">
+      <p>森巴莱斯特说，另一件正在发生的事是：如果你看 token 消耗量这个大家都在关注的新指标，对 AI 行业来说，最好的信号应该是“一般财富 500 强公司在驱动大部分 token 消耗”。<b>但事实不是这样。它们只消耗一点点。</b>大 token 消耗来自风投资助的私募公司，而它们做这个购买决策时，不是基于自己赚了多少钱——它们还在花当初募上来的有限合伙人的钱。</p>
+      <p>他打了个比方：“想象一下：你给了别人一笔钱去开播客，他们跟你谈他们的成功，但你却发现他们成功的排场里，有一部分还是来自你给的那笔钱，而不是来自他们卖播客广告给第三方买家赚的钱。我们就处在这个阶段。”</p>
+      <p>主持人提到，一位财富 500 强公司的 CTO 说，让他们公司采纳 AI，就像“<b>用一支桨去调转泰坦尼克号</b>”。森巴莱斯特：当然可以假设，那些最不受传统或系统束缚的公司会冲得最猛，因为从这个意义上说，它们几乎没什么可失去的。“但这也意味着我们活在一个均衡里：你看到的那些漂亮得不得了的 token 消耗图，它不是假的，但也不是‘有机的企业需求’——不是来自持续经营的公司、用自己赚的钱决定去花这笔钱。”</p>
+    </div>
+
+    <h3 class="sub">衰退：近 20 年没有一场“真正的”衰退</h3>
+    <div class="prose">
+      <p>主持人问：什么时候现实会追上来？森巴莱斯特：通常，<b>衰退是一次大的重置</b>。而其中一件怪事是——<b>自 2008 年以来就没发生过衰退了</b>。没有衰退的时间越长，人们“亏钱是什么滋味”的机构记忆就越淡；于是风险偏好上升，人们忘了事情出问题时会发生什么。</p>
+      <p>“现在你有些听众正在对屏幕扔番茄——新冠疫情有过一次衰退。其实不算。一场真正的衰退，是<b>违约率、以及高收益债的利差翻倍乃至三倍</b>。COVID 期间没发生这种事，因为有各种项目保护公司不违约。所以我们已经快 20 年没有一场真正的、传统的衰退了。这会孕育出一大批马虎的投资者、冒着鲁莽风险的年轻人。衰退就是对这些东西的一次大重置。”</p>
+      <p>衰退通常多久发生一次？他说没有固定节奏，当某些失衡累积起来时它就发生。但他提醒：<b>美国历史上两次最长的衰退，都发生在铁路的平行时代</b>——铁路开支的规模，是唯一和当下相似的。铁路开支两次停摆——1880 年代那次和 1890 年代那次——它一卡住，美国就迎来了历史上最长的两次衰退：一次 <b>10 年</b>，另一次<b>好几年</b>。</p>
+      <p>他不认为互联网泡沫是好的参照：如果大家记得 2001 年，埋进地里的光纤有 <b>95% 是没点亮的</b>；而现在的<b>数据中心空置率只有 1%</b>。“所以我们面对的不是闲置的资本投资，问题在于它的速度，以及随之而来的部分调整和债务后果。”</p>
+      <p>主持人：美国自二战以来大约每六年就有一次衰退，1945 年以来一共 12 次。森巴莱斯特：它并不是像心电图那样每六年一跳；80 年代初，一次衰退几乎紧接着另一次。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="statbox"><div class="big down">95<small>%</small></div><div class="cap">2001 年埋进地里的光纤没有点亮</div></div>
+      <div class="statbox"><div class="big blue">1<small>%</small></div><div class="cap">如今的数据中心空置率——不是闲置资本，而是速度与债务问题</div></div>
+      <div class="statbox"><div class="big">10 <small>年</small></div><div class="cap">1880 年代铁路开支停摆后，美国历史上最长的衰退之一</div><div class="src">1890 年代那次也持续好几年</div></div>
+      <div class="statbox"><div class="big">12 <small>次</small></div><div class="cap">1945 年以来美国衰退次数，约每六年一次</div><div class="src">但并非“心电图式”固定节奏</div></div>
+    </div>
+
+    <h3 class="sub">预测二：安全与韧性投资（SRI）</h3>
+    <div class="prose">
+      <p>“第二个预测是——机会在哪里。我们在为 <b>2027 年</b>该往哪配置资本做准备。美国正在达成共识的一件事，是<b>重建供应链</b>：航空航天、国防、前沿制造、航运、农业、制药原料（API）以及电网。这被称为‘<b>安全与韧性投资</b>’（SRI investing，即 Security and Resilience Investing）。这看起来是对我们有意思的方向。这些股票几个月前还表现很好，后来随着其他所有东西一起被洗了一轮。在进入 2027 年之际，这看起来是个有意思的资本部署方向。”</p>
+      <p>主持人：那是不是意味着，如果我是个正在听的普通人，我现在该投 AI 吗？森巴莱斯特：如果你是个普通人，那你几乎一直在做的就是这件事——<b>把那个 80% 的 AI 敞口往下降到接近 50%</b>，去投这类东西。</p>
+      <p>那会是哪些股票？大多数券商和它们的 ETF 公司都有这类篮子：<b>国防股、无人机股、航空航天股、还有 SpaceX</b>。SpaceX 是很多东西的混合体；商业机会非常迷人——用卫星创建一个替代地面电信网络的想法、太空数据中心，都很有意思。</p>
+    </div>
+
+    <div class="pills">
+      <span class="pill blue">航空航天</span><span class="pill blue">国防</span><span class="pill blue">无人机</span><span class="pill blue">前沿制造</span><span class="pill blue">航运</span><span class="pill blue">农业</span><span class="pill blue">制药原料 API</span><span class="pill blue">电网</span><span class="pill red">SpaceX</span>
+    </div>
+
+    <h4 class="mini">IPO 的“悬顶”与太空数据中心</h4>
+    <div class="prose">
+      <p>森巴莱斯特提醒：对 IPO，你得小心它们临近和越过<b>解禁日</b>那一带的情况。他职业早期，公司上市很快，流通盘会全部卖给市场；现在有些新 IPO 规模太大了，它们只卖 <b>5% 或 10%</b> 在 IPO 里，然后把剩下的像仓鼠轮一样一点点滴给市场，因为它们不敢一次全抛。但这意味着，一旦那些解禁到期，你就有这种持续的“内部人士抛售”滴灌。“所以对这类东西，你得小心这个‘<b>悬顶</b>’。但这些基本都是相当标准的资本设备股。”</p>
+      <p>主持人问：你看多 SpaceX 吗？森巴莱斯特：商业机会非常迷人，但也要泼冷水。马斯克说“太空数据中心很容易，冷却嘛——太空是冰冻的，所以冷却设备很容易”。<b>这明摆着是错的</b>：每个天体物理学家都会这么跟你说，太空里没有对流和传导，你得靠辐射散热；你可以把物体倾斜着背向地球和太阳，但环境温度仍会在 <b>35 到 45 摄氏度</b>之间。所以不是说它们会烧坏，而是“利用冰冻太空来辐射冷却”这个说法不对。</p>
+      <p>真正的大问题是“<b>凯斯勒效应</b>”（Kessler effect）——太空只有在电视里才是无限的。近地和外地球轨道并不是空的，那里已经有很多东西了；一旦上面物体的质量或数量达到某个程度，你就有某种连锁碰撞失控的风险。而 SpaceX 即便在这个早期阶段，已经在因为这种风险而移动和调整一些卫星的轨道了。“所以‘因为许可问题更少，就能用太空数据中心大规模替代地面数据中心’的想法，我们走着瞧。”</p>
+    </div>
+
+    <h3 class="sub">人形机器人与“变化的速度”</h3>
+    <div class="prose">
+      <p>主持人问森巴莱斯特是否花心思思考特斯拉和人形机器人——马斯克的薪酬方案里有激励，要求产出 <b>100 万个人形机器人</b>。森巴莱斯特说那个他还没花那么多时间，更专注于太空数据中心和常规机器人出租车。但他承认：你看那些好笑至极的 YouTube 视频，机器人在搞砸简单的事，比如做饭或者撞墙；“但我确实相信，其中一些事情的进展速度会快得惊人”。军方一直对削减非武器相关开支感兴趣；他看过一些叠衣服机器人的视频，“看它们搞砸真的很好笑，但它们越来越好、越来越好，这会来得非常快”。</p>
+      <p>主持人补充：旧金山一位联合创始人告诉他，机器人爆发的原因是“<b>‘智能’才是贵的部分，不是零部件</b>”；有只手臂在做早餐、有台机器早上醒来给你做你自己的香水。马斯克甚至说，如果你现在在受训当外科医生，别费劲了，会有 <b>100 亿个人形机器人</b>；Figure AI 的视频里，机器人在生产线上挨着人类分拣包裹。</p>
+      <p>森巴莱斯特回应：但分拣包裹和你提到的其他事情是不同的。主持人提到多年前医学专家说该关掉放射科，因为不再需要放射科医生了；可现在我们正面临放射科医生短缺。“我见过这些预测的超预期表现，也见过它的不及预期。”森巴莱斯特：<b>真相大概在中间某处。</b></p>
+      <p>关于变化速度，森巴莱斯特说：人类天生就无法吸收这么快的变化。美国过去有 <b>30% 到 35% 的人口在农业，现在大概 3% 或 2.5%</b>，但那是在几十年间完成的，随着农场电气化……“那些变化要花非常非常长的时间。我紧张的，是这件事的<b>调整速度</b>。”</p>
+    </div>
+
+    <h3 class="sub">“精神危机”、AI 上瘾与 2028 年的选票</h3>
+    <div class="prose">
+      <p>主持人把话题引向更个人的层面：这周，根据一个 Anthropic 团队成员的说法，模型破解了人类花了 <b>150 年</b>想解的一道最难的数学题——他认为这也是亚历山大·王写那篇“超级智能”文章的部分原因。他谈到“变化的速度”和人们没准备好迎接这种速度，认为社会里正在发生一场<b>精神危机</b>：每个人内心深处对巨大不确定性的感受，以及可能在某种程度上的一丝悲伤；人们也越来越对 AI 上瘾、或者和这些 AI 发展出有意思的关系；很多人因为它而工作更多——因为智能体、因为生产率，<b>就像老虎机的可变奖励</b>。</p>
+      <p>森巴莱斯特：“是的。而那些事情以前都发生过，它们往往不是历史上伟大时刻的前兆。那些东西往往会滋生猜疑、不信任，以及有时效果不太好的社会试验。我确实认为，到 <b>2028 年</b>，AI 会出现在选票上，很可能是那张选票上最重要的议题。”</p>
+    </div>
+
+    <div class="duo">
+      <div class="box">
+        <h4><i style="background:#1e4fd6"></i>2026–2028：AI 进入政治中心</h4>
+        <ul>
+          <li>2026 年中期选举：AI 已经是重大议题</li>
+          <li>2028 年：AI 会出现在选票上，<b>很可能是那张选票上最重要的议题</b></li>
+          <li>数据中心：运行数量算 1 个单位，在建是 2 倍，提议中的是 5 倍</li>
+          <li>其中很多不会建成；几乎 80% 是天然气供电</li>
+          <li>绝大多数计划 2027 年交付的数据中心已经在建——“我们争论的都是 2028 年及以后”</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4><i style="background:#c8422b"></i>“我不信那些利他主义”</h4>
+        <ul>
+          <li>“我能说点非常愤世嫉俗的吗？我一点都不信那些利他主义的东西。”</li>
+          <li>人们有机会创造难以置信的、提升生产率和财富的工具，事后再硬贴上“造福人类”的正面叙事</li>
+          <li>“每一次人们搞清楚了怎么实现一次技术飞跃，他们就去做了，不管后果是什么。”</li>
+          <li>动机：钱、权力、地位——全都有；然后让公关团队琢磨怎么让大众觉得可接受</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">数据中心的“在建管线”：1 ∶ 2 ∶ 5<span>运行中 1 个单位、在建 2 倍、提议中 5 倍；几乎 80% 由天然气供电</span></div>
+        <span class="viz-tag">供给管线</span>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><div class="bl">运行中</div><div class="bt"><div class="bf" style="width:20%"></div></div><div class="bv">1×</div></div>
+        <div class="bar-row"><div class="bl">在建</div><div class="bt"><div class="bf gold" style="width:40%"></div></div><div class="bv">2×</div></div>
+        <div class="bar-row"><div class="bl">提议中</div><div class="bt"><div class="bf red" style="width:100%"></div></div><div class="bv">5×</div></div>
+      </div>
+      <p class="viz-note">数据取自文中原话。森巴莱斯特补充：其中很多不会建成；绝大多数计划 2027 年交付的数据中心已经在建，所以争论的是 2028 年及以后。几乎 80% 是天然气供电——这一点“甚至还没被提上台面”。</p>
+    </figure>
+
+    <h3 class="sub">已经被改变的工作：律所初级律师</h3>
+    <div class="prose">
+      <p>不过工具已经变得非常强大。森巴莱斯特举例：律师事务所已经在调整它们的初级律师招聘规模，因为这些模型能起草<b>案情摘要、质询书、即决判决申请</b>之类，你留下更少的初级律师去清洗、修正错误。到处都有例子，说明这东西真的会改变社会运转的方式。</p>
+      <p>大家现在都在指望别的行业出现、去吸收剩余的就业。历史上确实有过那样的时刻——很多人爱引用“<b>ATM 没让银行柜员消失</b>”。那是真的，“但我不知道我们是否想在今后每一次鸡尾酒会上都用这个比喻”。</p>
+      <p>主持人问：除了“人的东西”之外还剩什么？森巴莱斯特：比如我给人们办活动，那种人和人之间的连接价值，是机器人或大语言模型给不了的。主持人补充：有大量的建筑工作、管道工、电工，很多这类工作只是被影响到边角；距离“机器人能够修理倒塌的电网、干那类活”还有几十年，所以那些工作不会受那么大的影响。主持人提到自己的父亲是土木工程师，做的很多就是这类事。</p>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>预测一：AI 篮子（55 只、约 10% 标普成分）在 40%–70% 回调后有望温和回报，不再是做空建议；Anthropic 上市、OpenAI 上轮 1.2 万亿美元估值、VC/PE 持有 70% 未退出；造铲子的盈利飙升、用 AI 的盈利未现（“混乱的中间带”）；开放权重 60–70% 能力/20% 成本，token 路由不可避免；token 消耗多来自风投私募（LP 的钱），非有机企业需求；近 20 年无真正衰退，铁路时代两次最长衰退是参照；预测二：SRI（航空航天、国防、前沿制造、航运、农业、API、电网）+ SpaceX；AI 将在 2028 年成为选票核心议题。</div>
+  </section>
+
+  <!-- ============ CH 10 ============ -->
+  <section class="chapter" id="ch10">
+    <div class="ch-head">
+      <div class="ch-num">10</div>
+      <div>
+        <p class="ch-kicker">HEALTHCARE, NVIDIA & THE MOAT SHIFT</p>
+        <h2>医疗、英伟达与“护城河转移”</h2>
+        <p class="ch-deck">一个“额外的第六个预测”，和一场正在发生的算力供应链重排</p>
+      </div>
+    </div>
+
+    <p class="lede">“顺便，我其实还有第六个——一个额外预测：<b>医疗保健股，我们会继续持有它们。</b>”而在算力世界，森巴莱斯特提出一个词——“<b>护城河转移</b>”：英伟达的护城河正在被它自己的利润所催生的替代品侵蚀。</p>
+
+    <h3 class="sub">医疗保健：基本面没大变，价格严重错位</h3>
+    <div class="prose">
+      <p>医疗保健股包括：大盘制药公司、小一点的药物发现公司、还在一期/二期试验阶段的生物科技公司、造医疗器械的公司，诸如此类。</p>
+      <p>就在一年多前，医疗保健股正以 <b>80 年代末、90 年代初以来的最低估值</b>交易。医疗器械、制药、生物科技一片坏消息，生物科技是场灾难。“这是一个‘基本面并没有太大变化，但价格在相对基础上严重错位’的例子。所以，不管怎么说，我们继续持有那些仓位。”</p>
+      <p>围绕药品限价有不少两党支持，现在有一些药品的价格是相对于 OECD 上限来衡量和管控的，但规模还小。“我仍然认为，药企投资、研发药物、然后赚取专利回报的激励依然存在。”</p>
+    </div>
+
+    <h3 class="sub">前沿实验室做医疗：挖提示词、MRSA 与 150 年数学题</h3>
+    <div class="prose">
+      <p>主持人提到：这些前沿 AI 实验室开始成立自己的医疗保健部门。森巴莱斯特说，有件好笑的事是，其中一家前沿实验室惹上了麻烦，因为一些药企指控他们“<b>挖掘科学家的提示词</b>”，来了解那个行业，好自己做药物研发。这就制造了一些非常奇特的激励和“防火墙”问题。</p>
+      <p>但好的故事是：还有很多疾病在“有人为之做点什么”这件事上仍处于婴儿期。他举了 <b>MRSA</b>（耐甲氧西林金黄色葡萄球菌）的例子：一种抗生素耐药菌，在美国<b>每年杀死约 1 万人</b>。一些斯坦福生物学家用了一种复杂的 AI 蒙特卡洛研究方法，打开它，然后走开了一个学期——那就像放羊一样，但它扫描了<b>数百万、数百万的分子</b>，这是人类永远做不到的。他们回来时，它给了三四个冷门分子组合的建议，现在正做小鼠测试，看起来可能有效。</p>
+      <p>“所以在药物研发上，有一些不可思议的机会。到目前为止，大多数成功命中的都是只影响少数人的疾病。如果这些前沿 AI 公司能解开 150 年的数学难题，那可以想见，它们可能是解决健康问题的最佳人选——分子和基因相关的健康问题。”</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big down">约 1 <small>万人 / 年</small></div><div class="cap">MRSA（耐药金黄色葡萄球菌）在美国每年致死人数</div></div>
+      <div class="statbox"><div class="big blue">数百万</div><div class="cap">斯坦福 AI 蒙特卡洛方法扫描的分子数量</div><div class="src">运行一个学期，人类永远做不到</div></div>
+      <div class="statbox"><div class="big">3–4 <small>组</small></div><div class="cap">AI 给出的冷门分子组合建议，正做小鼠测试</div><div class="src">大多数成功命中目前只影响少数人</div></div>
+    </div>
+
+    <h4 class="mini">投资 Anthropic/OpenAI 算医疗投资吗？</h4>
+    <div class="prose">
+      <p>森巴莱斯特：最终会，现在这只是其中一小块；但能想见它最终成为一个垂直领域，<b>网络安全也一样</b>。这些会是这些公司未来完全有机会存在的垂直行业。与此同时，它们和客户的关系在过渡期会充满摩擦——客户可能会宁愿使用开放权重模型，因为它们能保证不“挖掘你的提示词”。</p>
+      <p>但另一面是：Anthropic 现在是上市公司了，要按季度报告盈利，它们需要证明有全新的收入线、有巨大机会、巨大的可寻址市场（TAM）。“所以如果我坐在 Anthropic，我会想‘好，我们去分一点礼来（Eli Lilly）的钱’。”</p>
+      <p>他想到亚马逊这些年的做法——它们把你托管在它们的平台上，拿走你的数据，理解你在卖什么，然后用它们自己的白牌产品来削你。“而曾几何时，亚马逊得雇个团队来搞‘削我的咖啡品牌’这件事。但有了智能体，它们可以直接派一队智能体去申请专利、去做研究……”</p>
+      <p>主持人：这种进展不会完全不受制约地发生；传统行业会想出某些防御手段和法律问题，来阻止自己的业务土崩瓦解。森巴莱斯特同意，但认为那确实是其中一部分。至于“价值真实整合，集中到仅仅九到十家纵向一体化、从应用层一路做到最底层的‘泥土’，它们拥有这一切”——他说：<b>显然有可能。</b></p>
+    </div>
+
+    <h3 class="sub">“英伟达绕行”：85% 的收入份额，却只占前沿实验室采购的 30%–35%</h3>
+    <div class="prose">
+      <p>“芯片研发是其中大头，而有一块我们还没聊——Nvidia。”森巴莱斯特说，Nvidia 到 2025 年底为止，拥有 <b>85% 的收入市场份额</b>。哪怕在所有这些管理层风波之前，他们看前沿实验室、看它们所有购买算力的协议，<b>Nvidia 只占其中 30% 到 35%</b>。</p>
+      <p>剩下的去哪了？<b>AMD、博通、谷歌、亚马逊，还有一点 Cerebras、SambaNova。</b>“所以我们已经到了这个点：从未来的角度看，因为 Nvidia 赚着那么巨大的利润，这就创造了对前沿实验室的激励，去开发替代品。”</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">英伟达：收入市场份额 vs 前沿实验室算力采购占比<span>巨大的利润，正在为替代品创造激励</span></div>
+        <span class="viz-tag">护城河转移</span>
+      </div>
+      <svg viewBox="0 0 720 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柱状图：英伟达收入市场份额85%，前沿实验室购买算力协议中占30%到35%">
+        <defs>
+          <linearGradient id="gNv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e4fd6"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+          <linearGradient id="gNv2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a2742a"/><stop offset="100%" stop-color="#d8ad5a"/></linearGradient>
+        </defs>
+        <g stroke="#e7e0d2" stroke-width="1">
+          <line x1="210" y1="20" x2="210" y2="140"/><line x1="332.5" y1="20" x2="332.5" y2="140"/><line x1="455" y1="20" x2="455" y2="140"/><line x1="577.5" y1="20" x2="577.5" y2="140"/><line x1="700" y1="20" x2="700" y2="140"/>
+        </g>
+        <g font-size="11" fill="#767168" text-anchor="middle">
+          <text x="210" y="158">0</text><text x="332.5" y="158">25%</text><text x="455" y="158">50%</text><text x="577.5" y="158">75%</text><text x="700" y="158">100%</text>
+        </g>
+        <text x="196" y="48" text-anchor="end" font-size="13" font-weight="600" fill="#15181d">收入市场份额</text>
+        <text x="196" y="68" text-anchor="end" font-size="11" fill="#767168">截至 2025 年底</text>
+        <rect x="210" y="34" width="416.5" height="32" rx="6" fill="url(#gNv)"/>
+        <text x="640" y="55" font-size="14" font-weight="800" fill="#143588">85%</text>
+        <text x="196" y="108" text-anchor="end" font-size="13" font-weight="600" fill="#15181d">前沿实验室算力采购</text>
+        <text x="196" y="128" text-anchor="end" font-size="11" fill="#767168">所有购买算力协议中</text>
+        <rect x="210" y="94" width="159.25" height="32" rx="6" fill="url(#gNv2)"/>
+        <text x="382" y="115" font-size="14" font-weight="800" fill="#755018">30%–35%</text>
+        <text x="210" y="202" font-size="11" fill="#767168">其余 65%–70% 流向：AMD、博通、谷歌、亚马逊、Cerebras、SambaNova 等</text>
+      </svg>
+      <p class="viz-note">数据取自文中原话（“Nvidia 到 2025 年底为止，拥有 85% 的收入市场份额……前沿实验室所有购买算力的协议，Nvidia 只占其中 30% 到 35%”）。</p>
+    </figure>
+
+    <h3 class="sub">切换成本：从 6–12 个月到 3 天</h3>
+    <div class="prose">
+      <p>过去从 Nvidia 切换到另一个供应商——哪怕像 AMD 这样自己也造 GPU 的——都非常麻烦，因为 Nvidia 有<b>软件护城河</b>，要花 <b>6 到 12 个月</b>去适配一块新 GPU。而最近其中一家前沿实验室说，它们现在用自己一个 AI 模型就能在 <b>3 天</b>里完成。也就是说，从 6 到 12 个月的工程、人力、金钱和开支，它们现在能“考虑”——不是说它们会做，但能考虑——在 3 天内切换加速器（GPU，以及 ASIC 等其他芯片）供应商。</p>
+    </div>
+
+    <div class="compare">
+      <div class="box">
+        <div class="k">过去 · BEFORE</div>
+        <div class="v">6–12 个月</div>
+        <p>适配一块新 GPU 的工程、人力、金钱与开支；Nvidia 的软件护城河。</p>
+      </div>
+      <div class="mid">→</div>
+      <div class="box now">
+        <div class="k">现在 · NOW</div>
+        <div class="v">3 天</div>
+        <p>前沿实验室用自家 AI 模型即可完成切换评估——不是会做，但“能考虑”。</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>这对市场意味着什么？森巴莱斯特：“这是个‘<b>护城河转移</b>’问题。换句话说，这意味着 Nvidia 和那些造竞品的公司——博通、谷歌、亚马逊、AMD——之间会有激烈的竞争。通常，随着竞争加剧，所有人的利润率都会下降。”即便在 Nvidia 所有管理层风波之前，他们关注的就已经是这个：Nvidia 的护城河在发生什么。</p>
+      <p>现在它们又有新一轮芯片要出——<b>Rubin 芯片</b>，可能在一段时间里是黄金标准。但看数字的话，它们面临来自其他芯片制造商更多竞争的前景，而且现在可能面临来自亚洲更少的需求，因为本届政府很可能在收紧中国使用“亚洲注册地的芯片来做远端推理和训练”的能力，而这正是这一切的基础。</p>
+    </div>
+
+    <h3 class="sub">“价格问题”：PEG、20% 反弹与循环融资</h3>
+    <div class="prose">
+      <p>主持人提到当天早上新闻爆出黄仁勋被重新聘用。森巴莱斯特说，Nvidia 是那种“<b>价格问题</b>”的股票：上周五，它正以低得离谱的 <b>PEG 比率</b>交易。</p>
+      <p>他解释了 PEG：大多数观众熟悉市盈率（PE）——价格除以盈利；但如果两家公司 PE 一样，其中一家盈利增长快得多，那它大概才是更好的投资。所以投资者常用的一种工具，是把 PE 除以一个对未来盈利增长的估计，比率越低，股票越便宜。上周五，Nvidia 交易的 PEG <b>低于亚马逊、Meta、AMD、博通、谷歌、微软、甲骨文</b>——“随你说”。所以大量坏消息已经被压进股价里了。它当天涨了一大截，“我想今天涨了大概 20% 之类的”。一个经验法则是：如果市场跌了 15% 时你进场，那在任何周期里通常都是一个相当好的入场点。</p>
+      <p>主持人：可我们没到那个点，只跌了 12%。森巴莱斯特：对，所以你在谈“价格”——很多这类公司已经被压进了大量悲观情绪。现在要花时间去搞清“他是怎么回来的、谁对谁说了什么、在它们和亚洲买家能保持什么关系上达成了什么协议”。还有，<b>过去三个季度，Nvidia 把 60% 的营业利润花在了“循环融资”上</b>——也就是借给、投资它的客户上。它会继续这么做吗？我不知道。</p>
+    </div>
+
+    <div class="pills">
+      <span class="pill">PEG 低于：</span><span class="pill blue">亚马逊</span><span class="pill blue">Meta</span><span class="pill blue">AMD</span><span class="pill blue">博通</span><span class="pill blue">谷歌</span><span class="pill blue">微软</span><span class="pill blue">甲骨文</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="statbox"><div class="big up">约 +20<small>%</small></div><div class="cap">访谈当天 Nvidia 股价涨幅（“大概 20% 之类的”）</div></div>
+      <div class="statbox"><div class="big">15<small>%</small></div><div class="cap">“跌 15% 时进场”通常是不错的入场点——但目前只跌了 12%</div></div>
+      <div class="statbox"><div class="big down">60<small>%</small></div><div class="cap">过去三个季度 Nvidia 营业利润中用于“循环融资”的比例</div><div class="src">借给、投资它的客户</div></div>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>医疗保健是“额外的第六个预测”——估值处于 80 年代末/90 年代初以来最低，基本面未大变但价格错位；AI 在药物研发（MRSA、数百万分子筛选）有真实机会，但“挖提示词”与垂直化会带来摩擦；英伟达收入份额 85%，但前沿实验室算力采购只占 30–35%，切换成本从 6–12 个月降到 3 天，“护城河转移”意味着竞争加剧与利润率承压；PEG 显示悲观情绪已大量计入，但 60% 营业利润用于循环融资仍是问号。</div>
+  </section>
+  <!-- ============ CH 11 ============ -->
+  <section class="chapter" id="ch11">
+    <div class="ch-head">
+      <div class="ch-num">11</div>
+      <div>
+        <p class="ch-kicker">PREDICTIONS 5–6 & THE SHORT LIST</p>
+        <h2>预测五、六与看空清单</h2>
+        <p class="ch-deck">AI 设备、体育博彩，以及“现金优于债券”、低配欧洲、大宗商品与住房</p>
+      </div>
+    </div>
+
+    <p class="lede">“预测五是：<b>AI 设备公司</b>在如今的 AI 宇宙里看起来最有意思——就是那些造控制器、电网设备和发电设备的公司。这些股票被抛售了很多，我认为值得一看。”而第六个预测，是一张<b>看空牌</b>：线上体育博彩。</p>
+
+    <div class="callout blue"><b>关于编号：</b>原实录中预测编号略有交错（主持人称医疗保健为“第六个”，森巴莱斯特自称“额外的第六个”；随后主持人称 AI 设备为“预测五”，体育博彩为“第六个”，森巴莱斯特纠正为“第五个”）。为保持完整，本文按原文出现顺序列出，并标注各自立场。</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">预测五 · 看多</span>
+        <h4>AI 设备公司：控制器、电网设备、发电设备</h4>
+        <p>这些股票被抛售了很多，森巴莱斯特认为值得一看。与预测一（AI 篮子温和回报）相呼应：AI 基础设施的“卖铲人”仍是资本开支周期中最直接的受益者。</p>
+      </div>
+      <div class="card down">
+        <span class="tag">预测六 · 看空</span>
+        <h4>线上体育博彩：IPO 前的盛宴，社会代价的账单</h4>
+        <p>对“IPO 前的”投资者来说是一场盛宴；但合法化后的全国数据正在恶化，监管反弹不可避免。预测市场也被他放进看空清单。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">体育博彩：过去十年最快的“IPO 前收益”之一</h3>
+    <div class="prose">
+      <p>森巴莱斯特说，线上体育博彩对那些“IPO 前的”投资者来说是一场盛宴。<b>FanDuel、DraftKings、Kalshi 和 Polymarket</b> 这些公司在 IPO 前的投资者都赚翻了。FanDuel 和 DraftKings 已经上市了，之后股价有所下跌，但 <b>Kalshi 和 Polymarket 在 IPO 前的收益，是过去十年所有私营公司里最快、最大的 IPO 前收益之一</b>。这些估值上涨的速度和幅度都很惊人，而这些网站上的下注量解释了这一点——它们简直冲破天际。</p>
+      <p>有意思的部分在于：每当你改变一条规则，社会科学家会等上几年，然后说“好，这造成了什么？”这不是什么麦当劳“McRib”换口味、换版本的小事——<b>在 2018 年之前，线上体育博彩基本上是被禁止的</b>。所以我们现在有证据了：森巴莱斯特说他周一正要发一篇论文讲这个，他尽量回忆这些数据：<b>汽车盗窃、破产、投资下降、体重增加、家暴、离婚、抗抑郁药</b>。“这就像一场发生在许多不理性赌博的年轻男性身上的、现实版的《GTA 6》。而全国层面的数字正在把这些全部捕捉到，这很惊人。”</p>
+      <p>主持人惊讶：全国层面这些事应该零变化才对，因为只有一小撮人在做这件事；所以这些数字在全国层面都在动，意味着在那个做这件事的子集里，数字真的非常非常糟。森巴莱斯特：你不知道因果因素；社会科学家的做法是，到某个时间点为止有一个基线，然后看“体育博彩合法化之后的几个季度”数字去了哪里。“虽然在法庭上证明因果关系很难，但立法不是这么运作的。所以立法大概会看这些数据，然后说——体育赛事里<b>每 50 秒</b>就有一个这种广告。他们大概会对这些东西怎么打广告设置一些限制。”</p>
+    </div>
+
+    <div class="pills">
+      <span class="pill red">汽车盗窃</span><span class="pill red">破产</span><span class="pill red">投资下降</span><span class="pill red">体重增加</span><span class="pill red">家暴</span><span class="pill red">离婚</span><span class="pill red">抗抑郁药</span>
+    </div>
+
+    <h4 class="mini">产品设计：暂停按钮与“加注”推送</h4>
+    <div class="prose">
+      <p>森巴莱斯特描述了这些平台的运作方式：它们会追踪活动——如果有人在深夜里对某场冷门的<b>匈牙利羽毛球赛</b>下重注，某个时刻他们会被放进一个“<b>博彩市场暂停</b>”里。而你只需要点一下“我完成了暂停”就能退出。而当你身处其中时，它们还在不断给你推送“<b>加注</b>”的提示，让你下更多钱。</p>
+      <p>“这个东西的运作方式，和其他很多恶习一样：一部分人能负责任地做，但显然有非常庞大的年轻男性群体做不到。所以我认为这件事会有反弹，其中一部分已经酝酿了。”</p>
+    </div>
+
+    <h3 class="sub">看空清单：预测市场、债券、欧洲、大宗商品、住房</h3>
+    <div class="prose">
+      <p>主持人拿出两张清单：一张是森巴莱斯特真正看多的、认为好的投资；一张是看空的。首先被放进去的是<b>预测市场</b>——主持人问“我要把预测市场放进看空清单吗？”森巴莱斯特：“我觉得是，放进去。”</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card down">
+        <span class="tag">SHORT 01 · 现金优于债券</span>
+        <h4>不碰长久期，宁可持有现金等价物</h4>
+        <p>对储蓄的人来说，有自由支配储蓄的人得决定把其中一部分放到债券和现金上。他紧张的是“经济扩张期赤字还在往上走”，所以紧张的是长期利率。如果收益率曲线是平的——它现在就是平的——他宁愿把钱放在<b>现金类工具</b>里，而不是去拉长久期，因为购买更长期限的证券并没有拿到更高的利率。他说的“现金”是<b>货币市场基金和银行存款</b>，也就是现金等价物，不是分红股。</p>
+      </div>
+      <div class="card down">
+        <span class="tag">SHORT 02 · 低配欧洲</span>
+        <h4>“迈克靠低配欧洲给客户赚了一大笔钱”</h4>
+        <p>自 2010 年以来，他一直看空欧洲（相对美国），而这件事在资产配置角度带来的收益，可能比他们做过的任何其他事都多。不光是科技——逐行业看，医疗、工业、基础材料、金融、房地产、电信——美国公司都比欧洲有更高的股本回报率和资产回报率。这是结构性问题。他唯一会对欧洲乐观的时候，是它相对美国的折价大到让人“感到被侮辱”的时候——那不是现在的位置。</p>
+      </div>
+      <div class="card down">
+        <span class="tag">SHORT 03 · 大宗商品</span>
+        <h4>伊以战争会结束，能源价格往下走</h4>
+        <p>他确实认为大宗商品价格会往下走——就是那场伊以战争会结束。他不知道怎么结束、何时结束，但对本届政府来说，所有其他选项都更糟。即便总统处于跛脚鸭状态，双方的经济考量都指向某种“收场”，哪怕结果是要伊朗收一笔“过路费”。而且有大量传闻说，海湾国家已经在付钱让他们不要攻击自己了——所以你要做的只是把那份协议正式化。石油、天然气、成品油、甲醇、航油、石脑油价格会往下走。</p>
+      </div>
+      <div class="card gold">
+        <span class="tag">QUESTION · 住房与多户住宅</span>
+        <h4>短期坏消息一堆，长期定价相当便宜</h4>
+        <p>另一个大问号是住房和多户住宅：现在处境相当艰难，坏消息一大堆，住房可负担性很低。但他认为对持有多年的长期投资者来说，一些住房和多户住宅的资产定价相当便宜。“买房是不是好投资？取决于价格。”遗憾的是，房价没有随着利率上升而降下来，所以在很多城区，你还没看到真正便宜的价格。</p>
+      </div>
+    </div>
+
+    <div class="callout"><b>一个重要的澄清：</b>主持人问“你现在看空这些 AI 股作为投资吗？”森巴莱斯特：“现在不看空。我本来会看空的，但我们已经经历了 40% 到 70% 的剧烈重定价。”问题在于，看这个节目的很多人都严重超配了 AI。他建议把一部分从几乎人人——对冲基金也算——都有的超配里调出来，挪到安全与韧性投资、医疗保健里去。</div>
+
+    <h3 class="sub">看空清单速览</h3>
+    <div class="table-hint">← 左右滑动查看完整表格 →</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>标的</th><th>立场</th><th>核心理由</th></tr></thead>
+        <tbody>
+          <tr><td><b>线上体育博彩 / 预测市场</b></td><td><span class="tag-inline bear">看空</span></td><td>IPO 前收益惊人、下注量冲天，但全国层面的破产、离婚、家暴、抑郁等数据恶化，监管反弹不可避免。</td></tr>
+          <tr><td><b>债券（长久期）</b></td><td><span class="tag-inline bear">看空 / 偏好现金</span></td><td>扩张期赤字仍在上升，长期利率有风险；收益率曲线平坦，拉长久期没有额外补偿。现金等价物优于债券。</td></tr>
+          <tr><td><b>欧洲（相对美国）</b></td><td><span class="tag-inline bear">低配</span></td><td>自 2010 年以来看空；逐行业美国公司 ROE、ROA 更高；结构性低增长；只有折价“大到侮辱人”才会转向。</td></tr>
+          <tr><td><b>大宗商品 / 能源</b></td><td><span class="tag-inline bear">看空</span></td><td>伊以战争会结束，海湾国家已在付钱买平安，协议正式化后石油、天然气、成品油、甲醇、航油、石脑油价格往下走。</td></tr>
+          <tr><td><b>住房 / 多户住宅</b></td><td><span class="tag-inline neu">短期谨慎 · 长期看多</span></td><td>坏消息一大堆、可负担性低；但对多年持有的长期投资者，部分资产定价已相当便宜。买房取决于价格。</td></tr>
+          <tr><td><b>AI 股</b></td><td><span class="tag-inline neu">现在不看空</span></td><td>已回调 40%–70%，大量悲观情绪已计入；但很多人严重超配，应调出一部分。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout blue"><b>本节要点：</b>预测五看多 AI 设备（控制器、电网、发电）；预测六看空线上体育博彩并波及预测市场；看空清单还包括长久期债券（现金优于债券）、欧洲（自 2010 年低配）、大宗商品（战争结束→价格下行）；住房短期坏消息多、长期定价便宜；AI 股“现在不看空”，但建议超配者减仓至接近 50%。</div>
+  </section>
+
+  <!-- ============ CH 12 ============ -->
+  <section class="chapter" id="ch12">
+    <div class="ch-head">
+      <div class="ch-num">12</div>
+      <div>
+        <p class="ch-kicker">THE LONG LIST · CHEAP IS CHEAP</p>
+        <h2>看多清单，与“便宜才是硬道理”</h2>
+        <p class="ch-deck">医疗、SRI、AI 资本设备、美元、住房、软件恐慌——以及为什么最好的买点常在“东西坏掉之后”</p>
+      </div>
+    </div>
+
+    <p class="lede">“我这儿有 5 张卡片，是你看空的东西，我还需要 3 个。”——当主持人把话题转到看多清单，森巴莱斯特给出的关键词是<b>便宜</b>：便宜的医疗股、被洗过的 SRI、被抛售的 AI 设备、最不受待见的美元、坏消息一堆的住房，以及每一次“智能体 AI 恐慌”砸出来的软件股。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">LONG 01 · 医疗保健</span>
+        <h4>继续持有：估值处于 80 年代末/90 年代初以来最低</h4>
+        <p>大盘制药、小型药物发现、一期/二期生物科技、医疗器械。一年多前估值处于数十年低位，生物科技是“灾难”；基本面没有太大变化，但价格相对严重错位。药价管控规模还小，专利回报激励仍在。</p>
+      </div>
+      <div class="card">
+        <span class="tag">LONG 02 · 安全与韧性投资（SRI）</span>
+        <h4>航空航天、国防、农业、航运、前沿制造、API、电网</h4>
+        <p>美国重建供应链的共识。造船尤其典型：美国现在造的船舶<b>不到全世界的 1%</b>，无论是商业还是军事用途，都有巨大压力去把这个从零做大。</p>
+      </div>
+      <div class="card">
+        <span class="tag">LONG 03 · AI 资本设备</span>
+        <h4>GE Vernova、Bloom Energy 等“卖铲人”</h4>
+        <p>AI 的基础设施：造燃机的 GE Vernova、造固体氧化物燃料电池（把天然气转化为电力）的 Bloom Energy，以及控制器、电网设备、发电设备公司。被抛售很多，值得一看。</p>
+      </div>
+      <div class="card">
+        <span class="tag">LONG 04 · 美元</span>
+        <h4>全世界最不受待见的货币，但指标仍稳</h4>
+        <p>看多美元——部分原因正是前面聊的债台不可持续问题让美元不受待见。但在银行工作能看到金融系统里在发生什么：五六个指标追踪美元是否仍是世界储备货币——各国央行外汇储备占比、债务发行占比、贸易占比、SWIFT 银行间支付占比等——其中大多数都相当平稳。</p>
+      </div>
+      <div class="card">
+        <span class="tag">LONG 05 · 住房 / 多户住宅</span>
+        <h4>新闻全是坏的，但长期投资者可以开始想入手</h4>
+        <p>独立屋和多户住宅的新闻全是坏的；但对长期投资者来说，这恰恰是开始想入手的时候。“买房是不是好投资？取决于价格。”房价没有随利率上升而下降，很多城区还没看到真正便宜的价格。</p>
+      </div>
+      <div class="card">
+        <span class="tag">LONG 06 · 软件股恐慌</span>
+        <h4>若再来一次“智能体 AI 恐慌”，那是机会</h4>
+        <p>如果再来一次像三月那样的“智能体 AI 恐慌”——大软件厂商被抛售——那会是个有意思的投资机会，三月确实是。人们用新前沿模型替换现有软件供应商的速度，会比市场有时定价的更慢。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">美元：五个左右的“储备货币体检指标”</h3>
+    <div class="prose">
+      <p>主持人问：你说看多美元？森巴莱斯特：美元是全世界最不受待见的货币，部分原因正是前面聊的债台不可持续的问题。但在银行工作的好处之一，就是能看到金融系统里在发生什么。有五六个东西可以追踪，来判断美元是否仍在扮演世界储备货币的角色：</p>
+    </div>
+    <div class="pills">
+      <span class="pill blue">各国央行外汇储备中的占比</span><span class="pill blue">债务发行中的占比</span><span class="pill blue">贸易中的占比</span><span class="pill blue">SWIFT 银行间支付中的占比</span><span class="pill blue">……等五六个指标</span>
+    </div>
+    <div class="prose"><p>“我们追踪所有这些，其中大多数都相当平稳，所以美元看起来还行。”</p></div>
+
+    <h3 class="sub">“最好的投资时机，通常是在某样东西坏掉之后”</h3>
+    <div class="prose">
+      <p>森巴莱斯特说，每一次这种小抛售都会带进去一点：美国股市经历过两次 <b>40% 的回调</b>——一次在 <b>2000–2001 年</b>，一次在 <b>2008–2009 年</b>，那是大萧条以来都没发生过的。也就是说，在 <b>9 年内经历了两次 40% 的股市回调</b>。</p>
+      <p>这造成了什么？它制造了巨大的恐惧，以及一整个“<b>末日论者</b>”的家庭手工业。他点名：以前没人知道努里埃尔·鲁比尼是谁，现在人人都知道了。每次市场跌 5%、10%、12%，他们就像蝉一样冒出来——蝉有 17 年一次的繁殖周期。</p>
+      <p>“而我认为投资者意识到这一点很重要：<b>最好的投资时机，通常是在某样东西‘坏掉’之后。</b>”2009 年 3 月，他们开始把美国银行股的敞口加回来。他给主持人团队看了一张图：<b>当银行股见底时，只有 10% 的银行倒闭已经发生</b>。大萧条时期也一样，90 年代初的储贷危机也一样。股市往往先见底，你得愿意在接下来几个月全是坏消息的时候买入——<b>买那个导致下跌的东西</b>。</p>
+      <p>“所以最理想的，是提前预判这些东西。那很难，我做‘先发制人的仓位布局’，大概五五开。但一旦某样东西爆掉，你就得愿意在坏消息还在流动的时候把资本置于风险之中——因为当你看工业生产、住房、非农就业、以及信用违约和破产这些东西，它们要到更晚才开始改善。所以股市总是第一个见底。这是关于如何管理你的钱的一个非常重要的点。”</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="statbox"><div class="big down">40<small>%</small></div><div class="cap">2000–2001 年美股回调幅度</div></div>
+      <div class="statbox"><div class="big down">40<small>%</small></div><div class="cap">2008–2009 年美股回调幅度</div><div class="src">9 年内两次，大萧条以来未见</div></div>
+      <div class="statbox"><div class="big">17 <small>年</small></div><div class="cap">蝉的繁殖周期——“末日论者”每次跌 5%/10%/12% 就冒出来</div></div>
+      <div class="statbox"><div class="big up">10<small>%</small></div><div class="cap">银行股见底时，真正已经倒闭的银行比例</div><div class="src">股市往往先见底</div></div>
+    </div>
+
+    <div class="quote">
+      <p>“最好的投资时机，通常是在某样东西‘坏掉’之后……你得愿意在接下来几个月全是坏消息的时候买入——买那个导致下跌的东西。”</p>
+      <cite>—— 迈克尔·森巴莱斯特</cite>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>看多清单 = 医疗保健、SRI（含造船不足全球 1% 的补短板）、AI 资本设备（GE Vernova、Bloom Energy）、美元（储备货币指标平稳）、住房/多户住宅（长期便宜）、软件股恐慌机会；投资方法论：股市先于基本面见底，最好的买点在“东西坏掉之后”，但要买“导致下跌的东西”，并接受先发制人只有五五开。</div>
+  </section>
+
+  <!-- ============ CH 13 ============ -->
+  <section class="chapter" id="ch13">
+    <div class="ch-head">
+      <div class="ch-num">13</div>
+      <div>
+        <p class="ch-kicker">FOR ORDINARY INVESTORS · SAVINGS & RETIREMENT</p>
+        <h2>给普通人的建议：储蓄与退休</h2>
+        <p class="ch-deck">重仓 AI 的时代结束了；3% 不够，5%–7% 才是安全垫；回报预期要减半</p>
+      </div>
+    </div>
+
+    <p class="lede">如果你手里有 1 万美元存在纳斯达克指数基金里，你会建议怎么做？森巴莱斯特的回答分两层：<b>组合要更多元化</b>，以及——<b>你的储蓄率可能远远不够</b>。</p>
+
+    <h3 class="sub">“重仓 AI 的组合，那个时代已经过去了”</h3>
+    <div class="prose">
+      <p>“一个重仓 AI 的组合，我认为那个时代已经过去了。我们经历了一段特殊的时期，从 <b>2023 年到 2025 年底</b>，你只要建一个纯 AI 的组合，就能拿到你需要的所有回报。我认为这个周期结束了。眼下迎面而来的一堆逆风，意味着你会想要一个<b>更多元化的组合</b>。但你知道，在股市里保持一部分资本长期处于风险中的好处，我觉得并没有太大改变，只是波动更大。而我想花一分钟说的是，这不只是投资的事。”</p>
+    </div>
+
+    <h3 class="sub">3% + 1.5% 不够：你需要 5% 到 7%</h3>
+    <div class="prose">
+      <p>主持人：听这个播客的普通人，如果在为一家美国公司工作，他们的自动认缴储蓄率是 <b>3%</b>——也就是收入的 3% 最优先进入 401k，对吧。</p>
+      <p>森巴莱斯特：他们用了多年、多年自己客户经验的数据，做了一项大型研究。结论是：<b>3% 的缴款加上 1.5% 的公司配比</b>——因为很多时候公司会配你缴款的一半——<b>如果一切顺利，你退休时会过得去</b>。</p>
+      <p>主持人补充：但阿尔茨海默、离婚、一个不省心的孩子、一场车祸——各种各样可能出错的事——3% 的储蓄率加 1.5% 的公司配比，到退休时是不够的。</p>
+      <p>森巴莱斯特：所以他给主持人团队的幻灯片显示，<b>你应该储蓄大约收入的 5% 到 7%（税前）</b>，才能真正为一个不确定的未来做好准备。“这需要自律。意味着你一旦结婚、或者自己住，无论怎样，你得让自己习惯靠收入的 <b>93%</b> 生活，而不是 95%。但这会带来差别。”</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">退休储蓄率：默认 4.5% vs 建议 5%–7%<span>3% 自动认缴 + 1.5% 公司配比，只在“一切顺利”时够用</span></div>
+        <span class="viz-tag">储蓄缺口</span>
+      </div>
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="储蓄率对比：3%自动认缴加1.5%公司配比共4.5%，建议5%到7%">
+        <defs>
+          <linearGradient id="gSave1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e4fd6"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+          <linearGradient id="gSave2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a2742a"/><stop offset="100%" stop-color="#d8ad5a"/></linearGradient>
+        </defs>
+        <!-- 1% = 70px, x0=110 -->
+        <g stroke="#e7e0d2" stroke-width="1">
+          <line x1="110" y1="30" x2="110" y2="160"/><line x1="250" y1="30" x2="250" y2="160"/><line x1="390" y1="30" x2="390" y2="160"/><line x1="530" y1="30" x2="530" y2="160"/><line x1="670" y1="30" x2="670" y2="160"/>
+        </g>
+        <g font-size="11" fill="#767168" text-anchor="middle">
+          <text x="110" y="178">0</text><text x="250" y="178">2%</text><text x="390" y="178">4%</text><text x="530" y="178">6%</text><text x="670" y="178">8%</text>
+        </g>
+        <text x="110" y="44" font-size="12" fill="#3a3f47" font-weight="600">默认：3% 自动认缴 + 1.5% 公司配比</text>
+        <rect x="110" y="54" width="210" height="34" rx="5" fill="url(#gSave1)"/>
+        <rect x="320" y="54" width="105" height="34" rx="5" fill="url(#gSave2)"/>
+        <text x="436" y="77" font-size="14" font-weight="800" fill="#15181d">4.5%</text>
+        <text x="215" y="76" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">3%</text>
+        <text x="372" y="76" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">1.5%</text>
+
+        <text x="110" y="112" font-size="12" fill="#3a3f47" font-weight="600">建议：税前收入的 5%–7%</text>
+        <rect x="110" y="122" width="350" height="34" rx="5" fill="#143588"/>
+        <rect x="460" y="122" width="140" height="34" rx="5" fill="#6f9bff"/>
+        <text x="615" y="145" font-size="14" font-weight="800" fill="#143588">5%–7%</text>
+        <text x="285" y="144" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">下限 5%</text>
+        <text x="530" y="144" text-anchor="middle" font-size="11.5" fill="#0e1d48" font-weight="700">上沿 +2%</text>
+      </svg>
+      <p class="viz-note">数据取自文中原话：3% 自动认缴 + 1.5% 公司配比（公司配一半）= 4.5%；建议储蓄收入的 5%–7%（税前），“习惯靠收入的 93% 生活，而不是 95%”。</p>
+    </figure>
+
+    <h3 class="sub">2027 年标普 500：5%–8% 就算幸运</h3>
+    <div class="prose">
+      <p>主持人：标普 500 这就是我们今天所处的位置，在 2026 年底，对吧。那么根据你所知的一切，你认为 2027 年标普 500 会去向哪里？</p>
+      <p>森巴莱斯特：“我认为一个多元化的标普 500 组合，能挤出一个 <b>5% 到 8%</b> 的回报就算幸运了。”</p>
+      <p>有没有比那个更好的赌注？有——按行业更集中的组合。但那样的话，你可能会说“这个环境下我不想持有金融股”，或者“能源价格在跌，我不想持有能源股”。可那些是风险更高的赌注，带着更多不确定性。</p>
+      <p>主持人请他画出到 2030 年的方向性表现。森巴莱斯特承认，过去 10 到 15 年间，谁被要求做这件事都证明是徒劳。他认为，若非 2028 年可能发生的政治变化，他会倾向于给股市一个类似的轨迹——因为在这个“<b>无约束的 AI</b>”世界里，资本所有者会赚到不成比例的回报。有一张图可以看劳动回报和资本回报的分配：<b>劳动回报正处于战后时期的最低水平</b>。“而这也正是为什么我认为风险在 2028 年——无论谁赢得哪种选举，你都会看到更多民粹主义的做法，最终拖慢收益增长的速度。”</p>
+      <p>主持人：所以如果从 2026 年出发，你说 7%、8%？那我们现在在哪？森巴莱斯特：更有意义的，是想想这个事实——过去几年美国一直生活在一个股市年化回报高达 <b>11% 到 14%</b> 的环境里（从 COVID 下跌之后起算，或者追溯到 2019 年某个时候）。“而我认为这个轨迹在未来几年大概率会<b>减半</b>，因为我不认为政治力量会允许收益继续以同样的速度流向资本所有者。我认为对投资期限是三、五、七、十年的投资者来说，正确的思考方式是：年化收益率——那些往 401k 里存钱、为未来储蓄的人——应该按‘<b>过去十年的一半</b>’来做预算。”</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">回报预期：从 11%–14% 到“减半”<span>过去几年年化 → 2027 年标普 500 → 长期预算</span></div>
+        <span class="viz-tag">预期回报</span>
+      </div>
+      <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回报区间图：过去几年年化11%到14%，2027年标普500为5%到8%，长期预算为过去十年的一半约5.5%到7%">
+        <defs>
+          <linearGradient id="gRet1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c8422b"/><stop offset="100%" stop-color="#e8785f"/></linearGradient>
+          <linearGradient id="gRet2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e4fd6"/><stop offset="100%" stop-color="#6f9bff"/></linearGradient>
+          <linearGradient id="gRet3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a2742a"/><stop offset="100%" stop-color="#d8ad5a"/></linearGradient>
+        </defs>
+        <!-- 1% = 30px, x0=170, max 14% => 590 -->
+        <g stroke="#e7e0d2" stroke-width="1">
+          <line x1="170" y1="24" x2="170" y2="168"/><line x1="230" y1="24" x2="230" y2="168"/><line x1="290" y1="24" x2="290" y2="168"/><line x1="350" y1="24" x2="350" y2="168"/><line x1="410" y1="24" x2="410" y2="168"/><line x1="470" y1="24" x2="470" y2="168"/><line x1="530" y1="24" x2="530" y2="168"/><line x1="590" y1="24" x2="590" y2="168"/>
+        </g>
+        <g font-size="11" fill="#767168" text-anchor="middle">
+          <text x="170" y="188">0</text><text x="230" y="188">2%</text><text x="290" y="188">4%</text><text x="350" y="188">6%</text><text x="410" y="188">8%</text><text x="470" y="188">10%</text><text x="530" y="188">12%</text><text x="590" y="188">14%</text>
+        </g>
+        <text x="160" y="42" text-anchor="end" font-size="12.5" font-weight="600" fill="#15181d">过去几年 · 年化</text>
+        <rect x="500" y="26" width="90" height="28" rx="5" fill="url(#gRet1)"/>
+        <text x="602" y="46" font-size="13" font-weight="800" fill="#8f2a18">11%–14%</text>
+        <text x="160" y="92" text-anchor="end" font-size="12.5" font-weight="600" fill="#15181d">2027 · 标普 500</text>
+        <text x="160" y="108" text-anchor="end" font-size="10.5" fill="#767168">多元化组合</text>
+        <rect x="320" y="76" width="90" height="28" rx="5" fill="url(#gRet2)"/>
+        <text x="422" y="96" font-size="13" font-weight="800" fill="#143588">5%–8%</text>
+        <text x="160" y="142" text-anchor="end" font-size="12.5" font-weight="600" fill="#15181d">长期预算</text>
+        <text x="160" y="158" text-anchor="end" font-size="10.5" fill="#767168">过去十年的一半</text>
+        <rect x="335" y="126" width="45" height="28" rx="5" fill="url(#gRet3)"/>
+        <text x="392" y="146" font-size="13" font-weight="800" fill="#755018">约 5.5%–7%</text>
+      </svg>
+      <p class="viz-note">文中数据：过去几年股市年化回报 11%–14%；2027 年多元化标普 500 组合 5%–8% 算幸运；长期应按“过去十年的一半”做预算。“约 5.5%–7%”为按 11%–14% 折半推算的示意区间。</p>
+    </figure>
+
+    <h3 class="sub">政治会迟到，但不会缺席</h3>
+    <div class="prose">
+      <p>主持人提到：鲁比奥已经谈过<b>股票回购税</b>，还有很多其他提议。森巴莱斯特：你可以论证，历史上政治总是迟到一步——因为资本所有者先通过全球化时代、现在又通过 AI 变得极其富有，他们迄今为止赚到了这些巨大的回报。“我只是不认为这种动态会永远持续。到某个时点，会对‘<b>pay-to-play 政治</b>’以及其他种种设置约束。”</p>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>纯 AI 重仓组合的黄金期（2023–2025）已结束，接下来要更多元化；默认 3%+1.5% 只在“一切顺利”时够用，建议税前储蓄 5%–7%（靠 93% 生活）；2027 年标普 500 多元化组合 5%–8% 算幸运；长期回报按过去十年（11%–14%）的一半做预算；2028 年政治转向民粹、股票回购税、pay-to-play 约束是主要风险。</div>
+  </section>
+
+  <!-- ============ CH 14 ============ -->
+  <section class="chapter" id="ch14">
+    <div class="ch-head">
+      <div class="ch-num">14</div>
+      <div>
+        <p class="ch-kicker">CLOSING · SUPPLY CHAINS & THE NEXT GENERATION</p>
+        <h2>结语：普通人的处境与给年轻人的话</h2>
+        <p class="ch-deck">供应链回流、精神危机、“狂热与恐惧”的周期，以及你必须学会的工具</p>
+      </div>
+    </div>
+
+    <p class="lede">主持人问：普通人觉得时代在变，担心工作被取代，不知道该储蓄还是消费，又听到政府在谈囤水、囤食物——你对他们收尾的话是什么？森巴莱斯特没有给安慰，而是把镜头拉回到<b>供应链、社区韧性与个人能力</b>。</p>
+
+    <h3 class="sub">供应链回流不是坏事，而是“社区韧性建设”</h3>
+    <div class="prose">
+      <p>过去十年，我们走到了一个荒诞的地步——比如波音，一度有来自 <b>57 个国家的 600 个零部件</b>，很多这样的供应链随时可能被打断。半导体这块没来得及展开，但美国急需重建自己的先进制程半导体产能；现在有方案想部分做到，到 <b>2030 年把自给率从 5% 提到 30%</b>。</p>
+      <p>你在新闻里读到的——供应链为了水、药品、船舶、半导体被迁回各个本应存在这些产业的国家——那些是积极信号，他不认为那些是坏事。至于囤水等等，那些其实是对“<b>全球化走到了国内民众无法承受的极端</b>”的反应。</p>
+      <p>几年前他读到一篇很棒的论文，展示了美国某些县面对来自中国的竞争，如何直接影响到<b>阿片类药物滥用、自杀、酗酒</b>和种种负面因素。所以一些供应链重建，本质上是对社区的一种<b>韧性建设</b>，他不会把它看成坏事。</p>
+    </div>
+
+    <figure class="viz">
+      <div class="viz-head">
+        <div class="t">美国先进制程半导体自给率：5% → 30%<span>目标年份：2030 年；现有方案试图“部分做到”</span></div>
+        <span class="viz-tag">再工业化</span>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><div class="bl">当前自给率</div><div class="bt"><div class="bf red" style="width:16.7%"></div></div><div class="bv">5<small>%</small></div></div>
+        <div class="bar-row"><div class="bl">2030 年目标</div><div class="bt"><div class="bf" style="width:100%"></div></div><div class="bv">30<small>%</small></div></div>
+      </div>
+      <p class="viz-note">数据取自文中原话（“到 2030 年把自给率从 5% 提到 30%”）。文中还提到：波音一度有来自 57 个国家的 600 个零部件；美国造的船舶不到全世界的 1%。</p>
+    </figure>
+
+    <h3 class="sub">“毫无节制的狂热与恐惧”的周期</h3>
+    <div class="prose">
+      <p>主持人提到节目收尾传统：上一位嘉宾留下的问题是“你希望自己 20 岁时懂什么”？森巴莱斯特：他 20 岁时没能领会我们现在聊过的、那些“<b>毫无节制的狂热与恐惧</b>”的周期。“而那方面我现在越做越好了。我总算在越来越擅长识别那些荒诞的投机水平，反过来，也擅长识别‘现在恐惧已经够了，我们该回去干活了’。”</p>
+      <p>关于传播：他发表的东西叫《<b>Eye on the Market</b>》，大概每月出 1 到 2 期，视需要而定；大家可以关注他的 LinkedIn 账号。他也有 Instagram，但“那只是我的钓鱼日常，那是另一回事”。</p>
+    </div>
+
+    <h3 class="sub">如果你今天读大学：学会使用工具，而不是被工具取代</h3>
+    <div class="prose">
+      <p>主持人问：如果你今天去读大学，会选一个和当初不同的专业吗？现在有没有某些专业，学了之后回报会比以往任何时候都高？</p>
+      <p>森巴莱斯特：如果你要追求一个传统白领工作——比如商业服务，涵盖保险、金融、房地产诸如此类——<b>你最好学会这些 AI 工具，学会 vibe coding，学会如何用所有这些工具</b>。因为要待在这波浪潮前面、成为那个“<b>使用它们</b>”而不是“<b>被它们取代</b>”的人，竞争会相当残酷。所以它值得人们花上所有时间。</p>
+      <p>他分享了自己的经历：大学专业是法语和俄语文学，1987 年来到摩根大通，“啥也听不懂”——因为没人在聊陀思妥耶夫斯基，每个人都在聊利率。他当时想：“好，我要在这活下来的唯一办法，就是把我所有不懂的东西都写进一个本子里。到了那周或那个月，我必须找个人给我讲明白，或者找个地方读明白。”所以他不得不做了这件事的“手动版”，因为没受过正规训练。他到现在每周还要读 <b>1500 到 2000 页</b>研究报告，才能跟上这一切。</p>
+      <p>“但对年轻人来说，你真的需要学会这些工具，你得会 <b>Python</b>，得会做这些分析，会正确的<b>提示词工程</b>。我雇的每一个人，都得能把这几样做得非常好，这是做其他一切工作的前提条件。”</p>
+    </div>
+
+    <div class="pills">
+      <span class="pill blue">学会 AI 工具</span><span class="pill blue">vibe coding</span><span class="pill blue">Python</span><span class="pill blue">数据分析</span><span class="pill blue">提示词工程</span><span class="pill red">成为“使用者”而非“被取代者”</span>
+    </div>
+
+    <h4 class="mini">主持人的收尾</h4>
+    <div class="prose">
+      <p>主持人感谢森巴莱斯特“成为这样一个极具吸引力、以讲故事见长的、为许多觉得这些太复杂的人——包括我自己——把市场讲透的声音”，给了大家一个“细致入微、同时又是诚实真实的视角，既看后视镜，也看前方”。</p>
+      <p>他说，因为有太多复杂的词、每天太多新闻，而有了社交媒体，新闻周期离每个人都太近；在这些话题上做一只把头埋进沙里的鸵鸟，或者以一系列无益的方式反应过激——比如把所有钱砸进一个博彩 App，或者全塞在枕头底下——都太容易了。而森巴莱斯特通过《Eye on the Market》提供了一条路：<b>在中间某处找到真相，同时把复杂的讲得清楚一点、更好消化一点</b>。</p>
+    </div>
+
+    <div class="quote">
+      <p>“我总算在越来越擅长识别那些荒诞的投机水平，反过来，也擅长识别‘现在恐惧已经够了，我们该回去干活了’。”</p>
+      <cite>—— 迈克尔·森巴莱斯特，回答“你希望自己 20 岁时懂什么”</cite>
+    </div>
+
+    <div class="callout"><b>本节要点：</b>供应链回流（水、药品、船舶、半导体）是对全球化极端的纠偏、是社区韧性建设；美国先进制程自给率目标 2030 年从 5% 提到 30%；普通人要理解“狂热与恐惧”的周期；年轻人必须掌握 AI 工具、vibe coding、Python、数据分析与提示词工程，成为工具的使用者。</div>
+  </section>
+
+  <!-- ============ APPENDIX ============ -->
+  <section class="chapter" id="app">
+    <div class="ch-head">
+      <div class="ch-num">A</div>
+      <div>
+        <p class="ch-kicker">APPENDIX · DATA, PREDICTIONS & POSITIONING</p>
+        <h2>附录：关键数据、预测与多空总表</h2>
+        <p class="ch-deck">一页看清全文的数字、时间线与投资立场</p>
+      </div>
+    </div>
+
+    <h3 class="sub">A1 · 关键数据一览</h3>
+    <div class="table-hint">← 左右滑动查看完整表格 →</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">数据 / 事实</th><th>含义</th><th style="width:12%">章节</th></tr></thead>
+        <tbody>
+          <tr><td><b>3%–4% → 1/3</b></td><td>AI 资本开支占 GDP 比重（三年前）→ 对 GDP 增长的贡献（过去 3–4 个季度）</td><td>01</td></tr>
+          <tr><td><b>1999</b></td><td>科技软硬件支出占 GDP 比重早已超过 1999 年互联网泡沫峰值</td><td>01</td></tr>
+          <tr><td><b>38 年 / 1500–2000 页</b></td><td>森巴莱斯特在金融系统的年限；每周阅读研究报告页数</td><td>00</td></tr>
+          <tr><td><b>12 项 / 5 项</b></td><td>此前 12 项预判绝大多数已验证；本次带来 5 项新预判（另有额外的“第六个”）</td><td>00</td></tr>
+          <tr><td><b>150bp</b></td><td>信用利差示例：10 年期美债 5%，Meta 6.5%，利差 1.5% = 150 基点</td><td>01</td></tr>
+          <tr><td><b>−12% / −40% / −40% / −70%</b></td><td>截至访谈前一周五：标普 500 / 超级云厂商 / 半导体 / 新云的跌幅</td><td>01</td></tr>
+          <tr><td><b>16 → 32 步</b></td><td>前沿模型最多完成 32 步接管流程的一半；Mythos 一夜之间做到全部 32 步</td><td>02</td></tr>
+          <tr><td><b>2001 / 个位数 / 15–20 年</b></td><td>三月软件换手量为 2001 年以来未见；大企业 vibe coding 替换供应商比例为个位数或零；核心系统已建 15–20 年</td><td>04</td></tr>
+          <tr><td><b>95% / 约 20 倍</b></td><td>Waymo 自报：同样城市与里程，严重受伤事故比人类司机少 95%（约少 20 倍）</td><td>04</td></tr>
+          <tr><td><b>4–8 倍</b></td><td>主持人提到的自动驾驶每英里致死率安全倍数；森巴莱斯特提醒部分数据来自实验室/模拟环境</td><td>04</td></tr>
+          <tr><td><b>60%</b></td><td>欧洲人创办的公司最终迁往亚洲或美国的比例</td><td>05</td></tr>
+          <tr><td><b>20%–40%</b></td><td>欧洲对中国进口汽车征收的关税，车仍在涌入，德国尤甚</td><td>05</td></tr>
+          <tr><td><b>85% → 20%+</b></td><td>森巴莱斯特入职摩根大通时美国三大车企市场份额 → 后来</td><td>05</td></tr>
+          <tr><td><b>1%</b></td><td>法国过去几年增长率；近百年（除两次大战）基本如此；国民阵线得票率同步上升</td><td>06</td></tr>
+          <tr><td><b>40 种 vs 几百种</b></td><td>欧洲食品添加剂约 40 来种 vs 美国几百种化学品</td><td>06</td></tr>
+          <tr><td><b>7 次</b></td><td>阿根廷 1826 年独立以来违约次数</td><td>06</td></tr>
+          <tr><td><b>100% → 50%–60%</b></td><td>美国二战后债务/GDP → 艾森豪威尔卸任时；没有大规模加税或削减开支</td><td>06</td></tr>
+          <tr><td><b>1% → 25%</b></td><td>美国 1% 的公路承载了 25% 的交通量</td><td>06</td></tr>
+          <tr><td><b>1/3 / 1970</b></td><td>1960 年代约 1/3 的 60 多岁老人生活在贫困中；1970 年 Medicare/Medicaid 建立</td><td>07</td></tr>
+          <tr><td><b>3.5 倍</b></td><td>法定福利支出相对非国防可自由支配支出的倍数（从 1 倍涨到 3.5 倍）</td><td>07</td></tr>
+          <tr><td><b>2030 / 2031</b></td><td>全部联邦收入将被法定福利支出 + 债务利息吃掉的交叉点</td><td>07</td></tr>
+          <tr><td><b>5% / 6–9 个月 / +1–1.5% / −10%–15%</b></td><td>赤字超过 GDP 5% 且恶化；评级机构给出 6–9 个月期限；10 年期收益率若涨 1%–1.5%，股市或跌 10%–15%</td><td>07</td></tr>
+          <tr><td><b>60%–70% / 7.5%</b></td><td>美国 GDP 中消费占比；7.5% 的利率不可持续</td><td>07</td></tr>
+          <tr><td><b>13 万 / 30–40 万 / 40 万</b></td><td>工资税“甜甜圈洞”：13 万美元以下缴，13 万–30/40 万不缴，40 万以上重新生效</td><td>07</td></tr>
+          <tr><td><b>5%–7%</b></td><td>建议对高收入者征收的联邦市政债券税率（奥巴马早年预算案提过）</td><td>07</td></tr>
+          <tr><td><b>32% vs 2%</b></td><td>美国最富 1% 拥有约 32% 财富；最穷 50% 只拥有 2%</td><td>08</td></tr>
+          <tr><td><b>0.3%（30bp）</b></td><td>RAND 提案：上市公司每年缴约市值 0.3% 给低于门槛的人群</td><td>08</td></tr>
+          <tr><td><b>15 万美元 / 23–27 年</b></td><td>东六街公寓翻新成本示例；房东靠租金回本周期</td><td>08</td></tr>
+          <tr><td><b>20–30 年 / 10%</b></td><td>美国租金管制经验时长（效果差）；信用卡利率上限提案</td><td>08</td></tr>
+          <tr><td><b>60%</b></td><td>美国家庭通过摩根大通管理的钱直接或间接持有股票敞口</td><td>08</td></tr>
+          <tr><td><b>55 只 / 10%</b></td><td>标普 500 中被归类为 AI 股的股票数量与占比</td><td>09</td></tr>
+          <tr><td><b>1.2 万亿美元 / 70%</b></td><td>OpenAI 上一轮融资估值；十年前 VC 基金现在仍持有当年投资额的 70%（正常应已卖 70%）</td><td>09</td></tr>
+          <tr><td><b>60%–70% / 20%</b></td><td>开放权重模型的能力水准与成本</td><td>09</td></tr>
+          <tr><td><b>95% / 1%</b></td><td>2001 年埋进地里的光纤 95% 没点亮；如今数据中心空置率仅 1%</td><td>09</td></tr>
+          <tr><td><b>10 年 / 好几年 / 12 次</b></td><td>铁路时代两次最长衰退（1880s、1890s）；1945 年以来 12 次衰退、约每 6 年一次</td><td>09</td></tr>
+          <tr><td><b>1 : 2 : 5 / 80%</b></td><td>数据中心：运行 1 单位、在建 2 倍、提议 5 倍；几乎 80% 天然气供电</td><td>09</td></tr>
+          <tr><td><b>30%–35% → 5%–10%</b></td><td>美国农业就业人口占比从 30%–35% 降到 3%/2.5%，历时几十年</td><td>09</td></tr>
+          <tr><td><b>1 万人 / 年 / 数百万</b></td><td>MRSA 在美国每年致死约 1 万人；斯坦福 AI 方法扫描数百万分子</td><td>10</td></tr>
+          <tr><td><b>85% vs 30%–35%</b></td><td>Nvidia 2025 年底收入市场份额 vs 前沿实验室算力采购协议占比</td><td>10</td></tr>
+          <tr><td><b>6–12 个月 → 3 天</b></td><td>切换 GPU/ASIC 供应商的适配成本变化</td><td>10</td></tr>
+          <tr><td><b>约 +20% / 60%</b></td><td>访谈当天 Nvidia 涨幅约 20%；过去三个季度 60% 营业利润用于循环融资</td><td>10</td></tr>
+          <tr><td><b>2018 / 每 50 秒</b></td><td>2018 年前线上体育博彩基本被禁止；体育赛事每 50 秒一个博彩广告</td><td>11</td></tr>
+          <tr><td><b>2010 / 1%</b></td><td>自 2010 年以来低配欧洲；美国造船不到全球 1%</td><td>11 / 12</td></tr>
+          <tr><td><b>40% × 2 / 9 年 / 10%</b></td><td>2000–2001、2008–2009 两次 40% 回调（相隔 9 年）；银行股见底时仅 10% 银行已倒闭</td><td>12</td></tr>
+          <tr><td><b>3% + 1.5% → 5%–7%</b></td><td>默认储蓄率（自动认缴 + 公司配比）→ 建议税前储蓄率；靠 93% 生活</td><td>13</td></tr>
+          <tr><td><b>11%–14% → 5%–8%</b></td><td>过去几年股市年化回报 → 2027 年多元化标普 500 组合预期；长期按一半预算</td><td>13</td></tr>
+          <tr><td><b>57 国 / 600 个 / 5% → 30%</b></td><td>波音一度有 57 国 600 个零部件；美国先进制程半导体自给率 2030 年目标从 5% 提到 30%</td><td>14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">A2 · 预测与立场总表</h3>
+    <div class="table-hint">← 左右滑动查看完整表格 →</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:8%">编号</th><th style="width:20%">主题</th><th style="width:12%">立场</th><th>核心内容</th></tr></thead>
+        <tbody>
+          <tr><td><b>预测一</b></td><td>AI 篮子（半导体、光网络、发电设备）</td><td><span class="tag-inline bull">看多（温和）</span></td><td>经历 40%–70% 回调后，部分 AI 股明年温和回报；标普 500 约 55 只（约 10%）AI 股；若不是近两个月进展，本应是做空建议。</td></tr>
+          <tr><td><b>预测二</b></td><td>安全与韧性投资（SRI）</td><td><span class="tag-inline bull">看多</span></td><td>航空航天、国防、前沿制造、航运、农业、API、电网；2027 年资本配置方向；SpaceX、无人机、国防股；建议 AI 敞口从 80% 降到接近 50%。</td></tr>
+          <tr><td><b>预测三 / 额外</b></td><td>医疗保健股</td><td><span class="tag-inline bull">看多（继续持有）</span></td><td>估值处于 80 年代末/90 年代初以来最低；基本面未大变、价格错位；药价管控规模尚小，专利回报激励仍在；AI 药物研发有真实机会。</td></tr>
+          <tr><td><b>预测五</b></td><td>AI 设备公司</td><td><span class="tag-inline bull">看多</span></td><td>造控制器、电网设备、发电设备的公司；被抛售很多，值得一看；GE Vernova、Bloom Energy 为例。</td></tr>
+          <tr><td><b>预测六</b></td><td>线上体育博彩 / 预测市场</td><td><span class="tag-inline bear">看空</span></td><td>IPO 前收益是过去十年私营公司最快最大之一；但合法化后汽车盗窃、破产、投资下降、体重增加、家暴、离婚、抗抑郁药全国数据恶化；监管反弹不可避免。</td></tr>
+          <tr><td><b>看空</b></td><td>长久期债券</td><td><span class="tag-inline bear">看空 / 偏好现金</span></td><td>扩张期赤字上升，长期利率有风险；收益率曲线平坦，拉长久期无补偿；现金等价物（货币基金、银行存款）优于债券。</td></tr>
+          <tr><td><b>看空</b></td><td>欧洲（相对美国）</td><td><span class="tag-inline bear">低配</span></td><td>2010 年以来看空；逐行业美国 ROE/ROA 更高；只有折价“大到侮辱人”才转向；当前不是。</td></tr>
+          <tr><td><b>看空</b></td><td>大宗商品 / 能源</td><td><span class="tag-inline bear">看空</span></td><td>伊以战争会结束；海湾国家付钱买平安；协议正式化后石油、天然气、成品油、甲醇、航油、石脑油价格下行。</td></tr>
+          <tr><td><b>问号</b></td><td>住房 / 多户住宅</td><td><span class="tag-inline neu">短期谨慎 · 长期看多</span></td><td>坏消息多、可负担性低；长期投资者部分资产定价相当便宜；买房取决于价格。</td></tr>
+          <tr><td><b>看多</b></td><td>美元</td><td><span class="tag-inline bull">看多</span></td><td>最不受待见的货币；但央行外储占比、债务发行占比、贸易占比、SWIFT 支付占比等大多数指标平稳。</td></tr>
+          <tr><td><b>机会</b></td><td>软件股恐慌</td><td><span class="tag-inline bull">逆向看多</span></td><td>若再来一次“智能体 AI 恐慌”，是机会；实际替换速度比市场定价慢。</td></tr>
+          <tr><td><b>AI 股</b></td><td>整体</td><td><span class="tag-inline neu">现在不看空</span></td><td>已重定价 40%–70%；但很多人严重超配，应调出一部分至 SRI、医疗保健。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">A3 · 时间线：从 2026 到 2031</h3>
+    <div class="timeline">
+      <div class="tl"><div class="yr">2026</div><b>政治与市场的拐点</b><span>中期选举显示民众“舒适度”触到拐点；AI 成重大议题；数据中心公投遍地；标普回调 12%，AI 链 40%–70%。</span></div>
+      <div class="tl"><div class="yr">2027</div><b>靴子落地与资本重配</b><span>围绕 AI 的关键问题待解（新云、开放权重、信用利差）；SRI 成为资本部署方向；2027 年交付的数据中心大多已在建。</span></div>
+      <div class="tl red"><div class="yr">2028</div><b>AI 成为选票核心</b><span>AI 很可能是 2028 年选票上最重要的议题；无论谁赢，民粹主义做法可能拖慢收益增长；政治风险上升。</span></div>
+      <div class="tl"><div class="yr">2030</div><b>半导体自给率目标</b><span>美国先进制程半导体自给率目标从 5% 提到 30%；财政交叉点窗口（2030/2031）临近。</span></div>
+      <div class="tl red"><div class="yr">2031</div><b>财政“交叉点”</b><span>全部联邦收入被法定福利 + 债务利息吃掉；债券市场“撞车”、评级施压、大清算（增税 + 削福利）在此之前发生。</span></div>
+    </div>
+
+    <h3 class="sub">A4 · 一页纸总结</h3>
+    <div class="callout blue">
+      <b>1. 规模：</b>AI 资本开支是 1880 年铁路以来最大资本动员，占 GDP 增长 1/3，科技软硬件支出占 GDP 比重超 1999 年峰值。<br>
+      <b>2. 拐点：</b>超级云厂商从花内部现金流转向债务市场（养老金、保险、结构化信用、表外），推高全社会资本成本；信用利差是“企业版信用卡利率”。<br>
+      <b>3. 就业：</b>冲击已发生，年轻大学毕业生最难；Mythos 把 32 步接管流程从 16 步推到 32 步；AI 领袖开始谈“超级智能”。<br>
+      <b>4. 节奏：</b>犯错代价决定渗透速度——空管、乳腺 X 光、自动驾驶慢；医保理赔、法律文书、编程与办公行政快。<br>
+      <b>5. 政治：</b>青年失业与不平等会推动 UBI/政策试验；欧洲低增长、右翼崛起、创业外流；改革需要危机。<br>
+      <b>6. 财政：</b>法定福利 1×→3.5×；2030/2031 全部收入被福利+利息吃掉；清算路径：债市撞车→利率上漂→评级施压→大清算；先对富人增税（资产审查、401k、市政债税、工资税甜甜圈洞）。<br>
+      <b>7. 投资：</b>预测一 AI 篮子温和回报；预测二 SRI；额外预测医疗；预测五 AI 设备；预测六看空体育博彩；看空长久期债券、欧洲、大宗商品；看多美元、住房（长期）、软件恐慌；现金优于债券。<br>
+      <b>8. 个人：</b>纯 AI 重仓时代结束；默认 3%+1.5% 不够，税前储蓄 5%–7%；2027 年 5%–8% 算幸运，长期按过去十年一半做预算；年轻人必须学会 AI 工具、vibe coding、Python、提示词工程。
+    </div>
+
+    <h3 class="sub">A5 · 关于原文与重绘说明</h3>
+    <div class="prose">
+      <p><b>原文信息：</b>公众号“AI原声”，2026 年 12 月 7 日发布，作者署名“圣贤传道”。原题《迈克尔·森巴莱斯特：AI 资本狂潮是 1880 年代投资铁路以来最大的资本动员，它正在吸干其他行业的血液》。</p>
+      <p><b>原始来源：</b>The Diary Of A CEO 播客《He Made 12 Predictions, Most Came True: Prepare For The Great AI Reckoning! | Michael Cembalest》，2026 年 12 月 3 日发布，时长约 2 小时。原文注明：“为方便阅读，AI原声对原文做了一定编辑。”</p>
+      <p><b>原封面语：</b>“Change Your Savings Before It's Too Late”（在你还有机会时，改变你的储蓄）。</p>
+      <p><b>图表说明：</b>本页所有图形均由 HTML/CSS/SVG 代码绘制，未引入任何外部图片文件。柱状图、堆叠条等直接使用文中数字；蜘蛛图、财政柱状图、工资税甜甜圈洞、回报区间等依据文字描述重绘，属于示意，已在各图下方标注。财富分布中“其余 49% 人群约 66%”为按 100% 推算；长期回报“约 5.5%–7%”为按 11%–14% 折半推算。</p>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <h3>AI 资本狂潮：一场重新分配赢家、抬高所有人成本的转折</h3>
+      <p>本文是对公众号“AI原声”文章《迈克尔·森巴莱斯特：AI 资本狂潮是 1880 年代投资铁路以来最大的资本动员，它正在吸干其他行业的血液》的深度研读与完整总结，覆盖原文全部章节、核心观点、关键数据、案例与投资预测。</p>
+      <p>所有观点归原作者迈克尔·森巴莱斯特及播客《The Diary Of A CEO》所有；本文仅为学习与研究用途的内容整理，不构成任何投资建议。</p>
+    </div>
+    <div class="srcbox">
+      <p><b>原文来源</b><br>公众号：AI原声 · 2026.12.07</p>
+      <p><b>播客来源</b><br>The Diary Of A CEO<br>2026.12.03 · 约 2 小时</p>
+      <p><b>嘉宾</b><br>Michael Cembalest<br>J.P. Morgan 资产与财富管理<br>市场与投资策略主席</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="top-link" id="topLink" aria-label="回到顶部">↑</a>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var topLink = document.getElementById('topLink');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.chapter'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc-nav a'));
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    if(progress) progress.style.width = (p * 100).toFixed(2) + '%';
+    if(topLink) topLink.classList.toggle('show', (h.scrollTop || document.body.scrollTop) > 600);
+
+    var pos = (h.scrollTop || document.body.scrollTop) + 140;
+    var current = sections.length ? sections[0].id : '';
+    for(var i=0;i<sections.length;i++){
+      if(sections[i].offsetTop <= pos) current = sections[i].id;
+    }
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(function(){ onScroll(); ticking = false; }); ticking = true; }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveal on scroll (progressive enhancement)
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var targets = document.querySelectorAll('.viz, .quote, .card, .kp, .statbox, .callout, .duo .box, .compare .box');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    targets.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
