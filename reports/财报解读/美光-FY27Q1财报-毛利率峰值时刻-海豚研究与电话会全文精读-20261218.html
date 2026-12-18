@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美光 FY27 Q1 财报与电话会深度总结｜87% 毛利率的峰值时刻</title>
+<meta name="description" content="基于海豚研究、腾讯科技、404K 三篇文章，完整归纳美光科技 FY2027 第一季度财报、电话会全文、供需展望、HBM 路线图与估值分歧。">
+<style>
+  :root{
+    --bg:#f3f0e8;
+    --paper:#fffdf7;
+    --ink:#15191c;
+    --ink2:#333b42;
+    --muted:#5f6770;
+    --faint:#8b9198;
+    --line:#ded8ca;
+    --line2:#c9c1b0;
+    --accent:#b83a2a;
+    --accent2:#e2604c;
+    --accent-soft:#f7e5df;
+    --teal:#0e625c;
+    --teal-soft:#dcefed;
+    --gold:#966b22;
+    --gold-soft:#f5ecd8;
+    --up:#c0392b;
+    --down:#1c7a5b;
+    --blue:#1f4e79;
+    --plum:#7c4566;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{
+    margin:0;background-color:var(--bg);color:var(--ink);
+    background-image:radial-gradient(rgba(21,25,28,.03) .6px,transparent .6px);
+    background-size:14px 14px;
+    font-family:var(--sans);font-size:16px;line-height:1.78;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99;transition:width .1s linear}
+
+  /* ---------- 导航 ---------- */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(246,243,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none}
+  .nav-in::-webkit-scrollbar{display:none}
+  .brand{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);white-space:nowrap;text-decoration:none}
+  .nav a.nlink{color:var(--muted);text-decoration:none;font-size:12.5px;white-space:nowrap;letter-spacing:.02em;transition:color .2s}
+  .nav a.nlink:hover{color:var(--accent)}
+
+  /* ---------- 封面 ---------- */
+  .hero{position:relative;overflow:hidden;background:#101513;color:#f2eee4;padding:78px 0 0}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(820px 420px at 86% 6%,rgba(226,96,76,.24),transparent 62%),
+    radial-gradient(720px 520px at 6% 92%,rgba(28,122,108,.28),transparent 62%);}
+  .hero::after{content:"";position:absolute;inset:0;background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 88%);
+    mask-image:linear-gradient(to bottom,#000 0%,transparent 88%);}
+  .hero .wrap{position:relative;z-index:2}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#e9a091;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:26px;height:1px;background:#e9a091;display:inline-block}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,74px);line-height:1.12;letter-spacing:-.015em;margin:0 0 22px;max-width:940px}
+  .hero h1 em{font-style:normal;color:#ff8d78;position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:rgba(226,96,76,.32);z-index:-1}
+  .hero .lead{font-size:17px;line-height:1.85;color:#c9c4b6;max-width:800px;margin:0 0 26px}
+  .hero .lead b{color:#fff;font-weight:600}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
+  .chip{font-size:12px;color:#d8d3c5;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;background:rgba(255,255,255,.04);white-space:nowrap}
+  .chip b{color:#fff;font-weight:600}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.16)}
+  .hstat{padding:24px 22px 34px;border-right:1px solid rgba(255,255,255,.12)}
+  .hstat:first-child{padding-left:0}
+  .hstat:last-child{border-right:0}
+  .hstat .lab{font-size:11.5px;letter-spacing:.12em;color:#9fa69c;text-transform:uppercase}
+  .hstat .val{font-family:var(--mono);font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.04em;line-height:1.25;margin:6px 0 4px;color:#fff}
+  .hstat .val small{font-size:.5em;font-weight:500;letter-spacing:0;color:#b9b4a6;margin-left:4px}
+  .hstat .sub{font-size:12px;color:#a9b0a6;line-height:1.5}
+  .hstat .sub .r{color:#ff9d8b}
+
+  /* ---------- 通用章节 ---------- */
+  main{padding-bottom:30px}
+  .section{padding:68px 0 20px;border-top:1px solid var(--line);margin-top:40px}
+  .section:first-of-type{border-top:0;margin-top:0}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-bottom:30px}
+  .sec-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 9px;margin-top:8px;line-height:1.4;white-space:nowrap}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(27px,3.3vw,40px);line-height:1.22;letter-spacing:-.01em;margin:0 0 8px}
+  .sec-head p{margin:0;color:var(--muted);font-size:15px;max-width:860px}
+  .subhead{font-family:var(--serif);font-size:22px;line-height:1.35;margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+  .subhead::before{content:"";width:4px;height:20px;background:var(--accent);border-radius:2px;display:inline-block;flex:none}
+  .subhead small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+  p{margin:0 0 14px;color:var(--ink2)}
+  strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 60%,#f6d9a8 60%);padding:0 2px;font-weight:600;color:var(--ink)}
+  .up{color:var(--up);font-weight:600}
+  .down{color:var(--down);font-weight:600}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:5px;vertical-align:middle;line-height:1.6}
+  .tag-red{background:var(--accent-soft);color:var(--accent)}
+  .tag-teal{background:var(--teal-soft);color:var(--teal)}
+  .tag-gold{background:var(--gold-soft);color:var(--gold)}
+  .tag-ink{background:rgba(21,25,28,.07);color:var(--ink2)}
+
+  /* ---------- 卡片 / 网格 ---------- */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:22px 24px;box-shadow:0 1px 2px rgba(21,25,28,.03)}
+  .card h4{margin:0 0 6px;font-size:16px;line-height:1.45}
+  .card p:last-child{margin-bottom:0}
+  .card .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .metric{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px}
+  .metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+  .metric.teal::before{background:var(--teal)}
+  .metric.gold::before{background:var(--gold)}
+  .metric .lab{font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+  .metric .val{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.045em;line-height:1.25;margin:6px 0 3px}
+  .metric .val small{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:3px}
+  .metric .sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .metric .sub .up,.metric .sub .down{font-weight:700}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:16px 0 20px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+  th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em;padding:13px 15px;border-bottom:1px solid var(--line);background:rgba(21,25,28,.03);white-space:nowrap}
+  td{padding:12px 15px;border-bottom:1px solid rgba(21,25,28,.06);vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:rgba(21,25,28,.016)}
+  td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.hlrow td{background:var(--accent-soft)}
+  tr.hlrow td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  caption{caption-side:bottom;text-align:left;font-size:11.5px;color:var(--muted);padding:9px 15px 4px;line-height:1.6}
+
+  /* ---------- 提示块 ---------- */
+  .callout{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:18px 0}
+  .callout.accent{background:linear-gradient(135deg,var(--accent-soft),var(--paper) 70%);border-color:#ecc7bc}
+  .callout.teal{background:linear-gradient(135deg,var(--teal-soft),var(--paper) 70%);border-color:#b9dcd7}
+  .callout.gold{background:linear-gradient(135deg,var(--gold-soft),var(--paper) 70%);border-color:#e6d3ac}
+  .callout .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .callout.teal .k{color:var(--teal)}
+  .callout.gold .k{color:var(--gold)}
+  .callout-big{font-family:var(--mono);font-size:25px;font-weight:700;letter-spacing:-.035em;line-height:1.35;margin:6px 0 4px;color:var(--ink)}
+  .callout p{margin:0;font-size:14px;color:var(--ink2)}
+  .callout p+p{margin-top:8px}
+  .note{background:var(--gold-soft);border:1px solid #e6d3ac;border-radius:12px;padding:14px 18px;font-size:13.5px;color:var(--ink2);margin:16px 0}
+  .note b{color:var(--gold)}
+  .quote{font-family:var(--serif);font-size:clamp(18px,2.2vw,23px);line-height:1.6;padding:22px 26px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;margin:20px 0;color:var(--ink)}
+  .quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.02em}
+
+  /* ---------- 图表容器 ---------- */
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;margin:16px 0}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:4px;flex-wrap:wrap}
+  .panel h4{margin:0;font-size:15px;line-height:1.5}
+  .panel .cap{font-size:11.5px;color:var(--muted);margin:2px 0 14px;line-height:1.55}
+  .legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .legend .sw-red{background:var(--accent)}
+  .legend .sw-gray{background:var(--line2)}
+  .legend .sw-teal{background:var(--teal)}
+  .legend .sw-gold{background:var(--gold)}
+  .legend .sw-ink{background:var(--ink)}
+
+  /* 柱状图 */
+  .bars{display:flex;gap:26px;align-items:flex-end;padding-top:30px}
+  .bcol{flex:1;min-width:0}
+  .bpair{display:flex;gap:10px;align-items:flex-end;justify-content:center;height:170px;border-bottom:1px solid var(--line2);padding-bottom:0}
+  .bar{position:relative;width:38px;max-width:24%;border-radius:5px 5px 0 0;background:var(--accent);min-height:4px}
+  .bar.est{background:var(--line2)}
+  .bar.guide{background:var(--ink)}
+  .bar .bv{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+  .blabel{text-align:center;font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+  .bnote{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:2px}
+
+  /* 发散条形图 */
+  .diverge{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .drow{display:grid;grid-template-columns:112px 1fr 82px;gap:12px;align-items:center;font-size:13px}
+  .dname{color:var(--ink2);font-size:12.5px}
+  .dtrack{position:relative;height:26px;border-radius:6px;background:linear-gradient(90deg,rgba(21,25,28,.035) 0 49.8%,rgba(21,25,28,.16) 49.8% 50.2%,rgba(21,25,28,.035) 50.2% 100%)}
+  .dbar{position:absolute;top:4px;bottom:4px;border-radius:4px}
+  .dbar.pos{left:50%;background:var(--accent)}
+  .dbar.neg{right:50%;background:var(--down)}
+  .dval{font-family:var(--mono);font-size:11.5px;font-weight:700;text-align:right;white-space:nowrap}
+
+  /* 环形图 */
+  .mix{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
+  .donut-wrap{position:relative;width:236px;height:236px;margin:0 auto}
+  .donut{width:236px;height:236px;border-radius:50%;background:conic-gradient(var(--blue) 0 33%,var(--teal) 33% 66%,var(--gold) 66% 87%,var(--plum) 87% 100%);position:relative}
+  .donut::before{content:"";position:absolute;inset:40px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(21,25,28,.04)}
+  .donut-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+  .donut-txt b{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+  .donut-txt span{font-size:11px;color:var(--muted);margin-top:3px}
+  .legend-list{display:flex;flex-direction:column;gap:10px}
+  .lg{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;font-size:13px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+  .lg:last-child{border-bottom:0}
+  .lg i{width:10px;height:10px;border-radius:3px;display:block;margin-top:5px}
+  .lg .nm{color:var(--ink2)}
+  .lg .nm small{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+  .lg .vv{font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap}
+
+  /* 业务卡片 */
+  .seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:11px;padding:15px 17px}
+  .seg-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .seg h5{margin:0;font-size:13.5px;line-height:1.4}
+  .seg h5 small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.02em}
+  .seg .rev{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+  .seg .meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--muted);margin-top:7px}
+  .seg .meta b{color:var(--ink2)}
+  .seg .drv{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .seg-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:9px}
+  .seg-bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:99px}
+
+  /* 环形覆盖率 */
+  .rings{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+  .ring-wrap{position:relative;width:148px;height:148px}
+  .ring{width:148px;height:148px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--line) 0);position:relative}
+  .ring::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--paper)}
+  .ring.teal{background:conic-gradient(var(--teal) calc(var(--p) * 1%),var(--line) 0)}
+  .ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ring-txt b{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+  .ring-txt span{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+  /* 交换比柱 */
+  .ratio{display:flex;gap:36px;align-items:flex-end;justify-content:center;padding:34px 0 4px}
+  .rcol{display:flex;flex-direction:column;align-items:center;gap:9px;width:96px}
+  .rbar{width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#1c7a70,#0b4f4a);position:relative}
+  .rbar.old{background:linear-gradient(180deg,#c9c1b0,#a79e8a)}
+  .rbar.future{background:linear-gradient(180deg,#e2604c,#b83a2a)}
+  .rbar b{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:15px;font-weight:700;white-space:nowrap;color:var(--ink)}
+  .rlab{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink2);text-align:center}
+  .rsub{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.4}
+
+  /* 区间条形图 */
+  .ranges{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+  .rrow{display:grid;grid-template-columns:92px 1fr 150px;gap:12px;align-items:center;font-size:12px}
+  .rlab2{font-family:var(--mono);font-weight:700;font-size:11.5px;color:var(--ink2)}
+  .rlab2 small{font-family:var(--sans);font-weight:400;color:var(--muted);margin-left:3px}
+  .rtrack{position:relative;height:22px;border-radius:4px;background-color:rgba(21,25,28,.035);background-image:linear-gradient(90deg,transparent 31.1%,rgba(21,25,28,.09) 31.25%,transparent 31.4%,transparent 62.35%,rgba(21,25,28,.09) 62.5%,transparent 62.65%,transparent 93.6%,rgba(21,25,28,.09) 93.75%,transparent 93.9%)}
+  .rbar2{position:absolute;top:4px;bottom:4px;border-radius:3px;background:var(--teal)}
+  .rrow.nand .rbar2{background:var(--gold)}
+  .rval2{color:var(--muted);font-size:11px;line-height:1.45}
+  .rval2 b{color:var(--ink2);font-weight:700}
+
+  /* 负增长条形 */
+  .negchart{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .nrow{display:grid;grid-template-columns:118px 1fr 96px;gap:12px;align-items:center}
+  .nname{font-size:12.5px;color:var(--ink2)}
+  .ntrack{position:relative;height:24px;border-radius:4px;background:rgba(21,25,28,.035)}
+  .nbar{position:absolute;right:0;top:4px;bottom:4px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#2a9670,#1c7a5b)}
+  .nval{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--down);text-align:right;white-space:nowrap}
+  .naxis{display:grid;grid-template-columns:118px 1fr 96px;gap:12px;font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+  .naxis div:last-child{text-align:right}
+
+  /* 时间轴 */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding-top:30px;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2)}
+  .tl{position:relative;padding-top:22px}
+  .tl::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
+  .tl .yr{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+  .tl h5{margin:3px 0 6px;font-size:13.5px;line-height:1.45}
+  .tl p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* 问答 */
+  .qa{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:13px}
+  .qa-head{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:rgba(21,25,28,.025);border-bottom:1px solid var(--line)}
+  .qa-num{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:3px 7px;line-height:1.5;flex:none;margin-top:3px}
+  .qa-who{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .qa-q{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.5;margin:2px 0 0;color:var(--ink)}
+  .qa-body{padding:16px 20px 18px}
+  .qa-body .pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--teal);background:var(--teal-soft);border-radius:5px;padding:2px 8px;margin-bottom:10px}
+  .qa-body ul{margin:0;padding-left:19px}
+  .qa-body li{margin-bottom:8px;font-size:14px;color:var(--ink2);line-height:1.72}
+  .qa-body li:last-child{margin-bottom:0}
+  .qa-body li b{color:var(--ink)}
+
+  /* 多空 */
+  .duel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .side{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px 22px}
+  .side.bull{border-top:4px solid var(--up)}
+  .side.bear{border-top:4px solid var(--down)}
+  .side h4{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .side h4 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .side.bull h4 .dot{background:var(--up)}
+  .side.bear h4 .dot{background:var(--down)}
+  .side ul{margin:0;padding-left:18px}
+  .side li{margin-bottom:9px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+  .side li:last-child{margin-bottom:0}
+  .side li b{color:var(--ink)}
+
+  /* 估值 */
+  .valuation{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .val-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;position:relative;overflow:hidden}
+  .val-card::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--accent-soft);opacity:.55}
+  .val-card .k{font-size:10.5px;letter-spacing:.14em;color:var(--accent);font-weight:700;text-transform:uppercase;position:relative;z-index:1}
+  .val-card h4{font-family:var(--serif);font-size:19px;line-height:1.4;margin:5px 0 8px;position:relative;z-index:1}
+  .val-card .big{font-family:var(--mono);font-size:25px;font-weight:700;letter-spacing:-.035em;display:block;margin:6px 0 4px;color:var(--ink);position:relative;z-index:1}
+  .val-card p{font-size:13px;color:var(--muted);margin:0;position:relative;z-index:1}
+  .implied{background:var(--ink);color:#f2eee4;border-radius:14px;padding:20px 24px;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+  .implied .lab{font-size:11px;letter-spacing:.14em;color:#e9a091;text-transform:uppercase;font-weight:700;white-space:nowrap}
+  .implied .big{font-family:var(--mono);font-size:24px;font-weight:700;letter-spacing:-.035em;color:#fff}
+  .implied .big small{font-family:var(--sans);font-size:12px;font-weight:400;color:#b9b4a6;letter-spacing:0;margin-left:6px}
+  .implied p{margin:0;font-size:12.5px;color:#c9c4b6;flex-basis:100%}
+
+  /* 摘要 */
+  .summary-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+  .takes{display:flex;flex-direction:column;gap:12px}
+  .take{display:grid;grid-template-columns:36px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .take .n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .take h4{margin:0 0 4px;font-size:15px;line-height:1.5}
+  .take p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+  .take p b{color:var(--ink2)}
+  .aside{background:var(--ink);color:#e8e4d8;border-radius:16px;padding:24px 24px 22px;position:sticky;top:78px}
+  .aside h3{font-family:var(--serif);font-size:19px;margin:0 0 14px;color:#fff;display:flex;align-items:center;gap:8px}
+  .aside h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent2);display:inline-block}
+  .aside .arow{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.65;color:#c9c4b6}
+  .aside .arow:last-child{border-bottom:0;padding-bottom:0}
+  .aside .arow b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;font-weight:700}
+  .aside .arow.b b{color:#ff9d8b}
+  .aside .arow.s b{color:#7fd4c8}
+  .aside .arow.w b{color:#e7c37a}
+  .aside .arow span{color:#f2eee4}
+
+  /* 口径 */
+  .src-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 0}
+  .src{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px 16px;font-size:13px}
+  .src .sn{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent)}
+  .src a{color:var(--ink2);text-decoration:none;word-break:break-all}
+  .src a:hover{color:var(--accent);text-decoration:underline}
+  .src small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+  /* 页脚 */
+  .foot{margin-top:50px;background:#101513;color:#a9b0a6;padding:44px 0 40px}
+  .foot .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+  .foot h4{font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 10px}
+  .foot p{font-size:12.5px;line-height:1.8;color:#8f978d;margin:0 0 8px}
+  .foot .disc{font-size:11.5px;color:#6f776e;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:14px}
+  .foot .fl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#e9a091;text-transform:uppercase;margin-bottom:10px}
+
+  /* 动效 */
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .nav,.progress{display:none}
+    .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    body{background:#fff}
+    .section{padding:26px 0 8px;margin-top:18px}
+    .hero{padding-top:34px}
+  }
+
+  /* 响应式 */
+  @media (max-width:980px){
+    .summary-grid{grid-template-columns:1fr}
+    .aside{position:static}
+    .mix{grid-template-columns:1fr;gap:20px}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hstat:nth-child(2){border-right:0}
+    .hstat:nth-child(3),.hstat:nth-child(4){border-top:1px solid rgba(255,255,255,.12)}
+    .hstat:nth-child(3){padding-left:0}
+    .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+    .timeline{grid-template-columns:1fr;padding-top:0;padding-left:22px;gap:20px}
+    .timeline::before{left:6px;top:4px;bottom:4px;right:auto;width:2px;height:auto}
+    .tl{padding-top:0;padding-left:16px}
+    .tl::before{left:-22px;top:3px}
+    .duel,.valuation{grid-template-columns:1fr}
+    .foot .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .nav-in{padding:10px 18px;gap:18px}
+    .hero{padding-top:52px}
+    .hero .lead{font-size:15px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .hstat{padding:18px 14px 24px}
+    .section{padding:48px 0 10px;margin-top:26px}
+    .sec-head{grid-template-columns:1fr;gap:8px}
+    .sec-num{justify-self:start;margin-top:0}
+    .metrics,.grid-2,.grid-3,.grid-4,.seg-grid{grid-template-columns:1fr}
+    .mix{gap:14px}
+    .drow{grid-template-columns:86px 1fr 70px;gap:8px}
+    .rrow{grid-template-columns:78px 1fr 108px;gap:8px}
+    .rval2{font-size:10px}
+    .nrow,.naxis{grid-template-columns:94px 1fr 82px;gap:8px}
+    .bars{gap:14px}
+    .bar{width:28px}
+    .qa-head{padding:14px 15px}
+    .qa-body{padding:14px 15px 16px}
+    .card,.panel{padding:17px 16px}
+    .ratio{gap:16px}
+    .rcol{width:80px}
+    .rbar{width:52px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav" aria-label="章节导航">
+  <div class="nav-in">
+    <a class="brand" href="#top">MU · FY27 Q1</a>
+    <a class="nlink" href="#summary">摘要</a>
+    <a class="nlink" href="#s01">财报</a>
+    <a class="nlink" href="#s02">收入</a>
+    <a class="nlink" href="#s03">盈利</a>
+    <a class="nlink" href="#s04">现金流</a>
+    <a class="nlink" href="#s05">产品</a>
+    <a class="nlink" href="#s06">终端</a>
+    <a class="nlink" href="#s07">供需</a>
+    <a class="nlink" href="#s08">产能</a>
+    <a class="nlink" href="#s09">问答</a>
+    <a class="nlink" href="#s10">观点</a>
+    <a class="nlink" href="#s11">多空</a>
+    <a class="nlink" href="#s12">口径</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Micron Technology · FY27 Q1 Earnings Deep Dive</div>
+    <h1>美光：87% 毛利率的<br><em>峰值时刻</em></h1>
+    <p class="lead">一份全面超预期的财报，一份藏着“大坑”的指引。三篇文章——<b>海豚君的买方视角</b>、<b>腾讯科技的现场报道</b>、<b>404K 的电话会全文</b>——拼出同一张图景：AI 把存储送上了历史级景气，但涨价见顶的信号，已经出现在管理层自己的话里。</p>
+    <div class="hero-meta">
+      <span class="chip">财季 <b>FY27 Q1</b> · 截至 2026-12-03</span>
+      <span class="chip">发布 <b>2026-12-17 美东</b> / 12-18 北京</span>
+      <span class="chip">电话会 <b>2026-12-17</b></span>
+      <span class="chip">覆盖 <b>3 篇</b> 深度文章</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="lab">季度营收</div>
+        <div class="val">636.1<small>亿美元</small></div>
+        <div class="sub"><span class="r">环比 +17.3%</span> · 同比 +366%<br>连续第 7 个季度创纪录</div>
+      </div>
+      <div class="hstat">
+        <div class="lab">毛利率</div>
+        <div class="val">87<small>%</small></div>
+        <div class="sub">GAAP 86.7% · 环比持平<br>Q2 指引仍为约 87%</div>
+      </div>
+      <div class="hstat">
+        <div class="lab">Non-GAAP EPS</div>
+        <div class="val">$39.93</div>
+        <div class="sub">环比 +20% · 同比 +737%<br>Q2 指引 $43.50 ±$1.00</div>
+      </div>
+      <div class="hstat">
+        <div class="lab">自由现金流</div>
+        <div class="val">365.2<small>亿美元</small></div>
+        <div class="sub">经营现金流 482.5 亿<br>− 净资本开支 117.3 亿</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 摘要 ================= -->
+  <section class="section" id="summary">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">00</span>
+        <div>
+          <h2>六句话，看懂这份财报</h2>
+          <p>如果只看数字，这是一份无可挑剔的财报；如果只看指引，这是一份开始为“下一段”定价的财报。以下六条，是全文的骨架。</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="takes">
+          <div class="take reveal">
+            <span class="n">01</span>
+            <div>
+              <h4>全面超预期，但超预期的幅度在收窄</h4>
+              <p>营收 <b>636.1 亿</b> vs 市场预期 620 亿（+2.6%）；GAAP 毛利率 86.7% vs 预期 86.4%；Q2 营收指引 <b>680 亿</b> vs 预期 672 亿，EPS 指引 <b>$43.50</b> vs 预期 $42.12。海豚君的判断很直接：<b>业绩超预期幅度继续收窄</b>。</p>
+            </div>
+          </div>
+          <div class="take reveal">
+            <span class="n">02</span>
+            <div>
+              <h4>增长几乎全部来自涨价，出货量贡献有限</h4>
+              <p>DRAM 收入 465 亿、环比 +17%：<b>均价 +约 10%</b>，出货量仅 +中个位数；NAND 收入 166 亿、环比 +18%：<b>均价 +20% 以上</b>，出货量反而 −低个位数。NAND 的增长完全是“价格 + 产品结构”撑起来的。</p>
+            </div>
+          </div>
+          <div class="take reveal">
+            <span class="n">03</span>
+            <div>
+              <h4>87% 的毛利率，大概率就是本轮顶部</h4>
+              <p>Q1 毛利率环比持平，Q2 指引仍是 87%，管理层称 FY27 剩余时间“相近”。涨价带来的收益，被<b>激励性薪酬、更高原材料成本、新产能启动成本</b>抵消。CFO 原话：这将是<b>第三个处于 87% 的季度</b>。</p>
+            </div>
+          </div>
+          <div class="take reveal">
+            <span class="n">04</span>
+            <div>
+              <h4>指引里埋着两个“坑”</h4>
+              <p>其一，NAND 供需判断从“2027/2028 更紧”下调为<b>“与 2026 年相当”</b>；其二，管理层预计手机和 PC 要到 <b>2027 年下半年</b>才恢复增长——若没有爆款新品，恢复可能更多依赖<b>存储降价后的补库</b>，而不是终端销量主动增长。</p>
+            </div>
+          </div>
+          <div class="take reveal">
+            <span class="n">05</span>
+            <div>
+              <h4>数据中心是唯一的主角，HBM 2027 已售罄</h4>
+              <p>云内存 + 核心数据中心两块业务合计 <b>418 亿、占收入 66%</b>；手机与 PC 环比仅 +3%。HBM 2027 年产能全部售罄、价格与数量锁定，1 月 1 日起执行的新价格显著高于 2026 年；2027 年 HBM TAM 接近 <b>2,000 亿美元</b>，同比增至约三倍。</p>
+            </div>
+          </div>
+          <div class="take reveal">
+            <span class="n">06</span>
+            <div>
+              <h4>海豚君的结论：短期股东回报兜底，长线安全度不高</h4>
+              <p>FY27 自由现金流预估 <b>1,190 亿美元</b>，若全部用于分红回购，股东回报率约 <b>12%</b>。但按现价反推，FY28 之后每年需产生约 <b>850 亿美元</b>自由现金流，是本轮周期均值 536 亿的 <b>1.6 倍</b>——“当前股价已较充分地反映了乐观预期”。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside reveal">
+          <h3>一页看懂</h3>
+          <div class="arow b"><b>最强证据 · 多</b><span>29 份 SCA、RPO 1,720 亿；HBM 2027 售罄；FCF 365 亿创纪录；回购授权剩余约 520 亿；数据中心占收入 66%。</span></div>
+          <div class="arow s"><b>最大裂缝 · 空</b><span>毛利率走平；NAND 供需预期下调；手机/PC 要到 2027H2 才复苏；未与中国客户签长约；财报后盘后跌逾 7%。</span></div>
+          <div class="arow w"><b>必须跟踪</b><span>NAND / DRAM 现货与合约价；新云（Neo Cloud）融资；SCA 客户是否按约提货；2028 年资本开支；ID1 / ID2 爬坡节奏。</span></div>
+          <div class="arow"><b>市场反应</b><span>财报前常规交易 +7.24% 至 $859.81；财报发布后盘后跌逾 7%。业绩与指引双超预期，投资者却在重新评估高价格与高利润率的可持续性。</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 财报全景 ================= -->
+  <section class="section" id="s01">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>财报全景：数字很强，边际在减弱</h2>
+          <p>FY27 Q1（对应自然年 2026 年 9 月 4 日至 12 月 3 日）营收、EPS 均超指引上限；Q2 指引继续超市场预期。但把“超预期幅度”单独拉出来看，故事就没那么兴奋了。</p>
+        </div>
+      </div>
+
+      <div class="metrics reveal">
+        <div class="metric"><div class="lab">营收</div><div class="val">636.1<small>亿美元</small></div><div class="sub"><span class="up">环比 +17.3%</span> · <span class="up">同比 +366%</span><br>市场预期 620 亿</div></div>
+        <div class="metric teal"><div class="lab">毛利率</div><div class="val">87<small>%</small></div><div class="sub">GAAP 86.7% · 环比持平<br>同比 57% → +30pct</div></div>
+        <div class="metric"><div class="lab">Non-GAAP EPS</div><div class="val">$39.93</div><div class="sub"><span class="up">环比 +20%</span> · <span class="up">同比 +737%</span><br>摊薄后</div></div>
+        <div class="metric gold"><div class="lab">营业利润</div><div class="val">531.8<small>亿美元</small></div><div class="sub">营业利润率 83.6%<br>环比 +130bp · 同比 +37pct</div></div>
+        <div class="metric teal"><div class="lab">经营现金流</div><div class="val">482.5<small>亿美元</small></div><div class="sub">净资本开支 117.3 亿<br>约占 OCF 的 24%</div></div>
+        <div class="metric gold"><div class="lab">自由现金流</div><div class="val">365.2<small>亿美元</small></div><div class="sub">创纪录 · FCF 利润率 57.4%<br>调整后口径</div></div>
+        <div class="metric"><div class="lab">Q2 营收指引</div><div class="val">680<small>亿美元</small></div><div class="sub">±15 亿 · 市场预期 672 亿<br>环比 +6.9%</div></div>
+        <div class="metric"><div class="lab">Q2 EPS 指引</div><div class="val">$43.50</div><div class="sub">±$1.00 · 市场预期 $42.12<br>毛利率约 87%</div></div>
+      </div>
+
+      <div class="subhead">核心财务表：实际 vs 预期 vs 指引</div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th class="num">FY27 Q1 实际</th>
+              <th class="num">环比</th>
+              <th class="num">同比</th>
+              <th class="num">市场预期</th>
+              <th class="num">FY27 Q2 指引</th>
+              <th class="num">Q2 市场预期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hlrow">
+              <td><b>营收</b></td>
+              <td class="num">636.1 亿美元</td>
+              <td class="num up">+17.3%</td>
+              <td class="num up">+366%</td>
+              <td class="num">620 亿</td>
+              <td class="num"><b>680 亿 ±15 亿</b></td>
+              <td class="num">672 亿</td>
+            </tr>
+            <tr>
+              <td><b>毛利率</b></td>
+              <td class="num">87%（GAAP 86.7%）</td>
+              <td class="num">持平</td>
+              <td class="num up">57% → +30pct</td>
+              <td class="num">86.4%</td>
+              <td class="num"><b>约 87%</b></td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>Non-GAAP 摊薄 EPS</b></td>
+              <td class="num">$39.93</td>
+              <td class="num up">+20%</td>
+              <td class="num up">+737%</td>
+              <td class="num">—</td>
+              <td class="num"><b>$43.50 ±$1.00</b></td>
+              <td class="num">$42.12</td>
+            </tr>
+            <tr>
+              <td><b>营业利润 / 营业利润率</b></td>
+              <td class="num">531.8 亿 / 83.6%</td>
+              <td class="num up">+130bp</td>
+              <td class="num up">+37pct</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>净利润</b></td>
+              <td class="num">GAAP 472.1 亿<br>调整后 459.0 亿</td>
+              <td class="num">—</td>
+              <td class="num up">调整后 +737%</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>运营费用</b></td>
+              <td class="num">22 亿（环比 −4.13 亿）</td>
+              <td class="num down">−4.13 亿</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">约 23.9 亿</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>税率</b></td>
+              <td class="num">15.2%（税费 82 亿）</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">约 15.5%</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>经营现金流</b></td>
+              <td class="num">482.48 亿</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td><b>自由现金流</b></td>
+              <td class="num">365.15 亿</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+          </tbody>
+          <caption>数据来源：海豚研究、腾讯科技、404K 电话会记录。毛利率 87% 为非 GAAP 口径，GAAP 为 86.7%；CFO 称 87% 较 86.25% 的指引上限高 75bp。Q1 营收环比按 +17.3% 计；Q2 指引基于约 11.3 亿股股本。</caption>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel reveal">
+          <div class="panel-head">
+            <h4>营收：实际 / 指引 vs 市场预期</h4>
+            <div class="legend"><span><i class="sw-red"></i>实际 / 指引</span><span><i class="sw-gray"></i>市场预期</span></div>
+          </div>
+          <p class="cap">单位：亿美元。Q1 超预期 +2.6%，Q2 指引超预期 +1.2%——超预期幅度在收窄。</p>
+          <div class="bars" role="img" aria-label="营收对比：Q1 实际 63.61 对预期 62.0；Q2 指引 68.0 对预期 67.2，单位十亿美元">
+            <div class="bcol">
+              <div class="bpair">
+                <div class="bar" style="height:88.3%"><span class="bv">63.61</span></div>
+                <div class="bar est" style="height:86.1%"><span class="bv">62.0</span></div>
+              </div>
+              <div class="blabel">FY27 Q1<br>实际 vs 预期</div>
+              <div class="bnote">+2.6%</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair">
+                <div class="bar guide" style="height:94.4%"><span class="bv">68.0</span></div>
+                <div class="bar est" style="height:93.3%"><span class="bv">67.2</span></div>
+              </div>
+              <div class="blabel">FY27 Q2<br>指引 vs 预期</div>
+              <div class="bnote">+1.2%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-head">
+            <h4>EPS：Q1 实际与 Q2 指引</h4>
+            <div class="legend"><span><i class="sw-red"></i>Q1 实际</span><span><i class="sw-ink"></i>Q2 指引</span><span><i class="sw-gray"></i>Q2 预期</span></div>
+          </div>
+          <p class="cap">单位：美元，Non-GAAP 摊薄。Q1 市场预期未在原文披露；Q2 指引超预期 +3.3%。</p>
+          <div class="bars" role="img" aria-label="EPS 对比：Q1 实际 39.93 美元，Q2 指引 43.50 美元，Q2 预期 42.12 美元">
+            <div class="bcol">
+              <div class="bpair"><div class="bar" style="height:83.2%"><span class="bv">39.93</span></div></div>
+              <div class="blabel">FY27 Q1<br>实际</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair"><div class="bar guide" style="height:90.6%"><span class="bv">43.50</span></div></div>
+              <div class="blabel">FY27 Q2<br>指引</div>
+              <div class="bnote">+3.3%</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair"><div class="bar est" style="height:87.8%"><span class="bv">42.12</span></div></div>
+              <div class="blabel">FY27 Q2<br>市场预期</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">腾讯科技的算法</div>
+        <div class="callout-big">每 17 秒，净赚 10 万美元</div>
+        <p>调整后净利润 458.95 亿美元 ÷ 91 天 ≈ 每天 5.04 亿美元 ≈ 每秒 5,837 美元 → 约每 17 秒净赚 10 万美元。这是数学，不是观点。</p>
+      </div>
+
+      <div class="callout teal reveal">
+        <div class="k">一句话总结当期</div>
+        <p>营收、EPS 均超指引上限，毛利率比指引上限高 75bp，四个业务部门全部创季度营收纪录，连续第七个季度刷新营收纪录——<b>但增长的质量，几乎全部押在“价格”这一个变量上。</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 收入拆解 ================= -->
+  <section class="section" id="s02">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>收入拆解：涨价是唯一引擎，数据中心拿走三分之二</h2>
+          <p>DRAM 与 NAND 合计占营收 99%。DRAM 量价齐升，NAND 靠价格弥补出货量下滑；分业务看，云内存靠放量、核心数据中心靠涨价，手机与 PC 几乎停滞，汽车与嵌入式是唯一还在加速的非数据中心业务。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="tag tag-teal">DRAM</span>
+          <h4 style="margin-top:10px">465 亿美元 · 占总营收 73%</h4>
+          <div class="grid-2" style="gap:8px;margin:10px 0 12px">
+            <div><div class="muted" style="font-size:11px">环比 / 同比</div><div class="mono" style="font-size:18px;font-weight:700"><span class="up">+17%</span> / <span class="up">+330%</span></div></div>
+            <div><div class="muted" style="font-size:11px">均价 / 出货量（环比）</div><div class="mono" style="font-size:18px;font-weight:700">+10% / 约 +6%</div></div>
+          </div>
+          <p style="font-size:13.5px">量价齐升，但价格贡献更大。DRAM 行业供应紧张，AI 服务器与数据中心需求持续拉动；管理层强调 DRAM 容量需求“更缺乏弹性”——PC 至少 16GB、手机至少 12GB。</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-gold">NAND</span>
+          <h4 style="margin-top:10px">166 亿美元 · 占总营收 26%</h4>
+          <div class="grid-2" style="gap:8px;margin:10px 0 12px">
+            <div><div class="muted" style="font-size:11px">环比 / 同比</div><div class="mono" style="font-size:18px;font-weight:700"><span class="up">+18%</span> / <span class="up">+505%</span></div></div>
+            <div><div class="muted" style="font-size:11px">均价 / 出货量（环比）</div><div class="mono" style="font-size:18px;font-weight:700">+20%+ / 约 −3%</div></div>
+          </div>
+          <p style="font-size:13.5px">出货量下降、收入却增长，全靠涨价与产品结构改善。公司解释：部分 PC SSD 产能转向数据中心产品，产能调整预计需要约两个季度。</p>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h4>增长拆解：价格 vs 出货量（环比）</h4>
+          <div class="legend"><span><i class="sw-red"></i>正贡献</span><span><i class="sw-teal"></i>负贡献</span></div>
+        </div>
+        <p class="cap">DRAM 均价约 +10%、出货量约 +6%（中个位数）；NAND 均价 +20% 以上、出货量约 −3%（低个位数）。柱长为区间中值示意。</p>
+        <div class="diverge" role="img" aria-label="DRAM 均价上涨约 10%，出货量增长中个位数；NAND 均价上涨 20% 以上，出货量下降低个位数">
+          <div class="drow"><span class="dname">DRAM 均价</span><div class="dtrack"><div class="dbar pos" style="width:20%"></div></div><span class="dval up">+10%</span></div>
+          <div class="drow"><span class="dname">DRAM 出货量</span><div class="dtrack"><div class="dbar pos" style="width:12%"></div></div><span class="dval up">+中个位数</span></div>
+          <div class="drow"><span class="dname">NAND 均价</span><div class="dtrack"><div class="dbar pos" style="width:40%"></div></div><span class="dval up">+20% 以上</span></div>
+          <div class="drow"><span class="dname">NAND 出货量</span><div class="dtrack"><div class="dbar neg" style="width:6%"></div></div><span class="dval down">−低个位数</span></div>
+        </div>
+      </div>
+
+      <div class="callout gold reveal">
+        <div class="k">NAND 的结构性故事</div>
+        <p>数据中心 SSD 收入接近 <b>130 亿美元</b>，环比增长约 <b>30%</b>，占公司 NAND 总收入的 <b>四分之三以上</b>。美光在自然年第三季度取得数据中心 SSD 市场份额新高，并预计 2026 年将是该份额<b>连续第五年提升</b>。行业数据中心 NAND 比特出货量 2026 年预计同比增长近一倍。</p>
+      </div>
+
+      <div class="subhead">分业务：四个部门都创纪录，但增长动力完全不同</div>
+      <div class="panel reveal">
+        <div class="mix">
+          <div class="donut-wrap" role="img" aria-label="收入结构环形图：云内存 33%，核心数据中心 33%，移动与客户端 21%，汽车与嵌入式 13%">
+            <div class="donut"></div>
+            <div class="donut-txt"><b>636.1</b><span>亿美元 · 总营收</span></div>
+          </div>
+          <div class="legend-list">
+            <div class="lg"><i style="background:var(--blue)"></i><span class="nm">云内存业务 CMBU<small>大型云厂商 · 靠放量</small></span><span class="vv">209.09 亿 · 33%</span></div>
+            <div class="lg"><i style="background:var(--teal)"></i><span class="nm">核心数据中心 CDBU<small>中小云 / 企业 / 数据中心 SSD · 靠涨价</small></span><span class="vv">208.92 亿 · 33%</span></div>
+            <div class="lg"><i style="background:var(--gold)"></i><span class="nm">移动与客户端 MCBU<small>手机 + PC · 增长基本停滞</small></span><span class="vv">134.85 亿 · 21%</span></div>
+            <div class="lg"><i style="background:var(--plum)"></i><span class="nm">汽车与嵌入式 AEBU<small>汽车 / 工业 · 唯一加速的非 DC 业务</small></span><span class="vv">83.23 亿 · 13%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-grid">
+        <div class="seg reveal" style="--c:var(--blue)">
+          <div class="seg-top"><h5>云内存 CMBU<small>Cloud Memory Business Unit</small></h5><span class="rev">209.09 亿</span></div>
+          <div class="meta"><span>占比 <b>33%</b></span><span>环比 <b class="up">+28%</b></span><span>毛利率 <b>83%</b>（−20bp）</span></div>
+          <div class="drv">驱动：<b>位元出货量增加 + 有利的产品组合</b>。大型云厂商对服务器内存需求增长，是“以量取胜”的代表。</div>
+          <div class="seg-bar"><i style="width:99.6%"></i></div>
+        </div>
+        <div class="seg reveal" style="--c:var(--teal)">
+          <div class="seg-top"><h5>核心数据中心 CDBU<small>Core Data Center Business Unit</small></h5><span class="rev">208.92 亿</span></div>
+          <div class="meta"><span>占比 <b>33%</b></span><span>环比 <b class="up">+16%</b></span><span>毛利率 <b>90%</b>（持平）</span><span>营业利润率 <b>86%</b></span></div>
+          <div class="drv">驱动：<b>价格上涨 + 高价值产品组合</b>。覆盖数据中心 DRAM 与企业级存储，是“以价取胜”的代表。</div>
+          <div class="seg-bar"><i style="width:99.5%"></i></div>
+        </div>
+        <div class="seg reveal" style="--c:var(--gold)">
+          <div class="seg-top"><h5>移动与客户端 MCBU<small>Mobile &amp; Client Business Unit</small></h5><span class="rev">134.85 亿</span></div>
+          <div class="meta"><span>占比 <b>21%</b></span><span>环比 <b class="up">+3%</b></span><span>毛利率 <b>90%</b>（持平）</span></div>
+          <div class="drv">驱动：涨价 + 产品组合，<b>部分被位元出货量下降抵消</b>。手机与 PC 出货量疲软，是四大业务中增长最慢的一块。</div>
+          <div class="seg-bar"><i style="width:64.2%"></i></div>
+        </div>
+        <div class="seg reveal" style="--c:var(--plum)">
+          <div class="seg-top"><h5>汽车与嵌入式 AEBU<small>Automotive &amp; Embedded Business Unit</small></h5><span class="rev">83.23 亿</span></div>
+          <div class="meta"><span>占比 <b>13%</b></span><span>环比 <b class="up">+22%</b></span><span>毛利率 <b>85%</b>（+160bp）</span></div>
+          <div class="drv">驱动：<b>价格上涨 + 产品组合</b>。汽车与工业嵌入式需求相对稳健，毛利率环比提升 1.6 个百分点。</div>
+          <div class="seg-bar"><i style="width:39.6%"></i></div>
+        </div>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">海豚君的关键观察</div>
+        <p>数据中心已成为增长核心：两块数据中心业务合计 <b>418.01 亿美元、占收入 66%</b>；手机和 PC 增长基本停滞。美光正在把更多资源投向利润更高、客户需求更确定的数据中心业务。两块数据中心业务的增长动力也不同——<b>大型云厂商主要靠放量，中小客户主要靠涨价</b>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 盈利质量 ================= -->
+  <section class="section" id="s03">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>盈利质量：87% 是不是顶？</h2>
+          <p>毛利率环比持平、Q2 指引仍为 87%、FY27 剩余时间“相近”——管理层实际上在告诉你：涨价对利润率的拉动，已经到头了。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel reveal">
+          <div class="panel-head"><h4>毛利率轨迹：从 57% 到 87%，然后走平</h4></div>
+          <p class="cap">仅列示文中披露的节点；FY27 剩余时间管理层称“相近水平”，不提供具体指引。</p>
+          <div class="bars" role="img" aria-label="毛利率轨迹：FY26 Q1 57%，FY27 Q1 87%，FY27 Q2 指引约 87%，FY27 后续约 87%">
+            <div class="bcol">
+              <div class="bpair"><div class="bar est" style="height:57%"><span class="bv">57%</span></div></div>
+              <div class="blabel">FY26 Q1<br>同比基期</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair"><div class="bar" style="height:87%"><span class="bv">87%</span></div></div>
+              <div class="blabel">FY27 Q1<br>实际</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair"><div class="bar guide" style="height:87%"><span class="bv">约 87%</span></div></div>
+              <div class="blabel">FY27 Q2<br>指引</div>
+            </div>
+            <div class="bcol">
+              <div class="bpair"><div class="bar guide" style="height:87%"><span class="bv">约 87%</span></div></div>
+              <div class="blabel">FY27 剩余<br>管理层口径</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <span class="k">CFO Mark Murphy · 电话会</span>
+          <h4 style="margin-top:8px;font-family:var(--serif);font-size:19px">“这将是我们第三个处于 87% 的季度。”</h4>
+          <p style="font-size:13.5px">Q1 超预期主要由价格驱动，尤其是 NAND。Q2 合并口径价格预计继续为正，但涨幅<b>基本被成本上升抵消</b>——包括激励性薪酬、更高的材料成本和启动成本。</p>
+          <p style="font-size:13.5px">Q2 之后，FY27 剩余时间利润率预计保持在<b>相近水平</b>；公司不给出具体指引。Q2 预计 DRAM 位元出货量增长，NAND 位元出货量环比下降。</p>
+          <p style="font-size:13.5px;margin-bottom:0">管理层仍强调长期需求驱动、受限的供应、以及新增供应的难度——但这些是“为什么能维持”，不是“为什么还能更高”。</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card reveal">
+          <span class="k">费用 · 克制</span>
+          <h4>运营费用 22 亿美元</h4>
+          <p style="font-size:13px">环比减少 4.13 亿美元（上季度含 FY26 激励性薪酬与社区投资增加）。其中研发费用 <b>18.6 亿</b>（费用率 2.9%）、销售及管理 <b>5.4 亿</b>（0.9%）。</p>
+          <p style="font-size:13px;margin-bottom:0">Q2 指引约 <b>23.9 亿</b>；FY27 全年预计增加约 <b>30 亿</b>，原因是激励性薪酬和研发项目活动增加。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">税费 · 稳定</span>
+          <h4>有效税率 15.2%</h4>
+          <p style="font-size:13px">税费 82 亿美元。公司预计 Q2 与 FY27 税率约 <b>15.5%</b>。</p>
+          <p style="font-size:13px;margin-bottom:0">高收入下费用表现整体克制；但税率与股权激励等成本项，正在成为毛利率的“隐形对手盘”。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">净利润 · 现金奶牛</span>
+          <h4>GAAP 472.1 亿 / 调整后 459.0 亿</h4>
+          <p style="font-size:13px">GAAP 净利润 472.1 亿美元；调整后 459.0 亿美元，主要剔除了 <b>15.4 亿美元股权投资收益</b>。</p>
+          <p style="font-size:13px;margin-bottom:0">由于现金储备远高于有息负债，本季度利息收益高达 <b>10.6 亿美元</b>——这笔“副业收入”也贡献了利润。</p>
+        </div>
+      </div>
+
+      <div class="callout teal reveal">
+        <div class="k">海豚君的定性</div>
+        <p>本季收入和毛利率均好于市场预期，但<b>业绩超预期幅度继续收窄</b>。收入增长主要由涨价推动，出货量贡献有限；毛利率已基本走平，公司预计未来几个季度维持在约 87%。下季度指引也显示，<b>涨价对毛利率的拉动明显减弱，存储涨价周期可能已接近顶部</b>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 现金流 ================= -->
+  <section class="section" id="s04">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>现金流、资本开支与股东回报：印钞机开到了最大档</h2>
+          <p>单季自由现金流 365 亿美元创纪录，账上现金 1,190 亿、净现金 1,144 亿；公司一边把近一半资本开支投向短期不产生供给的厂房，一边用创纪录的回购把现金还给股东。</p>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h4>自由现金流瀑布：482.5 亿经营现金流 − 117.3 亿净资本开支 = 365.2 亿</h4>
+          <span class="tag tag-teal">单位：亿美元</span>
+        </div>
+        <p class="cap">净资本开支为扣除政府激励后的金额；客户现金押金 137 亿美元计入融资活动，不包含在自由现金流内。</p>
+        <svg viewBox="0 0 620 300" role="img" aria-label="自由现金流瀑布图：经营现金流 482.5 亿美元，减去净资本开支 117.3 亿美元，得到自由现金流 365.2 亿美元" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto">
+          <defs>
+            <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7a70"/><stop offset="1" stop-color="#0b4f4a"/></linearGradient>
+            <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2604c"/><stop offset="1" stop-color="#a83222"/></linearGradient>
+            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a45"/><stop offset="1" stop-color="#8f6a24"/></linearGradient>
+          </defs>
+          <g stroke="#e4dfd3" stroke-width="1">
+            <line x1="60" y1="230" x2="590" y2="230"/>
+            <line x1="60" y1="40" x2="590" y2="40" stroke-dasharray="3 5"/>
+            <line x1="60" y1="86.2" x2="590" y2="86.2" stroke-dasharray="3 5"/>
+          </g>
+          <rect x="80" y="40" width="110" height="190" rx="6" fill="url(#gTeal)"/>
+          <rect x="250" y="40" width="110" height="46.2" rx="6" fill="url(#gRed)"/>
+          <rect x="420" y="86.2" width="110" height="143.8" rx="6" fill="url(#gGold)"/>
+          <g stroke="#9a9486" stroke-width="1.5" stroke-dasharray="4 4">
+            <line x1="190" y1="40" x2="250" y2="40"/>
+            <line x1="360" y1="86.2" x2="420" y2="86.2"/>
+          </g>
+          <g font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="18" fill="#15191c" text-anchor="middle">
+            <text x="135" y="30">482.5</text>
+            <text x="305" y="30" fill="#b03a2a">−117.3</text>
+            <text x="475" y="76">365.2</text>
+          </g>
+          <g font-family="-apple-system, PingFang SC, sans-serif" font-size="13" fill="#5f6770" text-anchor="middle">
+            <text x="135" y="254">经营现金流</text>
+            <text x="305" y="254">净资本开支</text>
+            <text x="475" y="254">自由现金流</text>
+            <text x="135" y="274" font-size="11">OCF</text>
+            <text x="305" y="274" font-size="11">约 OCF 的 24%</text>
+            <text x="475" y="274" font-size="11">创纪录 · 利润率 57.4%</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid-4">
+        <div class="metric teal reveal"><div class="lab">现金及投资</div><div class="val">1,190<small>亿美元</small></div><div class="sub">创纪录 · 含受限现金 1,191.48 亿</div></div>
+        <div class="metric teal reveal"><div class="lab">净现金</div><div class="val">1,144<small>亿美元</small></div><div class="sub">总债务仅 47 亿（−4.35 亿）</div></div>
+        <div class="metric gold reveal"><div class="lab">库存 / 库存天数</div><div class="val">110<small>亿 / 115 天</small></div><div class="sub">DIO 环比 −14 天；DRAM 降幅大于 NAND</div></div>
+        <div class="metric reveal"><div class="lab">客户合同负债</div><div class="val">265.5<small>亿美元</small></div><div class="sub">客户预付款增加；Q1 现金押金 137 亿</div></div>
+      </div>
+
+      <div class="callout reveal">
+        <div class="k">库存与预付款</div>
+        <p>DRAM 库存“非常紧张”，库存天数低于 115 天；公司预计<b>直至 2028 财年，库存天数将保持在 Q1 水平或更低</b>。客户合同负债 265.51 亿美元，较上年同期明显增加——这部分资金尚未全部确认为收入，但已为未来产能安排提供资金。与 SCA 及其他协议相关的客户现金押金 Q1 为 <b>137 亿美元</b>，计入融资活动。</p>
+      </div>
+
+      <div class="subhead">资本开支：全年接近 500 亿，近一半是“远水”</div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="k">Capex 节奏</span>
+          <h4>H1 约 240 亿，H2 更高，全年接近 500 亿</h4>
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px">
+            <li>Q1 净资本开支 <b>117.33 亿美元</b>，约占经营现金流 24%。</li>
+            <li>Q2 预计与 Q1 <b>相近</b>，FY27 上半年合计约 <b>240 亿美元</b>，低于此前预估。</li>
+            <li>下半年将高于上半年，<b>接近原计划约 500 亿美元</b>，增量主要来自厂房建设支出。</li>
+            <li>FY27 <b>近一半资本开支投向厂房</b>——短期不会直接转化为新增供给。</li>
+            <li>资本开支为<b>扣除政府激励后的净额</b>；设备投资保持灵活，以 SCA 锁定的客户需求为重要依据。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="k">资本配置</span>
+          <h4>技术、产品、制造优先；超额现金主要靠回购返还</h4>
+          <p style="font-size:13.5px">CFO 明确资本配置优先级：投资技术、产品和制造领先地位，保持稳健资产负债表以支持稳固的投资级信用评级；长期打算<b>主要通过择机回购</b>向股东返还多余现金；股票回购则根据现金状况和市场条件灵活安排。</p>
+          <p style="font-size:13.5px;margin-bottom:0">公司同时在进行有针对性的生态投资，帮助推进技术并强化供应链；资本决策聚焦回报。现金水平可能因资产负债表容量评估和回购机会而上升或下降。</p>
+        </div>
+      </div>
+
+      <div class="subhead">股东回报：一周回购 190 亿，授权再加 360 亿</div>
+      <div class="panel reveal">
+        <div class="grid-4" style="gap:12px">
+          <div><div class="muted" style="font-size:11px">10 月授权</div><div class="mono" style="font-size:24px;font-weight:700">350 亿</div><div class="muted" style="font-size:11.5px">董事会提高至</div></div>
+          <div><div class="muted" style="font-size:11px">12/9 启动后已回购</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--accent)">190 亿</div><div class="muted" style="font-size:11.5px">约 2,500 万股 · 均价 $765</div></div>
+          <div><div class="muted" style="font-size:11px">本次新增授权</div><div class="mono" style="font-size:24px;font-weight:700">360 亿</div><div class="muted" style="font-size:11.5px">总授权 710 亿</div></div>
+          <div><div class="muted" style="font-size:11px">剩余授权</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--teal)">约 520 亿</div><div class="muted" style="font-size:11.5px">截至财报日收盘</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:14px 0 0">股息：每股 <b>$0.15</b> 季度股息，将于 <b>2027 年 1 月 13 日</b> 支付。CFO 表示不披露回购速率和节奏，意图是通过择机回购返还资本。海豚君指出，新增 360 亿授权约等于本季度自由现金流扣除分红后的金额，显示公司倾向于把自由现金流的大部分返还股东。</p>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">海豚君的测算</div>
+        <div class="callout-big">FY27 FCF 约 1,190 亿美元 → 股东回报率约 12%</div>
+        <p>由于新增回购授权基本跟着自由现金流走，海豚君预估 FY27 自由现金流有望达到 1,190 亿美元。如果之后也全部用于分红回购，按当时市值 9,758 亿美元计算，FY27 股东回报率大致在 <b>12%</b> 左右。<br><span style="color:var(--muted);font-size:12.5px">注：这是海豚君的估算，不是公司指引；回购节奏公司未作承诺。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 产品与技术 ================= -->
+  <section class="section" id="s05">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <div>
+          <h2>产品与技术：HBM 是主角，交换比是隐形枷锁</h2>
+          <p>2027 年 HBM 已全部售罄，HBM4 年初比特出货超过 HBM3E，HBM4E 已向多家客户送样，首个定制 HBM5 项目启动。每一代 HBM 都在“吃掉”更多晶圆产能——这是供给受限最硬的理由，也是普通 DRAM 被挤压的根源。</p>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        “内存是客户平台的重要竞争差异化因素，也是 AI 经济中最重要的资产之一。内存能力越强，AI 应用就能提供越快、越智能的结果。”
+        <cite>— Sanjay Mehrotra · 电话会开场</cite>
+      </div>
+
+      <div class="metrics reveal">
+        <div class="metric"><div class="lab">HBM 2027 产能</div><div class="val" style="font-size:24px">已售罄</div><div class="sub">价格与数量锁定；1 月 1 日新价格生效，显著高于 2026</div></div>
+        <div class="metric teal"><div class="lab">2027 HBM TAM</div><div class="val">≈2,000<small>亿美元</small></div><div class="sub">同比增至约三倍（电话会口径）</div></div>
+        <div class="metric gold"><div class="lab">HBM4 超过 HBM3E</div><div class="val" style="font-size:24px">2027 年初</div><div class="sub">比特出货量口径；HBM4 正在顺利爬坡</div></div>
+        <div class="metric"><div class="lab">交换比</div><div class="val" style="font-size:24px">3 → 4 → 5+</div><div class="sub">HBM3E → HBM4E → HBM5；每 1 比特消耗的晶圆倍数</div></div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h4>交换比（Trade Ratio）：HBM 越成功，普通 DRAM 越紧</h4>
+          <span class="tag tag-ink">产出相同比特所需晶圆倍数</span>
+        </div>
+        <p class="cap">随着堆叠层数增加、芯片面积扩大、先进封装工序变复杂，每 1 比特 HBM 需要消耗更多晶圆。美光预计该比例在后续 HBM 世代与 vHBM 上继续上升。</p>
+        <div class="ratio" role="img" aria-label="HBM 交换比：HBM3E 约 3 比 1，HBM4E 接近 4 比 1，HBM5 超过 5 比 1">
+          <div class="rcol">
+            <div style="height:200px;display:flex;align-items:flex-end;justify-content:center;width:100%">
+              <div class="rbar old" style="height:110px"><b>≈3:1</b></div>
+            </div>
+            <div class="rlab">HBM3E</div>
+            <div class="rsub">当前主力</div>
+          </div>
+          <div class="rcol">
+            <div style="height:200px;display:flex;align-items:flex-end;justify-content:center;width:100%">
+              <div class="rbar" style="height:148px"><b>≈4:1</b></div>
+            </div>
+            <div class="rlab">HBM4E</div>
+            <div class="rsub">已向多家客户送样</div>
+          </div>
+          <div class="rcol">
+            <div style="height:200px;display:flex;align-items:flex-end;justify-content:center;width:100%">
+              <div class="rbar future" style="height:190px"><b>&gt;5:1</b></div>
+            </div>
+            <div class="rlab">HBM5</div>
+            <div class="rsub">基于 1-delta，开发中</div>
+          </div>
+        </div>
+        <p class="cap" style="margin:14px 0 0;text-align:center">这意味着：即使行业继续扩产，可用于普通服务器与消费电子的 DRAM 供给仍会被 HBM 挤压。</p>
+      </div>
+
+      <div class="callout teal reveal">
+        <div class="k">对供给的含义</div>
+        <p>2027/2028 年，行业 <b>HBM 比特出货量增速预计显著快于常规 DRAM</b>。HBM 在行业比特中的占比不断上升，叠加交换比提高，意味着 HBM 将继续<b>制约 DRAM 比特供给增长</b>——这也是普通 DRAM 供应紧张的重要结构性原因。</p>
+      </div>
+
+      <div class="subhead">HBM 路线图：从 HBM4 到定制 HBM5</div>
+      <div class="grid-4">
+        <div class="card reveal">
+          <span class="tag tag-teal">爬坡中</span>
+          <h4 style="margin-top:9px">HBM4</h4>
+          <p style="font-size:13px">持续顺利爬坡；预计 <b>2027 年初比特出货量超过 HBM3E</b>。2027 年 HBM 价格于 1 月 1 日重置，显著高于 2026 年（2026 年价格于 2025 年底谈定）。</p>
+          <p style="font-size:13px;margin-bottom:0">HBM 的竞标需求远超标准 DRAM 需求。</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-gold">已送样</span>
+          <h4 style="margin-top:9px">HBM4E</h4>
+          <p style="font-size:13px">已开始向多家客户送样。基于 <b>1-gamma EUV DRAM</b>，采用 <b>32Gb 裸片</b>（较 HBM4 的 24Gb 提高 33%）；采用先进晶圆代工逻辑工艺的基础晶粒；引脚速率最高 <b>16Gbps</b>，比 HBM4 高 45% 以上。</p>
+          <p style="font-size:13px;margin-bottom:0">2028 年规划的 AI 加速器中，每个加速器将使用更多 HBM4E 单元。</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-red">开发中</span>
+          <h4 style="margin-top:9px">HBM5</h4>
+          <p style="font-size:13px">基于 <b>1-delta DRAM</b> 技术开发中。公司今天还宣布与一家大客户启动<b>首个定制 HBM5 项目</b>。</p>
+          <p style="font-size:13px;margin-bottom:0">交换比预计超过 5:1，继续推高晶圆消耗。</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-ink">定制化</span>
+          <h4 style="margin-top:9px">Custom HBM / NVHBM</h4>
+          <p style="font-size:13px">定制 HBM 将美光专有与客户专有 IP 集成在先进逻辑工艺基础晶粒上，带来系统级性能提升，并为美光创造<b>更高毛利</b>机会。</p>
+          <p style="font-size:13px;margin-bottom:0">与英伟达合作的 <b>NVHBM</b> 是业界首个定制 HBM4E 实现方案，开发顺利推进。</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card reveal">
+          <span class="k">3D 集成 · 下一站</span>
+          <h4>vHBM 与 vEIM</h4>
+          <p style="font-size:13.5px"><b>vHBM（垂直 HBM）</b>：采用 3D 集成，将内存直接堆叠在处理器上，以更低功耗提供高得多的带宽。美光预计交换比在未来几代 HBM 与 vHBM 上将继续上升。</p>
+          <p style="font-size:13.5px;margin-bottom:0"><b>vEIM（垂直边缘推理内存）</b>：面向机器人和车辆等功耗受限的边缘设备，为实时 AI 推理以低功耗提供高带宽。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">定制 HBM 的壁垒</span>
+          <h4>数年协同工程，不是标准品</h4>
+          <p style="font-size:13.5px">定制 HBM 需要强大的技术领导力，以及与客户多个工程团队<b>历时数年的紧密协同工程</b>。这些项目深化客户关系、提供差异化系统性能，并带来更高毛利机会。</p>
+          <p style="font-size:13.5px;margin-bottom:0">美光称，来自每一家 HBM 客户的增量需求都在增加；增量 HBM 的价格<b>高于已为 2027 年签约的价格</b>。</p>
+        </div>
+      </div>
+
+      <div class="subhead">DRAM 与 NAND 制程：技术领先是“量”的另一面</div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="tag tag-teal">DRAM</span>
+          <h4 style="margin-top:9px">1-gamma 已是主力，1-delta 2027H2 爬坡</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px">
+            <li><b>1-gamma</b> 进入大批量生产一年多，目前占美光 DRAM 比特产出的 <b>三分之二以上</b>。</li>
+            <li><b>1-delta</b> 节点预计 <b>2027 年下半年</b>开始爬坡；公司计划在 1-delta 提高 EUV 采用率。</li>
+            <li>与 ASML 深化长期合作，确保 DUV 和 EUV 系统供应<b>直至本十年末</b>，并为锁定 EUV 产能支付预付款。</li>
+            <li>美光称正处于“历史上最强的技术和产品地位”。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-gold">NAND</span>
+          <h4 style="margin-top:9px">G9 占半壁，G11 目标密度翻倍</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px">
+            <li><b>276 层 G9</b> 已占 NAND 比特出货量的 <b>一半以上</b>，并占数据中心 NAND 比特的<b>近三分之二</b>。</li>
+            <li><b>G11</b> 采用晶圆对晶圆键合，层数<b>超过 400 层</b>，目标位密度达到 G9 的<b>约两倍</b>，预计 <b>2027 年下半年</b>开始爬坡。</li>
+            <li>数据中心 SSD 收入接近 <b>130 亿美元</b>、环比 +约 30%，占 NAND 收入 <b>四分之三以上</b>。</li>
+            <li>“温数据”与 <b>KV Cache 卸载</b>趋势将推动企业级 SSD 长期需求。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout teal reveal">
+        <div class="k">CFO 披露的内部 AI 账本</div>
+        <p><b>超过 95% 的员工使用生成式 AI，三分之二使用智能体能力。</b>制造环节将 60 多万个设备传感器的数据与智能体 AI、工厂仿真结合，能在<b>数分钟而非数天</b>内找到瓶颈和根本原因，从现有产能中榨出更多产出。FY26 在 AI 上的投入获得了<b>超过 10 倍</b>的回报，主要来自制造良率和产出提升。</p>
+        <p>产品开发端：初始代码几乎全部由 AI 生成，AI 也在加速芯片设计与 SSD 开发；ASIC 和 SSD 项目已体现<b>数月进度提前</b>，整个产品组合有望实现最高 <b>2 倍</b>的产品设计周期提速。公司预计 FY27 的 AI 投入将<b>成倍增长</b>并带来强劲回报。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 终端市场 ================= -->
+  <section class="section" id="s06">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">06</span>
+        <div>
+          <h2>终端市场：数据中心在狂奔，消费电子在收缩</h2>
+          <p>服务器出货量连续两年高十几个百分点增长，单机 DRAM/NAND 容量强劲提升；PC 与手机出货量下滑，且恢复要等到 2027 年下半年。物理 AI 是更远的期权，苹果是已经落地的长约。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="k">数据中心 · 核心引擎</span>
+          <h4>服务器出货 +高十几个百分点，单机容量强劲增长</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px">
+            <li>2026、2027 两个日历年，预计服务器出货量同比均增长<b>高十几个百分点</b>；DRAM 与 NAND 单机容量也将强劲增长。</li>
+            <li>AI 模型演进、<b>更长的上下文窗口</b>、<b>智能体 AI</b>，推动更大内存与存储容量和性能需求。</li>
+            <li>2027、2028 年行业<b>数据中心 DRAM 需求预测均高于此前估计</b>；NAND 数据中心需求到 2028 年<b>大致不变</b>。公司上调数据中心 DRAM 需求预测，因<b>长约客户仍在追加 2028 年的内存订单</b>；客户对 2028 年 DRAM 增量供给的需求进一步增加。</li>
+            <li>行业数据中心 NAND 比特出货量 2026 年预计同比增长<b>近一倍</b>，美光正在该市场获得份额。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="k">物理 AI · 长期期权</span>
+          <h4>2030 年机器人市场每年数百万台</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px">
+            <li>客户预计到 <b>2030 日历年</b>，人形机器人和先进工业机器人市场每年将达到<b>数百万台</b>。</li>
+            <li>高端人形机器人平台需要 <b>超过 100GB 的 DRAM 和数 TB 的存储</b>。</li>
+            <li>真实世界环境复杂、传感器数据丰富、安全与响应速度要求超低延迟推理——为 <b>vEIM</b> 等高价值产品创造机会。</li>
+            <li>美光与领先的先进工业和机器人客户保持密切合作，称凭技术与路线图“完全有能力把握机器人领域机遇”。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel reveal" style="margin-top:16px">
+        <div class="panel-head">
+          <h4>消费电子出货量：2026–2027 连续两年下滑</h4>
+          <span class="tag tag-ink">同比增速 · 区间中值示意</span>
+        </div>
+        <p class="cap">0 在右侧，向左为下滑。PC 2026/2027 均为“低双位数下滑”；手机 2026 为“高十几个百分点下滑”（弱于此前预期），2027 为“中个位数下滑”。</p>
+        <div class="negchart" role="img" aria-label="消费电子出货量同比：PC 2026 年低双位数下滑，2027 年低双位数下滑；手机 2026 年高十几个百分点下滑，2027 年中个位数下滑">
+          <div class="nrow"><span class="nname">PC · 2026</span><div class="ntrack"><div class="nbar" style="width:60%"></div></div><span class="nval">低双位数</span></div>
+          <div class="nrow"><span class="nname">PC · 2027</span><div class="ntrack"><div class="nbar" style="width:60%"></div></div><span class="nval">低双位数</span></div>
+          <div class="nrow"><span class="nname">智能手机 · 2026</span><div class="ntrack"><div class="nbar" style="width:90%"></div></div><span class="nval">高十几个点</span></div>
+          <div class="nrow"><span class="nname">智能手机 · 2027</span><div class="ntrack"><div class="nbar" style="width:25%"></div></div><span class="nval">中个位数</span></div>
+          <div class="naxis"><span></span><span>−20% ← 0</span><span>同比</span></div>
+        </div>
+        <p class="cap" style="margin:12px 0 0">海豚君口径：2026 年手机出货量下降近两成、PC 下降一成多；2027 年手机再降中个位数、PC 再降一成多。公司预计两个市场都要到 <b>2027 年下半年</b>才恢复出货量增长。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="tag tag-ink">PC</span>
+          <h4 style="margin-top:9px">AI 工作站是结构性亮点</h4>
+          <p style="font-size:13.5px">新一代 AI 工作站是新兴增长机会：LP 内存容量最高达 <b>192GB</b>，是普通 PC 的最多 <b>16 倍</b>。美光已在<b>每一家一线 AI 工作站 OEM</b> 的这类系统上获得内存或存储的设计导入。</p>
+          <p style="font-size:13.5px;margin-bottom:0">这类系统要求业界领先的性能和能效——正好是美光高端产品线的定位。</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag tag-ink">智能手机</span>
+          <h4 style="margin-top:9px">偏重高端，退出手机 NAND</h4>
+          <p style="font-size:13.5px">美光<b>偏重高端智能手机</b>，其需求更具韧性；领先优势可实现客户看重的同类最佳<b>边缘 AI 性能与能效</b>。</p>
+          <p style="font-size:13.5px;margin-bottom:0">公司已退出面向智能手机的 NAND 业务，把更多 3D NAND 产能转向数据中心 SSD，同时保留 <b>LPDDR5X、LPDDR6</b> 等移动 DRAM 产品。移动 NAND 目前占比极小。</p>
+        </div>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">海豚君的质疑 · 消费复苏的另一面</div>
+        <p>公司一边预计 <b>2027 年下半年消费电子恢复增长</b>，一边只给 NAND “与 2026 年相当”的供需判断——海豚君认为这本身存在矛盾：如果只有 NAND 降价、DRAM 不降，消费电子其实很难真正回暖。给出 PC 和手机这样的指引，<b>隐含着公司对 DRAM 的实际供需预期，并没有明面上说得那么坚挺</b>。</p>
+        <p>更值得警惕的是：若没有爆款新品拉动，终端需求恢复可能更多依赖<b>存储降价后带动的补库</b>，而不是终端销量主动增长。手机和 PC 如果在 2027 年下半年恢复增长，反而增加了市场对<b>存储价格拐点提前到来</b>的担忧。</p>
+      </div>
+
+      <div class="subhead">苹果：85 亿美元承诺，美国本土首次生产 LPDDR5X</div>
+      <div class="card reveal">
+        <div class="grid-2" style="gap:24px">
+          <div>
+            <span class="tag tag-teal">战略协议</span>
+            <h4 style="margin-top:9px">为苹果自研 5G 基带开发内存解决方案</h4>
+            <p style="font-size:13.5px">美光宣布与苹果达成一系列战略协议，深化长期合作。核心是开发一款集成到<b>苹果自研 5G 蜂窝调制解调器</b>的内存解决方案，涉及约 <b>85 亿美元直接财务承诺</b>，用于从美光<b>弗吉尼亚州马纳萨斯（Manassas）工厂</b>采购内存产品。</p>
+            <p style="font-size:13.5px;margin-bottom:0">该方案基于美光 <b>1-alpha</b> 工艺技术，标志着 <b>LPDDR5X 首次在美国生产</b>，预计 <b>2028 年</b>开始量产。</p>
+          </div>
+          <div>
+            <div class="grid-2" style="gap:10px">
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">直接财务承诺</div><div class="mono" style="font-size:24px;font-weight:700">≈$85 亿</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">量产时间</div><div class="mono" style="font-size:24px;font-weight:700">2028 年</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">制造地点</div><div class="mono" style="font-size:17px;font-weight:700">弗吉尼亚 · 马纳萨斯</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">技术节点</div><div class="mono" style="font-size:24px;font-weight:700">1-alpha</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 供需与长约 ================= -->
+  <section class="section" id="s07">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">07</span>
+        <div>
+          <h2>供需、长约与市场展望：紧，但“紧”的成色在变</h2>
+          <p>管理层维持“2027/2028 需求超过供给”的判断，但把 NAND 从“更紧”下调为“与 2026 年相当”。长约锁定了 2028 年约一半的产量，却没有锁定当前的高价——这是市场最深的不安。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="table-wrap reveal" style="margin-top:0">
+          <table style="min-width:420px">
+            <thead>
+              <tr><th>市场</th><th>2027 年判断</th><th>2028 年判断</th><th>较上季度变化</th></tr>
+            </thead>
+            <tbody>
+              <tr class="hlrow">
+                <td><b>DRAM</b></td>
+                <td>比 2026 年<b>更紧张</b></td>
+                <td>比 2026 年<b>更紧张</b></td>
+                <td><span class="tag tag-red">维持</span></td>
+              </tr>
+              <tr>
+                <td><b>NAND</b></td>
+                <td>与 2026 年<b>大致相当</b></td>
+                <td>与 2026 年<b>大致相当</b></td>
+                <td><span class="tag tag-gold">下调</span></td>
+              </tr>
+            </tbody>
+            <caption>上季度公司判断“两者都将进一步趋紧”；本季度 NAND 预期下调一档。2027/2028 客户需求均高于公司可用供给。</caption>
+          </table>
+        </div>
+        <div class="card reveal">
+          <span class="k">需求端的三重拖累</span>
+          <h4>出口许可、数据中心监管与融资、消费疲软</h4>
+          <p style="font-size:13.5px">公司明确承认，这些因素已影响需求展望，预计合计使 <b>2027、2028 年行业需求减少个位数百分比</b>（按位元与产量计的行业总 TAM），其中 <b>NAND 受影响更大</b>。</p>
+          <p style="font-size:13.5px;margin-bottom:0">但 DRAM 依然极度紧张。PC 至少仍需 16GB、手机至少需要 12GB，容量需求更缺乏弹性。东南亚客户与部分 Neo Cloud 需求受影响，<b>大型数据中心客户的增量足以抵消</b>。</p>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h4>行业位元出货量增速：2026–2028</h4>
+          <div class="legend"><span><i class="sw-teal"></i>DRAM</span><span><i class="sw-gold"></i>NAND</span></div>
+        </div>
+        <p class="cap">横轴 0–32%，刻度 10 / 20 / 30。原文为定性区间（“20% 以上高位”“20% 出头”“20% 出头至中段”），条形位置为区间示意。</p>
+        <div class="ranges" role="img" aria-label="行业位元出货量增速区间：DRAM 2026 年 20% 以上高位，2027 和 2028 年 20% 出头；NAND 2026 年 20% 出头，2027 和 2028 年 20% 出头至中段">
+          <div class="rrow"><span class="rlab2">DRAM<small>2026</small></span><div class="rtrack"><div class="rbar2" style="left:84.4%;width:6.3%"></div></div><span class="rval2"><b>20% 以上高位区间</b>（上调）</span></div>
+          <div class="rrow"><span class="rlab2">DRAM<small>2027</small></span><div class="rtrack"><div class="rbar2" style="left:65.6%;width:6.3%"></div></div><span class="rval2"><b>20% 出头</b>；美光与行业大致相当</span></div>
+          <div class="rrow"><span class="rlab2">DRAM<small>2028</small></span><div class="rtrack"><div class="rbar2" style="left:65.6%;width:6.3%"></div></div><span class="rval2"><b>20% 出头</b></span></div>
+          <div class="rrow nand"><span class="rlab2">NAND<small>2026</small></span><div class="rtrack"><div class="rbar2" style="left:65.6%;width:6.3%"></div></div><span class="rval2"><b>20% 出头</b></span></div>
+          <div class="rrow nand"><span class="rlab2">NAND<small>2027</small></span><div class="rtrack"><div class="rbar2" style="left:65.6%;width:12.5%"></div></div><span class="rval2"><b>20% 出头至中段</b>；低于 2028；美光低于行业</span></div>
+          <div class="rrow nand"><span class="rlab2">NAND<small>2028</small></span><div class="rtrack"><div class="rbar2" style="left:65.6%;width:12.5%"></div></div><span class="rval2"><b>20% 出头至中段</b>；增速高于 2027</span></div>
+        </div>
+        <p class="cap" style="margin:14px 0 0">2026 年 DRAM 行业位元增速由“20% 出头”上调至“20% 以上高位区间”；美光预计 2027 年 DRAM 位元增速与行业大致相当，NAND 位元增速<b>低于行业</b>。2026 日历年 DRAM + NAND 行业总营收约 <b>1 万亿美元</b>，占半导体行业收入 50% 以上。</p>
+      </div>
+
+      <div class="callout teal reveal">
+        <div class="k">供给端为什么“提不上来”</div>
+        <p>① 制程节点转换带来的位元增长放缓；② HBM 占比上升；③ 交换比不断提高；④ 行业严重缺少洁净室空间（HBM 增长是主因）；⑤ 新洁净室从投用到满产需要数个季度；⑥ 设备交付周期拉长，部分封装材料供应趋紧。<b>“展望未来，我们看不到供应何时能赶上需求。”</b></p>
+      </div>
+
+      <div class="subhead">长约（SCA）：29 份协议、1,720 亿 RPO、80% / 50% 覆盖</div>
+      <div class="panel reveal">
+        <div class="grid-2" style="gap:30px;align-items:center">
+          <div>
+            <div class="grid-2" style="gap:10px">
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">长期战略客户协议</div><div class="mono" style="font-size:26px;font-weight:700">29 份</div><div class="muted" style="font-size:11px">上季度末 19 份；9 月电话会 26 份</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">剩余履约义务 RPO</div><div class="mono" style="font-size:26px;font-weight:700">1,720 亿</div><div class="muted" style="font-size:11px">此前约 1,500 亿；按最低价计</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">累计财务承诺</div><div class="mono" style="font-size:26px;font-weight:700">410 亿</div><div class="muted" style="font-size:11px">绝大部分为现金押金</div></div>
+              <div style="background:rgba(21,25,28,.03);border-radius:10px;padding:14px 16px"><div class="muted" style="font-size:11px">中国客户长约</div><div class="mono" style="font-size:26px;font-weight:700">无</div><div class="muted" style="font-size:11px">中国区收入占比：FY27 个位数 vs FY26 两位数</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="rings">
+              <div class="ring-wrap" role="img" aria-label="FY27 约 80% 的产量已有合同覆盖">
+                <div class="ring" style="--p:80"></div>
+                <div class="ring-txt"><b>80%</b><span>FY27 产量<br>已有合同覆盖</span></div>
+              </div>
+              <div class="ring-wrap" role="img" aria-label="FY28 约一半的产量已有合同覆盖">
+                <div class="ring teal" style="--p:50"></div>
+                <div class="ring-txt"><b>≈50%</b><span>FY28 产量<br>已有合同覆盖</span></div>
+              </div>
+            </div>
+            <p class="cap" style="text-align:center;margin:12px 0 0">SCA 为多年期、照付不议，可按年延期；已有多家客户将协议延长至 <b>2030 日历年之后</b>。</p>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:14px 0 0">RPO 反映的是定价框架已确定的 SCA 在<b>最低价格</b>下的承诺量，本质上较为保守；公司预计协议期限内营收将<b>大幅超过</b>相应 RPO。新签 SCA 的<b>价格下限与上限均有所提高</b>，目前市场价已高于长约上限。</p>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">海豚君的拆解 · 长约不是“高价保险”</div>
+        <p><b>能提供一定价格保护，但并非锁定当前高价。</b>目前市场价已高于长约上限；若现货和合约价格转跌，长约价格也可能向下限靠拢。SCA 锁定的主要是<b>采购量和价格下限</b>，并不保证客户一定提足所有增量需求；若云厂商融资收紧，追加订单和高于价格下限的部分仍可能受到影响。</p>
+        <p>客户结构上：东南亚客户和新云（Neo Cloud）需求承压，但大型数据中心客户的增量足以抵消。美光<b>没有与中国客户签订长约</b>，FY27 中国区收入占比已降至个位数（FY26 为两位数）；客户累计付款承诺 410 亿美元，其中大部分为现金订金，<b>违约成本较高</b>。后续需关注新云融资状况，以及长约客户是否按约提货。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 产能与全球布局 ================= -->
+  <section class="section" id="s08">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">08</span>
+        <div>
+          <h2>产能与全球布局：500 亿资本开支，买的是 2028 年之后的供给</h2>
+          <p>爱达荷 ID1 明年年中出片、ID2 2028 年底洁净室就绪、纽约首座晶圆厂 2030 年出片、马西先进封装 2031 年投产——今天的资本开支，短期不会变成明天的供给，但决定了下一轮周期的成本曲线。</p>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head"><h4>产能与产品里程碑时间轴</h4><span class="tag tag-ink">2026 → 2031</span></div>
+        <p class="cap">时间点为公司口径；新晶圆厂在首批产出后仍需数个季度爬坡，才逐步有实质贡献。</p>
+        <div class="timeline">
+          <div class="tl">
+            <div class="yr">2026 Q4 · FY27 Q1</div>
+            <h5>资本开支高峰的起点</h5>
+            <p>净资本开支 117.3 亿；FY27 H1 约 240 亿；全年接近 500 亿；近一半投向厂房建设。</p>
+          </div>
+          <div class="tl">
+            <div class="yr">2027</div>
+            <h5>产品切换 + ID1 出片</h5>
+            <p>1 月 1 日 HBM 新价格生效；年初 HBM4 比特出货超过 HBM3E；年中 ID1 首批晶圆；H2 1-delta、G11 开始爬坡。</p>
+          </div>
+          <div class="tl">
+            <div class="yr">2028</div>
+            <h5>美国封装与苹果量产</h5>
+            <p>Wolfspeed 马西洁净室开始提供先进封装能力；苹果 LPDDR5X 在弗吉尼亚量产；ID2 洁净室下半年末就绪。</p>
+          </div>
+          <div class="tl">
+            <div class="yr">2030</div>
+            <h5>纽约首座晶圆厂出片</h5>
+            <p>纽约州首座晶圆厂预计 2030 日历年实现首批晶圆产出。</p>
+          </div>
+          <div class="tl">
+            <div class="yr">2031</div>
+            <h5>马西先进封装投产</h5>
+            <p>250 亿美元先进封装厂预计 2031 年前后投产，支持 HBM、vHBM 与嵌入式业务。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>项目</th><th>投资 / 规模</th><th>时间</th><th>内容与意义</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>爱达荷 ID1</b></td>
+              <td>—</td>
+              <td class="num">2027 年中<br>首批晶圆</td>
+              <td>已举行首台设备搬入；之后产品需通过客户认证，爬坡将在 2027 年持续数个季度。</td>
+            </tr>
+            <tr>
+              <td><b>爱达荷 ID2</b></td>
+              <td>—</td>
+              <td class="num">2028 年下半年末<br>洁净室就绪</td>
+              <td>时间更靠后，同样需要数个季度爬坡；设备配置以 SCA 合同需求为依据。</td>
+            </tr>
+            <tr>
+              <td><b>纽约首座晶圆厂</b></td>
+              <td>—</td>
+              <td class="num">2030<br>首批晶圆</td>
+              <td>与马西封装厂共同构成纽约先进半导体产业集群。</td>
+            </tr>
+            <tr class="hlrow">
+              <td><b>纽约马西先进封装厂</b></td>
+              <td class="num">250 亿美元<br>3,000 直接岗位<br>1.5 万间接/社区岗位</td>
+              <td class="num">2031 年前后<br>投产</td>
+              <td>承担 <b>HBM、vHBM、vEIM</b> 及嵌入式业务的生产；是在此前 2,500 亿美元美国制造与研发投资之外的<b>追加投资</b>。</td>
+            </tr>
+            <tr>
+              <td><b>Wolfspeed 马西洁净室租赁</b></td>
+              <td>—</td>
+              <td class="num">2028 年起<br>提供封装能力</td>
+              <td>租赁与美光厂址直接相邻的部分现有洁净室，为美国本土先进封装提供一条<b>快速且具成本效益</b>的路径，加快封装开发与送样。</td>
+            </tr>
+          </tbody>
+          <caption>此外：2025 年 5 月，作为与美国政府《芯片法案》协议的一部分，美光宣布把存储先进封装制造引入美国。新加坡、日本、中国台湾、印度的制造项目均按此前计划推进。</caption>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card reveal">
+          <span class="k">2,500 亿美元</span>
+          <h4>美国制造与研发的“底座”</h4>
+          <p style="font-size:13px;margin-bottom:0">美光此前已宣布未来在美国半导体制造和研发领域投资约 <b>2,500 亿美元</b>，称已是同类中规模最大；马西封装厂 250 亿美元是在此之上的追加。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">7 亿美元</span>
+          <h4>社区投资与雇主品牌</h4>
+          <p style="font-size:13px;margin-bottom:0">包括马西公告在内，美光计划在设有制造业务的社区投资约 <b>7 亿美元</b>，用于劳动力培养、儿童托育、儿童投资账户、STEM 教育、住房和交通。公司获美国商会基金会 <b>2026 年度最佳企业公民奖</b>。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">ASML · 设备锁定</span>
+          <h4>DUV / EUV 供应至本十年末</h4>
+          <p style="font-size:13px;margin-bottom:0">深化与 ASML 的长期合作，确保 DUV 和 EUV 系统供应至本十年末，包括<b>为锁定 EUV 产能支付预付款</b>；支持 1-delta 节点提高 EUV 采用率的计划。</p>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:16px">
+        <span class="k">竞争格局 · 三巨头都在扩产，但新增供给无法立刻落地</span>
+        <h4>三星与 SK 海力士：同样的扩产，同样的约束</h4>
+        <p style="font-size:13.5px">三星电子和 SK 海力士同样在扩大先进存储产能。<b>SK 海力士</b>凭借 HBM 业务保持市场领先，持续推进 HBM4 及后续产品，并加大先进封装和新一代 DRAM 投入；<b>三星</b>则在推进 HBM 产品升级和相关产能建设，试图提高在 AI 服务器存储市场的竞争力。</p>
+        <p style="font-size:13.5px;margin-bottom:0">三家厂商都面临相似的问题：HBM 制造复杂度越来越高，先进封装占用更多资源，设备和材料交付周期也在拉长。<b>即使资本支出持续增加，新增供应也难以立即转化为可销售产品。</b></p>
+      </div>
+
+      <div class="callout gold reveal">
+        <div class="k">供给约束的另一面</div>
+        <p>全行业强劲需求正在拉长设备交付周期，封装环节若干原材料供应趋紧；团队与供应商合作应对，包括为扩大制造产能而对供应链进行投资。公司强调，设备投资将保持灵活，<b>以 SCA 锁定的客户需求作为决定设备产能扩张节奏的重要依据</b>，避免单纯追求产能规模；新晶圆厂在首批产出后通常需要数个季度才逐步变得有实质贡献。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 09 电话会问答 ================= -->
+  <section class="section" id="s09">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">09</span>
+        <div>
+          <h2>电话会问答全记录：七个问题，管理层把话说到了哪一步</h2>
+          <p>电话会由投资者关系与战略财务副总裁 Satya Kumar 主持，董事长兼 CEO Sanjay Mehrotra 与 CFO Mark Murphy 主讲；财务讨论以非 GAAP 为基础，GAAP 与非 GAAP 调节表可在美光官网查阅。以下按提问顺序整理，保留所有关键数字、限定语与措辞。</p>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q1</span>
+          <div>
+            <div class="qa-who">Timothy Arcuri · 瑞银证券（UBS）</div>
+            <div class="qa-q">近期的出口管制、监管与融资消息，对 NAND 和 DRAM 的影响有何不同？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">管理层回应</span>
+          <ul>
+            <li>出口管制和许可要求确实带来了一些影响，是近期需求受到冲击的部分原因，<b>对 NAND 的影响大于 DRAM</b>。其他因素包括数据中心监管与融资，以及消费端疲软。</li>
+            <li>NAND 的价格弹性往往更大，消费端需求和总出货量也都有所下降。DRAM 方面，总容量需求更缺乏弹性——<b>PC 中至少仍需 16GB，手机中现在也至少需要 12GB</b>。</li>
+            <li>虽然这些因素带来较明显影响，但 DRAM 依然极度紧张，NAND 受到一定影响；展望 2027 和 2028 年，<b>DRAM 和 NAND 行业都依然紧张</b>：DRAM 比 2026 年更紧张，NAND 与 2026 年一样紧张。</li>
+            <li>在数据中心驱动下，DRAM 和 NAND 总体需求持续增长。<b>市场价格甚至高于 SCA 中的价格上限</b>；客户目前正在要求获得更多的 DRAM 和 HBM 供应；新签 SCA 具有更高的价格下限和上限。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q2</span>
+          <div>
+            <div class="qa-who">Joseph Moore · 摩根士丹利（Morgan Stanley）</div>
+            <div class="qa-q">NAND 消费端疲软而数据中心强劲，这种局面会如何演变？数据中心是否会从 PC 抽走足够多的供应？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">管理层回应</span>
+          <ul>
+            <li>随着消费市场下滑，NAND 方面已把原本面向<b>客户端 SSD 的部分供应转向数据中心 SSD</b>。调整在产晶圆的供应需要几个季度，这也在影响部分 NAND 出货。</li>
+            <li>在 2026 年下半年和 2027 年上半年消费市场大幅下滑之后，预计 <b>2027 年下半年 PC 和智能手机销量反弹</b>——这就是 2027 年行业需求超过供应的原因。</li>
+            <li>美光对消费市场依赖较低：数据中心 SSD 地位强势；<b>移动 NAND 目前占比极小</b>；消费市场敞口主要是客户端 SSD；FY27 数据中心在业务中的占比将继续高于 FY26。</li>
+            <li>消费端部分细分领域<b>库存较高，尤其是 NAND</b>；美光自身更面向整体需求中的高端部分，处于有利位置。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q3</span>
+          <div>
+            <div class="qa-who">Vivek Arya · 美国银行证券（BofA Securities）</div>
+            <div class="qa-q">Q2 指引是否已计入出口管制逆风的全部影响？HBM4 的价格重置是一次性发生，还是明年分阶段体现？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">管理层回应</span>
+          <ul>
+            <li><b>HBM 价格会在 2027 年 1 月 1 日重置。</b>2027 年价格显著高于 2026 年，而 2026 年价格是在 2025 年底谈定的。2027 年 HBM 已全部售罄，价格和数量均已锁定。</li>
+            <li>HBM 在 2027 年当然会强劲增长；HBM 的竞标需求远超标准 DRAM 需求，预计 <b>2027 年 HBM TAM 将同比增长至三倍</b>。除“显著高于 2026 年”外，不披露具体价格细节。</li>
+            <li>出口管制、融资、数据中心监管、消费市场等因素综合来看，预计 2027 和 2028 年对需求的影响，将在行业总 TAM（按位元和产量计）的<b>个位数百分比范围内</b>。</li>
+            <li>NAND 涉及消费端的部分近期影响更大，DRAM 依然紧张。实际上，尽管存在这些因素，<b>对 DRAM 需求的展望比之前更强</b>；NAND 需求与先前预期大致相同。公司已把这些因素及任何近期影响纳入展望，并将继续密切关注。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q4</span>
+          <div>
+            <div class="qa-who">Ben Reitzes · Melius Research</div>
+            <div class="qa-q">87% 的利润率可持续吗？内部使用 AI 是否意味着利润率更具持续性？定制 HBM 的更高毛利如何影响判断？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">CFO Mark Murphy 回应</span>
+          <ul>
+            <li>Q1 表现超出预期，<b>主要由价格驱动，尤其是 NAND</b>。Q2 预计合并口径价格继续为正；DRAM 比 NAND 更紧，NAND 受影响更明显。</li>
+            <li>Q2 预计价格上涨<b>基本被成本上升抵消</b>：激励性薪酬、更高的材料成本、启动成本。再次给出 87% 的指引，<b>这将是第三个处于 87% 的季度</b>；Q2 之后，FY27 剩余时间利润率预计保持在相近水平。不给出具体指引。</li>
+            <li>Q2 细节：<b>DRAM 位元出货量预计增长，NAND 位元出货量预计环比下降</b>。</li>
+            <li>AI 已在公司内部广泛部署：使用多种模型，员工可以用上最强模型，也有成本更有竞争力的模型，各职能部门都在使用。公司认为自身使用程度高于一般公司。</li>
+            <li>随着推动更多、更高价值的用例，预计未来 token 成本会增加。过去 18 个月对 token 成本已有很清晰了解；可按员工看到这项成本，有技术手段优化、管理和控制，并引向价值最高的用例。</li>
+            <li>“我们能让员工处理更多问题，而不是增加人手来制造更多问题。”对 AI 的使用非常有纪律，今后的支出也会非常有纪律；根据经验，回报很高。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q5</span>
+          <div>
+            <div class="qa-who">Krish Sankar · TD Cowen</div>
+            <div class="qa-q">晶圆厂目前满载，如果需求放缓，放慢节奏有多容易？ID1 和 ID2 在各阶段的每月投片量如何随需求考虑？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">CEO Sanjay Mehrotra 回应</span>
+          <ul>
+            <li>美光在管理供应方面非常有纪律。2027 和 2028 年 DRAM 和 NAND 需求都超过供应，且比 2026 年更紧张；<b>展望未来，看不到供应何时能赶上需求</b>。</li>
+            <li>调节杠杆：首先是 <b>SCA</b>——公司过去从未拥有像现在这样跨越多年的可见性；此外可以管理资本开支、晶圆厂技术转换节奏、产品组合，以及与设备供应商协调设备到货时间。公司始终关注并核实客户需求预测，设备投资计划与客户需求前景高度一致。</li>
+            <li>FY27 <b>近一半资本开支与厂房建设相关</b>，而建设类资本开支不会对近期供应产生贡献。建设必要时也可以调节，但建设迫切、洁净室建设同样迫切，尤其考虑到 HBM 需求。</li>
+            <li>HBM 不仅 2027 年售罄，而且来自<b>每一家 HBM 客户</b>都收到了增加供应的需求；HBM5 及更远路线图的交换比会超过 5。洁净室就绪后如何配置设备，始终以合同约定需求为依据；HBM 的任何增量，价格都高于已为 2027 年签约的价格。</li>
+            <li>ID1 将在 <b>2027 年年中</b>实现首批产出，之后产品需通过客户认证，爬坡在 2027 年持续数个季度；ID2 洁净室预计 <b>2028 年下半年末</b>具备条件，时间更靠后，同样需要数个季度爬坡。所有晶圆厂都是随时间逐步爬坡，决策始终考虑 SCA 及其他需求前景确定的客户合同需求。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q6</span>
+          <div>
+            <div class="qa-who">Srini Pajjuri · 加拿大皇家银行（RBC）</div>
+            <div class="qa-q">2026 年 DRAM 供应增长是 20% 高位，2027 年指引却是 20% 出头——新增晶圆和资本开支都在增加，为什么 2027 年反而更低？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">CEO Sanjay Mehrotra 回应</span>
+          <ul>
+            <li>需要明确并重申：2027 和 2028 年供应都受到限制，<b>看不到供应何时能赶上需求</b>。整体都是供应受限。</li>
+            <li>即使新洁净室开始投入使用，也要经过几个季度才能达到完全产出，是逐步爬坡的；行业<b>严重缺少洁净室空间</b>，这正是造成短缺的原因。缺洁净室空间是因为 HBM 的增长——HBM 在所有客户中都增长很快，需求还在持续上升，客户对 2027 和 2028 年的 HBM 需求不断上调。</li>
+            <li>FY27 <b>80% 的出货量</b>已通过 SCA、年度客户合同及其他合同承诺确定；FY28 情况类似，<b>约一半的出货量</b>已通过 SCA 和其他承诺签约。</li>
+            <li>需求远高于供应。HBM 交换比是因素之一：2027 年初 HBM4 将超过 HBM3E，交换比更高；HBM4E 于 2027 年开始、次年爬坡，后续产品交换比还会更高。此外还有节点迁移带来的位元增长下降，以及洁净室建设本身需要时间。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <div class="qa-head">
+          <span class="qa-num">Q7</span>
+          <div>
+            <div class="qa-who">Melissa Weathers · 德意志银行（Deutsche Bank）</div>
+            <div class="qa-q">股票回购的限制似乎解除了。如何考虑资本配置，以及未来一两年的回购计划？</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <span class="pill">CFO Mark Murphy 回应（含 CEO 补充）</span>
+          <ul>
+            <li>本季度创造了 <b>365 亿美元</b>自由现金流，高于此前的 330 亿美元；根据指引，Q2 自由现金流将显著增长。公司正在逐步偿还剩余债务，需要继续偿还的部分已不多。</li>
+            <li>Q1 拥有 <b>1,190 亿美元现金</b>，已达到目标现金水平；公司有资本回报的意愿和能力。10 月获得董事会授权，之后又增加，<b>授权总额 710 亿美元</b>；已回购 190 亿美元。</li>
+            <li>截至当天，以平均每股 <b>765 美元</b>回购了 <b>2,500 万股</b>，细节将体现在 10-Q 中。公司致力于在一段时间内返还认为多余的现金；除固定股息外，不披露回购速率和节奏；意图主要通过择机回购进行资本回报。</li>
+            <li>CEO 补充：尽管来自<b>东南亚和部分 Neo Cloud</b> 的需求受到影响，但来自其他大型数据中心客户的更高需求已足以抵消。HBM 在 2027 和 2028 年持续收到增量需求；对 HBM 的位元需求预测以及行业 HBM TAM 在 2027 和 2028 年也都高于此前预期。</li>
+            <li>总体而言，2027 和 2028 年 DRAM 环境都将持续非常紧张，比 2026 年更紧张；美光在努力提升供应，但很难快速提升。公司对需求持续性和财务表现持续性保持高度信心。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        “随着 AI 向超级智能迈进，内存和存储对于释放 AI 的全部潜力正变得愈发关键，这为美光创造了历史上最具吸引力的机遇。”
+        <cite>— Sanjay Mehrotra，董事长兼首席执行官，电话会总结发言</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10 海豚君观点 ================= -->
+  <section class="section" id="s10">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">10</span>
+        <div>
+          <h2>海豚君观点：涨价见顶信号已经出现</h2>
+          <p>以下为海豚研究的买方视角分析，与前面管理层口径区分呈现。核心判断：当期业绩不是问题，2028 年的价格与估值才是。</p>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        “市场真正担心的不是美光当期业绩，而是 2028 年存储价格是否会大幅回落。”
+        <cite>— 海豚研究</cite>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="k">整体判断</span>
+          <h4>超预期幅度收窄，涨价拉动减弱</h4>
+          <p style="font-size:13.5px">本季收入和毛利率均好于市场预期，但<b>业绩超预期幅度继续收窄</b>。收入增长主要由涨价推动，出货量贡献有限；毛利率已基本走平，公司预计未来几个季度维持在约 87%。下季度指引也显示，<b>涨价对毛利率的拉动明显减弱，存储涨价周期可能已接近顶部</b>。</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">长期供需</span>
+          <h4>NAND 预期下调一档，DRAM 仍紧</h4>
+          <p style="font-size:13.5px">管理层认为 DRAM 未来两年将比 2026 年更紧，但 <b>NAND 仅与 2026 年持平</b>——闪存的供需预期较上季度下调了一档。</p>
+          <p style="font-size:13.5px;margin-bottom:0">更值得注意的是，管理层预计手机和 PC 要到 <b>2027 年下半年</b>才恢复增长。若没有爆款新品拉动，终端需求恢复可能更多依赖<b>存储降价后带动的补库</b>，而不是终端销量主动增长。</p>
+        </div>
+      </div>
+
+      <div class="subhead">1）价格：DRAM 仍偏紧，NAND 供需预期转弱</div>
+      <div class="card reveal">
+        <p>本季度 DRAM 均价上涨约 10%，NAND 上涨 20% 以上，两类产品均未跌价。但管理层已将 2027、2028 年 NAND 供需判断从“比 2026 年更紧”下调至“与 2026 年相当”，并指出<b>出口许可和消费电子疲软对 NAND 的影响更大</b>。</p>
+        <p>结合行业现货价格和管理层表态，<b>NAND 价格提早于 DRAM 回落是大概率事件</b>，甚至 DRAM 价格在 27 年底风险可能也会提前出现。</p>
+        <p style="margin-bottom:0">长约能提供一定价格保护，但并非锁定当前高价：目前市场价已高于长约上限，<b>若现货和合约价格转跌，长约价格也可能向下限靠拢</b>。</p>
+      </div>
+
+      <div class="subhead">2）AI 资本开支：长约提高了 2028 年可见度，但不能完全消除风险</div>
+      <div class="card reveal">
+        <p>公司预计 FY27 约 80%、FY28 约一半的产量已有合同覆盖。FY28 原本是最大的不确定性，如今约一半产量已有合同覆盖，客户还在追加订单。</p>
+        <p style="margin-bottom:0">但长约锁定的主要是<b>采购量和价格下限</b>，并不保证客户一定提足所有增量需求；若云厂商融资收紧，追加订单和高于价格下限的部分仍可能受到影响。</p>
+      </div>
+
+      <div class="subhead">3）客户结构：新云需求承压，大型数据中心客户暂时补上缺口</div>
+      <div class="card reveal">
+        <p>管理层表示，东南亚客户和新云需求受到影响，但大型数据中心客户的需求增量足以抵消。但出口许可、数据中心监管与融资约束、消费电子疲软，预计合计使 <b>2027、2028 年行业需求减少个位数百分比</b>。</p>
+        <p>美光<b>没有与中国客户签订长约</b>，且 FY27 中国区收入占比已降至个位数（FY26 为两位数）。客户累计付款承诺达到 410 亿美元，其中大部分为现金订金，<b>违约成本较高</b>。</p>
+        <p style="margin-bottom:0">后续仍需关注新云融资状况，以及长约客户是否按约提货。</p>
+      </div>
+
+      <div class="subhead">4）价值测算：短期股东回报兜底，但长线安全度不高</div>
+      <div class="card reveal" style="margin-bottom:14px">
+        <p>当前市值约 <b>9,700 亿美元</b>，对应 FY27 预测净利润的估值倍数处于较低水平（假设收入增长 110%、毛利率 87%、税率 15%）。但存储是强周期行业，<b>盈利高点往往对应最低 PE，低 PE 不等于便宜</b>。</p>
+        <p>市场已将 FY27 视为本轮盈利高点，因此当前 PE 低，更多反映市场预期后续利润将明显回落。相比单看 PE，用未来现金流和股东回报评估美光更合适。</p>
+        <p style="margin-bottom:0">美光分红规模较小，股东回报主要来自股票回购。公司自 12 月 9 日启动回购，一周多已回购约 190 亿美元，并新增 360 亿美元回购授权。管理层表示，超额现金将主要通过回购返还股东，但未承诺具体回购节奏。</p>
+      </div>
+
+      <div class="valuation">
+        <div class="val-card reveal">
+          <span class="k">第一部分 · 周期顶点前</span>
+          <h4>FY27 + FY28 可返还股东的现金</h4>
+          <span class="big">FCF 折现</span>
+          <p>按公司计划，FY27 和 FY28 的自由现金流基本都会返还股东。按 <b>10% 折现率</b>，将 FY27 自由现金流（海豚君预估 1,190 亿美元）加上 FY28 自由现金流折现，构成第一部分价值。FY28 具体金额原文未披露。</p>
+        </div>
+        <div class="val-card reveal">
+          <span class="k">第二部分 · FY28 之后</span>
+          <h4>常态自由现金流永续价值</h4>
+          <span class="big">536 亿 / 年</span>
+          <p>假设 FY28 是本轮存储周期顶点，FY23–FY28 六年周期平均自由现金流约 <b>536 亿美元</b>。假设此后每年产生 536 亿、不再增长，按 <b>10% 回报要求</b>测算永续价值，再折现至今，构成第二部分价值。</p>
+        </div>
+      </div>
+
+      <div class="implied reveal">
+        <span class="lab">按现价反推</span>
+        <span class="big">≈850 亿美元<small>FY28 之后每年所需自由现金流</small></span>
+        <span class="big">1.6 倍<small>本轮周期均值 536 亿</small></span>
+        <p>即使美光 FY28 之后每年仍能产生本轮周期平均水平的 536 亿美元自由现金流，当前股价仍偏高。端侧 AI 等需求或带来后续机会，但海豚君认为当前股价已较充分地反映了乐观预期。</p>
+      </div>
+
+      <div class="callout accent reveal">
+        <div class="k">海豚君的一句话结论</div>
+        <p><b>短期股东回报兜底，长线安全度不高。</b>FY27 约 12% 的股东回报率（若 FCF 全部用于分红回购）为股价提供了下限；但现价隐含 FY28 后每年 850 亿美元、1.6 倍于周期均值的永续自由现金流，已经把乐观预期打得比较满。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11 多空对照 ================= -->
+  <section class="section" id="s11">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">11</span>
+        <div>
+          <h2>多空对照：同一组事实，两种读法</h2>
+          <p>这份财报最有趣的地方在于：多头和空头都能从里面找到“硬证据”。差别不在数字，而在时间尺度——你看的是 2027 年的盈利，还是 2028 年的价格。</p>
+        </div>
+      </div>
+
+      <div class="duel">
+        <div class="side bull reveal">
+          <h4><span class="dot"></span>多头逻辑 · 景气仍在加速</h4>
+          <ul>
+            <li><b>AI 需求是长期的：</b>服务器出货 2026/2027 连续两年高十几个百分点增长，单机 DRAM/NAND 容量强劲增长；AI 模型、长上下文、智能体 AI 持续推高内存与存储需求。</li>
+            <li><b>供给被结构性锁死：</b>2027/2028 DRAM 比 2026 更紧、NAND 持平；洁净室稀缺、HBM 交换比上升、节点迁移位元增长放缓、设备交期拉长。</li>
+            <li><b>HBM 供不应求：</b>2027 年全部售罄、价格数量锁定；2027 年 TAM 接近 2,000 亿美元、同比约三倍；HBM4E 送样、HBM5 与定制项目推进；每家客户都在追加。</li>
+            <li><b>长约锁定可见度：</b>29 份 SCA、RPO 1,720 亿美元、累计承诺 410 亿；FY27 80%、FY28 约一半产量已覆盖；客户还在追加 2028 年 DRAM 订单。</li>
+            <li><b>现金流与股东回报：</b>FCF 365 亿创纪录，净现金 1,144 亿；已回购 190 亿、新授权 360 亿、剩余约 520 亿；FY27 股东回报率或达 12%。</li>
+            <li><b>产品与客户升级：</b>数据中心占收入 66%；数据中心 SSD 份额新高；苹果 85 亿美元承诺、美国本土首次生产 LPDDR5X；物理 AI 提供长期期权。</li>
+          </ul>
+        </div>
+        <div class="side bear reveal">
+          <h4><span class="dot"></span>空头担忧 · 周期正在筑顶</h4>
+          <ul>
+            <li><b>增长质量差：</b>收入几乎全靠涨价；DRAM 出货仅 +中个位数，NAND 出货 −低个位数；手机与 PC 环比仅 +3%，出货量下滑抵消涨价。</li>
+            <li><b>毛利率见顶：</b>87% 环比持平，Q2 仍 87%，FY27 剩余“相近”；涨价收益被激励性薪酬、原材料、启动成本抵消；超预期幅度在收窄。</li>
+            <li><b>NAND 先转弱：</b>供需预期从“更紧”下调为“与 2026 相当”；出口许可与消费疲软对 NAND 影响更大；海豚君认为 NAND 价格先于 DRAM 回落是大概率，DRAM 27 年底风险也可能提前。</li>
+            <li><b>需求被三重拖累：</b>出口许可、数据中心监管与融资、消费疲软，合计使 2027/2028 行业需求减少个位数百分比；手机 2026 出货降高十几个点、2027 再降中个位数。</li>
+            <li><b>长约不是高价保险：</b>只锁量价下限，不保证提足增量；市场价已高于 SCA 上限，若转跌价格可能向下限靠拢；无中国客户长约，中国收入占比降至个位数。</li>
+            <li><b>估值是周期陷阱：</b>盈利高点对应最低 PE，低 PE 不等于便宜；现价隐含 FY28 后每年 850 亿美元 FCF（周期均值 1.6 倍）；财报后盘后跌逾 7%。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subhead">六个关键分歧，决定下一段股价</div>
+      <div class="grid-3">
+        <div class="card reveal"><span class="tag tag-red">分歧 01</span><h4 style="margin-top:8px">87% 毛利率是顶吗？</h4><p style="font-size:13px;margin-bottom:0">管理层说 Q2 与 FY27 剩余时间“相近”；海豚君说“已基本走平、涨价拉动明显减弱、周期可能接近顶部”。</p></div>
+        <div class="card reveal"><span class="tag tag-red">分歧 02</span><h4 style="margin-top:8px">NAND 价格何时回落？</h4><p style="font-size:13px;margin-bottom:0">海豚君认为 NAND 早于 DRAM 回落是大概率；DRAM 27 年底的风险可能提前出现。需跟踪现货与合约价。</p></div>
+        <div class="card reveal"><span class="tag tag-red">分歧 03</span><h4 style="margin-top:8px">2028 年长约能否提足？</h4><p style="font-size:13px;margin-bottom:0">SCA 提高可见度但不保证增量；若云厂商融资收紧，追加订单与高于下限的部分可能受影响。</p></div>
+        <div class="card reveal"><span class="tag tag-red">分歧 04</span><h4 style="margin-top:8px">2027H2 消费复苏靠什么？</h4><p style="font-size:13px;margin-bottom:0">是新品/换机驱动的真实复苏，还是存储降价后的补库？后者恰恰意味着价格拐点。</p></div>
+        <div class="card reveal"><span class="tag tag-red">分歧 05</span><h4 style="margin-top:8px">低 PE 是便宜还是陷阱？</h4><p style="font-size:13px;margin-bottom:0">海豚君：强周期行业盈利高点对应最低 PE；现价已反映较充分乐观预期，长线安全度不高。</p></div>
+        <div class="card reveal"><span class="tag tag-red">分歧 06</span><h4 style="margin-top:8px">中国与新云的风险</h4><p style="font-size:13px;margin-bottom:0">无中国客户长约、中国收入占比降至个位数；东南亚与 Neo Cloud 需求承压，靠大型 DC 客户补缺。</p></div>
+      </div>
+
+      <div class="callout gold reveal">
+        <div class="k">本页的平衡结论</div>
+        <p><b>短期（FY27）：</b>业绩与指引双超预期，FCF 与回购提供支撑，HBM 售罄、长约覆盖 80%，景气度没有“证伪”的信号。<br><b>中期（2027H2–2028）：</b>三个变量决定方向——NAND 价格、消费电子复苏的成色、云厂商资本开支与 SCA 提货。管理层给出的 NAND 预期下调与 2027H2 消费复苏指引，是市场重新定价的起点。<br><b>长期：</b>海豚君认为现价已充分反映乐观预期；但若端侧 AI、物理 AI 带来新增量，或供给约束持续超预期，则估值仍有上修可能。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12 口径与来源 ================= -->
+  <section class="section" id="s12">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">12</span>
+        <div>
+          <h2>数据口径、差异说明与来源</h2>
+          <p>三篇文章在少数数字上存在口径差异或转写误差。为保证“所有数据完整且可核对”，以下逐项列出本页的处理方式。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>项目</th><th>文中差异</th><th>本页处理</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>2027 HBM TAM 增速</b></td>
+              <td>海豚君：“增长一倍”；腾讯科技：“较 2026 年增长约两倍”；404K 电话会：“同比增至三倍，接近 2,000 亿美元”。</td>
+              <td>正文采用电话会口径“<b>同比增至约三倍、接近 2,000 亿美元</b>”；海豚君口径已在相关段落标注。</td>
+            </tr>
+            <tr>
+              <td><b>回购均价</b></td>
+              <td>海豚君：“均价 765 美元”；404K 转写：“平均每股 76.50 美元”。</td>
+              <td>采用 <b>765 美元</b>：2,500 万股 × 765 美元 ≈ 190 亿美元，与回购金额吻合；76.50 应为转写漏字。</td>
+            </tr>
+            <tr>
+              <td><b>SCA 份数</b></td>
+              <td>海豚君：“此前为 26 份”；404K：“上季度末披露 19 份，9 月电话会时 26 份”。</td>
+              <td>采用 <b>29 份</b>；并注明上季度末 19 份、9 月电话会 26 份。</td>
+            </tr>
+            <tr>
+              <td><b>调整后净利润</b></td>
+              <td>海豚君：459.0 亿美元（称主要剔除 15.4 亿股权投资收益）；腾讯科技：458.95 亿美元；GAAP 净利润 472.1 亿。</td>
+              <td>并列呈现，不强行轧差；GAAP 与调整后差额 13.1 亿，原文未解释。</td>
+            </tr>
+            <tr>
+              <td><b>运营费用</b></td>
+              <td>电话会：运营费用 22 亿美元；海豚君：研发 18.6 亿 + 销售及管理 5.4 亿 = 24 亿。</td>
+              <td>分别标注口径，未强行轧差；费用率按海豚君口径列示（R&amp;D 2.9%、SG&amp;A 0.9%）。</td>
+            </tr>
+            <tr>
+              <td><b>GAAP 与 Non-GAAP</b></td>
+              <td>GAAP 毛利率 86.7%；非 GAAP/指引 87%；EPS $39.93 为 Non-GAAP；海豚君文中“EPS 43.50”为 Q2 指引。</td>
+              <td>全文分别标注；Q1 EPS 统一为 <b>Non-GAAP $39.93</b>，Q2 指引为 <b>$43.50 ±$1.00</b>。</td>
+            </tr>
+            <tr>
+              <td><b>2026 DRAM 位元增速</b></td>
+              <td>海豚君：“维持原判断，增长近三成”；电话会：“20% 以上高位区间，高于此前预期”。</td>
+              <td>采用电话会口径“<b>上调至 20% 以上高位区间</b>”。</td>
+            </tr>
+            <tr>
+              <td><b>HBM4E 裸片容量</b></td>
+              <td>腾讯科技：“32Gb / 24Gb”；404K 电话会转写：“32 GB / 24 GB”。</td>
+              <td>采用 <b>32Gb 裸片（较 24Gb 提升 33%）</b>；原文 GB/Gb 存在混用。</td>
+            </tr>
+            <tr>
+              <td><b>2026 年消费电子降幅</b></td>
+              <td>腾讯科技：“PC 低双位数、手机高双位数”；电话会：“PC 低双位数、手机高十几个百分点”。</td>
+              <td>采用“<b>PC 低双位数、手机高十几个百分点（近两成）</b>”。</td>
+            </tr>
+            <tr>
+              <td><b>“每 17 秒净赚 10 万美元”</b></td>
+              <td>腾讯科技的数学换算，非公司披露指标。</td>
+              <td>按调整后净利润 458.95 亿 ÷ 91 天计算，标注为“腾讯科技的算法”。</td>
+            </tr>
+            <tr>
+              <td><b>日期与财季</b></td>
+              <td>美东 12 月 17 日发布，北京 12 月 18 日；财季对应自然年 2026-09-04 至 12-03。</td>
+              <td>统一标注为 <b>FY27 Q1（截至 2026-12-03）</b>，发布日为美东 12/17、北京 12/18。</td>
+            </tr>
+          </tbody>
+          <caption>另：海豚君文中“2027 年 HBM 市场规模增长一倍”与电话会“增至三倍”存在明显差异，本页以电话会原文为主，并保留海豚君表述供核对。所有第三方观点均不代表美光公司指引。</caption>
+        </table>
+      </div>
+
+      <div class="subhead">原文来源</div>
+      <div class="src-list">
+        <div class="src reveal">
+          <span class="sn">01</span>
+          <div>
+            <a href="https://mp.weixin.qq.com/s/GRqZTNMUDSjurNlSAP7x-g" target="_blank" rel="noopener">海豚研究｜美光：87% 暴力毛利率？藏着周期见顶鬼故事！</a>
+            <small>作者：海豚君 · 2026-12-18 10:20 · 买方视角的财报解读、供需判断与两部分估值测算</small>
+          </div>
+        </div>
+        <div class="src reveal">
+          <span class="sn">02</span>
+          <div>
+            <a href="https://mp.weixin.qq.com/s/2Ux9ap7vO_nwME1QewO8uA" target="_blank" rel="noopener">腾讯科技｜美光存储“印钞机”：每17秒净赚10万美元</a>
+            <small>作者：周小燕（编辑：徐青阳）· 2026-12-18 08:38 · 财报现场、现金流、业务拆分、产能与行业格局</small>
+          </div>
+        </div>
+        <div class="src reveal">
+          <span class="sn">03</span>
+          <div>
+            <a href="https://mp.weixin.qq.com/s/bw0xeXWex0WF4Qg9tk48kA" target="_blank" rel="noopener">404K｜美光财报电话会全文：HBM4E 已向多家客户送样，和英伟达合作开发定制 HBM</a>
+            <small>作者：s · 2026-12-18 06:45 · 美光科技 FY2027 第一季度业绩电话会完整记录（管理层发言 + 7 个问答）</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <b>阅读提示：</b>本页所有图表均由 HTML / CSS / 内联 SVG 代码绘制，未引入任何独立图片文件；全文为单一 HTML 文件，可离线打开。数据以三篇原文为准，第三方分析与公司指引已尽量分开呈现。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="fl">Micron FY27 Q1 · Earnings Digest</div>
+      <h4>美光：87% 毛利率的峰值时刻</h4>
+      <p>一份财报、一场电话会、三篇文章。把管理层的原话、媒体的现场记录与买方的质疑放在同一页上，是为了看清同一组数字在不同时间尺度下的含义。</p>
+      <p>覆盖内容：季度财务与指引 · 收入结构 · 盈利能力 · 现金流与股东回报 · HBM / DRAM / NAND 产品路线 · 终端市场 · 供需与长约 · 产能布局 · 电话会 7 问 · 海豚君估值框架 · 多空对照 · 口径核对。</p>
+    </div>
+    <div>
+      <div class="fl">Disclaimer</div>
+      <p>本页仅为公开信息的归纳整理与研究参考，不构成任何投资建议。财报数据以美光官方新闻稿、10-Q 及电话会记录为准；第三方观点（海豚君）仅代表其个人分析。</p>
+      <p>整理日期：2026-12-18 · 所有金额单位除特别注明外均为美元。</p>
+      <div class="disc">Single-file HTML · No external images · Charts rendered in code · <a href="#top" style="color:#e9a091;text-decoration:none">回到顶部 ↑</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = doc.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+    if (bar) bar.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

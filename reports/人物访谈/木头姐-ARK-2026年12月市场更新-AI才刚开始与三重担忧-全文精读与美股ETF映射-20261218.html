@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木头姐为何仍说 AI 才刚开始？｜ARK 2026年12月市场更新·深度研究笔记</title>
+<meta name="description" content="完整总结 ARK Invest 2026年12月市场更新电话会：AI 交易的三重担忧、美联储加息与货币流通速度、OpenAI 收入持平、智能体竞争与杰文斯悖论、CoreWeave 融资与半导体格局、分离式推理、前沿实验室进军生物学、比特币抗量子升级、SpaceX/特斯拉与2027年展望，并映射对应美股与 ETF 投资观点。">
+<style>
+:root{
+  --paper:#F6F3EC;
+  --paper2:#EDE7DA;
+  --card:#FFFDF8;
+  --ink:#14171B;
+  --ink2:#3A4048;
+  --muted:#6B7178;
+  --faint:#8D939A;
+  --line:#DDD5C6;
+  --line2:#EAE3D5;
+  --accent:#1D4ED8;
+  --accent-soft:#E9EEFF;
+  --ember:#C9552B;
+  --ember-soft:#FBECE4;
+  --gold:#A67C1A;
+  --gold-soft:#F6EEDB;
+  --up:#C0392B;
+  --down:#1B7F4D;
+  --radius:16px;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:radial-gradient(rgba(20,23,27,.028) .6px,transparent .6px);
+  background-size:16px 16px;
+  font-family:var(--sans);font-size:16.5px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent-soft);color:var(--accent)}
+a{color:inherit}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--ember));z-index:120;transition:width .1s linear}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ---------- 顶部导航 ---------- */
+.topnav{position:sticky;top:0;z-index:110;background:rgba(246,243,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topnav-in{max-width:1160px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:24px;overflow-x:auto;scrollbar-width:none}
+.topnav-in::-webkit-scrollbar{display:none}
+.brand{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);white-space:nowrap;text-decoration:none}
+.topnav a.nlink{color:var(--muted);text-decoration:none;font-size:12.5px;white-space:nowrap;letter-spacing:.02em;padding:2px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.topnav a.nlink:hover{color:var(--accent)}
+.topnav a.nlink.active{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;overflow:hidden;background:#0E1116;color:#F4F1E8;padding:86px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(760px 420px at 88% 2%,rgba(29,78,216,.34),transparent 64%),
+  radial-gradient(620px 420px at 2% 96%,rgba(201,85,43,.24),transparent 62%);}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 88%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#9FB0D8;text-transform:uppercase}
+.hero-top .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7F9BFF;margin-right:8px;vertical-align:1px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,64px);line-height:1.16;letter-spacing:-.01em;margin:26px 0 18px;max-width:1000px}
+.hero h1 em{font-style:normal;color:#8FA8FF}
+.hero-sub{font-size:clamp(16px,1.6vw,19.5px);line-height:1.8;color:#C7CCD5;max-width:860px;margin:0 0 26px}
+.hero-sub b{color:#fff;font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.hero-meta span{font-size:12px;color:#B9C0CB;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;line-height:1.4;background:rgba(255,255,255,.03)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats>div{padding:22px 22px 30px 0}
+.hero-stats>div+div{border-left:1px solid rgba(255,255,255,.12);padding-left:22px}
+.hero-stats b{display:block;font-family:var(--serif);font-size:clamp(26px,3.1vw,38px);font-weight:700;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.hero-stats span{display:block;font-size:12px;line-height:1.55;color:#98A0AA;margin-top:9px}
+
+/* ---------- 通用版式 ---------- */
+main{padding-bottom:20px}
+section.sec{padding:66px 0 58px;border-bottom:1px solid var(--line2);scroll-margin-top:70px}
+.sec-head{margin-bottom:30px}
+.sec-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(27px,3.4vw,38px);line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
+.dek{font-size:17px;line-height:1.85;color:var(--ink2);max-width:900px;margin:0}
+h3{font-family:var(--serif);font-size:22px;line-height:1.45;margin:40px 0 12px;display:flex;align-items:baseline;gap:11px}
+h3::before{content:"";flex:0 0 18px;height:2px;background:var(--accent);transform:translateY(-6px)}
+h4{font-family:var(--serif);font-size:18px;line-height:1.5;margin:0 0 8px}
+p{margin:0 0 15px}
+.lead{font-size:18px;line-height:1.9;color:var(--ink2)}
+strong{font-weight:700;color:var(--ink)}
+.small{font-size:13px;color:var(--muted);line-height:1.7}
+.mono{font-family:var(--mono)}
+
+/* ---------- 列表 ---------- */
+ul.vlist{list-style:none;padding:0;margin:0 0 16px}
+ul.vlist>li{position:relative;padding-left:22px;margin-bottom:10px;line-height:1.85}
+ul.vlist>li::before{content:"";position:absolute;left:2px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+ul.vlist>li>b:first-child{color:var(--ink)}
+ol.nlist{padding-left:22px;margin:0 0 16px}
+ol.nlist li{margin-bottom:10px;line-height:1.85;padding-left:4px}
+ol.nlist li::marker{color:var(--accent);font-family:var(--mono);font-size:14px;font-weight:700}
+
+/* ---------- 卡片 / 网格 ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -34px rgba(20,23,27,.35)}
+.card.tint-blue{background:linear-gradient(180deg,#F4F7FF,var(--card))}
+.card.tint-ember{background:linear-gradient(180deg,#FDF3EE,var(--card))}
+.card.tint-gold{background:linear-gradient(180deg,#FBF6E9,var(--card))}
+.card h4{margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+
+/* ---------- 标签 ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.5);line-height:1.5;white-space:nowrap}
+.tag.blue{color:var(--accent);border-color:#C6D2FF;background:#F1F4FF}
+.tag.ember{color:#9C3D1E;border-color:#EBC7B7;background:#FBEEE7}
+.tag.gold{color:#7A5A10;border-color:#E4D2A6;background:#F8F1DF}
+.tag.slate{color:#4A525C;border-color:#CBD0D6;background:#F0F2F4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+
+/* ---------- 引用 / 提示框 ---------- */
+.quote{font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);line-height:1.62;border-left:3px solid var(--ember);padding:4px 0 4px 24px;margin:26px 0;color:var(--ink)}
+.quote small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 22px;margin:20px 0}
+.callout.ember{border-left-color:var(--ember);background:#FEF8F4}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.callout.ember .ct{color:var(--ember)}
+.insight{background:rgba(29,78,216,.055);border:1px dashed rgba(29,78,216,.38);border-radius:12px;padding:16px 22px;margin:22px 0}
+.insight .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.insight p:last-child{margin-bottom:0}
+.insight.ember{background:rgba(201,85,43,.055);border-color:rgba(201,85,43,.38)}
+.insight.ember .ct{color:var(--ember)}
+
+/* ---------- 数据看板 ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 17px 15px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent);opacity:.75}
+.kpi.e::after{background:var(--ember)}
+.kpi.g::after{background:var(--gold)}
+.kpi b{display:block;font-family:var(--mono);font-size:25px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);font-weight:700}
+.kpi b small{font-family:var(--sans);font-size:13px;font-weight:600;margin-left:2px;letter-spacing:0}
+.kpi span{display:block;font-size:12px;line-height:1.55;color:var(--muted);margin-top:7px}
+
+/* ---------- 图表容器 ---------- */
+.figure{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px 22px 14px;margin:24px 0 26px;box-shadow:0 18px 40px -38px rgba(20,23,27,.4)}
+.figure .fig-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.figure .fig-t{font-family:var(--serif);font-size:16.5px;font-weight:700}
+.figure .fig-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.figure svg{display:block;width:100%;height:auto;overflow:visible}
+.figure .cap{font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+svg text{font-family:var(--sans)}
+svg .srf{font-family:var(--serif)}
+svg .mno{font-family:var(--mono)}
+
+/* ---------- 结论卡 ---------- */
+.concl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 8px}
+.concl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 16px;display:flex;gap:16px;align-items:flex-start}
+.concl .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em;padding-top:4px;flex:0 0 26px}
+.concl h4{font-size:18px;margin-bottom:4px}
+.concl p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0}
+.concl p b{color:var(--ink)}
+
+/* ---------- 表格 ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:18px 0 24px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;min-width:720px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:13px 16px;background:var(--paper2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700}
+td .tk{font-family:var(--mono);font-weight:700;font-size:12.5px;color:var(--accent);white-space:nowrap}
+
+/* ---------- 投资标的卡 ---------- */
+.stock-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0 24px}
+.stock{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px 21px 16px;position:relative}
+.stock-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.stock-id{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.stock-id .tk{font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--accent)}
+.stock-id .nm{font-size:13px;color:var(--muted)}
+.stock h4{font-family:var(--sans);font-size:15.5px;font-weight:700;margin:0 0 8px;line-height:1.5}
+.stock ul{list-style:none;margin:0 0 10px;padding:0}
+.stock ul li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.75;color:var(--ink2);margin-bottom:4px}
+.stock ul li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--ember);opacity:.7}
+.stock .row{display:flex;gap:8px;font-size:12.5px;line-height:1.65;padding-top:8px;margin-top:8px;border-top:1px dashed var(--line)}
+.stock .row b{flex:0 0 42px;color:var(--muted);font-weight:600}
+.stock .row span{color:var(--ink2)}
+
+/* ---------- 时间线 ---------- */
+.timeline{margin:20px 0 24px;border-left:2px solid var(--line);padding-left:0}
+.tl{position:relative;padding:0 0 20px 26px;margin-left:8px}
+.tl::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl.hot::before{background:var(--ember);border-color:var(--ember)}
+.tl .d{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:3px}
+.tl.hot .d{color:var(--ember)}
+.tl b{display:block;font-size:15px;line-height:1.55;margin-bottom:2px}
+.tl p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0}
+
+/* ---------- 对比 ---------- */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:18px 0 24px;background:var(--card)}
+.vs>div{padding:20px 22px 16px}
+.vs>div+div{border-left:1px solid var(--line)}
+.vs .vh{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:8px}
+.vs .arrow{font-family:var(--mono);font-size:16px;font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--paper2);color:var(--ink)}
+.vs .arrow.dn{background:#E4F1E9;color:var(--down)}
+.vs .arrow.up{background:#FBE9E4;color:var(--up)}
+.vs p{font-size:13.5px;line-height:1.75;color:var(--ink2);margin:0 0 8px}
+
+/* ---------- 页脚 ---------- */
+footer{background:#0E1116;color:#AEB5BF;padding:46px 0 40px;font-size:13px;line-height:1.8}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--serif);font-size:18px;display:block;margin-bottom:6px}
+footer .mono{font-size:11px;letter-spacing:.1em;color:#7E8794}
+.foot-note{max-width:720px}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:900px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hero-stats>div:nth-child(3){border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .hero-stats>div:nth-child(4){border-top:1px solid rgba(255,255,255,.12)}
+  .grid4{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .concl-grid,.stock-grid,.grid2{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .topnav-in{padding:10px 18px}
+  .hero{padding-top:60px}
+  .hero-stats{grid-template-columns:1fr}
+  .hero-stats>div{padding:16px 0 18px}
+  .hero-stats>div+div{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .kpi-grid,.grid4{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .vs>div+div{border-left:none;border-top:1px solid var(--line)}
+  section.sec{padding:46px 0 40px}
+  .concl{flex-direction:column;gap:4px}
+  .figure{padding:16px 12px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .figure svg{min-width:660px}
+  .figure .cap{min-width:300px}
+}
+@media print{
+  .topnav,.progress{display:none}
+  body{background:#fff}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.stock,.figure,.concl,.kpi{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ================= 导航 ================= -->
+<nav class="topnav" aria-label="章节导航">
+  <div class="topnav-in">
+    <a class="brand" href="#top">ARK · DEC 2026</a>
+    <a class="nlink" href="#overview">核心结论</a>
+    <a class="nlink" href="#s1">三重担忧</a>
+    <a class="nlink" href="#s2">OpenAI</a>
+    <a class="nlink" href="#s3">杰文斯悖论</a>
+    <a class="nlink" href="#s4">CoreWeave</a>
+    <a class="nlink" href="#s5">分离式推理</a>
+    <a class="nlink" href="#s6">比特币与2027</a>
+    <a class="nlink" href="#invest">美股与ETF</a>
+    <a class="nlink" href="#risk">风险清单</a>
+    <a class="nlink" href="#quotes">金句</a>
+    <a class="nlink" href="#appendix">附录</a>
+  </div>
+</nav>
+
+<!-- ================= 封面 ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <span><span class="dot"></span>ARK Invest · 2026年12月市场更新</span>
+      <span>深度研究笔记 · 全文观点梳理</span>
+    </div>
+    <h1>木头姐为何仍说<br><em>AI 才刚开始？</em></h1>
+    <p class="hero-sub">这不是互联网泡沫。<b>“忧虑之墙”会让 AI 牛市走得更久</b>；美联储加息，债市却上涨，货币流通速度要掉头；OpenAI 收入持平是“前沿领导者轮换”，不是需求裂缝。</p>
+    <div class="hero-meta">
+      <span>原文发布 2026-12-18</span>
+      <span>电话会录制 2026-12-14</span>
+      <span>主持：Dan White（ARK 投资组合经理）</span>
+      <span>主讲：Cathie Wood（ARK CEO 兼 CIO）</span>
+      <span>嘉宾：Frank / Ovid / David / Tasha</span>
+    </div>
+    <div class="hero-stats">
+      <div><b>810<small>亿美元</small></b><span>Anthropic 年化收入<br>已是全球最大软件公司之一</span></div>
+      <div><b>500<small>亿美元</small></b><span>OpenAI 年化收入（据报）<br>过去两个月增长持平</span></div>
+      <div><b>4,000<small>万</small></b><span>智能体活跃用户<br>对比全球 10 亿知识工作者</span></div>
+      <div><b>31<small>%</small></b><span>比特币供应仍暴露于<br>量子 / AI 攻击</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 导读 / 核心结论 ================= -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">OVERVIEW · 导读</div>
+      <h2>一份反直觉的 AI 牛市辩护书</h2>
+      <p class="dek">2026 年 12 月 14 日，ARK Invest 预录了 12 月市场更新电话会，12 月 18 日由微信公众号整理发布。会议的主题是：在 <b>AI 抛售、比特币下滑、美联储加息</b> 的三重背景下，为什么 ARK 仍认为 AI 才刚开始。文章的核心论证可以概括为一个反直觉的判断——市场把需求、监管、债券市场三方面的担忧汇成了“科技与电信泡沫即将破裂”的总体恐惧；但 ARK 认为，<b>正是这些担忧在阻止泡沫形成</b>，它们构成一道“忧虑之墙”，在不同时点抑制过度投机，从而让这轮牛市走得更久。</p>
+    </div>
+
+    <div class="chips">
+      <span class="tag ember">原文观点</span>
+      <span class="tag blue">研究解读</span>
+      <span class="tag gold">关键数据</span>
+      <span class="tag slate">风险提示</span>
+    </div>
+    <p class="small" style="margin-top:-8px">阅读说明：正文以“原文观点”为主，尽量保留讲话者的原意、数字与限定条件；凡标注“研究解读”的段落，是本文基于原文逻辑的分析性延伸，不代表 ARK 原话，也不构成投资建议。</p>
+
+    <h3>八条核心结论</h3>
+    <div class="concl-grid">
+      <div class="concl"><div class="num">01</div><div><h4>需求还在停车场里搞车尾野餐</h4><p>用棒球比喻，<b>“我们连球场都没进，还没到奏国歌的时候”</b>。全球 10 亿知识工作者中约 4,000 万使用智能体产品；Ramp 服务的 8.5 万+ 美国企业中 58% 在使用 AI。AI 革命仍处极早期。</p></div></div>
+      <div class="concl"><div class="num">02</div><div><h4>OpenAI 收入持平 = 前沿领导者轮换</h4><p>过去两个月 Anthropic 很可能夺回份额、谷歌 Gemini 4 也在抢份额；这是边际上的领先者更替，不是需求裂缝。Astra 6.3 发布三天反响积极，<b>份额可能再次反向流动</b>。</p></div></div>
+      <div class="concl"><div class="num">03</div><div><h4>杰文斯悖论仍然成立</h4><p>成本仍在<b>大幅下降</b>、支出仍在<b>增长</b>，两点成立悖论就成立。财富 500 强客户合计支出不足其总费用的 0.1%，支出最高的客户也不足总运营成本的 1%。</p></div></div>
+      <div class="concl"><div class="num">04</div><div><h4>融资市场在“挑客户”</h4><p>没有投资级客户、没有超大规模云厂商背书的数据中心融资艰难（Nscale 案例）；CoreWeave 以 7.4% 成本完成 43 亿美元 Meta 项目融资，GPU 租赁价环比 +30%–50%，新合同利润率高于历史 5%–10%。</p></div></div>
+      <div class="concl"><div class="num">05</div><div><h4>美联储加息，债市却上涨</h4><p>M2 年化约 5.7%，劳动参与率下降、网络攻击冲击金融机构、高收入人群可能收手——<b>货币流通速度或回落</b>。10 年期与 2 年期收益率差仅 12–14bp，债市通常领先美联储。</p></div></div>
+      <div class="concl"><div class="num">06</div><div><h4>英伟达之外，半导体需求信号非常强</h4><p>博通 AI 半导体收入 +245%、明年指引 +115%；AMD 数据中心 +100%、明年 CPU 超 100%；Cerebras 今年 +55%、明年营收增至三倍以上。黄仁勋风波后英伟达股价反弹，未改变整体故事。</p></div></div>
+      <div class="concl"><div class="num">07</div><div><h4>比特币出现“世代级”底部信号</h4><p>NSA 后量子指引引发两天约 -20%、一度触及 4 万美元；链上出现亏损供应大于盈利供应、市价低于已实现价格等信号。开发者提出 P2MR、Shrinks、保留 ECC 三项提案，1 月完整路线图生效。</p></div></div>
+      <div class="concl"><div class="num">08</div><div><h4>2027：忧虑之墙让牛市更持久</h4><p>“泡沫论”是错位的；科技电信泡沫为这场革命奠定了基础，暗光纤如今全员上阵。<b>忧虑之墙在不同时点抑制过度投机，从而延长牛市</b>。Big Ideas 将于 1 月第二或第三周发布。</p></div></div>
+    </div>
+
+    <h3>关键数据看板</h3>
+    <div class="kpi-grid">
+      <div class="kpi"><b>810<small>亿美元</small></b><span>Anthropic 年化收入；OpenAI 据报 500 亿美元。两家已是全球最大软件公司。</span></div>
+      <div class="kpi"><b>58<small>%</small></b><span>Ramp 服务的 8.5 万+ 美国企业中，使用 AI 的比例（很可能高于全国平均）。</span></div>
+      <div class="kpi e"><b>≈4<small>%</small></b><span>4,000 万智能体活跃用户 ÷ 10 亿全球知识工作者。</span></div>
+      <div class="kpi g"><b>12.2→7.4<small>%</small></b><span>CoreWeave 加权平均债务成本：2025 年 3 月 IPO 时 → 本次 Meta 项目融资。</span></div>
+      <div class="kpi e"><b>+30–50<small>%</small></b><span>Ampere / Hopper（上一代 GPU）租赁价格 2026 年 Q2 → Q3 环比涨幅。</span></div>
+      <div class="kpi"><b>+245<small>%</small></b><span>博通 AI 半导体收入同比；公司预计该业务明年增长 115%。</span></div>
+      <div class="kpi g"><b>≈50<small>%</small></b><span>PCE 平减指数通胀扩散指数；沃什主席希望降到 30%。</span></div>
+      <div class="kpi e"><b>31<small>%</small></b><span>比特币供应仍暴露于量子 / AI 攻击；希望明年年底下降约 20 个百分点。</span></div>
+    </div>
+
+    <h3>人物与分工</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>人物</th><th>身份</th><th>在本次电话会中的角色</th></tr></thead>
+        <tbody>
+          <tr><td><b>丹·怀特（Dan White）</b></td><td>ARK 投资组合经理</td><td>主持人，负责提问与串联；总结“这是在忧虑之墙中攀升”。</td></tr>
+          <tr><td><b>凯茜·伍德（Cathie Wood）</b></td><td>ARK CEO 兼 CIO</td><td>主讲；阐述三重担忧、美联储与货币流通速度、杰文斯悖论、数据中心政治反弹、2027 年展望。</td></tr>
+          <tr><td><b>Frank</b></td><td>ARK 嘉宾</td><td>AI 需求与采用曲线、OpenAI 份额轮换、CoreWeave 融资、半导体格局、分离式推理。</td></tr>
+          <tr><td><b>Ovid</b></td><td>ARK 嘉宾</td><td>前沿 AI 实验室进入生物科技的三重角色（竞争者 / 合作伙伴 / 客户）。</td></tr>
+          <tr><td><b>David</b></td><td>ARK 嘉宾</td><td>比特币量子恐慌、链上底部信号、抗量子升级路线图。</td></tr>
+          <tr><td><b>Tasha</b></td><td>ARK 嘉宾</td><td>特斯拉与 SpaceX 合并终止后的投资逻辑、Robotaxi 与 Terafab。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 一、三重担忧与美联储 ================= -->
+<section class="sec" id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 01</div>
+      <h2>AI 交易的几类担忧与美联储加息</h2>
+      <p class="dek">ARK 把市场对 AI 的恐惧拆成三层：需求、监管、债券市场。三者相互强化，汇成一种“整体恐惧”——我们正处在相当于科技与电信泡沫的阶段，泡沫即将破裂。ARK 不同意这种看法，但理解这些担忧。</p>
+    </div>
+
+    <h3>1.1 市场看到了什么：三重担忧</h3>
+    <div class="grid3">
+      <div class="card tint-ember">
+        <div class="k">DEMAND · 需求</div>
+        <h4>“需求还在停车场里搞车尾野餐”</h4>
+        <p>用棒球来比喻，<b>我们连球场都没进，还没到奏国歌的时候</b>。然而 OpenAI 的收入在过去两个月持平，因为谷歌正在抢占份额，所以市场对此颇为担忧。</p>
+      </div>
+      <div class="card tint-gold">
+        <div class="k">REGULATION · 监管</div>
+        <h4>AI 被指为网络攻击的原因</h4>
+        <p>大量网络攻击的消息，是因为存在了 30 年左右的旧软件漏洞正在被挖出来——<b>这是好事，我们就是要把漏洞挖出来</b>。但它仍在市场引发恐惧；还有传闻称有一项两党提案要对 AI 加以监管。ARK 认为特朗普总统会否决这类宽泛的监管。</p>
+      </div>
+      <div class="card tint-blue">
+        <div class="k">BOND MARKET · 债券市场</div>
+        <h4>债市正在给 AI 踩刹车</h4>
+        <p>债券市场已成为 AI 交易中非常重要的因素，<b>CoreWeave 的债券是典型代表</b>。债券市场心存恐惧，正在给一些活动踩刹车。</p>
+      </div>
+    </div>
+
+    <p>伍德进一步解释，债券市场很长时间没有参与过科技领域，因为过去一直处在“病毒式应用、没有高额固定成本”的软件世界里。现在的世界大不相同，确实有点像上世纪 90 年代末——<b>把暗光纤埋进地下，希望它们将来被点亮，结果不欢而散，有些光纤甚至黑了 20 多年</b>。但她强调现在并非如此：<b>GPU 是最相关的变量，而且依然短缺</b>。</p>
+
+    <div class="callout ember">
+      <div class="ct">ARK 的核心判断</div>
+      <p>我们实际上认为，<b>正是这些担忧在防止泡沫形成</b>。这一轮周期会比那些已经撤出所谓 AI 交易的人预期的持久得多。</p>
+    </div>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">“忧虑之墙”如何把三重担忧转化为更持久的牛市</div><div class="fig-k">FIG. 01 · 逻辑示意</div></div>
+      <svg viewBox="0 0 880 320" role="img" aria-label="三重担忧汇成忧虑之墙，忧虑之墙抑制过度投机并延长牛市">
+        <defs>
+          <pattern id="brick" width="48" height="32" patternUnits="userSpaceOnUse">
+            <path d="M0 0H48M0 16H48M0 32H48M24 0V16M0 16V32M48 16V32" fill="none" stroke="#14171B" stroke-width="1" opacity=".26"/>
+          </pattern>
+          <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#6B7178"/>
+          </marker>
+        </defs>
+        <g>
+          <rect x="0" y="24" width="238" height="74" rx="12" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="16" y="54" font-size="17" font-weight="700" fill="#14171B">需求担忧</text>
+          <text x="16" y="79" font-size="12.5" fill="#6B7178">OpenAI 收入两个月持平</text>
+
+          <rect x="0" y="123" width="238" height="74" rx="12" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="16" y="153" font-size="17" font-weight="700" fill="#14171B">监管担忧</text>
+          <text x="16" y="178" font-size="12.5" fill="#6B7178">网络攻击 + 两党提案</text>
+
+          <rect x="0" y="222" width="238" height="74" rx="12" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="16" y="252" font-size="17" font-weight="700" fill="#14171B">债券市场担忧</text>
+          <text x="16" y="277" font-size="12.5" fill="#6B7178">融资收紧、给 AI 踩刹车</text>
+
+          <path d="M242 61 C300 61 306 160 364 160" fill="none" stroke="#6B7178" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <path d="M242 160 H364" fill="none" stroke="#6B7178" stroke-width="1.6" marker-end="url(#arr1)"/>
+          <path d="M242 259 C300 259 306 160 364 160" fill="none" stroke="#6B7178" stroke-width="1.6" marker-end="url(#arr1)"/>
+
+          <text x="456" y="30" text-anchor="middle" class="srf" font-size="21" font-weight="700" fill="#14171B">忧虑之墙</text>
+          <rect x="372" y="46" width="168" height="228" rx="5" fill="#EFE7D8" stroke="#14171B" stroke-width="2"/>
+          <rect x="372" y="46" width="168" height="228" rx="5" fill="url(#brick)"/>
+          <text x="456" y="300" text-anchor="middle" class="mno" font-size="10" letter-spacing="2.2" fill="#8D939A">WALL OF WORRY</text>
+
+          <path d="M544 160 H580" fill="none" stroke="#C9552B" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <text x="596" y="120" class="srf" font-size="32" font-weight="700" fill="#14171B">更持久的牛市</text>
+          <text x="596" y="158" font-size="14.5" fill="#3A4048">· 在不同时点抑制过度投机</text>
+          <text x="596" y="190" font-size="14.5" fill="#3A4048">· 延长周期、提高持续性</text>
+          <text x="596" y="222" font-size="14.5" fill="#3A4048">· 波动是不确定性，不是风险</text>
+          <text x="596" y="268" font-size="12.5" fill="#C9552B" font-weight="700">ARK：正是这些担忧在防止泡沫形成</text>
+        </g>
+      </svg>
+      <div class="cap">图注：左侧三项为原文所述的市场担忧；中间“忧虑之墙”为伍德的核心比喻；右侧为 ARK 的推论。逻辑关系依据原文“这些担忧在防止泡沫形成”“忧虑之墙会在不同时点抑制过度投机，从而延长这轮牛市”绘制。</div>
+    </div>
+
+    <h3>1.2 波动观：不是风险，而是不确定性</h3>
+    <p>伍德承认，AI 交易在这里受到冲击，ARK“当然不高兴”，因为其观点着眼于更长期，也从不愿让客户经历这种波动，但<b>这是这一领域的常态</b>。她说：“我们现在做的所有研究（Frank 会讲其中一部分）都支持这样的事实：我们正处于这场技术革命的最早期。”</p>
+
+    <div class="quote">波动不是风险的度量，而是不确定性的度量。<small>—— Cathie Wood，ARK 2026 年 12 月市场更新</small></div>
+
+    <p>丹·怀特把整场讨论概括为“在忧虑之墙中攀升”，伍德回应“阿门”。这个短语随后成为她对 2027 年展望的核心意象。</p>
+
+    <h3>1.3 美联储与通胀：加息与债市上涨的矛盾</h3>
+    <p>宏观方面，伍德指出美联储已成为市场的另一重忧虑。通胀方面，<b>以 PCE 平减指数衡量的通胀扩散指数仍在 50% 左右，而沃什主席希望把它降到 30%</b>。但有意思的是，<b>债券市场本身正在上涨</b>。</p>
+    <p>她认为，债券市场开始看到油价回落，也看到通胀指标存在误测——“它们完全没有把住房算对，也完全没有把技术算对。它们盯着的是容易测量的硬件通胀，却没有关注 AI 带来的大规模通缩。”</p>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">通胀扩散指数：约 50% 的现状与 30% 的目标</div><div class="fig-k">FIG. 02 · PCE 扩散指数</div></div>
+      <svg viewBox="0 0 400 240" role="img" aria-label="PCE平减指数通胀扩散指数约50%，沃什目标30%">
+        <path d="M60 190 A140 140 0 0 1 340 190" fill="none" stroke="#E7DFD0" stroke-width="18" stroke-linecap="round"/>
+        <path d="M60 190 A140 140 0 0 1 200 50" fill="none" stroke="#C9552B" stroke-width="18" stroke-linecap="round"/>
+        <line x1="129.5" y1="92.9" x2="111.8" y2="68.7" stroke="#14171B" stroke-width="2.6"/>
+        <text x="104" y="61" text-anchor="end" font-size="12.5" font-weight="700" fill="#14171B">沃什目标 30%</text>
+        <text x="200" y="166" text-anchor="middle" class="mno" font-size="44" font-weight="700" fill="#14171B">≈50%</text>
+        <text x="200" y="196" text-anchor="middle" font-size="12.5" fill="#6B7178">PCE 平减指数通胀扩散指数</text>
+        <text x="60" y="222" text-anchor="middle" font-size="11" fill="#8D939A">0%</text>
+        <text x="340" y="222" text-anchor="middle" font-size="11" fill="#8D939A">100%</text>
+      </svg>
+      <div class="cap">图注：数值来自原文“仍在 50% 左右”“沃什主席希望把它降到 30%”。仪表盘为示意，刻度按 0–100% 线性映射。</div>
+    </div>
+
+    <h4>问答：美联储是否在犯错？</h4>
+    <p>丹提到，美联储在录制前一周加息 25 个基点，并暗示 2027 年还会继续加息。伍德的回答分成两层：</p>
+    <ul class="vlist">
+      <li><b>利率上升是因为经济非常强劲</b>，ARK 预计这一原因会继续发挥作用。</li>
+      <li><b>但过去几个月发生的一些事情，可能让货币流通速度下降。</b>目前以 M2 衡量，货币增长按年率计约为 <b>5.7%</b>。她给出三个理由：</li>
+    </ul>
+    <div class="grid3">
+      <div class="card">
+        <div class="k">REASON 01 · 劳动参与率</div>
+        <h4>与货币流通速度相关性最好的指标</h4>
+        <p>ARK 一直在关注劳动参与率，<b>它在上一季度下降了</b>。伍德称，这是与货币流通速度相关性最好的指标。</p>
+      </div>
+      <div class="card">
+        <div class="k">REASON 02 · 网络攻击</div>
+        <h4>金融机构把线上业务全部下线</h4>
+        <p>Principal Financial 与 Huntington Bank 对应的两家机构，<b>基本上已经把所有在线的东西，包括在线存款，全部下线了</b>。就 Principal 而言，过去 10 天客户一直无法访问或操作自己的 401k 账户。如果这种担忧进一步加剧，货币流通速度会回落。</p>
+      </div>
+      <div class="card">
+        <div class="k">REASON 03 · 高收入人群</div>
+        <h4>“这里是不是有什么在变化？”</h4>
+        <p>高收入人群过去几年被股市善待得很好：2025 年 4 月的行情是“逢消息买入”，更早之前的日元套利交易平仓也是“逢消息买入”。<b>但这次不同，因为当时是 AI 在推动</b>——那时还处在 ChatGPT 时刻，而现在出现了前述疑问。即便是高收入人群也可能收手，这当然会拉低货币流通速度。</p>
+      </div>
+    </div>
+
+    <p>伍德认为债券市场已经开始反映这一点：<b>美联储加息，债券市场却上涨</b>。以 10 年期与 2 年期收益率之差衡量的收益率曲线，现在是 <b>12 到 14 个基点</b>。“债券市场通常领先于美联储。”</p>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">宏观四指标：加息、M2、收益率曲线与通胀扩散</div><div class="fig-k">FIG. 03 · 数据卡片</div></div>
+      <svg viewBox="0 0 880 170" role="img" aria-label="美联储加息25个基点，M2增长5.7%，10年减2年收益率差12到14个基点，通胀扩散指数50%对目标30%">
+        <g>
+          <rect x="0" y="10" width="208" height="140" rx="13" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="18" y="38" font-size="11" letter-spacing="1.2" fill="#8D939A" class="mno">FED · 加息</text>
+          <text x="18" y="88" class="mno" font-size="38" font-weight="700" fill="#14171B">+25bp</text>
+          <text x="18" y="116" font-size="12.5" fill="#6B7178">录制前一周加息</text>
+          <text x="18" y="134" font-size="12.5" fill="#6B7178">并暗示 2027 年继续加</text>
+
+          <rect x="224" y="10" width="208" height="140" rx="13" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="242" y="38" font-size="11" letter-spacing="1.2" fill="#8D939A" class="mno">M2 · 年化增速</text>
+          <text x="242" y="88" class="mno" font-size="38" font-weight="700" fill="#1D4ED8">5.7%</text>
+          <text x="242" y="116" font-size="12.5" fill="#6B7178">货币增长仍为正</text>
+          <text x="242" y="134" font-size="12.5" fill="#6B7178">但流通速度可能回落</text>
+
+          <rect x="448" y="10" width="208" height="140" rx="13" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="466" y="38" font-size="11" letter-spacing="1.2" fill="#8D939A" class="mno">10Y − 2Y · 利差</text>
+          <text x="466" y="88" class="mno" font-size="36" font-weight="700" fill="#C9552B">12–14bp</text>
+          <text x="466" y="116" font-size="12.5" fill="#6B7178">联储加息、债市上涨</text>
+          <text x="466" y="134" font-size="12.5" fill="#6B7178">债市通常领先联储</text>
+
+          <rect x="672" y="10" width="208" height="140" rx="13" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="690" y="38" font-size="11" letter-spacing="1.2" fill="#8D939A" class="mno">PCE · 扩散指数</text>
+          <text x="690" y="88" class="mno" font-size="36" font-weight="700" fill="#A67C1A">50%→30%</text>
+          <text x="690" y="116" font-size="12.5" fill="#6B7178">现状约 50%</text>
+          <text x="690" y="134" font-size="12.5" fill="#6B7178">沃什目标 30%</text>
+        </g>
+      </svg>
+      <div class="cap">图注：四个数字均来自原文。收益率曲线为 10 年期与 2 年期收益率之差；“50%→30%”表示现状与目标，不是已发生的变化。</div>
+    </div>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>如果伍德的“货币流通速度回落”判断成立，那么名义需求与利率上行压力都会边际缓和；而“债市上涨、收益率曲线仅 12–14bp”意味着债券市场已经在提前定价加息周期的尾部风险。<b>对长久期成长资产而言，这是估值端的边际支撑</b>——但这只是从原文逻辑出发的推断，ARK 并没有在文中给出利率路径预测或久期配置建议。</p>
+    </div>
+  </div>
+</section>
+<!-- ================= 二、OpenAI 收入持平 ================= -->
+<section class="sec" id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 02</div>
+      <h2>OpenAI 收入持平：估值重置还是需求裂缝？</h2>
+      <p class="dek">11 月对科技股来说整体都是艰难的一个月，OpenAI 的收入有几个月基本持平。丹·怀特问 Frank：这是持久趋势之内的估值重置，还是 AI 需求出现裂缝的早期迹象？Frank 从三个角度回答：长期位置、实时数据、以及 OpenAI 自身的份额变化。</p>
+    </div>
+
+    <h3>2.1 角度一：长期位置——采用曲线仍然极早</h3>
+    <ul class="vlist">
+      <li><b>企业采用：</b>Ramp 的数据只统计它自己服务的企业，共计 <b>8.5 万家以上美国企业，其中 58% 在使用 AI</b>。这个比例很可能高于全国平均水平，所以企业哪怕只是采用某种程度的 AI，离普及还有很长的路。</li>
+      <li><b>知识工作者：</b>全球有 <b>10 亿知识工作者</b>；去年 12 月（2025 年 12 月）才开始真正起飞的这类更具智能体特性的产品，OpenAI 上一次公布的智能体产品活跃用户为 <b>4,000 万</b>。相对于 10 亿工作者的潜在市场规模（TAM），我们大概处在数千万的位置。</li>
+      <li><b>收入体量：</b>即使在这个最早期的阶段，<b>Anthropic 和 OpenAI 按年化收入计算，分别为 810 亿美元和据报 500 亿美元</b>，已经是全球最大的两家软件公司。而 ARK 仍然认为我们处于早期。这是长期视角。</li>
+    </ul>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">采用率的两把尺子：4,000 万 / 10 亿，以及 58% 的 Ramp 企业</div><div class="fig-k">FIG. 04 · 采用曲线</div></div>
+      <svg viewBox="0 0 880 260" role="img" aria-label="全球10亿知识工作者中约4000万智能体活跃用户，占约4%；Ramp服务的企业中58%使用AI">
+        <g>
+          <!-- waffle 10x10 -->
+          <g fill="#E3DBCB">
+            <circle cx="24" cy="26" r="6.5"/><circle cx="44" cy="26" r="6.5"/><circle cx="64" cy="26" r="6.5"/><circle cx="84" cy="26" r="6.5"/><circle cx="104" cy="26" r="6.5"/><circle cx="124" cy="26" r="6.5"/><circle cx="144" cy="26" r="6.5"/><circle cx="164" cy="26" r="6.5"/><circle cx="184" cy="26" r="6.5"/><circle cx="204" cy="26" r="6.5"/>
+            <circle cx="24" cy="46" r="6.5"/><circle cx="44" cy="46" r="6.5"/><circle cx="64" cy="46" r="6.5"/><circle cx="84" cy="46" r="6.5"/><circle cx="104" cy="46" r="6.5"/><circle cx="124" cy="46" r="6.5"/><circle cx="144" cy="46" r="6.5"/><circle cx="164" cy="46" r="6.5"/><circle cx="184" cy="46" r="6.5"/><circle cx="204" cy="46" r="6.5"/>
+            <circle cx="24" cy="66" r="6.5"/><circle cx="44" cy="66" r="6.5"/><circle cx="64" cy="66" r="6.5"/><circle cx="84" cy="66" r="6.5"/><circle cx="104" cy="66" r="6.5"/><circle cx="124" cy="66" r="6.5"/><circle cx="144" cy="66" r="6.5"/><circle cx="164" cy="66" r="6.5"/><circle cx="184" cy="66" r="6.5"/><circle cx="204" cy="66" r="6.5"/>
+            <circle cx="24" cy="86" r="6.5"/><circle cx="44" cy="86" r="6.5"/><circle cx="64" cy="86" r="6.5"/><circle cx="84" cy="86" r="6.5"/><circle cx="104" cy="86" r="6.5"/><circle cx="124" cy="86" r="6.5"/><circle cx="144" cy="86" r="6.5"/><circle cx="164" cy="86" r="6.5"/><circle cx="184" cy="86" r="6.5"/><circle cx="204" cy="86" r="6.5"/>
+            <circle cx="24" cy="106" r="6.5"/><circle cx="44" cy="106" r="6.5"/><circle cx="64" cy="106" r="6.5"/><circle cx="84" cy="106" r="6.5"/><circle cx="104" cy="106" r="6.5"/><circle cx="124" cy="106" r="6.5"/><circle cx="144" cy="106" r="6.5"/><circle cx="164" cy="106" r="6.5"/><circle cx="184" cy="106" r="6.5"/><circle cx="204" cy="106" r="6.5"/>
+            <circle cx="24" cy="126" r="6.5"/><circle cx="44" cy="126" r="6.5"/><circle cx="64" cy="126" r="6.5"/><circle cx="84" cy="126" r="6.5"/><circle cx="104" cy="126" r="6.5"/><circle cx="124" cy="126" r="6.5"/><circle cx="144" cy="126" r="6.5"/><circle cx="164" cy="126" r="6.5"/><circle cx="184" cy="126" r="6.5"/><circle cx="204" cy="126" r="6.5"/>
+            <circle cx="24" cy="146" r="6.5"/><circle cx="44" cy="146" r="6.5"/><circle cx="64" cy="146" r="6.5"/><circle cx="84" cy="146" r="6.5"/><circle cx="104" cy="146" r="6.5"/><circle cx="124" cy="146" r="6.5"/><circle cx="144" cy="146" r="6.5"/><circle cx="164" cy="146" r="6.5"/><circle cx="184" cy="146" r="6.5"/><circle cx="204" cy="146" r="6.5"/>
+            <circle cx="24" cy="166" r="6.5"/><circle cx="44" cy="166" r="6.5"/><circle cx="64" cy="166" r="6.5"/><circle cx="84" cy="166" r="6.5"/><circle cx="104" cy="166" r="6.5"/><circle cx="124" cy="166" r="6.5"/><circle cx="144" cy="166" r="6.5"/><circle cx="164" cy="166" r="6.5"/><circle cx="184" cy="166" r="6.5"/><circle cx="204" cy="166" r="6.5"/>
+            <circle cx="24" cy="186" r="6.5"/><circle cx="44" cy="186" r="6.5"/><circle cx="64" cy="186" r="6.5"/><circle cx="84" cy="186" r="6.5"/><circle cx="104" cy="186" r="6.5"/><circle cx="124" cy="186" r="6.5"/><circle cx="144" cy="186" r="6.5"/><circle cx="164" cy="186" r="6.5"/><circle cx="184" cy="186" r="6.5"/><circle cx="204" cy="186" r="6.5"/>
+            <circle cx="24" cy="206" r="6.5"/><circle cx="44" cy="206" r="6.5"/><circle cx="64" cy="206" r="6.5"/><circle cx="84" cy="206" r="6.5"/><circle cx="104" cy="206" r="6.5"/><circle cx="124" cy="206" r="6.5"/><circle cx="144" cy="206" r="6.5"/><circle cx="164" cy="206" r="6.5"/><circle cx="184" cy="206" r="6.5"/><circle cx="204" cy="206" r="6.5"/>
+          </g>
+          <g fill="#1D4ED8">
+            <circle cx="24" cy="26" r="6.5"/><circle cx="44" cy="26" r="6.5"/><circle cx="64" cy="26" r="6.5"/><circle cx="84" cy="26" r="6.5"/>
+          </g>
+
+          <text x="240" y="90" class="mno" font-size="46" font-weight="700" fill="#14171B">≈4%</text>
+          <text x="240" y="120" font-size="13" font-weight="700" fill="#14171B">智能体活跃用户</text>
+          <text x="240" y="142" font-size="12.5" fill="#6B7178">÷ 全球 10 亿知识工作者</text>
+          <text x="240" y="170" class="mno" font-size="14" fill="#1D4ED8">4,000 万 ÷ 10 亿</text>
+          <text x="240" y="202" font-size="11" fill="#8D939A">每点 = 1,000 万知识工作者</text>
+          <text x="240" y="224" font-size="11" fill="#8D939A">OpenAI 上次公布口径</text>
+          <text x="240" y="244" font-size="11" fill="#8D939A">2025 年 12 月才真正起飞</text>
+
+          <line x1="486" y1="18" x2="486" y2="244" stroke="#EAE3D5"/>
+
+          <text x="676" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14171B">企业采用：Ramp 口径</text>
+          <circle cx="676" cy="136" r="72" fill="none" stroke="#E7DFD0" stroke-width="16"/>
+          <circle cx="676" cy="136" r="72" fill="none" stroke="#C9552B" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="190" transform="rotate(-90 676 136)"/>
+          <text x="676" y="143" text-anchor="middle" class="mno" font-size="36" font-weight="700" fill="#14171B">58%</text>
+          <text x="676" y="164" text-anchor="middle" font-size="10.5" fill="#6B7178">使用 AI</text>
+          <text x="676" y="232" text-anchor="middle" font-size="11.5" fill="#6B7178">8.5 万+ 美国企业</text>
+          <text x="676" y="250" text-anchor="middle" font-size="11" fill="#8D939A">很可能高于全国平均</text>
+        </g>
+      </svg>
+      <div class="cap">图注：左图每点代表 1,000 万知识工作者，高亮 4 点约合 4,000 万，即约 4%；右图为 Ramp 服务的 8.5 万+ 美国企业中 58% 使用 AI。数据均来自原文，点阵与环形为示意绘制。</div>
+    </div>
+
+    <h3>2.2 角度二：实时数据——两个方向相反的信号</h3>
+    <div class="vs">
+      <div>
+        <div class="vh"><span class="arrow dn">↓</span>Ramp AI Index：边际放缓</div>
+        <p>Ramp 发布的 AI 指数衡量企业的<b>每名员工 AI 支出</b>，也就是那 58% 使用 AI 的企业，并跟踪其月度支出。</p>
+        <ul class="vlist" style="margin-bottom:6px">
+          <li>11 月，<b>中位数企业、支出最高的 10% 企业、支出最高的 1% 企业</b>，这三组的支出都有不同程度的下降，有的降得多一些。</li>
+          <li>中位数这一组值得关注，因为它一直相对稳定地上升。</li>
+          <li>11 月因假期而季节性偏弱，但<b>过去几年的 11 月都没有下降</b>。</li>
+          <li>这并不是第一次下降，<b>去年（2025 年）4 月也下降过</b>。这说明企业支出在最近边际上的变化。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="vh"><span class="arrow up">↑</span>OpenRouter：支出创历史新高</div>
+        <p>OpenRouter 为开发者提供服务，让他们把 AI 模型嵌入自己的产品与服务，并方便地在不同模型之间切换。</p>
+        <ul class="vlist" style="margin-bottom:6px">
+          <li>这一群体喜欢优化，也会在模型之间快速切换。</li>
+          <li>根据 ARK 对数据的估算，<b>过去两周其增长非常强劲，支出处于历史高位</b>。</li>
+          <li>因此，Ramp 的数据在放缓，而 OpenRouter 的数据创出新高，两者呈现出相反的信号。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>“Ramp 放缓、OpenRouter 新高”并不必然矛盾：前者更接近企业按席位/按部门的预算口径，后者更接近开发者按调用量的实时口径。前者走弱可能反映<b>企业预算审批与假期节奏</b>，后者走强则说明<b>模型调用与推理需求仍在加速</b>。ARK 的结论是后者更能代表边际需求方向，但原文同时承认“一个月并不能构成趋势”。</p>
+    </div>
+
+    <h3>2.3 角度三：OpenAI 收入持平——前沿领导者的轮换</h3>
+    <p>Frank 认为，OpenAI 收入增长在过去几个月低迷或持平，反映了<b>前沿领域领先者轮换的性质</b>。在模型性能前沿竞争的公司互换领先位置、在某些阶段一方从另一方手中夺取份额，其实并不罕见。</p>
+    <ul class="vlist">
+      <li><b>今年早些时候是相反的情形：</b>OpenAI 推出 ChatGPT 工作产品，终于能与 Claude Cowork 竞争，整个夏季都在持续从 Anthropic 手中夺取份额。</li>
+      <li><b>过去两个月这一趋势有所逆转：</b>从数据看，Anthropic 很可能从 OpenAI 手中夺回了份额；谷歌凭借最新的 <b>Gemini 4</b> 模型也在获取份额。</li>
+      <li><b>如何理解：</b>这些是边际上的领先者更替，但要放在实时数据所能告诉我们的背景下，以及我们在长期曲线上所处的位置来看——ARK 依然认为这个位置很早。</li>
+    </ul>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">前沿份额的“钟摆”：过去两个月的边际变化</div><div class="fig-k">FIG. 05 · 份额轮换示意</div></div>
+      <svg viewBox="0 0 860 200" role="img" aria-label="前沿模型份额在OpenAI、Anthropic与谷歌之间轮换的示意">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#C9552B"/>
+          </marker>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#1D4ED8"/>
+          </marker>
+        </defs>
+        <g>
+          <rect x="20" y="28" width="220" height="82" rx="12" fill="#FBECE4" stroke="#EBC7B7"/>
+          <text x="130" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#14171B">2026 年夏季</text>
+          <text x="130" y="74" text-anchor="middle" font-size="12" fill="#6B7178">ChatGPT 工作产品</text>
+          <text x="130" y="92" text-anchor="middle" font-size="12" fill="#6B7178">从 Claude Cowork 夺份额</text>
+
+          <path d="M250 69 H320" stroke="#C9552B" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <rect x="330" y="28" width="220" height="82" rx="12" fill="#E9EEFF" stroke="#C6D2FF"/>
+          <text x="440" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#14171B">过去两个月</text>
+          <text x="440" y="74" text-anchor="middle" font-size="12" fill="#6B7178">Anthropic 夺回份额</text>
+          <text x="440" y="92" text-anchor="middle" font-size="12" fill="#6B7178">Gemini 4 获取份额</text>
+
+          <path d="M560 69 H630" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <rect x="640" y="28" width="200" height="82" rx="12" fill="#FFFDF8" stroke="#DDD5C6" stroke-dasharray="5 4"/>
+          <text x="740" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#14171B">Astra 6.3 之后？</text>
+          <text x="740" y="74" text-anchor="middle" font-size="12" fill="#6B7178">部分份额增长</text>
+          <text x="740" y="92" text-anchor="middle" font-size="12" fill="#6B7178">可能再次反向</text>
+
+          <text x="20" y="140" font-size="12.5" fill="#3A4048">· 今年夏季：OpenAI 的 ChatGPT 工作产品“终于能与 Claude Cowork 竞争”，持续从 Anthropic 夺份额。</text>
+          <text x="20" y="164" font-size="12.5" fill="#3A4048">· 过去两个月：Anthropic 很可能夺回份额，谷歌 Gemini 4 也在获取份额。</text>
+          <text x="20" y="188" font-size="12.5" fill="#3A4048">· ARK 判断：这是边际上的领先者更替，不是 AI 需求的裂缝；长期曲线位置仍然很早。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：份额方向依据原文“整个夏季都在持续从 Anthropic 手中夺取份额”“过去两个月这一趋势有所逆转”绘制，图中未给出具体份额数值，因此不标注百分比。</div>
+    </div>
+
+    <h3>2.4 Astra 6.3 与“性格”竞争</h3>
+    <p>丹补充问到 Astra 6.3——就这种交替领先而言，它刚刚发布。Frank 的观察是：</p>
+    <ul class="vlist">
+      <li><b>发布时间：</b>OpenAI 在录制这段内容前一个周五发布了最新模型。</li>
+      <li><b>性能与成本：</b>在成本与性能上与上一个前沿模型相近。</li>
+      <li><b>峰值智能：</b>略落后于 Anthropic 的模型 <b>Fable</b>。</li>
+      <li><b>差异化的“性格”：</b>OpenAI 花了大量精力打磨模型的<b>个性与易用性</b>，这是基准测试无法告诉你的东西之一；这也是谷歌的模型尽管不具备前沿性能却一直很受欢迎的原因之一。</li>
+      <li><b>早期反响：</b>现在才过了三天，早期反响看起来非常正面，所以未来我们可能看到部分份额增长再次反向流动。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="ct">一个容易被忽略的竞争维度</div>
+      <p>“峰值智能”之外，<b>个性、易用性、速度</b>同样决定用户选择。原文把这条线索从 Astra 6.3 一直延伸到后文的“速度为王”与“分离式推理”：模型竞争不是单一基准分数的竞争，而是“智能 × 性格 × 速度 × 成本”的组合竞争。</p>
+    </div>
+
+    <h3>2.5 网络安全：AI 既是问题，也是解药</h3>
+    <p>Frank 提出另一面：这些前沿模型本身就是解决问题的方案之一——<b>它们能够发现人类和网络安全专家多年来都没有发现的漏洞</b>。伍德接过来展开：</p>
+    <ul class="vlist">
+      <li>每家有技术布局的企业都知道自己需要升级；而<b>攻击者正在用 AI 发现这些漏洞</b>，所以必须迅速打补丁，AI 也会成为解决方案的一部分。</li>
+      <li>一些遗留软件体系过去没有及时升级，加上如今的快速节奏，<b>很可能是我们看到各类宕机事件的首要原因</b>，因为企业都在争分夺秒地升级系统。</li>
+      <li>“你可以说我是乐观派，但我觉得<b>漏洞被暴露出来、人人进入红色警戒，这本身是好消息</b>。”</li>
+      <li>不过，这也可能在一定程度上影响货币流通速度，ARK 认为美联储会对此更加敏感。</li>
+    </ul>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>这条线索把“网络安全”从单纯的成本项，变成了<b>AI 渗透的伴生需求</b>：攻击面扩大 → 补丁与升级刚需 → CTO 预算扩张。原文没有点名任何网络安全公司，但明确认为“很多人低估了这件事的规模”（见下一节伍德的补充）。同时，Principal Financial 与 Huntington Bank 的线上业务下线，也被伍德当作“货币流通速度可能下降”的论据之一。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三、智能体产品竞争与杰文斯悖论 ================= -->
+<section class="sec" id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 03</div>
+      <h2>智能体产品竞争与杰文斯悖论</h2>
+      <p class="dek">Claude Cowork 与 ChatGPT 工作功能是智能体工作流的两个主要推动者，也是收入增长的真实来源。丹追问：谷歌有竞品吗？随后，讨论转向 ARK 内部都在激烈争论的问题——杰文斯悖论是否已经失效。</p>
+    </div>
+
+    <h3>3.1 谷歌的“缺位”：机会，也是落后的原因</h3>
+    <p>丹指出，Claude 的 Cowork 与 ChatGPT 的工作功能正在推动智能体式工作流，而收入增长数据正来自这里；他承认上个月有所回落，但“一个月并不能构成趋势”，真正的加速就来自这两类智能体产品。</p>
+    <p>Frank 的回答很直接：<b>还不算有。</b>至少在采用度和讨论热度上，谷歌远不及 OpenAI 和 Anthropic。</p>
+    <ul class="vlist">
+      <li>谷歌有 <b>Gemini</b>，相当于自家的聊天智能体。</li>
+      <li>谷歌还有一款面向开发者的产品 <b>AntiGravity</b>；ARK 相信他们正在努力把它升级成面向普通知识工作者的 co-working 类产品，但目前市场上并不突出。</li>
+      <li>所以这对谷歌是个机会，同时也是它落后于 OpenAI 和 Anthropic 的原因之一。</li>
+    </ul>
+    <p>伍德补充：“个人智能体、持续运行的智能体，我们几乎才刚刚起步。”Frank 回应：“非常早期。”</p>
+
+    <h3>3.2 杰文斯悖论：ARK 内部也在激烈争论</h3>
+    <p>伍德透露，<b>即使在 ARK 内部，对杰文斯悖论也有争论，而且是激烈的争论</b>。丹顺势问 Frank：杰文斯悖论是否已经失效，我们是否已经走到头了？</p>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">杰文斯悖论的逻辑链：成本下降为何带来总支出上升</div><div class="fig-k">FIG. 06 · 机制示意</div></div>
+      <svg viewBox="0 0 760 180" role="img" aria-label="成本大幅下降创造新需求，需求增幅常大于价格降幅，从而总支出上升">
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#6B7178"/>
+          </marker>
+        </defs>
+        <g>
+          <rect x="0" y="34" width="210" height="86" rx="12" fill="#FBECE4" stroke="#EBC7B7"/>
+          <text x="105" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#14171B">成本大幅下降</text>
+          <text x="105" y="92" text-anchor="middle" font-size="11.5" fill="#6B7178">单位推理成本持续走低</text>
+
+          <path d="M216 77 H268" stroke="#6B7178" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+          <rect x="275" y="34" width="210" height="86" rx="12" fill="#FFFDF8" stroke="#DDD5C6"/>
+          <text x="380" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#14171B">创造新需求</text>
+          <text x="380" y="92" text-anchor="middle" font-size="11.5" fill="#6B7178">增幅往往大于价格降幅</text>
+
+          <path d="M491 77 H543" stroke="#6B7178" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+          <rect x="550" y="34" width="210" height="86" rx="12" fill="#E9EEFF" stroke="#C6D2FF"/>
+          <text x="655" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#14171B">总支出上升</text>
+          <text x="655" y="92" text-anchor="middle" font-size="11.5" fill="#6B7178">整体支出仍在增长</text>
+
+          <text x="0" y="154" font-size="11.5" fill="#6B7178">Frank：只要“成本仍在大幅下降”和“支出仍在增长”这两点成立，杰文斯悖论就依然成立；边际影响是否减弱可以争论。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：依据 Frank 的原话绘制——“成本下降时，会为相关产品或服务创造新的需求，而需求的增幅往往大于价格的降幅，所以整体支出是上升的”。</div>
+    </div>
+
+    <p>Frank 的完整论证如下：</p>
+    <ol class="nlist">
+      <li><b>概念本身：</b>成本下降时，会为相关产品或服务创造新的需求，而需求的增幅往往大于价格的降幅，所以整体支出是上升的。</li>
+      <li><b>可以争论的部分：</b>成本下降对整体支出的边际影响是更大还是更小；未来某个时点它是否会不再成立。但 ARK 看到的总体情况是——<b>成本仍在大幅下降，而支出仍在增长</b>。只要这两点成立，杰文斯悖论就依然成立。</li>
+      <li><b>第一点回应：</b>成本下降幅度很大并将持续；如果不能持续，那将是一个糟糕的信号。（原文此处仅留“99%。”，语义不完整；结合语境，应指成本降幅的量级。）</li>
+      <li><b>第二点回应：</b>尤其是数字化知识工作的总潜在市场规模（TAM）非常大，足以容纳更多支出。当然，要在现有水平上大幅增加支出，可能需要在 CFO 层面跨越更多门槛，但这些资金是可以释放出来的。</li>
+    </ol>
+
+    <div class="grid2">
+      <div class="card tint-blue">
+        <div class="k">ANTHROPIC S-1 · 财富 500 强客户</div>
+        <div class="mono" style="font-size:46px;font-weight:700;line-height:1.1;color:var(--accent)">不足 0.1%</div>
+        <p style="margin-top:10px">财富 500 强客户的<b>合计支出，不到这些企业总费用的 0.1%</b>。这是 Frank 用来论证“支出空间仍巨大”的核心数据。</p>
+      </div>
+      <div class="card tint-ember">
+        <div class="k">ANTHROPIC S-1 · 支出最高的客户</div>
+        <div class="mono" style="font-size:46px;font-weight:700;line-height:1.1;color:var(--ember)">不足 1%</div>
+        <p style="margin-top:10px">对于支出最多的那批客户，Frank 称忘了具体门槛，但其支出<b>不到这些公司总运营成本的 1%</b>。</p>
+      </div>
+    </div>
+
+    <p>伍德补充了另一个预算来源：<b>网络安全将让首席技术官们获得非同寻常的预算</b>，只为解决网络安全问题。“我觉得很多人低估了这件事的规模。”</p>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>杰文斯悖论是整场 AI 多头论证的“经济学底座”：如果 AI 只是把单价打下来、总量不变，收入会萎缩；但 ARK 认为<b>单价下降 → 使用量以更快速度上升 → 总支出上升</b>。0.1% 与 1% 两个数字则说明，当前企业支出占其总费用/运营成本的比例极低，<b>渗透率仍处于“预算试验”阶段</b>。Ramp 11 月的回落提醒短期预算节奏会波动，但长期空间取决于 CFO 是否把 AI 从“试点”转为“经常性开支”。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四、CoreWeave 与半导体 ================= -->
+<section class="sec" id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 04</div>
+      <h2>CoreWeave 融资环境与半导体格局</h2>
+      <p class="dek">ARK 的交易是公开透明的，市场已经看到 ARK 一直在这轮 AI 回调中买入，包括 CoreWeave。Frank 解释 ARK 看到了哪些市场可能忽略的东西：债券市场正在“挑客户”，而 CoreWeave 的融资成本、租赁价格与新合同利润率，恰好构成了三重支撑。</p>
+    </div>
+
+    <h3>4.1 融资环境：债券市场在“挑客户”</h3>
+    <ul class="vlist">
+      <li><b>资金正在枯竭：</b>债券市场已经收紧，尤其是对那些想在 AI 基础设施上大举投入、但客户不具备投资级信用的公司。</li>
+      <li><b>没有超大规模云厂商背书，很难：</b>如果你要为一个背后没有超大规模云厂商的数据中心融资，会很艰难。</li>
+      <li><b>Nscale 的案例：</b>上周五 Nscale 为将交付给 Anthropic 的园区融资——<b>即便是有 Anthropic 支持的数据中心也面临困难</b>。</li>
+      <li><b>CoreWeave 的反例：</b>今天 CoreWeave 宣布完成 <b>43 亿美元融资</b>，用于支持一个由 <b>Meta</b> 支持的项目。“如果你是为超大规模云厂商部署而融资，就没问题。”</li>
+    </ul>
+
+    <h3>4.2 CoreWeave 的三重支撑</h3>
+    <p>丹的问题很直接：这些专业化的 neocloud 公司，能否长期与 AWS、谷歌云这类超大规模云厂商竞争？Frank 没有给出简单的“是/否”，而是用融资、订单与利润率三组数据说明 CoreWeave 的相对优势——下面的“三重支撑”就是他的回答。</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="k">SUPPORT 01 · 订单结构</div>
+        <h4>75% 来自投资级与企业客户</h4>
+        <p>CoreWeave 相对其他 neocloud 更突出：<b>25% 的积压订单来自 AI 原生的新实验室，75% 来自投资级和企业客户</b>。ARK 认为这种积压订单结构、投资级客户占比，以及为这些客户融资的条款，都是支持因素。</p>
+      </div>
+      <div class="card">
+        <div class="k">SUPPORT 02 · 融资成本</div>
+        <h4>12.2% → 7.9% → 7.4%</h4>
+        <p>刚完成的 Meta 项目融资，资本成本为 <b>7.4%</b>，而 CoreWeave 目前的加权平均成本为 <b>7.9%</b>，所以这会拉低其加权平均债务成本。去年 3 月（2025 年 3 月）IPO 时，其加权平均债务成本是 <b>12.2%</b>，此后一路持续压低。</p>
+      </div>
+      <div class="card">
+        <div class="k">SUPPORT 03 · 租赁价格</div>
+        <h4>上一代 GPU 租金环比 +30%–50%</h4>
+        <p>CoreWeave 表示，<b>Ampere 和 Hopper（均为英伟达上一代 GPU）的租赁价格从第二季度到第三季度环比上涨了 30% 至 50%</b>，现在的出租价格高于三四年前安装时的初始合同价格。</p>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">CoreWeave 加权平均债务成本的三级台阶</div><div class="fig-k">FIG. 07 · 资本成本</div></div>
+      <svg viewBox="0 0 760 330" role="img" aria-label="CoreWeave加权平均债务成本从2025年3月IPO时的12.2%降至当前7.9%，Meta项目融资为7.4%">
+        <g stroke="#EAE3D5" stroke-width="1">
+          <line x1="190" y1="34" x2="190" y2="250"/><line x1="261.4" y1="34" x2="261.4" y2="250"/><line x1="332.9" y1="34" x2="332.9" y2="250"/><line x1="404.3" y1="34" x2="404.3" y2="250"/><line x1="475.7" y1="34" x2="475.7" y2="250"/><line x1="547.1" y1="34" x2="547.1" y2="250"/><line x1="618.6" y1="34" x2="618.6" y2="250"/><line x1="690" y1="34" x2="690" y2="250"/>
+        </g>
+        <g>
+          <text x="178" y="79" text-anchor="end" font-size="13" fill="#3A4048">IPO 时（2025.03）</text>
+          <rect x="190" y="52" width="435.7" height="44" rx="5" fill="#C9C0AE"/>
+          <text x="638" y="80" class="mno" font-size="19" font-weight="700" fill="#6B7178">12.2%</text>
+
+          <text x="178" y="149" text-anchor="end" font-size="13" fill="#3A4048">当前加权平均</text>
+          <rect x="190" y="122" width="282.1" height="44" rx="5" fill="#3A4048"/>
+          <text x="484" y="150" class="mno" font-size="19" font-weight="700" fill="#3A4048">7.9%</text>
+
+          <text x="178" y="219" text-anchor="end" font-size="13" fill="#3A4048">Meta 项目新融资</text>
+          <rect x="190" y="192" width="264.3" height="44" rx="5" fill="#1D4ED8"/>
+          <text x="466" y="220" class="mno" font-size="19" font-weight="700" fill="#1D4ED8">7.4%</text>
+
+          <line x1="190" y1="250" x2="690" y2="250" stroke="#14171B" stroke-width="1"/>
+          <g font-size="11" fill="#8D939A" text-anchor="middle">
+            <text x="190" y="272">0%</text><text x="261.4" y="272">2%</text><text x="332.9" y="272">4%</text><text x="404.3" y="272">6%</text><text x="475.7" y="272">8%</text><text x="547.1" y="272">10%</text><text x="618.6" y="272">12%</text><text x="690" y="272">14%</text>
+          </g>
+          <text x="0" y="300" font-size="11.5" fill="#6B7178">2025 年 3 月 IPO 时 12.2% → 当前 7.9% → 本次 Meta 项目 7.4%。</text>
+          <text x="0" y="318" font-size="11.5" fill="#6B7178">Meta 合同成本仍高于上一次融资（反映行业借贷成本上升），但被更高的 GPU 租赁价格抵消。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：数据来自原文。原文同时说明“这份 Meta 合同的成本高于他们上一次融资，反映出行业整体借贷成本上升”，因此 7.4% 并非行业利率下行的证据，而是 CoreWeave 自身融资成本的相对优势。</div>
+    </div>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">上一代 GPU 租赁价格：Q2 → Q3 环比 +30%–50%</div><div class="fig-k">FIG. 08 · 租金区间</div></div>
+      <svg viewBox="0 0 760 190" role="img" aria-label="Ampere和Hopper租赁价格环比上涨30%到50%">
+        <g>
+          <text x="40" y="42" font-size="13.5" fill="#3A4048" font-weight="700">Ampere / Hopper 租赁价格 · 2026 年 Q2 → Q3 环比</text>
+          <rect x="40" y="64" width="680" height="30" rx="8" fill="#EDE7DA"/>
+          <rect x="380" y="64" width="226.7" height="30" rx="8" fill="#C9552B"/>
+          <text x="493" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">+30% ~ +50%</text>
+          <g stroke="#14171B" stroke-width="1">
+            <line x1="40" y1="94" x2="40" y2="102"/><line x1="153.3" y1="94" x2="153.3" y2="102"/><line x1="266.7" y1="94" x2="266.7" y2="102"/><line x1="380" y1="94" x2="380" y2="102"/><line x1="493.3" y1="94" x2="493.3" y2="102"/><line x1="606.7" y1="94" x2="606.7" y2="102"/><line x1="720" y1="94" x2="720" y2="102"/>
+          </g>
+          <g font-size="11" fill="#8D939A" text-anchor="middle">
+            <text x="40" y="118">0%</text><text x="153.3" y="118">10%</text><text x="266.7" y="118">20%</text><text x="380" y="118">30%</text><text x="493.3" y="118">40%</text><text x="606.7" y="118">50%</text><text x="720" y="118">60%</text>
+          </g>
+          <text x="40" y="150" font-size="12.5" fill="#3A4048">· 现出租价已高于三四年前安装时的初始合同价。</text>
+          <text x="40" y="172" font-size="12.5" fill="#3A4048">· 新签合同整体利润率（计入更高债务成本后）仍比历史平均高 5%–10%。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：租金涨幅与利润率数据来自原文。原文称“所签新合同的整体利润率，即便计入更高的债务成本，也比历史平均水平高 5% 至 10%”，ARK 认为“在借贷成本更高的情况下，交易利润率不降反升，非常积极”。</div>
+    </div>
+
+    <div class="callout ember">
+      <div class="ct">风险提示 · 原文并未回避</div>
+      <p>Frank 明确说：“确实存在这种融资风险，正如凯茜所说，我们在持续监控。所以 CoreWeave 并不是我们组合中唯一的 AI 敞口。”在云这一层，ARK 用 <b>SpaceX</b> 与 CoreWeave 搭配，作为纯 AI 云敞口；SpaceX 也做其他业务，但它同样身处 AI 云市场；此外还有 <b>亚马逊和谷歌</b>。</p>
+    </div>
+
+    <h3>4.3 半导体：英伟达之外，需求信号非常强</h3>
+    <p>Frank 先讲“最大的新闻”：<b>黄仁勋卸任英伟达的风波</b>——董事会表示不考虑让他回来，随后接到了白宫的几个电话，又把他请了回来。英伟达股价出现反弹，但并没有改变整体故事。当月半导体板块整体仍承受压力，部分原因是一些边际需求信号，比如 OpenAI 的收入，以及前面谈到的收入增长数据。</p>
+    <p>但“不看英伟达，这些公司的需求信号其实非常强”：</p>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">英伟达之外：AI 半导体的增长指引</div><div class="fig-k">FIG. 09 · 同比增速 / 指引</div></div>
+      <svg viewBox="0 0 780 410" role="img" aria-label="博通AI半导体收入同比增长245%，明年指引115%；AMD数据中心增长100%，CPU明年指引超过100%；Cerebras今年增长55%，明年计划增至三倍以上">
+        <g stroke="#EAE3D5" stroke-width="1">
+          <line x1="240" y1="24" x2="240" y2="360"/><line x1="328.5" y1="24" x2="328.5" y2="360"/><line x1="416.9" y1="24" x2="416.9" y2="360"/><line x1="505.4" y1="24" x2="505.4" y2="360"/><line x1="593.8" y1="24" x2="593.8" y2="360"/><line x1="682.3" y1="24" x2="682.3" y2="360"/>
+        </g>
+        <g>
+          <text x="230" y="60" text-anchor="end" font-size="12.5" fill="#3A4048">博通 · AI 半导体（同比）</text>
+          <rect x="240" y="36" width="433.5" height="36" rx="5" fill="#C9552B"/>
+          <text x="683.5" y="61" class="mno" font-size="15" font-weight="700" fill="#C9552B">+245%</text>
+
+          <text x="230" y="115" text-anchor="end" font-size="12.5" fill="#3A4048">博通 · AI 半导体（明年指引）</text>
+          <rect x="240" y="91" width="203.5" height="36" rx="5" fill="#E3A08C"/>
+          <text x="453.5" y="116" class="mno" font-size="15" font-weight="700" fill="#C9552B">+115%</text>
+
+          <text x="230" y="170" text-anchor="end" font-size="12.5" fill="#3A4048">AMD · 数据中心（同比）</text>
+          <rect x="240" y="146" width="176.9" height="36" rx="5" fill="#1D4ED8"/>
+          <text x="426.9" y="171" class="mno" font-size="15" font-weight="700" fill="#1D4ED8">+100%</text>
+
+          <text x="230" y="225" text-anchor="end" font-size="12.5" fill="#3A4048">AMD · CPU（明年指引）</text>
+          <rect x="240" y="201" width="176.9" height="36" rx="5" fill="#8FA8FF"/>
+          <text x="426.9" y="226" class="mno" font-size="15" font-weight="700" fill="#1D4ED8">100%+</text>
+
+          <text x="230" y="280" text-anchor="end" font-size="12.5" fill="#3A4048">Cerebras · 营收（今年）</text>
+          <rect x="240" y="256" width="97.3" height="36" rx="5" fill="#A67C1A"/>
+          <text x="347.3" y="281" class="mno" font-size="15" font-weight="700" fill="#A67C1A">+55%</text>
+
+          <text x="230" y="335" text-anchor="end" font-size="12.5" fill="#3A4048">Cerebras · 营收（明年计划）</text>
+          <rect x="240" y="311" width="353.8" height="36" rx="5" fill="#D8B45C"/>
+          <text x="603.8" y="336" class="mno" font-size="15" font-weight="700" fill="#A67C1A">200%+</text>
+
+          <line x1="240" y1="360" x2="700" y2="360" stroke="#14171B" stroke-width="1"/>
+          <g font-size="11" fill="#8D939A" text-anchor="middle">
+            <text x="240" y="380">0%</text><text x="328.5" y="380">50%</text><text x="416.9" y="380">100%</text><text x="505.4" y="380">150%</text><text x="593.8" y="380">200%</text><text x="682.3" y="380">250%</text>
+          </g>
+          <text x="0" y="402" font-size="11.5" fill="#6B7178">口径不同：已实现同比 / 公司指引 / 计划；Cerebras 明年按“增至三倍以上”取 +200% 下限示意。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：博通“AI 半导体收入同比增长 245%，并预计该业务明年增长 115%”；AMD“数据中心业务增长了 100%……明年 CPU 部分增幅将超过 100%，GPU 部分增速会更快”；Cerebras“今年增长 55%，计划明年营收增至三倍以上”。三者口径不同，仅作方向对比。</div>
+    </div>
+
+    <ul class="vlist">
+      <li><b>博通：</b>AI 半导体收入同比增长 <b>245%</b>，并预计该业务明年增长 <b>115%</b>。</li>
+      <li><b>AMD：</b>在加速，数据中心业务增长 <b>100%</b>；他们表示明年其中 CPU 部分的增幅将超过 <b>100%</b>，而 GPU 部分在其首个机架级产品放量之际，增速会更快。</li>
+      <li><b>Cerebras：</b>公开市场上较新的半导体公司，今年增长 <b>55%</b>，计划明年营收增至 <b>三倍以上</b>。就在最近一两个月，它宣布 <b>微软</b> 成为又一家超大规模云客户——别忘了 CoreWeave 讨论中说过的，拥有超大规模云厂商作为客户有多重要。它还宣布 <b>英伟达</b> 成为其在分离式计算方面的合作伙伴。</li>
+    </ul>
+    <p>Frank 的结论：“这些在边际上与英伟达竞争的公司，整体看起来都很强劲。”</p>
+
+    <h3>4.4 数据中心的社区反弹：从“选址套利”到“利益绑定”</h3>
+    <p>伍德主动补充了数据中心的政治争议。她认为，选举引发了数据中心领域一些最重要的问题，形成了某种反弹；<b>反弹是因为许多公司对进驻社区不够敏感</b>。这一点已经发生了很大变化。</p>
+    <div class="callout">
+      <div class="ct">亚利桑那案例：从市政厅喊叫到数据中心落地</div>
+      <p>即便在亚利桑那州，那个著名的视频里，一场市政厅会议上全场都在大声喊叫；<b>如今那个小镇也有一个数据中心要落地了</b>。为什么？因为他们承诺帮助<b>把房产税降低 20%、电价降低 40%</b>，并带来约 <b>5,500 个就业岗位</b>，而当地目前总共大约只有 <b>20,000 个岗位</b>。凭借城市获得的额外收入，他们可以建设学校、医院和文化设施。</p>
+    </div>
+    <p>伍德说，这种态势正在改变，这是好事；公司必须对进驻的社区非常敏感。过去他们想的是“看看弗吉尼亚，那里数据中心密度最高，看那里的经济多么繁荣”，她认为这一局面正在开始扭转。丹补充：数据中心被指出的那些问题是可以解决的，只需要设计出合适的交易结构并做好沟通。</p>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>这一段看似是“ESG/公关”话题，实则指向 AI 基建的<b>真实约束</b>：电力、税收、社区同意。亚利桑那案例给出的“房产税 -20%、电价 -40%、5,500 个岗位”是一种可复制的交易结构——<b>把数据中心从“成本承担者”变成“财政与就业贡献者”</b>。对投资者而言，这意味着选址能力、与地方政府的谈判能力，可能成为算力扩张速度的差异化变量。</p>
+    </div>
+  </div>
+</section>
+<!-- ================= 五、分离式推理与生物学 ================= -->
+<section class="sec" id="s5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 05</div>
+      <h2>分离式推理与前沿实验室进军生物学</h2>
+      <p class="dek">从芯片架构到生物科技，AI 的下一层竞争在“推理效率”与“垂直领域”展开。Cerebras 的晶圆级芯片把速度变成新的定价维度；而 Anthropic 等前沿实验室，正在生物科技里同时扮演竞争者、合作伙伴与客户。</p>
+    </div>
+
+    <h3>5.1 分离式推理：速度成为新的定价维度</h3>
+    <p>丹请 Frank 定义“disag”（分离式推理 / 分离式计算），以及快速推理是怎么实现的。Frank 先从传统 GPU 的局限讲起：</p>
+    <ul class="vlist">
+      <li><b>传统 GPU 的强项与短板：</b>像英伟达生产的这类 AI 加速器 GPU，擅长实现高吞吐量，也就是每秒产出大量 token；但相比 Cerebras，每位用户的体验偏低。比如 ChatGPT 或 Anthropic 可能每秒输出 <b>100 个 token</b>。</li>
+      <li><b>Cerebras 的独特性：</b>Cerebras 设计了一款芯片，是<b>唯一能制造晶圆级芯片的半导体厂商</b>，这使其能独特地提供超高速推理，视模型而定，速度可以快 <b>10 倍以上</b>。</li>
+      <li><b>速度为王：</b>Anthropic 这样的公司表明，终端用户愿意为速度付费，视使用场景而定。这意味着你可以获得更好的单 token 价格，并且可以做到每秒输出 <b>1,000 个或 2,000 个 token</b>。</li>
+    </ul>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">Token 速度：100 tok/s 与 1,000–2,000 tok/s 的体验差距</div><div class="fig-k">FIG. 10 · 推理速度</div></div>
+      <svg viewBox="0 0 760 250" role="img" aria-label="传统GPU对话输出约每秒100个token，Cerebras晶圆级芯片可达每秒1000到2000个token">
+        <g>
+          <text x="180" y="87" text-anchor="end" font-size="13" fill="#3A4048">传统 GPU 对话输出</text>
+          <rect x="190" y="64" width="26.5" height="36" rx="4" fill="#9AA1AA"/>
+          <text x="228" y="87" class="mno" font-size="14" font-weight="700" fill="#3A4048">≈100 tok/s</text>
+
+          <text x="180" y="159" text-anchor="end" font-size="13" fill="#3A4048">Cerebras 晶圆级芯片</text>
+          <rect x="190" y="136" width="265" height="36" rx="4" fill="#1D4ED8"/>
+          <rect x="455" y="136" width="265" height="36" rx="4" fill="#1D4ED8" opacity=".22" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="720" y="126" text-anchor="end" class="mno" font-size="15" font-weight="700" fill="#1D4ED8">1,000–2,000 tok/s</text>
+          <text x="330" y="122" font-size="13" font-weight="700" fill="#C9552B">10×+</text>
+
+          <line x1="190" y1="190" x2="720" y2="190" stroke="#14171B" stroke-width="1"/>
+          <g stroke="#14171B" stroke-width="1">
+            <line x1="190" y1="190" x2="190" y2="196"/><line x1="322.5" y1="190" x2="322.5" y2="196"/><line x1="455" y1="190" x2="455" y2="196"/><line x1="587.5" y1="190" x2="587.5" y2="196"/><line x1="720" y1="190" x2="720" y2="196"/>
+          </g>
+          <g font-size="11" fill="#8D939A" text-anchor="middle">
+            <text x="190" y="212">0</text><text x="322.5" y="212">500</text><text x="455" y="212">1,000</text><text x="587.5" y="212">1,500</text><text x="720" y="212">2,000</text>
+          </g>
+          <text x="190" y="240" font-size="11.5" fill="#6B7178">视模型快 10 倍以上；终端用户愿为速度付费，从而带来更好的单 token 价格。</text>
+        </g>
+      </svg>
+      <div class="cap">图注：速度区间与“10 倍以上”均来自原文；柱形按 0–2,000 tok/s 线性绘制，虚线部分表示 1,000–2,000 的区间上限。</div>
+    </div>
+
+    <div class="callout">
+      <div class="ct">什么是“分离式推理”？</div>
+      <p>Frank 的最短解释：<b>把一个模型的推理任务拆开，一部分放在 Cerebras 这类速度很快的芯片上运行，另一部分放在英伟达这类高吞吐量芯片上运行。</b>分离式推理把两者结合起来，经过优化，就能同时产出高吞吐量和高速度的 token。假设你因此收取更高的价格，那么<b>每兆瓦或每吉瓦产生的收入就更多</b>。</p>
+    </div>
+
+    <p>丹把“愿意多付钱”与前面谈到的“谷歌与 ChatGPT 的 6 比 3”（原文如此，语境指模型“性格”与易用性）联系起来：如果速度更快，你能更轻松地保持思路连贯，对话也更快，那么在某种意义上工作效率更高，值得多付钱。</p>
+    <p>Frank 认同：这会让你与模型协作时更容易保持“心流”状态——不必等 10 分钟，只等 1 分钟就能继续往下做。他也提到另一种可能：<b>同时设快速模式和慢速模式</b>——如果想让任务跑一整夜，就选慢速模式并给折扣。这可能就是“通宵运行的持续性智能体”。</p>
+
+    <div class="callout ember">
+      <div class="ct">ARK 年终问答的三个判断</div>
+      <p>① <b>分离式推理可提升每兆瓦收入</b>；② <b>AI 实验室将在生物学领域同时扮演竞争者、合作伙伴与客户</b>；③ <b>科技革命仍处最早期</b>。</p>
+    </div>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>“分离式推理”把竞争从“谁的芯片更快”变成“谁的组合更优”：<b>Cerebras 提供速度、英伟达提供吞吐，两者在推理任务上分层</b>。如果终端用户愿意为速度支付溢价，那么同样的电力与资本开支可以产生更高收入（每兆瓦收入）。这解释了为什么 Cerebras 同时宣布微软为客户、英伟达为分离式计算合作伙伴——它们不一定是零和竞争，也可能是互补。</p>
+    </div>
+
+    <h3>5.2 前沿实验室进军生物学：竞争者、合作伙伴与客户</h3>
+    <p>丹把话题转向医疗健康：AI 实验室正在进入生物学。Ovid 认为，<b>三种情况都会出现</b>。他先分清基因组领域中前沿实验室可能扮演的不同角色：</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="k">ROLE 01 · 药物开发</div>
+        <h4>真正发现新药并推向获批</h4>
+        <p>真正发现新药，并推进临床试验直至最终获批的公司。</p>
+      </div>
+      <div class="card">
+        <div class="k">ROLE 02 · AI 药物开发</div>
+        <h4>设计、测试、提供数据</h4>
+        <p>例如 Twist 这类公司：帮助设计、测试，并向药物开发者和学术机构提供数据，用于训练药物发现的新模型。</p>
+      </div>
+      <div class="card">
+        <div class="k">ROLE 03 · 生命科学工具</div>
+        <h4>设备与耗材</h4>
+        <p>制造用于表征、测试和开发药物的设备与耗材的公司。</p>
+      </div>
+    </div>
+
+    <p>Ovid 用 Anthropic 作为例子，逐一对照三类角色：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>领域</th><th>Anthropic 的角色</th><th>原文依据</th></tr></thead>
+        <tbody>
+          <tr><td><b>药物开发</b></td><td><span class="tag ember">竞争者</span></td><td>肯定会是竞争者，会积极进入药物研发。<b>Anthropic 在 2026 年完成了两笔收购，分别是 Coefficient Bio 和 Mithril Medicine</b>，目的是建立内部的药物开发能力。</td></tr>
+          <tr><td><b>药物开发</b></td><td><span class="tag blue">合作伙伴</span></td><td><b>2026 年 10 月</b>，Anthropic 发布了一份关于 Claude 在药物开发中早期进展的报告，列出了<b>六项合作</b>，合作方包括 <b>Generate Biomedicines</b> 以及 <b>Bristol</b> 等公司，说明它们既能与早期生物技术公司合作，也能与大型制药公司合作。</td></tr>
+          <tr><td><b>AI 药物发现</b></td><td><span class="tag gold">客户</span> + <span class="tag ember">竞争者</span></td><td><b>Twist 在 8 月宣布与 Anthropic 合作，已针对 15 个不同靶点测试了超过 1,200 个药物设计。</b>所以这里 Anthropic 是 Twist 的客户，同时也进一步表明它们是竞争者，正积极投身药物开发领域。</td></tr>
+          <tr><td><b>生命科学工具</b></td><td><span class="tag blue">潜在客户</span></td><td>我们或许看到前沿实验室在早期尝试建立湿实验室能力，但仍处于较早阶段。随着它们继续深入药物开发，<b>它们有必要拥有自己的湿实验室，而不是全部外包</b>。所以在这里，它们最终也会成为客户。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>“三栖角色”对生物科技公司的含义是双重的：<b>短期是订单与合作（客户/伙伴），长期是竞争（自建能力）</b>。拥有独特数据、平台或靶点验证能力的公司，更可能先受益于前沿实验室的付费合作；而单纯依赖“外包数据/服务”的公司，则要面对被内化的风险。原文没有给出任何生物科技个股的估值或评级，只给出了角色判断与 Anthropic/Twist 的具体合作数据。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 六、比特币、SpaceX/特斯拉与2027 ================= -->
+<section class="sec" id="s6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 06</div>
+      <h2>比特币抗量子升级、SpaceX 与特斯拉及 2027 年展望</h2>
+      <p class="dek">比特币在 NSA 后量子指引后两天跌约 20%，链上却出现“世代级”底部信号；特斯拉与 SpaceX 的合并谈判终止，但两家公司的使命继续；最后，伍德给被波动搞得疲惫不堪的投资者一句忠告——真相终会胜出，紧盯目标。</p>
+    </div>
+
+    <h3>6.1 比特币：量子恐慌、链上底部与抗量子路线图</h3>
+    <p>丹介绍背景：比特币最近跌破 4.5 万美元，在录制本节目时交易价格略高于或约为 4.6 万美元。他问 David：ARK 是否认为加密市场正处于周期见底阶段，还是可能还有另一只靴子要落地？</p>
+
+    <h4>触发事件：NSA 的后量子指引</h4>
+    <ul class="vlist">
+      <li><b>12 月 2 日</b>，美国国家安全局（NSA）向全球几乎所有系统运营方发布指引，要求立即从椭圆曲线密码学迁移到他们认定的后量子密码学。</li>
+      <li>据专家称，这等于对互联网上广泛部署的<b>整个椭圆曲线加密体系</b>提出了质疑。</li>
+      <li>在这一范围内，<b>比特币是采用这项技术的主要使用者或主要技术之一，已使用这项技术约 15 年</b>。</li>
+      <li>因此价格在<b>大约两天内立刻下跌约 20%，一度触及 4 万美元</b>，此后已收复部分跌幅。</li>
+    </ul>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">比特币：从约 5 万美元到 4 万美元，再修复至约 4.6 万美元</div><div class="fig-k">FIG. 11 · 价格路径示意</div></div>
+      <svg viewBox="0 0 760 280" role="img" aria-label="比特币在NSA指引后两天内下跌约20%至4万美元，录制时约4.6万美元">
+        <g stroke="#EAE3D5" stroke-width="1">
+          <line x1="60" y1="55.7" x2="730" y2="55.7"/><line x1="60" y1="124.3" x2="730" y2="124.3"/><line x1="60" y1="192.9" x2="730" y2="192.9"/>
+        </g>
+        <path d="M60 57 L260 57 L340 193 L560 111 L720 111 L720 220 L60 220 Z" fill="#C9552B" opacity=".08"/>
+        <path d="M60 57 L260 57 L340 193 L560 111 L720 111" fill="none" stroke="#C9552B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="260" cy="57" r="4" fill="#FFFDF8" stroke="#C9552B" stroke-width="2"/>
+        <circle cx="340" cy="193" r="5" fill="#C9552B"/>
+        <circle cx="560" cy="111" r="5" fill="#C9552B"/>
+        <g font-size="11" fill="#8D939A" text-anchor="end" class="mno">
+          <text x="50" y="60">$50k</text><text x="50" y="128">$45k</text><text x="50" y="197">$40k</text>
+        </g>
+        <line x1="60" y1="220" x2="730" y2="220" stroke="#14171B" stroke-width="1"/>
+        <text x="292" y="114" text-anchor="end" font-size="13" font-weight="700" fill="#C9552B">约 -20%</text>
+        <text x="352" y="214" font-size="12.5" fill="#14171B">低点 $40,000</text>
+        <text x="640" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#14171B">录制时 ≈ $46,000</text>
+        <g font-size="11.5" fill="#6B7178" text-anchor="middle">
+          <text x="160" y="246">事件前</text><text x="340" y="246">12/2 指引后约两天</text><text x="640" y="246">录制时</text>
+        </g>
+      </svg>
+      <div class="cap">图注：原文称“价格在大约两天内立刻下跌约 20%，一度触及 4 万美元，此后已收复部分跌幅”“录制时交易价格略高于或约为 4.6 万美元”。事件前价格按“两天 -20% 至 4 万美元”反推约 5 万美元，图中为示意路径，并非逐日行情。</div>
+    </div>
+
+    <h4>是否见底：链上与技术层面的“世代级”信号</h4>
+    <p>David 的回答分成两层。第一层是“单从链上和技术层面看”：</p>
+    <div class="grid4">
+      <div class="card"><div class="k">SIGNAL 01</div><h4>亏损供应 &gt; 盈利供应</h4><p class="small">亏损状态的供应量大于盈利状态的供应量。</p></div>
+      <div class="card"><div class="k">SIGNAL 02</div><h4>市价 &lt; 已实现价格</h4><p class="small">市场价格低于已实现价格，后者是 ARK 衡量比特币成本基础的代理指标。</p></div>
+      <div class="card"><div class="k">SIGNAL 03</div><h4>均值回归与公允价值</h4><p class="small">能看到完整的均值回归和公允价值。</p></div>
+      <div class="card"><div class="k">SIGNAL 04</div><h4>恐慌性抛售的剧烈波动</h4><p class="small">熊市阶段末期恐慌性抛售事件中应有的剧烈波动。</p></div>
+    </div>
+    <p>“所以现在一切取决于你是否相信比特币开发者能解决与比特币加密相关的 AI 量子担忧。”</p>
+
+    <h4>开发者的回应：从椭圆曲线迁移到基于哈希的签名</h4>
+    <p>David 说，比特币核心开发者在 NSA 的提示发布后迅速行动，拿出了一份非常清晰的路线图：从目前的椭圆曲线<b>完全迁移到基于哈希的签名方案</b>。这套新实施方案在比特币网络上部署三项内容或三项提案：</p>
+    <div class="grid3">
+      <div class="card tint-blue">
+        <div class="k">PROPOSAL 01</div>
+        <h4>P2MR：新的输出类型</h4>
+        <p>一种名为 <b>P2MR</b> 的新输出类型。</p>
+      </div>
+      <div class="card tint-ember">
+        <div class="k">PROPOSAL 02 · 基石</div>
+        <h4>Shrinks：后量子、后 AI 签名方案</h4>
+        <p>也是最重要的：一种名为 <b>Shrinks</b> 的后量子、后 AI 签名方案，这是基石。</p>
+      </div>
+      <div class="card tint-gold">
+        <div class="k">PROPOSAL 03 · 过渡保护</div>
+        <h4>保留椭圆曲线选项</h4>
+        <p>保留继续使用椭圆曲线的选项，为用户提供额外的经典保护，尤其是在用户迁移到基于哈希的方案时。我们已经在使用的椭圆曲线是 <b>SECP256K1</b>，另一个是 <b>P-521</b>。</p>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="fig-h"><div class="fig-t">抗量子迁移：暴露比例与时间表</div><div class="fig-k">FIG. 12 · 供应暴露</div></div>
+      <svg viewBox="0 0 760 280" role="img" aria-label="约31%的比特币供应仍暴露于量子AI攻击，希望明年年底下降约20个百分点至约11%">
+        <circle cx="170" cy="122" r="88" fill="none" stroke="#DCE3F5" stroke-width="20"/>
+        <circle cx="170" cy="122" r="88" fill="none" stroke="#C9552B" stroke-width="20" stroke-linecap="round" stroke-dasharray="171.4 552.9" transform="rotate(-90 170 122)"/>
+        <text x="170" y="130" text-anchor="middle" class="mno" font-size="42" font-weight="700" fill="#14171B">31%</text>
+        <text x="170" y="154" text-anchor="middle" font-size="12" fill="#6B7178">供应仍暴露</text>
+        <rect x="72" y="238" width="11" height="11" rx="3" fill="#C9552B"/>
+        <text x="89" y="248" font-size="11" fill="#3A4048">暴露（约 31%）</text>
+        <rect x="72" y="258" width="11" height="11" rx="3" fill="#DCE3F5"/>
+        <text x="89" y="268" font-size="11" fill="#3A4048">其余供应（约 69%）</text>
+
+        <text x="340" y="48" font-size="15" font-weight="700" fill="#14171B">当前 vs 目标：暴露比例</text>
+        <text x="340" y="74" font-size="12.5" fill="#6B7178">按原文“下降约 20 个百分点”推算</text>
+
+        <text x="348" y="122" text-anchor="end" font-size="12" fill="#3A4048">当前</text>
+        <rect x="360" y="104" width="232.5" height="26" rx="5" fill="#C9552B"/>
+        <text x="602.5" y="123" class="mno" font-size="14" font-weight="700" fill="#C9552B">31%</text>
+
+        <text x="348" y="164" text-anchor="end" font-size="12" fill="#3A4048">目标</text>
+        <rect x="360" y="146" width="82.5" height="26" rx="5" fill="#1D4ED8"/>
+        <text x="452.5" y="165" class="mno" font-size="14" font-weight="700" fill="#1D4ED8">≈11%</text>
+
+        <line x1="360" y1="186" x2="660" y2="186" stroke="#14171B" stroke-width="1"/>
+        <g font-size="11" fill="#8D939A" text-anchor="middle">
+          <text x="360" y="204">0%</text><text x="435" y="204">10%</text><text x="510" y="204">20%</text><text x="585" y="204">30%</text><text x="660" y="204">40%</text>
+        </g>
+        <text x="340" y="238" font-size="11.5" fill="#6B7178">原文：希望到明年年底，这一比例能下降约 20 个百分点。</text>
+        <text x="340" y="258" font-size="11.5" fill="#6B7178">目标为文中愿望，不是已实现数据。</text>
+      </svg>
+      <div class="cap">图注：原文“截至录制时，约 31% 的供应量仍暴露于量子 AI 攻击之下。希望到明年年底，这一比例能下降约 20 个百分点”。环形图按 31% / 69% 绘制；“下降约 20 个百分点”对应约 11%，为文中目标而非已实现数据。</div>
+    </div>
+
+    <ul class="vlist">
+      <li><b>进度：</b>这项计划的比特币提案目前已经在 <b>GitHub</b> 上线；<b>1 月份完整路线图将全面生效</b>。</li>
+      <li><b>目标：</b>David 希望“甚至可以让大部分比特币供应量迁移到后量子、后 AI 安全的地址”。截至录制时，约 <b>31% 的供应量仍暴露于量子 AI 攻击之下</b>；希望到明年年底，这一比例能下降约 <b>20 个百分点</b>。他说：“我们会看到明年如何发展。”</li>
+      <li><b>社区动员：</b>伍德补充，ARK 的 <b>Bitcoin Brainstorm</b> 会在未来两周内发布，想进一步了解核心开发者如何回应这一行动号召，可以去看。ARK 认为，这一过程带来了<b>宣泄式的效果</b>，以一种重要的方式把去中心化的社区团结在了一起。</li>
+    </ul>
+
+    <div class="timeline">
+      <div class="tl hot"><div class="d">2026.12.02</div><b>NSA 发布后量子迁移指引</b><p>要求全球系统运营方立即从椭圆曲线密码学迁移到后量子密码学；比特币两天内跌约 20%，触及 4 万美元。</p></div>
+      <div class="tl"><div class="d">2026.12.14 · 录制时</div><b>价格约 4.6 万美元；31% 供应仍暴露</b><p>链上出现亏损供应大于盈利供应、市价低于已实现价格等“世代级”底部信号。</p></div>
+      <div class="tl"><div class="d">未来两周</div><b>ARK 发布 Bitcoin Brainstorm</b><p>聚焦核心开发者如何回应抗量子行动号召。</p></div>
+      <div class="tl"><div class="d">2027.01</div><b>完整路线图全面生效</b><p>P2MR、Shrinks、保留 ECC 三项提案已在 GitHub 上线，1 月完整路线图生效。</p></div>
+      <div class="tl"><div class="d">2027 年底</div><b>暴露比例目标下降约 20 个百分点</b><p>从约 31% 降至约 11%（按原文“下降约 20 个百分点”推算）；David 称“看明年如何发展”。</p></div>
+    </div>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>比特币的这轮下跌是<b>“技术事件 + 情绪”</b>而非“链上基本面”驱动：触发因素是 NSA 的迁移指引，而链上指标（亏损供应、已实现价格、均值回归）指向周期底部区域。真正的变量是<b>迁移执行</b>——提案、GitHub、1 月路线图、31% → 11% 的暴露比例。若迁移顺利，量子担忧会从“估值折价”变成“已解决的技术升级”；若进度落后，折价可能持续。原文没有给出价格目标，只给出了链上信号与路线图。</p>
+    </div>
+
+    <h3>6.2 特斯拉与 SpaceX：合并终止，使命继续</h3>
+    <p>丹把问题交给 Tasha：马斯克世界有一则大新闻——<b>特斯拉与 SpaceX 的合并谈判终止</b>。此前讨论过 Robotaxi、现金流，以及帮助资助 SpaceX 的轨道数据中心建设。SpaceX 自己还能实现这些建设目标吗？两家公司在谈判结束之后，ARK 的投资逻辑需要有什么改变吗？</p>
+    <p>Tasha 的回答是：<b>逻辑没有根本改变，两家公司会继续朝着各自的使命前进。</b></p>
+    <div class="grid2">
+      <div class="card">
+        <div class="k">01 · 现金流</div>
+        <h4>Robotaxi 本可补充，但占比相对较小</h4>
+        <p>此前说合并有好处，是因为 SpaceX 可以使用 Robotaxi 带来的现金流。ARK 一直假设，SpaceX 为了满足 AI 建设需求还需要额外资本，所以它很可能会继续这样做。Robotaxi 本来会对此有所补充，但就讨论的数字而言，<b>如果 SpaceX 要实现 AI 方面的雄心，这部分在其真正所需总额中占比相对较小</b>。因此这项工作会继续。</p>
+      </div>
+      <div class="card">
+        <div class="k">02 · 芯片</div>
+        <h4>Terafab 合作继续</h4>
+        <p>两家公司需要彼此来缓解芯片供应限制。我们知道它们正在就 <b>Terafab</b> 合作，这项合作应该会继续。</p>
+      </div>
+      <div class="card">
+        <div class="k">03 · Optimus</div>
+        <h4>SpaceX 的 AI 模型作为编排层</h4>
+        <p>至于 Optimus 的大规模部署，ARK 预计特斯拉会在这些部署之上，<b>使用 SpaceX 的 AI 模型作为编排层</b>。两家公司仍可继续在这方面合作。</p>
+      </div>
+      <div class="card">
+        <div class="k">04 · 连接</div>
+        <h4>SpaceX 为汽车整合更多连接</h4>
+        <p>SpaceX 目前正在为汽车整合更多连接功能，这是以两家独立公司的方式进行的，这也应该会继续。</p>
+      </div>
+    </div>
+
+    <div class="callout ember">
+      <div class="ct">Robotaxi：ARK 眼中最大的实体 AI 机会</div>
+      <p>Tasha 说，这是 ARK 看到的 AI 最令人兴奋的现实应用之一，也是市场潜力最大的领域之一。<b>ARK 认为，全球 Robotaxi 对特斯拉而言应是一个超过 10 万亿美元的机会。</b>两家公司在 AI 领域前方确实都有相当多的机会：<b>特斯拉在实体 AI 领域，SpaceX 更多在传统软件企业模式领域，以及租赁和算力方面</b>。ARK 预计这些工作会继续推进。</p>
+    </div>
+
+    <p>伍德最后补了一句：“我们确实认为，为实现马斯克完全垂直整合的目标而进行合并，会是一件非常好的事，无论以何种方式实现，都是双赢。”她说，这只是为 Tasha 所说的话“加个感叹号”。</p>
+
+    <div class="insight">
+      <div class="ct">研究解读 · 不是原文</div>
+      <p>合并终止拆掉的是“资本协同”的期权，而不是“业务协同”的期权：Robotaxi 现金流对 SpaceX 的 AI 资本开支只是“补充项”，Terafab、Optimus 编排、车联网连接仍以合作/独立公司方式推进。对特斯拉而言，<b>Robotaxi 的 10 万亿美元 TAM 仍是核心长期期权</b>；对 SpaceX 而言，<b>额外资本需求</b>是接下来最值得跟踪的变量。原文没有讨论合并终止对估值倍数的具体影响。</p>
+    </div>
+
+    <h3>6.3 2027：忧虑之墙与更持久的牛市</h3>
+    <p>丹把最后一个问题留给伍德：对于被今年的波动搞得疲惫不堪的投资者，面对 2027 年，你想传达什么信息？</p>
+
+    <div class="quote">真相终会胜出，请紧盯目标。<small>—— Cathie Wood，回答“给 2027 年投资者的一句话”</small></div>
+
+    <ul class="vlist">
+      <li><b>“泡沫论”是错位的：</b>ARK 认为，所谓“我们正处于科技与电信泡沫破裂之中或初期”的担忧是错位的。但不确定性确实存在，市场波动中看到了这种不确定性；ARK 的研究正是在努力降低不确定性。</li>
+      <li><b>革命仍处最早期：</b>研究指向的是，我们正处于这场技术革命的最早期阶段。<b>科技与电信泡沫及其破裂，为这场革命奠定了基础。</b>暗光纤，其中一部分直到最近确实一直处于闲置，现在则是全员上阵；许多年前播下的种子，如今开始茁壮成长。</li>
+      <li><b>创伤与“忧虑之墙”：</b>科技与电信泡沫破裂留下的创伤印记依然存在。这个行业的资深领导者当年还很年轻，因此确实留有一些心理阴影。ARK 所做的、以及帮助形成的，就是这道<b>“忧虑之墙”</b>。</li>
+      <li><b>为什么是更持久的牛市：</b>“忧虑之墙”会在不同时点<b>抑制过度投机</b>，从而<b>延长这轮牛市</b>。我们会在波动中看到这一点，也已经在波动中看到了。</li>
+      <li><b>看什么：</b>紧盯目标，并继续关注 ARK 的 <b>Big Ideas</b>——伍德说会在 1 月第二或第三周发布。你会看到，ARK 的研究如何支撑“我们正处于这场革命的极早期”这一观点。</li>
+      <li><b>下一次更新：</b>伍德预计，鉴于现在从债券市场看到的信号，<b>下一次市场更新时，可能已经走到这轮波动的另一端</b>。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="ct">丹·怀特的收尾</div>
+      <p>会议结束后将简要展示业绩统计数据，这些数据也可以在 arc-invest.com 上找到。感谢所有收听电话会的朋友、感谢整个 ARK 团队，并祝听众度过愉快的节日季。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 七、美股与 ETF 投资观点 ================= -->
+<section class="sec" id="invest">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 07 · INVESTMENT MAP</div>
+      <h2>对应美股与 ETF 的投资观点</h2>
+      <p class="dek">下面把文章中的观点、数据与提及的公司，逐一映射到美股代码与 ETF 工具。需要先说明：<b>文章是 ARK 的月度市场观点，不是个股评级报告</b>；ARK 是主动管理机构，其观点天然偏多。以下整理不构成投资建议。</p>
+    </div>
+
+    <div class="callout ember">
+      <div class="ct">重要声明</div>
+      <p>① 文中<b>没有给出任何目标价、估值倍数、仓位建议或止损位</b>；② 文中<b>没有推荐具体 ETF</b>（ARK 自家产品除外），下表的 ETF 代码是“按文章主题对应的工具示例”，不是原文推荐；③ 文中提及某公司，不等于“看多”，例如对英伟达是“故事未变但竞争加剧”，对谷歌是“份额改善但智能体产品落后”；④ 所有数据均为文中口径，未经外部核实。</p>
+    </div>
+
+    <h3>7.1 文章直接表达的投资观点</h3>
+    <ol class="nlist">
+      <li><b>AI 仍处极早期，长期看多：</b>需求“还在停车场里搞车尾野餐”；10 亿知识工作者中约 4,000 万使用智能体产品；企业采用仍在早期。</li>
+      <li><b>回调是长期投资者的机会：</b>ARK 的交易公开透明，市场已看到 ARK 在这轮 AI 回调中买入，包括 CoreWeave；ARK 不讳言波动，但认为“波动是不确定性，不是风险”。</li>
+      <li><b>“忧虑之墙”延长牛市：</b>需求、监管、债券市场三重担忧抑制过度投机，反而让周期更持久；2027 年不是泡沫破裂，而是“革命最早期”。</li>
+      <li><b>融资分层：</b>债券市场在“挑客户”。有投资级客户、有超大规模云厂商背书的数据中心/neocloud 更受青睐；依赖非投资级客户融资的玩家承压（Nscale 案例）。</li>
+      <li><b>算力需求外溢：</b>英伟达之外，博通、AMD、Cerebras 的需求信号非常强；Cerebras 的晶圆级芯片与“分离式推理”把速度变成新的定价维度。</li>
+      <li><b>杰文斯悖论成立：</b>成本下降创造更大需求，总支出上升；财富 500 强客户支出不足其总费用 0.1%，长期空间巨大。</li>
+      <li><b>比特币：</b>链上出现世代级底部信号；抗量子升级（P2MR、Shrinks、保留 ECC）是关键变量；31% 供应仍暴露，目标明年年底降约 20 个百分点。</li>
+      <li><b>特斯拉/SpaceX：</b>合并终止不改变各自使命；Robotaxi 是超过 10 万亿美元的机会；Terafab、Optimus 编排层、车联网连接继续合作。</li>
+      <li><b>生物科技：</b>前沿实验室同时是竞争者、合作伙伴与客户；Anthropic 已收购两家公司、与 Twist/Bristol/Generate Biomedicines 等合作。</li>
+      <li><b>网络安全：</b>攻击频发 + 遗留系统升级 + AI 成为解药，CTO 将获得“非同寻常的预算”；伍德认为很多人低估了规模。</li>
+    </ol>
+
+    <h3>7.2 美股标的映射</h3>
+    <div class="chips">
+      <span class="tag ember">看多 · 文中明确</span>
+      <span class="tag blue">核心 / 生态关联</span>
+      <span class="tag gold">双面 / 高波动</span>
+      <span class="tag slate">风险提示</span>
+    </div>
+    <p class="small" style="margin-top:-6px"><b>速查：</b>CRWV（看多，ARK 已买入）· NVDA（核心，竞争加剧）· AVGO（需求强劲）· AMD（加速）· CBRS（高弹性）· MSFT / META（事件关联）· AMZN（云层）· GOOGL（双面）· TSLA（长期看多）· SpaceX（未上市）· TWST / BMY（合作逻辑）· PFG / HBAN（风险提示）· BTC（底部信号 + 事件催化）。</p>
+
+    <div class="stock-grid">
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">CRWV</span><span class="nm">CoreWeave</span></div><span class="tag ember">看多 · ARK 已买入</span></div>
+        <h4>AI 云：融资分层中的“被接受方”</h4>
+        <ul>
+          <li>ARK 在这轮 AI 回调中买入，包括 CoreWeave。</li>
+          <li>43 亿美元 Meta 项目融资，成本 7.4%，低于当前加权平均 7.9%；IPO 时 12.2%。</li>
+          <li>积压订单 25% 来自 AI 原生实验室、75% 来自投资级与企业客户。</li>
+          <li>Ampere/Hopper 租金 Q2→Q3 环比 +30%–50%；新合同利润率高于历史 5%–10%。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>在“融资挑客户”的环境里，CoreWeave 属于被债市接受的一方；租金与利润率同步上行，说明 GPU 仍短缺、定价权在供给方。</span></div>
+        <div class="row"><b>跟踪</b><span>债券市场情绪、融资成本、backlog 结构、GPU 租赁价格、客户集中度。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">NVDA</span><span class="nm">英伟达</span></div><span class="tag blue">核心 · 竞争加剧</span></div>
+        <h4>仍是算力核心，但“唯一受益者”叙事弱化</h4>
+        <ul>
+          <li>黄仁勋卸任风波后股价反弹，但并未改变整体故事。</li>
+          <li>当月半导体板块承压，部分因 OpenAI 收入等边际需求信号。</li>
+          <li>博通、AMD、Cerebras 等“边际竞争者”整体看起来都很强劲。</li>
+          <li>Cerebras 宣布英伟达成为其分离式计算合作伙伴。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>ARK 没有看空英伟达；它强调的是“英伟达之外的需求信号非常强”。分离式推理反而可能让英伟达的高吞吐芯片与 Cerebras 的高速芯片形成组合。</span></div>
+        <div class="row"><b>跟踪</b><span>治理风波后续、GPU 供给、租赁价格、竞争产品放量、分离式推理生态。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">AVGO</span><span class="nm">博通</span></div><span class="tag ember">需求强劲</span></div>
+        <h4>AI 半导体收入 +245%，明年指引 +115%</h4>
+        <ul>
+          <li>AI 半导体收入同比增长 245%。</li>
+          <li>公司预计该业务明年增长 115%。</li>
+          <li>是“不看英伟达，需求信号非常强”的第一个例证。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>定制 ASIC / 网络侧的高增长，验证 AI 资本开支仍在扩张，且需求外溢到英伟达之外。</span></div>
+        <div class="row"><b>跟踪</b><span>115% 指引的兑现度、客户集中度、ASIC 项目进度。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">AMD</span><span class="nm">AMD</span></div><span class="tag ember">加速</span></div>
+        <h4>数据中心 +100%，CPU 明年超 100%，GPU 更快</h4>
+        <ul>
+          <li>数据中心业务增长 100%。</li>
+          <li>明年 CPU 部分增幅将超过 100%。</li>
+          <li>GPU 部分在其首个机架级产品放量之际，增速会更快。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>CPU + GPU 双引擎；首个机架级产品是第二增长曲线，也是与英伟达正面竞争的关键。</span></div>
+        <div class="row"><b>跟踪</b><span>机架级产品放量、GPU 软件生态、数据中心客户采用。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">CBRS</span><span class="nm">Cerebras</span></div><span class="tag gold">高弹性 · 高波动</span></div>
+        <h4>晶圆级芯片 + 分离式推理的速度溢价</h4>
+        <ul>
+          <li>今年增长 55%，计划明年营收增至三倍以上。</li>
+          <li>最近一两个月宣布微软成为又一家超大规模云客户。</li>
+          <li>宣布英伟达成为其分离式计算合作伙伴。</li>
+          <li>唯一能制造晶圆级芯片的厂商；推理速度可达 1,000–2,000 tok/s，视模型快 10 倍以上。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>速度溢价 + 分离式推理 → 每兆瓦收入提升；微软客户改善收入结构。文中未给出估值判断，属于高弹性、高波动的主题标的。</span></div>
+        <div class="row"><b>跟踪</b><span>微软订单兑现、产能、客户集中度、与英伟达合作落地。代码以交易所最新为准。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">MSFT</span><span class="nm">微软</span></div><span class="tag slate">事件关联</span></div>
+        <h4>作为 Cerebras 的新超大规模云客户</h4>
+        <ul>
+          <li>Cerebras 宣布微软成为又一家超大规模云客户。</li>
+          <li>原文强调：拥有超大规模云厂商作为客户非常重要（呼应 CoreWeave 的融资逻辑）。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>微软在文中是“需求方 / 信用背书方”的角色，ARK 没有给出对微软的直接投资观点。</span></div>
+        <div class="row"><b>跟踪</b><span>Cerebras 在微软云中的部署规模、推理速度优势的采用情况。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">META</span><span class="nm">Meta</span></div><span class="tag slate">事件关联</span></div>
+        <h4>以强信用撬动 CoreWeave 的 43 亿美元融资</h4>
+        <ul>
+          <li>CoreWeave 完成 43 亿美元融资，用于支持一个由 Meta 支持的项目。</li>
+          <li>该笔融资成本 7.4%，低于 CoreWeave 当前加权平均 7.9%。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>AI 资本开支规模大、信用强，能以较低成本撬动算力；是“融资分层”中的上层客户。</span></div>
+        <div class="row"><b>跟踪</b><span>资本开支节奏、融资条款、算力部署进度。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">AMZN</span><span class="nm">亚马逊</span></div><span class="tag blue">云层敞口</span></div>
+        <h4>ARK 云层 AI 敞口之一</h4>
+        <ul>
+          <li>原文在讲 CoreWeave 时提到：云这一层还有亚马逊和谷歌。</li>
+          <li>“如果你是为超大规模云厂商部署而融资，就没问题。”</li>
+        </ul>
+        <div class="row"><b>含义</b><span>作为超大规模云厂商，既是 AI 资本开支的主体，也是 neocloud 的信用背书来源；文中没有单独展开亚马逊。</span></div>
+        <div class="row"><b>跟踪</b><span>AWS 的 AI 需求、资本开支、与 neocloud 的合作关系。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">GOOGL</span><span class="nm">Alphabet / 谷歌</span></div><span class="tag gold">双面：份额升 / 产品弱</span></div>
+        <h4>Gemini 4 在抢份额，但智能体 co-work 落后</h4>
+        <ul>
+          <li>谷歌凭借最新 Gemini 4 模型也在获取份额。</li>
+          <li>但在智能体工作流：谷歌“还不算有”能与 Claude Cowork、ChatGPT 工作功能匹敌的产品。</li>
+          <li>Gemini 是自家聊天智能体；AntiGravity 面向开发者，正努力升级为面向普通知识工作者的 co-working 类产品，但市场不突出。</li>
+          <li>谷歌的模型虽不具备前沿性能，却一直很受欢迎——因为“性格”与易用性。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>份额改善与产品短板并存；对谷歌是机会，也是它落后于 OpenAI/Anthropic 的原因之一。</span></div>
+        <div class="row"><b>跟踪</b><span>Gemini 4 份额、AntiGravity 升级进度、企业智能体产品发布。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">TSLA</span><span class="nm">特斯拉</span></div><span class="tag ember">长期看多</span></div>
+        <h4>Robotaxi：超过 10 万亿美元的实体 AI 机会</h4>
+        <ul>
+          <li>全球 Robotaxi 对特斯拉应是超过 10 万亿美元的机会。</li>
+          <li>是 ARK 看到的 AI 最令人兴奋的现实应用之一、市场潜力最大的领域之一。</li>
+          <li>合并终止，但 Terafab、Optimus（SpaceX AI 模型作编排层）、车联网连接继续。</li>
+          <li>伍德仍认为，为实现马斯克完全垂直整合的合并会非常好，“无论以何种方式实现都是双赢”。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>Robotaxi 是最大长期期权；合并终止不改变使命，但“Robotaxi 现金流支持 SpaceX”的资本协同暂时搁置。</span></div>
+        <div class="row"><b>跟踪</b><span>Robotaxi 落地与监管、Optimus 进度、Terafab 执行、汽车连接功能。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">SpaceX</span><span class="nm">未上市</span></div><span class="tag blue">ARK 持有</span></div>
+        <h4>ARK 的“纯 AI 云”敞口之一</h4>
+        <ul>
+          <li>ARK 在云这一层用 SpaceX 与 CoreWeave 搭配，作为纯 AI 云敞口。</li>
+          <li>SpaceX 也做其他业务，但它同样身处 AI 云市场。</li>
+          <li>为满足 AI 建设需求，ARK 一直假设 SpaceX 还需要额外资本，很可能继续。</li>
+          <li>合并终止后，Terafab、Optimus 编排、车联网连接仍继续。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>SpaceX 同时是火箭/卫星公司、AI 云与算力租赁玩家；未上市，普通投资者只能通过 ARK 等基金间接持有。</span></div>
+        <div class="row"><b>跟踪</b><span>额外融资、轨道数据中心、Terafab、与特斯拉的合作执行。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">TWST</span><span class="nm">Twist Bioscience</span></div><span class="tag ember">合作 / 客户逻辑</span></div>
+        <h4>Anthropic 既是客户，也是潜在竞争者</h4>
+        <ul>
+          <li>Twist 是“AI 药物开发行业”的代表：帮助设计、测试，并向药物开发者与学术机构提供数据。</li>
+          <li>8 月宣布与 Anthropic 合作，针对 15 个不同靶点测试了超过 1,200 个药物设计。</li>
+          <li>Ovid 提醒：Anthropic 是 Twist 的客户，同时也进一步表明它是竞争者。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>数据/平台价值被前沿实验室认可；但要警惕前沿实验室自建湿实验室、把能力内化。</span></div>
+        <div class="row"><b>跟踪</b><span>与 Anthropic 合作深度、订单/里程碑、客户集中度、湿实验室竞争。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">BMY</span><span class="nm">Bristol Myers Squibb</span></div><span class="tag blue">合作逻辑</span></div>
+        <h4>大型药企是 AI 药物发现的首批合作方之一</h4>
+        <ul>
+          <li>Anthropic 2026 年 10 月的报告列出六项合作，合作方包括 Generate Biomedicines 以及 Bristol 等。</li>
+          <li>Ovid 的解读：Anthropic 既能与早期生物技术公司合作，也能与大型制药公司合作。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>大药企是前沿实验室进入药物开发时的“合作伙伴 / 客户”；文中未单独评价 BMY 的管线或估值。</span></div>
+        <div class="row"><b>跟踪</b><span>合作项目进展、AI 研发效率、管线读出。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">PFG</span><span class="tk">HBAN</span><span class="nm">Principal Financial / Huntington</span></div><span class="tag slate">风险提示</span></div>
+        <h4>网络攻击导致线上业务全面下线</h4>
+        <ul>
+          <li>两家机构基本上已经把所有在线的东西，包括在线存款，全部下线了。</li>
+          <li>就 Principal 而言，过去 10 天客户一直无法访问或操作自己的 401k 账户。</li>
+          <li>伍德把它作为“货币流通速度可能回落”的论据之一。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>金融机构的运营中断风险；同时反过来强化“网络安全预算扩张”的长期逻辑。</span></div>
+        <div class="row"><b>跟踪</b><span>服务恢复进度、监管反应、客户流失与赔偿、网络安全支出。</span></div>
+      </div>
+
+      <div class="stock">
+        <div class="stock-top"><div class="stock-id"><span class="tk">BTC</span><span class="nm">比特币 / 现货 ETF</span></div><span class="tag gold">底部信号 + 事件催化</span></div>
+        <h4>世代级链上底部信号，对抗量子迁移的考验</h4>
+        <ul>
+          <li>NSA 12 月 2 日指引后，两天跌约 20%，一度触及 4 万美元；录制时约 4.6 万美元。</li>
+          <li>链上：亏损供应 &gt; 盈利供应、市价 &lt; 已实现价格、均值回归与公允价值、恐慌抛售式波动。</li>
+          <li>开发者三提案：P2MR、Shrinks（基石）、保留 ECC 选项（SECP256K1、P-521）。</li>
+          <li>约 31% 供应仍暴露；希望明年年底下降约 20 个百分点。</li>
+        </ul>
+        <div class="row"><b>含义</b><span>高波动、强事件驱动；核心变量是迁移执行，而不是短期价格。对应工具为美国现货比特币 ETF（示例见下表）。</span></div>
+        <div class="row"><b>跟踪</b><span>1 月完整路线图、GitHub 提案、迁移比例、Bitcoin Brainstorm。</span></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="ct">未上市但关键的观察指标</div>
+      <p><b>OpenAI：</b>年化收入据报 500 亿美元，过去两个月增长持平，份额被 Anthropic 与 Gemini 4 侵蚀；Astra 6.3 发布三天反响积极。<b>Anthropic：</b>年化收入 810 亿美元，2026 年收购 Coefficient Bio、Mithril Medicine；2026 年 10 月报告列出六项药物开发合作。<b>Nscale：</b>为交付给 Anthropic 的园区融资遇到困难，是“融资分层”的反面案例。<b>Generate Biomedicines：</b>Anthropic 六项合作方之一（未上市）。</p>
+    </div>
+
+    <h3>7.3 ETF 映射：按文章主题对应的工具</h3>
+    <p class="small">再次说明：下表 ETF 代码是“按文章主题对应的工具示例”，<b>不是原文推荐</b>；ARK 系列是文中明确提及的主动管理产品。请自行核对基金持仓、费率、流动性与风险。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>主题</th><th>对应 ETF（示例）</th><th>文章依据 / 逻辑</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td><b>ARK 主动创新</b></td><td><span class="tk">ARKK</span> <span class="tk">ARKW</span> <span class="tk">ARKQ</span> <span class="tk">ARKX</span> <span class="tk">ARKG</span> <span class="tk">ARKB</span></td><td>文中明确 ARK 长期看多、交易公开透明、在 AI 回调中买入（包括 CoreWeave）；Big Ideas 将于 1 月第二或第三周发布；预计下次更新时已到波动另一端。</td><td>主动管理，持仓以基金披露为准；波动大；ARK 观点天然偏多。</td></tr>
+          <tr><td><b>比特币现货</b></td><td><span class="tk">IBIT</span> <span class="tk">FBTC</span> <span class="tk">ARKB</span> <span class="tk">GBTC</span></td><td>链上“世代级”底部信号；P2MR / Shrinks / 保留 ECC；31% 供应暴露，目标明年年底降约 20pp；Bitcoin Brainstorm 两周内发布。</td><td>事件驱动、高波动；迁移进度是核心变量。</td></tr>
+          <tr><td><b>半导体 / AI 算力</b></td><td><span class="tk">SOXX</span> <span class="tk">SMH</span> <span class="tk">AIQ</span> <span class="tk">BOTZ</span></td><td>博通 +245%、AMD 数据中心 +100%、Cerebras +55% 且明年三倍；英伟达风波未改故事；分离式推理提升每兆瓦收入。</td><td>集中度高；周期与估值敏感；Cerebras 权重取决于基金。</td></tr>
+          <tr><td><b>云 / 软件</b></td><td><span class="tk">WCLD</span> <span class="tk">IGV</span> <span class="tk">SKYY</span></td><td>neocloud 融资分层；Claude Cowork / ChatGPT 工作功能推动智能体工作流；企业 AI 支出渗透仍低。</td><td>估值敏感；Ramp 11 月支出回落是短期信号。</td></tr>
+          <tr><td><b>网络安全</b></td><td><span class="tk">CIBR</span> <span class="tk">HACK</span> <span class="tk">IHAK</span></td><td>攻击频发；遗留系统升级；AI 既是攻击者的工具也是解药；伍德称 CTO 将获得“非同寻常的预算”，很多人低估规模。</td><td>文中未点名任何网络安全个股。</td></tr>
+          <tr><td><b>生物科技</b></td><td><span class="tk">XBI</span> <span class="tk">IBB</span> <span class="tk">ARKG</span></td><td>AI 实验室三栖角色；Twist 与 Anthropic 合作（15 靶点、1,200+ 设计）；Bristol、Generate Biomedicines 参与 Anthropic 六项合作。</td><td>临床/监管风险；竞争加剧；文中未给估值。</td></tr>
+          <tr><td><b>太空 / 航天</b></td><td><span class="tk">ARKX</span> <span class="tk">UFO</span></td><td>SpaceX 未上市，ARK 以 SpaceX 作为纯 AI 云敞口之一；合并终止但 Terafab、Optimus 编排、车联网连接继续。</td><td>间接敞口；基金对未上市资产的估值与持仓差异大。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.4 文章没有说的，以及研究解读</h3>
+    <div class="grid2">
+      <div class="card">
+        <div class="k">WHAT THE ARTICLE DOES NOT SAY</div>
+        <h4>文章没有给出的东西</h4>
+        <ul class="vlist" style="margin-bottom:0">
+          <li>没有目标价、估值倍数、买入区间、仓位建议、止损位。</li>
+          <li>没有推荐具体 ETF（ARK 自家产品除外），也没有逐一列出 ARK 持仓。</li>
+          <li>没有说“英伟达看空”——原话是“并没有改变整体故事”，同时强调“英伟达之外需求信号非常强”。</li>
+          <li>没有说“谷歌看空”——原话是 Gemini 4 在获取份额，但智能体 co-work 产品落后。</li>
+          <li>没有给出比特币价格目标，只给出链上信号与迁移路线图。</li>
+        </ul>
+      </div>
+      <div class="card tint-blue">
+        <div class="k">RESEARCH INTERPRETATION · 非原文</div>
+        <h4>如果按文章逻辑落地，三种思路</h4>
+        <ul class="vlist" style="margin-bottom:0">
+          <li><b>主线（长期 β）：</b>AI 算力（CRWV、NVDA、AVGO、AMD、Cerebras）+ 云层（AMZN、GOOGL）+ 实体 AI（TSLA）。逻辑是“需求极早期 + 杰文斯悖论成立”。</li>
+          <li><b>卫星（高弹性 / 事件驱动）：</b>比特币（链上底部 + 抗量子催化）、生物科技（AI 外溢）、网络安全（预算扩张）。</li>
+          <li><b>风控：</b>融资分层下偏好有投资级客户 / 超大规模云背书的标的；用 ARK 系列作为主动管理敞口；关注 1 月催化剂（Big Ideas、BTC 路线图、Bitcoin Brainstorm）。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">以上“三种思路”是本文基于原文逻辑的归纳，不是 ARK 的配置建议，也不构成投资建议。市场有风险，决策需独立判断。</p>
+  </div>
+</section>
+
+<!-- ================= 八、风险清单 ================= -->
+<section class="sec" id="risk">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 08 · RISK MONITOR</div>
+      <h2>风险监控清单：文章自己承认的“另一面”</h2>
+      <p class="dek">ARK 的结论偏乐观，但文章并没有回避风险。把文中所有“可能出问题”的地方集中起来，可以得到一张跟踪表——它们也是验证“忧虑之墙”会否变成“忧虑之碑”的关键变量。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card tint-ember">
+        <div class="k">RISK 01 · 需求</div>
+        <h4>OpenAI 收入与 Ramp 支出</h4>
+        <p>OpenAI 收入过去两个月持平；Ramp AI 指数 11 月中位数、前 10%、前 1% 企业支出均下降。Frank 承认“一个月不构成趋势”，但这是最及时的边际信号。</p>
+        <p class="small"><b>跟踪：</b>OpenAI 月度收入、Ramp 指数、OpenRouter 支出、CFO 预算门槛。</p>
+      </div>
+      <div class="card tint-ember">
+        <div class="k">RISK 02 · 债券市场</div>
+        <h4>融资收紧与“挑客户”</h4>
+        <p>债券市场收紧、资金枯竭，非投资级客户的数据中心融资困难；Nscale 为 Anthropic 园区融资也遇阻。CoreWeave 的融资风险“确实存在，持续监控”。</p>
+        <p class="small"><b>跟踪：</b>neocloud 债券利差、融资成本、backlog 结构、GPU 租赁价格。</p>
+      </div>
+      <div class="card tint-gold">
+        <div class="k">RISK 03 · 监管</div>
+        <h4>两党 AI 监管提案</h4>
+        <p>市场传闻有两党提案要对 AI 加以监管；ARK 认为特朗普会否决“这类宽泛的监管”，但这是判断而非确定性。</p>
+        <p class="small"><b>跟踪：</b>提案进度、行政表态、州级立法。</p>
+      </div>
+      <div class="card tint-gold">
+        <div class="k">RISK 04 · 网络安全</div>
+        <h4>攻击频发与系统宕机</h4>
+        <p>AI 被指为网络攻击的原因；30 年旧漏洞被挖出；Principal Financial 与 Huntington Bank 线上业务全面下线，Principal 客户 10 天无法访问 401k。</p>
+        <p class="small"><b>跟踪：</b>金融机构恢复进度、监管反应、企业补丁/升级支出。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 05 · 数据中心政治</div>
+        <h4>社区反弹与选址约束</h4>
+        <p>选举引发数据中心反弹，许多公司对进驻社区不够敏感。亚利桑那案例显示，需要“房产税 -20%、电价 -40%、5,500 个岗位”这样的交易结构才能落地。</p>
+        <p class="small"><b>跟踪：</b>地方审批、电价与税收承诺、社区抗议、并网排队。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 06 · 美联储</div>
+        <h4>2027 年继续加息与通胀黏性</h4>
+        <p>美联储加息 25bp 并暗示 2027 年继续加；PCE 扩散指数约 50%，沃什目标 30%。ARK 认为通胀被高估、货币流通速度会回落，但这是其判断。</p>
+        <p class="small"><b>跟踪：</b>PCE 扩散指数、劳动参与率、M2、10Y-2Y 利差、油价。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 07 · 量子</div>
+        <h4>比特币迁移进度</h4>
+        <p>约 31% 供应仍暴露于量子/AI 攻击；开发者路线图 1 月全面生效，但“一切取决于你是否相信开发者能解决”。若迁移不及预期，折价可能持续。</p>
+        <p class="small"><b>跟踪：</b>GitHub 提案、1 月路线图、迁移比例、Bitcoin Brainstorm。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 08 · 执行</div>
+        <h4>特斯拉/SpaceX 合并终止后的协同</h4>
+        <p>合并终止；Robotaxi 现金流对 SpaceX 的 AI 资本开支只是“补充项”；Terafab、Optimus 编排、车联网连接仍以合作/独立公司方式推进，执行存在不确定性。</p>
+        <p class="small"><b>跟踪：</b>Terafab 进度、Optimus 部署、SpaceX 额外融资、Robotaxi 落地。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 09 · 竞争</div>
+        <h4>前沿份额的快速轮换</h4>
+        <p>OpenAI 份额被 Anthropic 与 Gemini 4 侵蚀；Astra 6.3 发布三天反响积极，但“未来可能看到部分份额增长再次反向流动”。份额轮换会带来收入与估值的剧烈波动。</p>
+        <p class="small"><b>跟踪：</b>模型发布节奏、企业采用、开发者调用、Ramp/OpenRouter 数据。</p>
+      </div>
+      <div class="card">
+        <div class="k">RISK 10 · 波动</div>
+        <h4>11 月科技股回调与半导体承压</h4>
+        <p>11 月科技股整体艰难；半导体板块当月整体承压，部分因 OpenAI 收入等边际需求信号。ARK 认为波动是“不确定性”而非“风险”，但波动本身会影响持仓体验与资金流。</p>
+        <p class="small"><b>跟踪：</b>板块资金流、ARK 基金净值与申赎、估值倍数。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 九、金句 ================= -->
+<section class="sec" id="quotes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">SECTION 09 · QUOTES</div>
+      <h2>原文金句</h2>
+      <p class="dek">这些句子浓缩了整场电话会的语气与判断，也最适合用来检验 ARK 的论证是否自洽。</p>
+    </div>
+    <div class="grid2">
+      <div class="card" style="border-left:3px solid var(--ember)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“我们实际上认为，正是这些担忧在防止泡沫形成，这一轮周期会比那些已经撤出所谓 AI 交易的人预期的持久得多。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈三重担忧</p></div>
+      <div class="card" style="border-left:3px solid var(--ember)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“用棒球来比喻，需求还在停车场里搞车尾野餐，我们连球场都没进，还没到奏国歌的时候。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈 AI 需求所处阶段</p></div>
+      <div class="card" style="border-left:3px solid var(--accent)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“波动不是风险的度量，而是不确定性的度量。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈 AI 交易波动</p></div>
+      <div class="card" style="border-left:3px solid var(--accent)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“债券市场通常领先于美联储。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈加息与债市上涨</p></div>
+      <div class="card" style="border-left:3px solid var(--gold)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“你可以说我是乐观派，但我觉得漏洞被暴露出来、人人进入红色警戒，这本身是好消息。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈网络安全</p></div>
+      <div class="card" style="border-left:3px solid var(--gold)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“我觉得很多人低估了这件事的规模。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈网络安全将给 CTO 带来的预算</p></div>
+      <div class="card" style="border-left:3px solid var(--ember)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“真相终会胜出，请紧盯目标。”</p><p class="small" style="margin:0">—— 凯茜·伍德，给 2027 年投资者的一句话</p></div>
+      <div class="card" style="border-left:3px solid var(--accent)"><p class="srf" style="font-size:18px;line-height:1.7;margin:0 0 8px">“忧虑之墙会在不同时点抑制过度投机，从而延长这轮牛市。”</p><p class="small" style="margin:0">—— 凯茜·伍德，谈 2027 年展望</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 附录 ================= -->
+<section class="sec" id="appendix">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">APPENDIX</div>
+      <h2>附录：原文信息、术语与说明</h2>
+    </div>
+
+    <h3>原文信息</h3>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td style="width:180px"><b>原文标题</b></td><td>木头姐为何仍说 AI 才刚开始？这不是互联网泡沫，“忧虑之墙”会让 AI 牛市走得更久，美联储加息，债市却上涨？货币流通速度要掉头</td></tr>
+          <tr><td><b>副标题 / 栏目</b></td><td>AI 抛售、比特币下滑与美联储加息｜12 月 ARK 市场更新</td></tr>
+          <tr><td><b>来源</b></td><td>微信公众号文章（原文页面显示发布账号“404K”）</td></tr>
+          <tr><td><b>发布时间</b></td><td>2026 年 12 月 18 日 13:27（广东）</td></tr>
+          <tr><td><b>电话会录制</b></td><td>2026 年 12 月 14 日</td></tr>
+          <tr><td><b>原文链接</b></td><td><span class="mono" style="font-size:12px;word-break:break-all">https://mp.weixin.qq.com/s/JyJPlWsge8SPB87RDNgh-Q</span></td></tr>
+          <tr><td><b>形式</b></td><td>ARK Invest 月度市场更新网络研讨会的中文纪要（问答形式）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>术语表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:220px">术语</th><th>含义（按原文语境）</th></tr></thead>
+        <tbody>
+          <tr><td><b>忧虑之墙（Wall of Worry）</b></td><td>市场持续存在担忧、抑制过度投机，从而让牛市更持久的状态。伍德认为当前 AI 周期正处于这种状态。</td></tr>
+          <tr><td><b>杰文斯悖论（Jevons Paradox）</b></td><td>成本下降创造新需求，需求增幅往往大于价格降幅，导致总支出上升。ARK 认为该机制在 AI 上仍然成立。</td></tr>
+          <tr><td><b>neocloud</b></td><td>专注于 GPU/AI 算力的新型云厂商（如 CoreWeave、Nscale），区别于 AWS、谷歌云等超大规模云厂商。</td></tr>
+          <tr><td><b>分离式推理 / 分离式计算（disag）</b></td><td>把一个模型的推理任务拆到不同芯片上：一部分跑在 Cerebras 等高速芯片，一部分跑在英伟达等高吞吐芯片，以同时获得高吞吐与高速度。</td></tr>
+          <tr><td><b>晶圆级芯片（wafer-scale）</b></td><td>Cerebras 的技术路线，用整片晶圆制造芯片；原文称其为“唯一能制造晶圆级芯片的半导体厂商”。</td></tr>
+          <tr><td><b>P2MR</b></td><td>比特币抗量子方案中的一种新输出类型。</td></tr>
+          <tr><td><b>Shrinks</b></td><td>比特币抗量子方案中的后量子、后 AI 签名方案，被原文称为“基石”。</td></tr>
+          <tr><td><b>椭圆曲线密码学（ECC）</b></td><td>比特币已使用约 15 年的加密体系；原文提到 SECP256K1 与 P-521。NSA 指引要求迁移到后量子密码学。</td></tr>
+          <tr><td><b>PCE 扩散指数</b></td><td>衡量通胀扩散程度的指标；原文称当前约 50%，沃什目标 30%。</td></tr>
+          <tr><td><b>货币流通速度</b></td><td>货币在经济中周转的速度；伍德认为劳动参与率下降、网络攻击、高收入人群收手可能使其回落。</td></tr>
+          <tr><td><b>Terafab</b></td><td>特斯拉与 SpaceX 正在合作的芯片/制造项目；合并终止后预计继续。</td></tr>
+          <tr><td><b>Robotaxi</b></td><td>特斯拉的无人驾驶出租车业务；ARK 认为全球机会超过 10 万亿美元。</td></tr>
+          <tr><td><b>Claude Cowork / ChatGPT 工作功能</b></td><td>Anthropic 与 OpenAI 面向知识工作者的智能体产品，是原文所说“收入增长的真实来源”。</td></tr>
+          <tr><td><b>AntiGravity</b></td><td>谷歌面向开发者的产品；原文称其正努力升级为面向普通知识工作者的 co-working 类产品。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>整理说明</h3>
+    <ul class="vlist">
+      <li>本报告是对上述微信公众号文章的<b>深度摘要与观点梳理</b>，所有观点、数据、引语均来自原文；标注“研究解读”的部分为分析性延伸，不代表 ARK 原话。</li>
+      <li>原文为电话会转录的中文版本，部分专有名词（Astra 6.3、Fable、Shrinks、P2MR、AntiGravity 等）按原文保留，未做外部核实；个别语句存在翻译/转录不完整（如“99%。”），文中已用括注说明。</li>
+      <li>原文中的“去年”按录制时间（2026 年 12 月）对应 2025 年；“今年”对应 2026 年；“明年”对应 2027 年。</li>
+      <li>所有图表均由本页内联 SVG/CSS 代码绘制，未引入任何独立图片文件；数据标签与图中数值均来自原文或按原文明确给出的区间/比例推算，推算处已在图注说明。</li>
+      <li>本报告不构成任何投资建议。市场有风险，投资需谨慎。</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-note">
+      <b>ARK 2026 年 12 月市场更新 · 深度研究笔记</b>
+      <span>基于微信公众号文章《木头姐为何仍说 AI 才刚开始？……》整理。全文观点、数据与引语均引自原文；研究解读部分为分析性延伸。单文件 HTML，全部图表由代码绘制。</span>
+    </div>
+    <div class="mono" style="text-align:right">
+      DEC 2026<br>
+      SINGLE-FILE HTML<br>
+      NO EXTERNAL IMAGES
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a.nlink'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
