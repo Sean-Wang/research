@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木头姐：AI 不会以泡沫收场｜Cathie Wood 访谈完整精读与美股/ETF映射</title>
+<style>
+  :root{
+    --bg:#f1f4f8;
+    --card:#ffffff;
+    --ink:#14181d;
+    --ink2:#2c3744;
+    --muted:#6c7785;
+    --line:#e1e7ef;
+    --line2:#eef2f7;
+    --navy:#0f2f52;
+    --navy2:#1b4f8a;
+    --bluebg:#eef4fb;
+    --amber:#a85a08;
+    --amber2:#b8892f;
+    --amberbg:#fdf8ee;
+    --bull:#b3261e;
+    --bullbg:#fdeeec;
+    --bear:#0e6b5c;
+    --bearbg:#eaf6f2;
+    --graybg:#f3f6fa;
+    --gold:#c79a4a;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15.5px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px;}
+
+  /* ---------- 顶部进度与导航 ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+    background:linear-gradient(90deg,var(--amber2),#e6c27a);transition:width .08s linear;}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(241,244,248,.93);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(15,47,82,.08);}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:9px 22px;display:flex;
+    justify-content:space-between;align-items:center;gap:14px;font-size:12.5px;}
+  .topbar .brand{font-weight:700;color:var(--navy);letter-spacing:.02em;white-space:nowrap;}
+  .topbar .brand span{color:var(--amber);font-weight:600;}
+  .topbar nav{display:flex;gap:16px;flex-wrap:wrap;}
+  .topbar nav a{color:#4b5a6b;text-decoration:none;white-space:nowrap;}
+  .topbar nav a:hover{color:var(--navy);}
+
+  /* ---------- 封面 ---------- */
+  .cover{position:relative;overflow:hidden;color:#fff;border-radius:20px;
+    padding:48px 50px 40px;margin:28px 0 22px;
+    background:
+      radial-gradient(1100px 480px at 88% -12%,rgba(224,180,92,.24),transparent 62%),
+      linear-gradient(135deg,#0a2038 0%,#10365c 55%,#164a78 100%);
+    box-shadow:0 26px 60px -30px rgba(10,32,56,.6);}
+  .cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 88%);
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 88%);}
+  .cover > *{position:relative;z-index:2;}
+  .cover-art{position:absolute;right:-30px;bottom:-16px;width:430px;max-width:52%;
+    opacity:.62;z-index:1;pointer-events:none;}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e0b45c;
+    font-weight:700;margin-bottom:14px;}
+  .cover h1{font-family:var(--serif);font-size:40px;line-height:1.34;margin:0 0 14px;
+    font-weight:700;letter-spacing:-.01em;max-width:820px;}
+  .cover h1 em{font-style:normal;color:#e6c27a;}
+  .cover .sub{font-size:16px;line-height:1.8;color:#c9d8e8;margin:0 0 24px;max-width:760px;}
+  .cover .sub b{color:#fff;font-weight:600;}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 22px;
+    padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;}
+  .meta div{line-height:1.65;}
+  .meta .k{display:block;color:#8fa9c2;font-size:11px;letter-spacing:.08em;margin-bottom:2px;}
+  .meta .v{color:#eaf1f8;font-weight:600;}
+  .cover-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .cover-links a{display:inline-flex;align-items:center;gap:6px;color:#dbe7f3;
+    text-decoration:none;font-size:12px;border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.06);}
+  .cover-links a:hover{background:rgba(255,255,255,.14);color:#fff;}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:15px 17px 13px;position:relative;overflow:hidden;}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--navy),var(--amber2));}
+  .kpi .k{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px;}
+  .kpi .v{font-size:23px;font-weight:800;color:var(--navy);line-height:1.25;letter-spacing:-.01em;}
+  .kpi .v small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px;}
+  .kpi .d{font-size:12px;color:var(--amber);margin-top:3px;line-height:1.6;}
+
+  /* ---------- 目录 ---------- */
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 26px;margin:0 0 26px;}
+  .toc h2{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 12px;
+    font-weight:700;text-transform:uppercase;}
+  .toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:40px;}
+  .toc li{margin:0 0 8px;break-inside:avoid;}
+  .toc a{color:var(--ink2);text-decoration:none;font-size:14px;display:flex;
+    gap:9px;align-items:baseline;}
+  .toc a:hover{color:var(--navy2);}
+  .toc .n{font-size:11px;font-weight:700;color:var(--navy2);background:var(--bluebg);
+    border-radius:4px;padding:1px 6px;flex:none;}
+
+  /* ---------- 章节 ---------- */
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:36px 40px 32px;margin:0 0 22px;scroll-margin-top:64px;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);}
+  .sec-head{display:flex;gap:14px;align-items:flex-start;}
+  .sec-num{flex:none;width:38px;height:38px;border-radius:10px;background:var(--navy);
+    color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;
+    justify-content:center;margin-top:4px;letter-spacing:.02em;}
+  h2.sec-title{font-family:var(--serif);font-size:26px;line-height:1.42;color:var(--navy);
+    margin:0;font-weight:700;letter-spacing:-.01em;}
+  .sec-gist{color:#566474;font-size:14.5px;margin:9px 0 0;padding-left:52px;line-height:1.75;}
+  .sec-head + .takeaway{margin-top:18px;}
+  h3.sub{font-size:17px;color:var(--navy);margin:26px 0 10px;padding-left:12px;
+    border-left:3px solid var(--amber2);line-height:1.55;font-weight:700;}
+  h3.sub .tag{font-size:11px;font-weight:700;color:var(--amber);background:var(--amberbg);
+    border:1px solid #efd9b5;border-radius:4px;padding:1px 6px;margin-left:8px;
+    vertical-align:2px;letter-spacing:.02em;}
+
+  .takeaway{background:#f2f7fc;border:1px solid #dbe8f5;border-left:4px solid var(--navy2);
+    border-radius:10px;padding:13px 18px;margin:14px 0 6px;}
+  .takeaway .t{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy2);
+    margin-bottom:3px;}
+  .takeaway p{margin:0;color:#22303f;font-size:14.5px;line-height:1.8;}
+  .takeaway p b{color:var(--navy);}
+
+  ul.points{margin:0;padding:0;list-style:none;}
+  ul.points li{position:relative;padding-left:18px;margin:0 0 8px;color:var(--ink2);}
+  ul.points li::before{content:"";position:absolute;left:0;top:.74em;width:6px;height:6px;
+    border-radius:50%;background:var(--amber2);}
+  ul.points li b{color:var(--navy);font-weight:700;}
+  ul.points li .hl{color:var(--amber);font-weight:700;}
+
+  .impl{margin:18px 0 4px;padding:13px 18px;background:var(--amberbg);
+    border:1px solid #efd9b5;border-radius:10px;font-size:14px;color:#4a3410;line-height:1.8;}
+  .impl .t{display:block;font-size:11px;letter-spacing:.14em;font-weight:700;
+    color:var(--amber);margin-bottom:3px;}
+  .impl b{color:#7c4205;}
+
+  .quote{position:relative;margin:20px 0 6px;padding:18px 22px 16px 56px;
+    background:#fbf7ef;border:1px solid #f0e3c8;border-radius:12px;
+    font-family:var(--serif);font-size:17.5px;line-height:1.72;color:#4a3410;}
+  .quote::before{content:"“";position:absolute;left:16px;top:2px;font-size:54px;
+    line-height:1;color:var(--gold);font-family:Georgia,serif;}
+  .quote .src{display:block;margin-top:7px;font-family:var(--sans);font-size:12px;
+    color:#8a744d;letter-spacing:.02em;}
+
+  /* ---------- 图表 ---------- */
+  .chart{margin:20px 0 6px;background:#fbfcfe;border:1px solid #e4eaf2;
+    border-radius:14px;padding:16px 18px 12px;}
+  .chart-title{display:flex;justify-content:space-between;align-items:baseline;
+    gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .chart-title h4{margin:0;font-size:15px;color:var(--navy);font-weight:700;}
+  .chart-title span{font-size:11.5px;color:#7a8695;}
+  .chart svg{display:block;width:100%;height:auto;}
+  .chart-notes{margin:8px 0 0;padding:0;list-style:none;font-size:12.5px;
+    color:#5f6c7b;line-height:1.7;}
+  .chart-notes li{margin:2px 0;padding-left:14px;position:relative;}
+  .chart-notes li::before{content:"·";position:absolute;left:2px;color:var(--amber2);font-weight:700;}
+
+  /* ---------- 时间线 ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;
+    margin:18px 0 6px;}
+  .timeline::before{content:"";position:absolute;top:7px;left:8px;right:calc(20% - 16px);height:2px;
+    background:linear-gradient(90deg,#cfdae7,#e0c38f);}
+  .tl-item{position:relative;}
+  .tl-dot{width:16px;height:16px;border-radius:50%;background:var(--navy);
+    border:3px solid #fff;box-shadow:0 0 0 1px #c9d5e3;margin:0 0 9px 2px;
+    position:relative;z-index:1;}
+  .tl-item.sell .tl-dot{background:var(--bear);}
+  .tl-item.buy .tl-dot{background:var(--bull);}
+  .tl-item.now .tl-dot{background:var(--amber);}
+  .tl-card{background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;height:100%;}
+  .tl-card .when{font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.03em;}
+  .tl-card .what{font-size:13.5px;font-weight:700;color:var(--navy);margin:2px 0 4px;line-height:1.5;}
+  .tl-card .why{font-size:12px;color:#5f6c7b;line-height:1.65;}
+
+  /* ---------- 阶梯 ---------- */
+  .ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;
+    align-items:stretch;margin:16px 0 6px;}
+  .rung{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:14px 14px 12px;text-align:center;}
+  .rung .val{font-size:27px;font-weight:800;color:var(--navy);line-height:1.2;}
+  .rung .lbl{font-size:12.5px;color:#5f6c7b;margin-top:4px;line-height:1.6;}
+  .rung.amber{background:var(--amberbg);border-color:#efd9b5;}
+  .rung.amber .val{color:var(--amber);}
+  .rung.dash{border-style:dashed;background:#fbfcfe;}
+  .rung.dash .val{color:#7a8695;}
+  .ladder .arr{display:flex;align-items:center;color:var(--amber2);font-size:20px;font-weight:700;}
+
+  /* ---------- 人物卡 ---------- */
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px;}
+  .person{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fff;}
+  .person.highlight{border-color:#e0c38f;background:#fdfaf3;
+    box-shadow:0 10px 26px -20px rgba(168,90,8,.55);}
+  .person .role{font-size:11.5px;color:#7a8695;letter-spacing:.04em;}
+  .person h4{margin:2px 0 8px;font-size:18px;color:var(--navy);line-height:1.4;}
+  .person .verdict{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;
+    padding:1px 7px;margin-bottom:8px;}
+  .verdict.no{background:var(--bearbg);color:var(--bear);}
+  .verdict.yes{background:var(--bullbg);color:var(--bull);}
+  .verdict.out{background:var(--graybg);color:#536172;}
+  .person ul{margin:0;padding:0;list-style:none;font-size:12.8px;color:#4b5868;line-height:1.7;}
+  .person li{padding-left:14px;position:relative;margin-bottom:4px;}
+  .person li::before{content:"·";position:absolute;left:2px;color:var(--amber2);font-weight:700;}
+  .person li b{color:var(--navy);}
+
+  /* ---------- 流向图 ---------- */
+  .flow{margin:18px 0 6px;}
+  .drivers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .driver{background:#f8fafd;border:1px solid #e1e9f2;border-radius:12px;padding:13px 14px;}
+  .driver .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--navy2);
+    background:#e8f1fb;border-radius:4px;padding:1px 7px;margin-bottom:7px;}
+  .driver h4{margin:0 0 5px;font-size:14px;color:var(--navy);line-height:1.5;}
+  .driver p{margin:0;font-size:12.3px;color:#566373;line-height:1.68;}
+  .flow-mid{text-align:center;color:var(--amber);font-weight:700;font-size:13px;
+    margin:12px 0 10px;position:relative;}
+  .flow-mid::before,.flow-mid::after{content:"";position:absolute;top:50%;width:30%;
+    height:1px;background:linear-gradient(90deg,transparent,#e0c38f);}
+  .flow-mid::before{left:0;}
+  .flow-mid::after{right:0;transform:rotate(180deg);}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .result{background:var(--navy);color:#fff;border-radius:12px;padding:15px 18px;}
+  .result.alt{background:var(--amberbg);color:#4a3410;border:1px solid #efd9b5;}
+  .result small{display:block;font-size:11px;letter-spacing:.12em;opacity:.72;margin-bottom:2px;}
+  .result strong{display:block;font-size:20px;font-family:var(--serif);line-height:1.45;}
+  .result span{display:block;font-size:12.5px;opacity:.86;margin-top:3px;line-height:1.65;}
+
+  /* ---------- 清单 ---------- */
+  .checklist{display:grid;gap:8px;margin:16px 0 12px;}
+  .check-item{display:flex;gap:10px;align-items:flex-start;background:#f8fafd;
+    border:1px solid #e1e9f2;border-radius:10px;padding:11px 14px;font-size:14px;
+    color:var(--ink2);line-height:1.75;}
+  .check-item .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);
+    color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;
+    justify-content:center;margin-top:2px;}
+  .result-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#0f2f52,#1b4f8a);color:#fff;border-radius:12px;
+    padding:14px 18px;font-size:14px;line-height:1.7;}
+  .result-banner b{color:#e6c27a;}
+  .result-banner .arrow{color:#e6c27a;font-size:18px;}
+
+  /* ---------- 信号卡 ---------- */
+  .signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px;}
+  .signal-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;}
+  .signal-card .ticker{font-weight:800;color:var(--navy);font-size:16px;line-height:1.4;}
+  .signal-card .ticker small{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:4px;}
+  .signal-card .act{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;
+    padding:1px 7px;margin:5px 0 6px;}
+  .act.buy{background:var(--bullbg);color:var(--bull);}
+  .act.sell{background:var(--bearbg);color:var(--bear);}
+  .act.hold{background:var(--amberbg);color:var(--amber);}
+  .act.watch{background:var(--graybg);color:#536172;}
+  .signal-card p{margin:0;font-size:12.5px;color:#566373;line-height:1.68;}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{overflow-x:auto;margin:14px 0 8px;border:1px solid var(--line);
+    border-radius:12px;-webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.3px;line-height:1.68;}
+  th{background:#f1f5fa;color:var(--navy);text-align:left;padding:10px 12px;
+    font-size:12px;letter-spacing:.03em;border-bottom:1px solid #dce4ee;white-space:nowrap;}
+  td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2);}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#fafcfe;}
+  td b{color:var(--navy);}
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;
+    font-weight:700;line-height:1.65;white-space:nowrap;border:1px solid transparent;}
+  .badge.bull{background:var(--bullbg);color:var(--bull);border-color:#f3c9c4;}
+  .badge.bear{background:var(--bearbg);color:var(--bear);border-color:#bfe3d8;}
+  .badge.neutral{background:#f1f4f8;color:#536172;border-color:#dce3ec;}
+  .badge.watch{background:var(--amberbg);color:#8c4a06;border-color:#efd9b5;}
+  .legend{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.7;}
+  .legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;}
+  .dot.red{background:var(--bull);}
+  .dot.green{background:var(--bear);}
+  .dot.gray{background:#7a8695;}
+
+  /* ---------- 金句墙 ---------- */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px;}
+  .qcard{background:#fbf8f2;border:1px solid #efe2c8;border-radius:12px;
+    padding:15px 18px;font-family:var(--serif);font-size:15px;line-height:1.75;color:#4a3410;}
+  .qcard small{display:block;font-family:var(--sans);font-size:11.5px;color:#8a744d;margin-top:5px;}
+
+  /* ---------- 页脚 ---------- */
+  .footer{background:#0f2f52;color:#c9d8e8;border-radius:16px;padding:28px 34px;
+    margin-top:26px;font-size:12.8px;line-height:1.85;}
+  .footer h3{font-family:var(--serif);color:#fff;font-size:18px;margin:0 0 8px;}
+  .footer a{color:#e6c27a;text-decoration:none;word-break:break-all;}
+  .footer a:hover{text-decoration:underline;}
+  .footer .disc{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);
+    color:#e9eef5;font-size:13px;}
+  .footer .disc b{color:#e6c27a;}
+
+  .backtop{position:fixed;right:18px;bottom:18px;z-index:90;width:40px;height:40px;
+    border-radius:50%;background:var(--navy);color:#fff;border:none;cursor:pointer;
+    font-size:16px;box-shadow:0 8px 24px -10px rgba(15,47,82,.6);opacity:0;
+    pointer-events:none;transition:opacity .2s;}
+  .backtop.show{opacity:1;pointer-events:auto;}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:960px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .meta{grid-template-columns:repeat(2,1fr);}
+    .drivers{grid-template-columns:repeat(2,1fr);}
+    .signal-grid{grid-template-columns:repeat(2,1fr);}
+    .people{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr;gap:8px;}
+    .timeline::before{display:none;}
+    .tl-item{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;}
+    .tl-dot{margin-top:14px;}
+    .cover h1{font-size:34px;}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 14px 60px;}
+    .topbar nav{display:none;}
+    .cover{padding:30px 22px 26px;border-radius:16px;}
+    .cover h1{font-size:24px;line-height:1.42;}
+    .cover .sub{font-size:14.5px;}
+    .cover-art{display:none;}
+    .meta{grid-template-columns:1fr 1fr;gap:10px 14px;}
+    .sec{padding:24px 18px 22px;border-radius:14px;}
+    h2.sec-title{font-size:21px;}
+    .sec-gist{padding-left:0;}
+    .toc ol{columns:1;}
+    .ladder{grid-template-columns:1fr;}
+    .ladder .arr{transform:rotate(90deg);justify-content:center;padding:2px 0;}
+    .results{grid-template-columns:1fr;}
+    .quotes{grid-template-columns:1fr;}
+    .drivers{grid-template-columns:1fr;}
+    .signal-grid{grid-template-columns:1fr;}
+    .kpi .v{font-size:20px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .topbar,.progress,.backtop{display:none;}
+    .sec,.cover,.chart,.table-wrap{box-shadow:none;}
+    .sec{break-inside:avoid;}
+  }
+</style>
+<link rel="stylesheet" href="../assets/fonts.css" data-unified-fonts>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Cathie Wood 访谈精读 <span>· 2026-12-22</span></div>
+    <nav>
+      <a href="#s1">卖 NVDA</a>
+      <a href="#s2">继任者</a>
+      <a href="#s4">Anthropic</a>
+      <a href="#s5">通缩论</a>
+      <a href="#s7">美股 / ETF 映射</a>
+      <a href="#s8">分歧与风险</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 封面 ================= -->
+  <section class="cover">
+    <svg class="cover-art" viewBox="0 0 430 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="coverFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e0b45c" stop-opacity=".34"/>
+          <stop offset="1" stop-color="#e0b45c" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M8 198 C58 178 78 192 118 158 C158 124 178 148 218 108 C258 68 288 96 328 62 C358 36 382 46 422 18 L422 230 L8 230 Z" fill="url(#coverFill)"/>
+      <path d="M8 198 C58 178 78 192 118 158 C158 124 178 148 218 108 C258 68 288 96 328 62 C358 36 382 46 422 18" fill="none" stroke="#e0b45c" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#e0b45c">
+        <circle cx="118" cy="158" r="3.2"/><circle cx="218" cy="108" r="3.2"/>
+        <circle cx="328" cy="62" r="3.2"/><circle cx="422" cy="18" r="3.2"/>
+      </g>
+      <g stroke="#e0b45c" stroke-opacity=".28" stroke-width="1">
+        <line x1="8" y1="70" x2="422" y2="70"/><line x1="8" y1="120" x2="422" y2="120"/>
+        <line x1="8" y1="170" x2="422" y2="170"/>
+      </g>
+    </svg>
+    <div class="kicker">Z Potentials · Money Rehab 访谈全文精读</div>
+    <h1>木头姐：<em>AI 不会以泡沫收场</em></h1>
+    <p class="sub">
+      Cathie Wood 与 Nicole Lapin 的完整对话拆解：为什么一周内先买后卖英伟达、套现 <b>8500 万美元</b>；为什么把仓位换成 SpaceX；为什么看好 Rene Haas 接班；以及一个与市场主流相反的判断——<b>经济即将进入通缩，而不是通胀</b>。
+    </p>
+    <div class="meta">
+      <div><span class="k">发布日期</span><span class="v">2026 年 12 月 22 日</span></div>
+      <div><span class="k">原文来源</span><span class="v">Z Potentials（编译：David Liu）</span></div>
+      <div><span class="k">原节目</span><span class="v">Money Rehab · 主持 Nicole Lapin</span></div>
+      <div><span class="k">受访者</span><span class="v">Cathie Wood · ARK Invest</span></div>
+    </div>
+    <div class="cover-links">
+      <a href="https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA" target="_blank" rel="noopener">原文链接 ↗</a>
+      <a href="https://www.youtube.com/watch?v=A1FJRj_UVhQ" target="_blank" rel="noopener">原视频：Why Cathie Wood Made This Move on Nvidia ↗</a>
+    </div>
+  </section>
+
+  <!-- ================= KPI ================= -->
+  <section class="kpis" aria-label="关键数字">
+    <div class="kpi"><div class="k">ARK 减持英伟达套现</div><div class="v">8500<small>万美元</small></div><div class="d">财报公布前一日卖出</div></div>
+    <div class="kpi"><div class="k">英伟达 GPU 份额情景</div><div class="v">83% → 38%</div><div class="d">份额“数字倒过来”的压力测试</div></div>
+    <div class="kpi"><div class="k">该情景下五年股价 CAGR</div><div class="v">25<small>%</small></div><div class="d">ARK 测算，非承诺</div></div>
+    <div class="kpi"><div class="k">要求 Jensen 回归的请愿</div><div class="v">近 20<small>万签名</small></div><div class="d">Elon Musk 本人也签了</div></div>
+    <div class="kpi"><div class="k">英伟达 FY27Q3 营收</div><div class="v">1158<small>亿美元</small></div><div class="d">同比 +103%，超预期 1093.3 亿</div></div>
+    <div class="kpi"><div class="k">Anthropic 传闻 IPO 估值</div><div class="v">1.4<small>万亿美元+</small></div><div class="d">ARKVX 2023 年初 40 亿美元买入</div></div>
+    <div class="kpi"><div class="k">未来五年全球实际 GDP 增速</div><div class="v">7–8<small>%</small></div><div class="d">过去 125 年均值约 3%</div></div>
+    <div class="kpi"><div class="k">AI 推理成本降幅</div><div class="v">−99<small>%/年</small></div><div class="d">木头姐“通缩论”的关键论据</div></div>
+  </section>
+
+  <!-- ================= 目录 ================= -->
+  <nav class="toc" aria-label="目录">
+    <h2>阅读导航</h2>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>ARK 为何卖出 Nvidia：从五年回报测算到换仓 SpaceX</a></li>
+      <li><a href="#s2"><span class="n">02</span>Nvidia 该由谁接班？木头姐看好 Rene Haas</a></li>
+      <li><a href="#s3"><span class="n">03</span>Nvidia 风波会拖累 AI 吗？瓶颈、网络攻击与安全仓位</a></li>
+      <li><a href="#s4"><span class="n">04</span>Anthropic 的 IPO 估值与 Tesla、SpaceX 合并的股东账</a></li>
+      <li><a href="#s5"><span class="n">05</span>不认为市场会崩盘，反而预计通缩</a></li>
+      <li><a href="#s6"><span class="n">06</span>看好基本面但怕继续跌？木头姐建议“分批买入”</a></li>
+      <li><a href="#s7"><span class="n">07</span>投资观点与美股 / ETF 映射（含明示与推断）</a></li>
+      <li><a href="#s8"><span class="n">08</span>多空分歧、风险清单与阅读提醒</a></li>
+      <li><a href="#s9"><span class="n">09</span>金句速览与数据说明</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= 01 ================= -->
+  <section class="sec" id="s1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">ARK 为何卖出 Nvidia：从五年回报测算到换仓 SpaceX</h2>
+    </div>
+    <p class="sec-gist">核心不是“看空 AI”，而是把“关键人风险”放进五年回报模型后，认为 NVDA 的风险收益比已不如 SpaceX。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>先算账：即使 NVDA 的 GPU 份额从 <b>83% 跌到 38%</b>，未来五年股价复合年化仍可能达到 <b>25%</b>。但她担心 Jensen Huang 出走会直接改写这个假设，于是财报前一日套现 <b>8500 万美元</b>，同一天把仓位换成 <b>SpaceX</b>。</p>
+    </div>
+
+    <h3 class="sub">1.1 先算账：份额腰斩情景下，五年股价年化仍有 25%</h3>
+    <ul class="points">
+      <li><b>当前格局</b>：Nvidia 占据约 <b>83% 的 GPU 市场份额</b>；这些 GPU 加速器对 AI 至关重要。</li>
+      <li><b>极限情景</b>：如果份额下滑至 <b>38%</b>（也就是把 83 这两个数字倒过来），根据 ARK 对 AI 市场的预测及对其未来增长速度的判断，未来五年 Nvidia 的<b>复合年化回报率仍可能达到 25%</b>——这里指<b>股价回报</b>，不是营收增速。</li>
+      <li><b>怎么发生</b>：一种可能是 Nvidia 流失大量人才，比如 <b>Jensen Huang 去了别的公司</b>。Elon Musk 曾表示非常乐意邀请 Jensen Huang 加入自己的团队，可能是为了帮助推进 <b>Terafab 项目</b>；Jensen 会从 Nvidia 吸引走大量人才。木头姐承认这种情况“并非完全不可能，只是听起来确实有些极端”。</li>
+      <li><b>限定条件</b>：25% 是 ARK 的情景测算，不是承诺；前提是 ARK 的 AI 市场预测与 Nvidia 增速判断成立。</li>
+    </ul>
+
+    <div class="chart">
+      <div class="chart-title"><h4>英伟达 GPU 份额压力测试：83% → 38%</h4><span>情景假设，非预测</span></div>
+      <svg viewBox="0 0 680 262" role="img" aria-label="英伟达GPU份额从83%降至38%的情景下，五年股价复合年化回报仍可能为25%">
+        <rect x="0" y="0" width="680" height="262" rx="14" fill="#f7f9fc"/>
+        <circle cx="150" cy="130" r="70" fill="none" stroke="#e3eaf3" stroke-width="22"/>
+        <circle cx="150" cy="130" r="70" fill="none" stroke="#0f2f52" stroke-width="22"
+          stroke-dasharray="365 439.8" transform="rotate(-90 150 130)"/>
+        <text x="150" y="124" text-anchor="middle" font-size="34" font-weight="800" fill="#0f2f52">83%</text>
+        <text x="150" y="147" text-anchor="middle" font-size="11.5" fill="#6c7785">当前 GPU 市场份额</text>
+        <text x="150" y="240" text-anchor="middle" font-size="12" fill="#566373">现状：约 83%</text>
+
+        <circle cx="530" cy="130" r="70" fill="none" stroke="#e3eaf3" stroke-width="22"/>
+        <circle cx="530" cy="130" r="70" fill="none" stroke="#b8892f" stroke-width="22"
+          stroke-dasharray="167.1 439.8" transform="rotate(-90 530 130)"/>
+        <text x="530" y="124" text-anchor="middle" font-size="34" font-weight="800" fill="#a85a08">38%</text>
+        <text x="530" y="147" text-anchor="middle" font-size="11.5" fill="#6c7785">情景份额（数字倒过来）</text>
+        <text x="530" y="240" text-anchor="middle" font-size="12" fill="#566373">压力情景：份额 −45 个百分点</text>
+
+        <text x="340" y="66" text-anchor="middle" font-size="12" fill="#566373">该情景下未来五年</text>
+        <text x="340" y="94" text-anchor="middle" font-size="12" fill="#566373">股价复合年化回报仍可能</text>
+        <text x="340" y="138" text-anchor="middle" font-size="40" font-weight="800" fill="#a85a08">25%</text>
+        <text x="340" y="162" text-anchor="middle" font-size="11" fill="#7a8695">ARK 测算 · 非承诺</text>
+        <line x1="258" y1="182" x2="422" y2="182" stroke="#c9d5e3" stroke-width="1.5"/>
+        <path d="M414 176 L424 182 L414 188" fill="none" stroke="#c9d5e3" stroke-width="1.5"/>
+      </svg>
+      <ul class="chart-notes">
+        <li>读法：份额接近“腰斩”（83% → 38%）是极端压力情景；ARK 的结论是，即便这样，五年股价年化仍可能 25%。</li>
+        <li>但这一测算是静态的：它没有计入“Jensen 出走 + 团队流失 + 客户转单”对营收和估值的连锁影响，这正是她后来补上的变量。</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">1.2 估值：EV/EBITDA 从 30 倍下调到 26 倍，还可能降到市场平均</h3>
+    <ul class="points">
+      <li><b>估值口径</b>：ARK 使用<b>企业价值（EV）</b>，它不仅考虑股权市值，也把资本结构中的债券纳入计算；具体指标是 <b>EV/EBITDA</b>，EBITDA 可以在一定程度上反映现金流状况。</li>
+      <li><b>折价判断</b>：按这一指标，ARK 此前就认为 Nvidia 相较过去十年的交易估值已有所折价——过去十年的估值倍数大约是 <b>30 倍</b>，ARK 已把假设下调到 <b>26 倍</b>。</li>
+      <li><b>还能更低</b>：26 倍不是底。目前整个市场的估值倍数都比 26 倍低得多，因此 Nvidia 的估值也可能降至<b>市场平均倍数</b>——这是五年后估值端的另一重压力。</li>
+      <li><b>五年后的估值</b>：她把“五年后的 EV/EBITDA”作为回报测算的关键变量，而不是只看当期业绩。</li>
+    </ul>
+
+    <div class="ladder" aria-label="英伟达EV/EBITDA估值三档">
+      <div class="rung"><div class="val">30×</div><div class="lbl">过去十年估值倍数<br>（EV/EBITDA）</div></div>
+      <div class="arr">→</div>
+      <div class="rung amber"><div class="val">26×</div><div class="lbl">ARK 下调后的<br>估值假设</div></div>
+      <div class="arr">→</div>
+      <div class="rung dash"><div class="val">市场平均？</div><div class="lbl">ARK 称全市场倍数<br>“远低于 26×”，未披露具体数值</div></div>
+    </div>
+    <p class="legend">注：EV = 股权市值 + 债务等资本结构项目；EV/EBITDA 是 ARK 对 Nvidia 的核心估值锚。</p>
+
+    <h3 class="sub">1.3 交易复盘：上个月才买进前十，为什么一周内先买后卖</h3>
+    <ul class="points">
+      <li><b>披露机制</b>：ARK 每天都会公布交易记录，所以很多人能看到它“已经小幅减持” Nvidia；目前 Nvidia <b>已经不在前十大持仓</b>之列。</li>
+      <li><b>上个月为什么买</b>：SpaceX 表示其<b>轨道数据中心将独家采用 Nvidia 产品</b>，ARK 认为这是非常巨大的机会，于是买入 Nvidia，把它增持进前十大。</li>
+      <li><b>主持人追问</b>：你们是在 Jensen Huang 辞职那一周买入 Nvidia 的，当时你还说公司并不只是围绕 Jensen 一个人运转；但到了财报公布前一天，却卖出 <b>8500 万美元</b> Nvidia——短短一周，究竟什么变了？</li>
+      <li><b>木头姐的答案</b>：原来的数字分析认为，要让 Nvidia 无法实现预期的复合年化回报，必须出现很多非常不利的情况；但当时<b>没有考虑到一点</b>——Jensen Huang 可能加入其他公司，并从 Nvidia 吸引走大量人才。</li>
+      <li><b>“品类杀手”</b>：Elon 已经在芯片领域投入大量精力；对轨道数据中心而言，这可能成为<b>品类杀手</b>——他们基本上可能把原本会交给 Nvidia 的业务全部转走。ARK 原本预计会流向 Nvidia 的那部分业务，如果 Jensen 加入后能交出他在 Nvidia 时所取得的成果和表现，他们就有可能从 Nvidia 手中拿走这部分业务。</li>
+      <li><b>Jensen 会去吗</b>：主持人问实际加入 Elon 的可能性；木头姐没有给出概率，只说从某种意义上他<b>想重新证明自己</b>——已经取得这么多成就，但仍希望参与这场技术革命、成为 AI 历史的一部分；而 Elon 显然是推动多种技术融合的大师。</li>
+    </ul>
+
+    <div class="timeline" aria-label="ARK 英伟达交易时间线">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="when">上个月</div><div class="what">买入 NVDA，增持进前十大</div><div class="why">原因：SpaceX 表示轨道数据中心将独家采用 Nvidia 产品。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="when">Jensen 辞职当周</div><div class="what">仍表示“公司不只围绕一个人”</div><div class="why">主持人回忆：当时木头姐这样回应市场。</div></div>
+      </div>
+      <div class="tl-item sell">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="when">财报公布前一天</div><div class="what">卖出 8500 万美元 NVDA</div><div class="why">新增考量：Jensen 可能加入别家，并吸走大量人才。</div></div>
+      </div>
+      <div class="tl-item buy">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="when">同一天</div><div class="what">增持 SpaceX</div><div class="why">Starship 成功接住上半部分，可重复使用时代开启。</div></div>
+      </div>
+      <div class="tl-item now">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="when">现在</div><div class="what">NVDA 已跌出前十大</div><div class="why">请愿书近 20 万签名；重新买入需先看到新领导层。</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub">1.4 同一天换仓 SpaceX：Starship 回收里程碑</h3>
+    <ul class="points">
+      <li><b>里程碑</b>：那个周末对 SpaceX 是非常重要的里程碑——它<b>成功接住了 Starship 的上半部分</b>，意味着<b>可重复使用的 Starship 时代</b>由此拉开序幕；这将开启一个全新的世界，使人类能够以负担得起的成本前往月球，甚至火星。</li>
+      <li><b>交易</b>：当天股价因 Nvidia 相关风波而下跌，因此 ARK <b>把 Nvidia 换成了 SpaceX</b>。</li>
+      <li><b>信心的此消彼长</b>：对 Nvidia 的信心有所下降；由于 Starship 取得的进展，对 SpaceX 的信心有所增强——这次调仓是一个“很自然的选择”（她在第三节再次展开）。</li>
+    </ul>
+
+    <h3 class="sub">1.5 何时买回 Nvidia：先看到新领导层</h3>
+    <ul class="points">
+      <li><b>前提</b>：需要看到<b>新的领导层</b>。</li>
+      <li><b>请愿书</b>：送往董事会的请愿书已经有<b>将近 20 万个签名</b>，其中包括许多科技领域专家的签名；<b>Elon Musk 本人也在请愿书上签了名</b>，要求公司让 Jensen Huang 回归。木头姐强调：是他创立了这家公司，也是他亲手将公司发展壮大；他让美国一跃成为 AI 领域的领先者，“而我们现在依然需要他”。</li>
+      <li><b>即使回归</b>：她猜测 Nvidia 仍会面临大量审查，尤其是涉及<b>运往亚洲的货物</b>——这些货物似乎通过绕道经过不同国家的方式，最终进入中国。<b>中国市场以及这类销售合计约占 Nvidia 营收的 15%</b>。她“首先希望看到市场消化这次发生的变化”。</li>
+      <li><b>卖出的核心原因</b>：担心 Jensen Huang 去了别家公司，而<b>他加入的那家公司可能从 Nvidia 手中夺走大量市场份额</b>。她特意纠正措辞：“说是偷走，不，准确地说，是从 Nvidia 手中拿走大量市场份额。”</li>
+      <li><b>Steve Jobs 类比</b>：Jobs 回归后，想要创造历史的雄心为我们带来了智能手机。虽然 Apple 并没有占据智能手机市场最大的份额，但它拿走了绝大部分利润。鉴于 Jensen Huang 和他的团队经营 Nvidia 的方式，<b>“这个市场原本是属于他们的，只有他们自己才可能把它丢掉。”</b></li>
+      <li><b>竞争格局</b>：很多公司都不愿意依赖单一的芯片供应商。这次消息可能让越来越多的公司有底气，开始考虑 <b>Google 的 TPU</b>，以及 <b>AMD 的 GPU 和 CPU</b>——AMD 两者都有，Nvidia 现在也一样。</li>
+    </ul>
+
+    <h3 class="sub">1.6 请愿书与股东投票：ARK 为什么没有签</h3>
+    <ul class="points">
+      <li><b>没有签</b>：木头姐说，当时甚至没有考虑过请愿书这件事；ARK 一直在努力摸清这个市场，并围绕市场变化进行交易，所以没有签署。</li>
+      <li><b>通常的表达方式</b>：ARK 主要通过<b>股东投票</b>表达立场；从合规角度，不能提前透露最终会如何投票。</li>
+      <li><b>2018 年的例外</b>：当时 Elon 威胁要将 Tesla 私有化，木头姐给董事会和 Elon Musk 写过一封<b>公开信</b>，明确表示不要这么做。</li>
+      <li><b>反对理由</b>：有很多忠实的散户股东，如果公司私有化，他们就再也无法持有股票、会失去投资机会；仅仅因为他们不是<b>合格投资者</b>（收入不够高，或净资产没有达到要求）就被剥夺机会，“这是不对的”。</li>
+      <li><b>散户的支持</b>：正是这些股东，在 <b>Model 3 那段艰难时期</b>一路支持、走进门店帮助销售汽车；所以“不要这么做”。Elon 后来表示，那封信确实起到了作用。</li>
+      <li><b>性质不同</b>：私有化是把一只股票从公开市场撤下，会剥夺客户参与其中的机会；这与本次请愿“是完全不同的事情”。</li>
+    </ul>
+
+    <div class="quote">
+      这个市场原本是属于他们的，只有他们自己才可能把它丢掉。
+      <span class="src">—— Cathie Wood，谈 Jensen Huang 与 Nvidia 的竞争地位</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      对 NVDA 是<b>“减持而非永久看空”</b>：重新买入的观察点是（1）新领导层落定，（2）中国 / 亚洲出货审查被市场消化，（3）临时 CEO 在财报电话会上的资本支持口径。<b>TPU、AMD</b> 是竞争格局的潜在受益者，但文章没有给出它们的仓位或估值建议。
+    </div>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section class="sec" id="s2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <h2 class="sec-title">Nvidia 该由谁接班？木头姐看好 Rene Haas</h2>
+    </div>
+    <p class="sec-gist">治理是 NVDA 风波的核心：公司没有明确的继任者，Colette Kress 只能过渡，Rene Haas 才是最合适的人选。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>木头姐认为 Nvidia 的治理问题是<b>“没有明确继任者”</b>：Jensen 有 60 或 61 名直接下属，原本可能是在让他们相互竞争、最终接班。她认为临时 CEO Colette Kress 是优秀 CFO 但<b>不是技术专家</b>，而前 Jensen 直接下属、现 Arm CEO <b>Rene Haas</b> 是“非常合适的人选”。</p>
+    </div>
+
+    <h3 class="sub">2.1 治理：60–61 名直接下属与“没有明确继任者”</h3>
+    <ul class="points">
+      <li><b>主持人的问题</b>：Nvidia 在很多方面都支撑着整个经济；如果有更多女性执掌公司，类似这样的混乱局面会不会少一些？</li>
+      <li><b>木头姐的回答</b>：像 Nvidia 这样的公司内部可能会有更多<b>制衡机制</b>。</li>
+      <li><b>一个有意思的细节</b>：Jensen Huang 有 <b>60 或 61 名直接下属</b>。大多数男性 CEO 都没有这么多直接下属；事实上她想不出哪位男性 CEO 有这么多。</li>
+      <li><b>治理问题</b>：公司没有明确的继任者。她相信，Jensen 原本认为自己正在培养这 60 人中的几位，让他们相互竞争，最终成为自己的接班人。</li>
+      <li><b>结论</b>：从公司治理的角度来看，<b>如果有更多女性参与，制衡机制可能会好得多</b>。</li>
+      <li><b>“玻璃悬崖”</b>：主持人提到，研究表明存在一种叫“玻璃悬崖”（glass cliff）的现象——女性往往会在公司陷入危机时被推上领导岗位，帮助公司渡过难关；Colette Kress 目前的处境正是如此，并追问董事会是否应该直接让她正式接任 CEO。</li>
+    </ul>
+
+    <h3 class="sub">2.2 Colette Kress：优秀 CFO，但不是技术专家</h3>
+    <ul class="points">
+      <li><b>13 年的观察</b>：过去 13 年里，木头姐一直在财报电话会议上听 Colette 发言；她是一位<b>非常优秀的 CFO</b>。</li>
+      <li><b>短板</b>：但她<b>并不是技术专家</b>。向 Jensen 汇报的大多数人都是工程师，在技术方面拥有她不具备的专业能力；她无法胜任整个组织的管理工作，需要更加熟练地理解并使用他们的专业语言。</li>
+      <li><b>为什么不能接任</b>：过去 13 年她确实学到了很多东西，但 Jensen 一直在为公司开拓新的道路，而她无法承担这样的角色；她的专业优势更多体现在<b>财务管理</b>方面。</li>
+    </ul>
+
+    <div class="people" aria-label="Nvidia 继任人选对比">
+      <div class="person">
+        <div class="role">NVIDIA CFO · 现任临时 CEO</div>
+        <h4>Colette Kress</h4>
+        <span class="verdict no">Wood：不适合正式接任</span>
+        <ul>
+          <li><b>优势</b>：13 年 CFO 经验，非常优秀，财务管理是专业优势。</li>
+          <li><b>短板</b>：不是技术专家；无法胜任整个组织管理。</li>
+          <li><b>争议点</b>：她与 Jensen 争论 Nvidia 应为 AI 革命提供多少资金支持（买股权、为债务担保、直接买债），她的做法会保守得多。</li>
+        </ul>
+      </div>
+      <div class="person highlight">
+        <div class="role">ARM CEO · NVIDIA 前 Jensen 直接下属</div>
+        <h4>Rene Haas</h4>
+        <span class="verdict yes">Wood：非常合适的人选</span>
+        <ul>
+          <li><b>经历</b>：曾在 Nvidia 工作，是 Jensen 的直接下属之一，后来离开 Nvidia，转而担任 Arm 的 CEO。</li>
+          <li><b>渊源</b>：Nvidia 曾想收购 Arm；若交易成功，他本有机会回到 Nvidia 体系；交易被反垄断审查叫停。</li>
+          <li><b>Wood 评价</b>：尤其考虑到他曾执掌 Arm；双方都清楚这些技术终将走向融合。</li>
+        </ul>
+      </div>
+      <div class="person">
+        <div class="role">APPLE CEO</div>
+        <h4>Tim Cook</h4>
+        <span class="verdict out">已婉拒</span>
+        <ul>
+          <li>Trump 总统曾提议让 Tim Cook 接任 Nvidia CEO。</li>
+          <li>Tim Cook 表示感谢，但婉拒了这一提议。</li>
+          <li>木头姐没有对 Tim Cook 本人作评价，而是直接给出了 Rene Haas 这一人选。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">2.3 FY27Q3 财报与临时 CEO 的变量</h3>
+    <ul class="points">
+      <li><b>财报数据</b>：主持人提到，Nvidia 刚公布 <b>FY2027 第三财季</b>财报：营收创下 <b>1158 亿美元</b>的纪录，<b>同比增长超过 103%</b>，超过市场 <b>1093.3 亿美元</b>的一致预期。</li>
+      <li><b>木头姐的关注点</b>：她确认了数据，但更关注<b>财报电话会上管理层会怎么说</b>，并表示自己也会认真听这场会议。</li>
+      <li><b>资本支持之争</b>：此前 Colette 一直在和 Jensen 争论一个问题——Nvidia 究竟应该为这场 AI 革命提供多少资金支持，具体方式包括<b>购买股权、为债务提供担保，或者直接购买债务</b>。她的做法会保守得多。</li>
+      <li><b>为什么要听电话会</b>：对于刚刚公布的业绩，还需要结合 Colette 作为临时 CEO 在首次财报电话会上的表态来综合判断。</li>
+      <li><b>过渡期的代价</b>：她现在只是临时 CEO，并不会由她来决定公司的未来；但在新 CEO 到任之前，公司可能会因此<b>失去一些发展势头</b>。</li>
+    </ul>
+
+    <div class="chart">
+      <div class="chart-title"><h4>英伟达 FY2027 Q3：营收 1158 亿美元，超预期 64.7 亿美元</h4><span>单位：亿美元</span></div>
+      <svg viewBox="0 0 680 250" role="img" aria-label="英伟达FY2027第三财季营收1158亿美元，高于市场一致预期1093.3亿美元">
+        <rect x="0" y="0" width="680" height="250" rx="14" fill="#f7f9fc"/>
+        <g stroke="#e6ecf4" stroke-width="1">
+          <line x1="90" y1="200" x2="640" y2="200"/>
+          <line x1="90" y1="153.8" x2="640" y2="153.8"/>
+          <line x1="90" y1="107.7" x2="640" y2="107.7"/>
+          <line x1="90" y1="61.5" x2="640" y2="61.5"/>
+        </g>
+        <g font-size="11" fill="#7a8695" text-anchor="end">
+          <text x="78" y="204">0</text>
+          <text x="78" y="158">400</text>
+          <text x="78" y="112">800</text>
+          <text x="78" y="66">1200</text>
+        </g>
+        <rect x="170" y="66.4" width="110" height="133.6" rx="4" fill="#0f2f52"/>
+        <rect x="400" y="73.9" width="110" height="126.1" rx="4" fill="#b9c9dc"/>
+        <text x="225" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#0f2f52">1158 亿</text>
+        <text x="455" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#566373">1093.3 亿</text>
+        <text x="225" y="222" text-anchor="middle" font-size="12.5" fill="#2c3744">FY27Q3 实际营收</text>
+        <text x="455" y="222" text-anchor="middle" font-size="12.5" fill="#2c3744">市场一致预期</text>
+        <text x="640" y="28" text-anchor="end" font-size="12" font-weight="700" fill="#a85a08">超预期 64.7 亿美元（+5.9%）</text>
+        <text x="640" y="46" text-anchor="end" font-size="12" fill="#566373">同比 +103%</text>
+      </svg>
+      <ul class="chart-notes">
+        <li>营收 1158 亿美元，同比 +103%，高于一致预期 1093.3 亿美元；超出幅度约 64.7 亿美元（+5.9%）。</li>
+        <li>木头姐没有质疑这份业绩，而是把注意力放在“临时 CEO 首次财报电话会”的资本支持口径上。</li>
+      </ul>
+    </div>
+
+    <div class="quote">
+      如果有更多女性参与，制衡机制可能会好得多。
+      <span class="src">—— Cathie Wood，谈 Nvidia 的公司治理</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      继任者是 NVDA <b>重新买入的核心变量</b>：Wood 的“新领导层”门槛，实际指向 Jensen 回归或 Rene Haas 这类技术型接班人。临时 CEO 的保守资本支持口径，可能影响 Nvidia 通过买股权、担保债务、直接买债来“输血”AI 生态的节奏。<b>Rene Haas 若被提名</b>，对 Arm 是声誉层面的正面联想，但文章没有推荐 ARM 股票，也没有给出任何继任时间表。
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section class="sec" id="s3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">Nvidia 风波会拖累 AI 吗？瓶颈、网络攻击与安全仓位</h2>
+    </div>
+    <p class="sec-gist">木头姐的答案是不会：电力与数据中心瓶颈反而让行业更健康；网络攻击增多则让 Anthropic、OpenAI 等模型厂商成为受益者。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>她认为 Nvidia 风波<b>不会打断 AI 革命</b>：电力供应、数据中心机房等基础设施限制一直在“自然地制约”AI 速度，这反而可能是好事；AI 正在让消费者和企业满意并带来回报。与此同时，AI Agent 导致全球网络攻击增多，<b>Anthropic 与 OpenAI</b> 将成为最大受益者之一。</p>
+    </div>
+
+    <h3 class="sub">3.1 持仓集中：信心下降的换掉，信心上升的加仓</h3>
+    <ul class="points">
+      <li><b>调仓原则</b>：在这样一个快速变化的市场中，ARK 会逐渐将持仓<b>集中到自己信心更强的标的上</b>。</li>
+      <li><b>这次的具体变化</b>：对 Nvidia 的信心有所下降；由于那个周末 Starship 取得的进展，对 SpaceX 的信心有所增强；因此这次调仓是一个“很自然的选择”。</li>
+    </ul>
+
+    <h3 class="sub">3.2 为什么不会打断 AI 革命：三根支柱</h3>
+    <ul class="points">
+      <li><b>直接回答</b>：至于这件事是否会打断 AI 革命——“不会”。</li>
+      <li><b>瓶颈反而健康</b>：过去我们看到的各种短缺，尤其是<b>目前的电力供应</b>，以及<b>数据中心机房等基础设施的建设限制</b>，一直在自然地制约着 AI 革命的发展速度。</li>
+      <li><b>“最好的事情”</b>：ARK 每周都会举行一次头脑风暴；最近几周，有一位嘉宾提到，这可能恰恰是 AI 行业所能遇到的<b>最好的事情</b>。木头姐同意他的看法，因为<b>AI 革命根本不可能像当年的科技和电信泡沫那样，最终走向崩盘</b>。</li>
+      <li><b>消费者与企业满意</b>：另一个不会重蹈覆辙的原因，是 AI 正在让消费者和企业都感到惊喜和满意。</li>
+      <li><b>Uber 案例</b>：当时在纽约，木头姐对同事说：“我倒想看看 Uber 能不能通过纽约市出租车委员会这一关，祝它好运。”结果 Uber 顺利通过了——因为 Uber 让消费者感到满意，而出租车行业没有做到。</li>
+      <li><b>创业热情</b>：她认识很多人正尝试利用 AI 创办自己的企业，因为成本实在低了太多；她感受到市场涌现出一股令人振奋的创业热情，也就是<b>动物精神（animal spirits）</b>。</li>
+      <li><b>企业内部的“魔法”</b>：在企业内部也在发生类似变化，人们经常用“魔法”这个词来形容 AI；她亲眼看到了 ARK 内部生产率的显著提升，尤其是在研究工作以及未来将开发的新产品方面。</li>
+      <li><b>最关键的限定</b>：只要 AI 能让人们感到满意，并真正<b>带来回报</b>——“带来回报这一点至关重要”——她就不认为 Nvidia 发生的这些事情会打断这场革命。</li>
+    </ul>
+
+    <div class="signal-grid" aria-label="AI 革命不会崩盘的三根支柱">
+      <div class="signal-card">
+        <div class="ticker">支柱一：瓶颈<small>供给约束</small></div>
+        <span class="act hold">反而健康</span>
+        <p>电力供应、数据中心机房等基础设施建设限制，一直在自然地制约 AI 的发展速度；有嘉宾认为这可能是 AI 行业能遇到的“最好的事情”。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">支柱二：满意度<small>需求真实</small></div>
+        <span class="act buy">消费者与企业</span>
+        <p>Uber 通过纽约出租车委员会的案例说明：让消费者满意就能穿过监管；AI 正让创业成本大降、动物精神回归，ARK 内部生产率也显著提升。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">支柱三：回报<small>商业闭环</small></div>
+        <span class="act hold">至关重要的条件</span>
+        <p>“只要 AI 能让人们感到满意，并真正带来回报”，Nvidia 的风波就不会打断革命；反过来，回报若不能兑现，这套逻辑就失去支点。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">3.3 系统故障与网络攻击：AI Agent 是变量</h3>
+    <ul class="points">
+      <li><b>主持人的观察</b>：就在 Jensen 离开之后，出现了一连串科技系统故障；木头姐发推说，因为 <b>FAA 那次事件</b>，她的航班也受到影响、没能正常起飞。这些是否与 Nvidia 有关？外界有一些阴谋论，这是否预示未来还会有更多类似系统故障？</li>
+      <li><b>木头姐的了解</b>：由于 <b>Agent（尤其是 AI Agent）</b>的出现，全球范围内正在发生更多网络攻击；这些事件中可能有一部分与此有关。</li>
+      <li><b>最大受益者</b>：有意思的是，<b>Anthropic 和 OpenAI 将成为其中最大的受益者之一</b>。它们目前在向公众发布模型之前，会对模型进行微调，而微调的重点是<b>网络防御</b>，而不是网络攻击；在攻击 / 对抗侧，它们则会将最先进的模型提供给政府、银行以及国家安全相关领域。</li>
+      <li><b>50 年的老漏洞</b>：目前 OpenAI、Anthropic，还有 xAI，可能还有 Gemini，正在发现一些已经存在很久的软件漏洞——<b>这些漏洞并不是只存在了五年，而是已经存在了 50 年</b>。</li>
+      <li><b>Agent 的作用</b>：过去人类始终没有发现这些漏洞；现在正逐步将它们暴露出来，她相信 Agent 也在帮助发现这些漏洞。</li>
+    </ul>
+
+    <div class="results" aria-label="网络攻击增多的受益者与被暴露的漏洞">
+      <div class="result alt">
+        <small>最大受益者之一</small>
+        <strong>Anthropic / OpenAI</strong>
+        <span>发布前微调侧重网络防御；最先进的模型提供给政府、银行、国家安全相关领域。</span>
+      </div>
+      <div class="result">
+        <small>被暴露的对象</small>
+        <strong>存在了 50 年的软件漏洞</strong>
+        <span>OpenAI、Anthropic、xAI、可能还有 Gemini 正在发现；人类过去一直没发现，Agent 也在帮助发现。</span>
+      </div>
+    </div>
+
+    <div class="quote">
+      AI 革命根本不可能像当年的科技和电信泡沫那样，最终走向崩盘。
+      <span class="src">—— Cathie Wood，谈 AI 与 2000 年泡沫的区别</span>
+    </div>
+    <div class="quote">
+      只要 AI 能让人们感到满意，并真正带来回报，而带来回报这一点至关重要，我就不认为 Nvidia 发生的这些事情会打断这场革命。
+      <span class="src">—— Cathie Wood</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      按文章逻辑，受益方向是 <b>AI 应用与网络防御</b>（Anthropic、OpenAI 等模型厂商被点名），而 <b>电力供应与数据中心建设</b>是隐形的供给瓶颈。但“消费者满意 + 真实回报”是这套逻辑的<b>前提条件</b>：如果 AI 不能持续证明回报，木头姐的“不会崩盘”判断也会承压。
+    </div>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section class="sec" id="s4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">Anthropic 的 IPO 估值与 Tesla、SpaceX 合并的股东账</h2>
+    </div>
+    <p class="sec-gist">Anthropic 是 ARKVX 最成功的股权投资；Tesla 与 SpaceX 的合并概率“非常高”，ARK 会支持，但长期更大的机会在 SpaceX。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>ARK 通过风投基金 <b>ARKVX</b> 在 2023 年初以 <b>40 亿美元估值</b>买入 Anthropic；她听到的 IPO 估值可能在 <b>1.4 万亿美元或以上</b>，即使按早期讨论的 1.5–2 万亿美元也“可以接受”。Anthropic 的 ARR 从去年 12 月的 <b>90 亿美元</b>升至今年 10 月的 <b>810 亿美元</b>，年底指引 <b>1100–1200 亿美元</b>。她还预计未来五年全球实际 GDP 增速升至 <b>7%–8%</b>。</p>
+    </div>
+
+    <h3 class="sub">4.1 Anthropic：从 40 亿美元到 1.4 万亿美元+ 的估值跃迁</h3>
+    <ul class="points">
+      <li><b>持有方式</b>：ARK 通过 <b>ARKVX</b>（ARK 的风投基金）持有 Anthropic 的股份；到目前为止，它“毫无疑问”是这只基金中表现最好的一笔股权投资。</li>
+      <li><b>买入估值</b>：2023 年初，ARK 以 <b>40 亿美元估值</b>买入。</li>
+      <li><b>IPO 传闻</b>：她听到的消息是，Anthropic 上市时的估值可能在 <b>1.4 万亿美元或以上</b>。</li>
+      <li><b>估值容忍度</b>：最初市场讨论的估值区间是 <b>1.5 万亿至 2 万亿美元</b>；她说即使按照这个估值投资，也是可以接受的。因此，如果最终估值低于这个水平，“我们认为简直就是一份大礼”。</li>
+      <li><b>估值纪律</b>：ARK 会利用<b>自上而下的 AI 市场预测</b>，对未来五年进行估值预测；假设当前估值相对市场平均水平所享有的溢价，将在未来五年逐渐从股价中消退。</li>
+      <li><b>回报门槛</b>：即使面临估值压缩的逆风，分析师和投资组合经理仍必须相信，这些公司的营收增长和利润率扩张能够抵消估值压缩，并最终实现<b>风投基金至少 20% 的复合年化回报率门槛</b>；对于公开市场投资，这一门槛是 <b>15%</b>。</li>
+      <li><b>2 万亿美元也成立</b>：所以，即使估值达到 2 万亿美元，ARK 也认为这笔投资仍然可以成立。</li>
+      <li><b>“一年十倍”</b>：木头姐说，她从未见过有哪家公司的营收（年化收入）能够在一年内增长十倍；到今年年底，Anthropic 就会实现这样的增长。</li>
+      <li><b>ARR 轨迹</b>：去年 12 月年化收入 <b>90 亿美元</b>；今年 10 月达到 <b>810 亿美元</b>（增长到原来的九倍，已公布并确认）；预计到今年年底达到 <b>1100 亿至 1200 亿美元</b>。</li>
+      <li><b>历史意义</b>：她说这在人类历史上都是前所未有的——这是一场革命，一场技术革命。</li>
+      <li><b>更广泛的受益者</b>：未来可能会有更多公司因为 AI 实现更快的营收增长和更好的盈利增长；这些公司要么直接参与推动这场革命，例如提供相关基础设施和工具（<b>picks and shovels</b>），要么成为 AI 发展的受益者。</li>
+      <li><b>GDP 预测</b>：过去 125 年来，全球实际 GDP 增长率一直维持在 <b>3% 左右</b>；未来五年，这一增速将进入 <b>7% 至 8%</b> 的区间，而推动这一变化的主要因素就是<b>生产率的提升</b>。</li>
+    </ul>
+
+    <div class="chart">
+      <div class="chart-title"><h4>Anthropic 年化收入（ARR）：90 亿 → 810 亿 → 年底指引 1100–1200 亿美元</h4><span>单位：亿美元</span></div>
+      <svg viewBox="0 0 680 300" role="img" aria-label="Anthropic年化收入从去年12月的90亿美元增长到今年10月的810亿美元，年底指引为1100至1200亿美元">
+        <rect x="0" y="0" width="680" height="300" rx="14" fill="#f7f9fc"/>
+        <g stroke="#e6ecf4" stroke-width="1">
+          <line x1="80" y1="240" x2="640" y2="240"/>
+          <line x1="80" y1="184.6" x2="640" y2="184.6"/>
+          <line x1="80" y1="129.2" x2="640" y2="129.2"/>
+          <line x1="80" y1="73.8" x2="640" y2="73.8"/>
+        </g>
+        <g font-size="11" fill="#7a8695" text-anchor="end">
+          <text x="66" y="244">0</text>
+          <text x="66" y="188">400</text>
+          <text x="66" y="133">800</text>
+          <text x="66" y="78">1200</text>
+        </g>
+        <rect x="120" y="227.5" width="100" height="12.5" rx="3" fill="#0f2f52"/>
+        <rect x="300" y="127.9" width="100" height="112.1" rx="3" fill="#0f2f52"/>
+        <rect x="480" y="87.7" width="100" height="152.3" rx="3" fill="#0f2f52"/>
+        <rect x="480" y="73.8" width="100" height="13.9" rx="3" fill="#d9b36a"/>
+        <text x="170" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2f52">90 亿</text>
+        <text x="350" y="119" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2f52">810 亿</text>
+        <text x="530" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#a85a08">1100–1200 亿</text>
+        <text x="530" y="48" text-anchor="middle" font-size="11" fill="#a85a08">较 10 月 +36%~48%</text>
+        <rect x="212" y="152" width="54" height="24" rx="12" fill="#fff" stroke="#e0c38f"/>
+        <text x="239" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#a85a08">×9</text>
+        <text x="239" y="194" text-anchor="middle" font-size="10.5" fill="#7a8695">9 个月</text>
+        <text x="170" y="264" text-anchor="middle" font-size="12.5" fill="#2c3744">去年 12 月</text>
+        <text x="350" y="264" text-anchor="middle" font-size="12.5" fill="#2c3744">今年 10 月</text>
+        <text x="530" y="264" text-anchor="middle" font-size="12.5" fill="#2c3744">今年年底（指引）</text>
+        <text x="170" y="282" text-anchor="middle" font-size="10.5" fill="#7a8695">起点</text>
+        <text x="350" y="282" text-anchor="middle" font-size="10.5" fill="#7a8695">已公布并确认</text>
+        <text x="530" y="282" text-anchor="middle" font-size="10.5" fill="#7a8695">预计</text>
+      </svg>
+      <ul class="chart-notes">
+        <li>去年 12 月 90 亿 → 今年 10 月 810 亿：约 <b>9 倍</b>（9 个月）；10 月 810 亿 → 年底 1100–1200 亿：再增约 <b>36%–48%</b>。</li>
+        <li>按年底指引中值 1150 亿美元计算，较去年 12 月的 90 亿美元约 <b>12.8 倍</b>；木头姐口称“一年内增长十倍”，为受访者口径。</li>
+        <li>以上为文章引用的公司公布数据与指引，未经本文独立核验。</li>
+      </ul>
+    </div>
+
+    <div class="ladder" aria-label="Anthropic 估值三档">
+      <div class="rung"><div class="val">40 亿</div><div class="lbl">2023 年初 ARKVX<br>买入估值（美元）</div></div>
+      <div class="arr">→</div>
+      <div class="rung amber"><div class="val">1.4 万亿+</div><div class="lbl">传闻 IPO 估值（美元）<br>约为买入价的 350 倍</div></div>
+      <div class="arr">→</div>
+      <div class="rung dash"><div class="val">1.5–2 万亿</div><div class="lbl">早期市场讨论区间<br>Wood：按此也“可以接受”</div></div>
+    </div>
+    <p class="legend">注：估值均为访谈口径或市场传闻，不是公开市场成交价；私募估值与 IPO 定价存在重大不确定性。</p>
+
+    <div class="chart">
+      <div class="chart-title"><h4>全球实际 GDP 增速：过去 125 年约 3% → 未来五年 7%–8%</h4><span>ARK 预测，非承诺</span></div>
+      <svg viewBox="0 0 680 235" role="img" aria-label="全球实际GDP增速过去125年约3%，未来五年预计7%至8%">
+        <rect x="0" y="0" width="680" height="235" rx="14" fill="#f7f9fc"/>
+        <g stroke="#e6ecf4" stroke-width="1">
+          <line x1="80" y1="185" x2="640" y2="185"/>
+          <line x1="80" y1="141.7" x2="640" y2="141.7"/>
+          <line x1="80" y1="98.3" x2="640" y2="98.3"/>
+          <line x1="80" y1="55" x2="640" y2="55"/>
+        </g>
+        <g font-size="11" fill="#7a8695" text-anchor="end">
+          <text x="66" y="189">0%</text>
+          <text x="66" y="146">3%</text>
+          <text x="66" y="102">6%</text>
+          <text x="66" y="59">9%</text>
+        </g>
+        <rect x="170" y="141.7" width="120" height="43.3" rx="4" fill="#0f2f52"/>
+        <rect x="390" y="83.9" width="120" height="101.1" rx="4" fill="#0f2f52"/>
+        <rect x="390" y="69.4" width="120" height="14.5" rx="4" fill="#d9b36a"/>
+        <text x="230" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#0f2f52">约 3%</text>
+        <text x="450" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="#a85a08">7%–8%</text>
+        <text x="230" y="210" text-anchor="middle" font-size="12.5" fill="#2c3744">过去 125 年全球实际 GDP 增速</text>
+        <text x="450" y="210" text-anchor="middle" font-size="12.5" fill="#2c3744">未来五年（ARK 预测）</text>
+        <text x="640" y="28" text-anchor="end" font-size="11.5" fill="#566373">主要驱动：生产率提升</text>
+      </svg>
+      <ul class="chart-notes">
+        <li>木头姐的宏观判断：过去 125 年全球实际 GDP 增速约 3%，未来五年进入 7%–8% 区间。</li>
+        <li>她把这一跃升归因于生产率提升，并认为市场低估了实际 GDP 增长与生产率增幅。</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">4.2 Tesla 与 SpaceX 合并：股东让渡权利，换长期 SpaceX 机会</h3>
+    <ul class="points">
+      <li><b>概率</b>：主持人问 Tesla 和 SpaceX 在新年之前完成合并的概率有多大；木头姐回答：<b>概率非常高</b>。</li>
+      <li><b>Elon 的动机</b>：Elon 基本上已经明确表示，他希望推动这件事。他真正想这么做的原因之一，是希望获得<b>超级多数投票权</b>，而他目前在 Tesla 并不拥有这样的权力。</li>
+      <li><b>股东的代价</b>：如果收购 Tesla，股东将<b>让渡部分权利</b>，也就是一些股东权利。</li>
+      <li><b>ARK 的态度</b>：ARK 会支持他们这么做。</li>
+      <li><b>短期账</b>：从短期来看，<b>robotaxi 产生的现金流将用于资助轨道数据中心</b>，因此这对 SpaceX 更有利；所以 ARK 认为“我们理应因此获得一定的溢价”。</li>
+      <li><b>长期账</b>：从长期来看，<b>更大的机会在于 SpaceX</b>。它能够真正开启全新的世界，同时也蕴含着巨大的 AI 发展机遇，尤其是 <b>Frontier Lab</b> 带来的机会。</li>
+    </ul>
+
+    <div class="results" aria-label="Tesla 与 SpaceX 合并的短期与长期账">
+      <div class="result alt">
+        <small>短期账</small>
+        <strong>robotaxi 现金流 → 轨道数据中心</strong>
+        <span>对 SpaceX 更有利；因此 ARK 认为应获得一定溢价。</span>
+      </div>
+      <div class="result">
+        <small>长期账</small>
+        <strong>更大的机会在 SpaceX</strong>
+        <span>开启全新世界；巨大 AI 发展机遇，尤其是 Frontier Lab。</span>
+      </div>
+    </div>
+
+    <div class="quote">
+      我们从未见过有哪家公司的营收，也就是年化收入，能够在一年内增长十倍。
+      <span class="src">—— Cathie Wood，谈 Anthropic</span>
+    </div>
+    <div class="quote">
+      从长期来看，更大的机会在于 SpaceX。它能够真正开启全新的世界，同时也蕴含着巨大的 AI 发展机遇，尤其是 Frontier Lab 带来的机会。
+      <span class="src">—— Cathie Wood，谈 Tesla 与 SpaceX 合并</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      文章唯一明确点名的基金载体是 <b>ARKVX</b>（持有 Anthropic）；<b>TSLA</b> 是合并事件载体，但股东需让渡部分权利，且短期现金流利好偏向 SpaceX；<b>SpaceX</b> 被视为长期更大机会。私募敞口需特别注意<b>流动性、准入与估值不透明</b>；20% / 15% 的回报门槛是 ARK 的内部纪律，不是投资者收益承诺。
+    </div>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section class="sec" id="s5">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <h2 class="sec-title">不认为市场会崩盘，反而预计通缩</h2>
+    </div>
+    <p class="sec-gist">木头姐把当前市场比作 1982–2000 年的“忧虑之墙”：牛市在重重担忧中攀升；她与 Ackman 的 AI 通胀论正面交锋，坚持“通胀被高估、经济将进入通缩”。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>市场担心的是<b>通胀与利率</b>，木头姐的逆向判断是<b>经济即将进入通缩</b>：油价、生产率、住房价格与 AI 推理成本四股力量共同压低通胀；她认为<b>通胀被高估、实际 GDP 增长被低估</b>。她同时承认市场会有回调和熊市，但把当前视为类似 1982–2000 年的大机会。</p>
+    </div>
+
+    <h3 class="sub">5.1 市场像 1980s–1990s：牛市在“忧虑之墙”中攀升</h3>
+    <ul class="points">
+      <li><b>主持人的问题</b>：系统故障、美联储加息，种种事情接连发生；整个市场给人的感觉都有些不对劲——这只是正常的波动和混乱，还是一种充满末日气息的混乱？市场即将崩盘吗？</li>
+      <li><b>木头姐的回答</b>：她不这么认为。80 年代和 90 年代她的职业生涯才刚刚起步，现在的市场让她感觉和当时<b>非常相似</b>。</li>
+      <li><b>当时担心什么</b>：通货膨胀——只不过那时候人们担心的是<b>两位数的通胀</b>；除此之外，还有利率、战争、金融危机。最近我们也经历了<b>私募信贷风波</b>；80 年代末、90 年代初还经历过<b>储贷危机（S&amp;L crisis）</b>。</li>
+      <li><b>新技术颠覆</b>：当时还有新技术，以及这些技术将带来多大的颠覆性变化——比如个人电脑、手机，后来又出现了智能手机。</li>
+      <li><b>回头看</b>：从 <b>1982 年 8 月的市场底部</b>，一直到 <b>2000 年 1 月的市场顶部</b>，回头看股市走势图会忍不住感叹：“真希望当时自己就在那个市场里。”而她当时就在其中，并庆幸自己在那里开启了职业生涯。</li>
+      <li><b>身处其中的感受</b>：但身处那个时代的过程中，你会觉得危机一个接着一个，仿佛永远没有尽头——这恰恰就是“<b>忧虑之墙（wall of worry）</b>”。</li>
+      <li><b>最强劲的牛市</b>：最强劲的牛市是什么样的？是<b>在重重忧虑中不断攀升的牛市</b>；她提到的每一种担忧，都是砌在这堵墙上的一块砖。</li>
+      <li><b>并非没有回调</b>：当然，市场会出现回调，也会经历熊市；但就像 1982 年至 2000 年那段时期一样，市场蕴含的机会实在太大了。因此，当你从历史的角度回头看时，那些回调和熊市都不过是走势图上的一些小波动；现在的市场最终也会证明这一点。</li>
+    </ul>
+
+    <div class="chart">
+      <div class="chart-title"><h4>“忧虑之墙”：1982.08 底部 → 2000.01 顶部</h4><span>示意图，非真实行情</span></div>
+      <svg viewBox="0 0 680 290" role="img" aria-label="示意图：市场在通胀、利率、战争、金融危机、私募信贷、储贷危机与新技术颠覆的担忧中不断攀升">
+        <rect x="0" y="0" width="680" height="290" rx="14" fill="#f7f9fc"/>
+        <defs>
+          <linearGradient id="worryFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b4f8a" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#1b4f8a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 60 238 L 100 220 L 140 228 L 190 192 L 230 200 L 280 162 L 320 172 L 370 130 L 410 140 L 460 104 L 500 114 L 550 80 L 590 88 L 630 56 L 648 40 L 648 252 L 60 252 Z" fill="url(#worryFill)"/>
+        <path d="M 60 238 L 100 220 L 140 228 L 190 192 L 230 200 L 280 162 L 320 172 L 370 130 L 410 140 L 460 104 L 500 114 L 550 80 L 590 88 L 630 56 L 648 40" fill="none" stroke="#0f2f52" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+        <g font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">
+          <circle cx="100" cy="220" r="10" fill="#b8892f"/><text x="100" y="224">1</text>
+          <circle cx="190" cy="192" r="10" fill="#b8892f"/><text x="190" y="196">2</text>
+          <circle cx="280" cy="162" r="10" fill="#b8892f"/><text x="280" y="166">3</text>
+          <circle cx="370" cy="130" r="10" fill="#b8892f"/><text x="370" y="134">4</text>
+          <circle cx="460" cy="104" r="10" fill="#b8892f"/><text x="460" y="108">5</text>
+          <circle cx="550" cy="80" r="10" fill="#b8892f"/><text x="550" y="84">6</text>
+          <circle cx="630" cy="56" r="10" fill="#b8892f"/><text x="630" y="60">7</text>
+        </g>
+        <circle cx="648" cy="40" r="4" fill="#b3261e"/>
+        <text x="60" y="274" font-size="12" fill="#2c3744">1982.08 市场底部</text>
+        <text x="648" y="274" text-anchor="end" font-size="12" fill="#2c3744">2000.01 市场顶部</text>
+        <text x="648" y="24" text-anchor="end" font-size="11" fill="#7a8695">示意图：回调与熊市只是走势图上的小波动</text>
+      </svg>
+      <ul class="chart-notes">
+        <li>① 两位数通胀　② 利率　③ 战争　④ 金融危机　⑤ 私募信贷风波　⑥ 储贷危机（S&amp;L crisis）　⑦ 新技术颠覆（PC、手机、智能手机）。</li>
+        <li>木头姐的类比是“体感”：身处当时危机一个接一个，但事后看是长期上升趋势中的小波动。此图仅为示意，不代表真实指数走势。</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">5.2 通缩论：四股力量压低通胀</h3>
+    <ul class="points">
+      <li><b>核心判断</b>：目前市场最担心的是通货膨胀和利率；对此木头姐持有一种<b>逆向观点</b>——<b>经济即将进入通缩环境</b>。这个观点他们已经坚持了一段时间，但两场战争一直在阻碍这一进程，能源价格也造成了很大干扰。</li>
+      <li><b>力量一：油价</b>——阿联酋已经在 <b>5 月退出 OPEC</b>；沙特阿拉伯和阿联酋是中东产量居前的两个国家，正在大幅增产；从今年某个时点到现在，它们的产量已经增长了 <b>75% 至 80% 左右</b>。她认为，它们已经看到了接下来的走势：<b>霍尔木兹海峡一旦恢复通航，油价就会下跌</b>；因此它们正在调整供应策略，尽可能趁着目前的价格，把更多石油从地下开采出来并投放市场。油价下跌将成为一个非常有利的因素，有助于降低通胀。</li>
+      <li><b>力量二：生产率</b>——第三季度相较第二季度的生产率增幅，按年率计算达到 <b>3.6%</b>；而<b>单位劳动力成本（unit labor costs）</b>的增长率已经转为负数，经季节调整后按年率计算<b>下降了 0.7%</b>。这是因为生产率的提升幅度超过了工资或薪酬的增长幅度。</li>
+      <li><b>Warsh 与黄金</b>——Warsh 主席非常关注这些数据，也非常关注<b>黄金价格</b>。黄金价格在 Trump 总统任命 Warsh 担任美联储主席的那一天见顶，当时略高于 <b>5600 美元</b>；现在则略高于 <b>3800 美元</b>。木头姐说，Warsh 主席看到这一情况会非常高兴。</li>
+      <li><b>Volcker / Greenspan 的传统</b>——她认为 Warsh 管理货币政策的方式会非常像 Volcker 主席和 Greenspan 主席；这两位当年都会密切关注黄金价格，并通过金价来判断自己的政策方向是否正确——他们会问自己：“我现在走的究竟是正确的道路，还是错误的道路？”所以 Warsh 也在关注这一指标。</li>
+      <li><b>力量三：住房</b>——还有一个目前没有得到充分衡量的因素，就是住房市场。其中一个指标是<b>估算租金（imputed rent）</b>；而新房价格现在也开始以更快的速度下跌。二手房销售价格此前一直在上涨，同比涨幅一度达到 <b>3% 左右</b>；但现在这一涨幅已经降到 <b>1% 以下</b>，而且很可能转为负增长。这是因为目前<b>新房的价格已经低于二手房</b>，而历史上这种情况并不常见。所以接下来会逐渐看到这些指标发生变化。</li>
+      <li><b>力量四：AI 推理成本</b>——还有一个目前几乎无法衡量的因素，因为它实在太新了，那就是 AI 对各个领域的影响。具体来说，就是 <b>AI 推理成本（inference costs）</b>：例如 ChatGPT 或 Grok 回答你的问题、完成你的任务，背后所需要付出的成本，<b>这些推理成本每年都在下降 99%</b>。要对这类技术进行质量调整非常困难，因为它的发展速度超过了以往见过的任何技术。</li>
+      <li><b>结论</b>：所以，目前的<b>通胀水平被高估了</b>；与之相对应，<b>实际 GDP 增长则被低估了</b>，而生产率的实际增幅可能甚至高于刚刚看到的 3.6%。</li>
+    </ul>
+
+    <div class="flow" aria-label="木头姐的通缩传导链">
+      <div class="drivers">
+        <div class="driver">
+          <span class="tag">油价</span>
+          <h4>增产 + 霍尔木兹复航预期</h4>
+          <p>阿联酋 5 月退出 OPEC；沙特 / 阿联酋产量已增约 75%–80%；它们预期海峡复航后油价下跌，正趁当前价格尽量开采投放。</p>
+        </div>
+        <div class="driver">
+          <span class="tag">生产率</span>
+          <h4>Q3 年化 +3.6%，单位劳工成本转负</h4>
+          <p>单位劳动力成本季调后年化 −0.7%；生产率提升幅度超过工资 / 薪酬增长幅度。</p>
+        </div>
+        <div class="driver">
+          <span class="tag">住房</span>
+          <h4>估算租金 + 新房 / 二手房价格</h4>
+          <p>估算租金未被充分衡量；新房价格更快下跌；二手房同比从约 3% 降至 1% 以下、可能转负；新房已比二手房便宜。</p>
+        </div>
+        <div class="driver">
+          <span class="tag">AI</span>
+          <h4>推理成本每年 −99%</h4>
+          <p>ChatGPT / Grok 回答与完成任务的成本每年下降 99%；软件价格同比 −2%~−3%；质量调整极难。</p>
+        </div>
+      </div>
+      <div class="flow-mid">四股力量共同压低通胀 ↓</div>
+      <div class="results">
+        <div class="result alt">
+          <small>WOOD 判断</small>
+          <strong>通胀被高估</strong>
+          <span>实际 GDP 增长被低估；生产率实际增幅可能高于 3.6%。</span>
+        </div>
+        <div class="result">
+          <small>结论</small>
+          <strong>经济即将进入通缩环境</strong>
+          <span>市场对通胀与利率的担忧被高估——这是她的逆向观点，举证责任在她这边。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart">
+      <div class="chart-title"><h4>黄金：任命 Warsh 当日见顶 5600+ 美元，现约 3800+ 美元</h4><span>仅作政策校验指标，非投资建议</span></div>
+      <svg viewBox="0 0 680 235" role="img" aria-label="黄金价格在任命Warsh为美联储主席当日见顶于5600美元上方，现在约为3800美元">
+        <rect x="0" y="0" width="680" height="235" rx="14" fill="#f7f9fc"/>
+        <defs>
+          <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b8892f" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#b8892f" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#e6ecf4" stroke-width="1">
+          <line x1="80" y1="185" x2="640" y2="185"/>
+          <line x1="80" y1="114" x2="640" y2="114"/>
+          <line x1="80" y1="43" x2="640" y2="43"/>
+        </g>
+        <g font-size="11" fill="#7a8695" text-anchor="end">
+          <text x="66" y="189">3800</text>
+          <text x="66" y="118">4700</text>
+          <text x="66" y="47">5600</text>
+        </g>
+        <path d="M 90 43 L 250 82 L 400 122 L 520 161 L 600 185 L 600 185 L 90 185 Z" fill="url(#goldFill)"/>
+        <path d="M 90 43 L 250 82 L 400 122 L 520 161 L 600 185" fill="none" stroke="#b8892f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="90" cy="43" r="5" fill="#b3261e"/>
+        <circle cx="600" cy="185" r="5" fill="#0f2f52"/>
+        <text x="90" y="29" font-size="12" font-weight="700" fill="#a85a08">任命 Warsh 当日见顶：5600+ 美元</text>
+        <text x="640" y="210" text-anchor="end" font-size="12" font-weight="700" fill="#0f2f52">现在：3800+ 美元（较高点约 −32%）</text>
+        <text x="90" y="210" font-size="11" fill="#7a8695">任命日</text>
+        <text x="600" y="226" text-anchor="end" font-size="11" fill="#7a8695">现在</text>
+      </svg>
+      <ul class="chart-notes">
+        <li>木头姐把金价视为 Warsh 判断政策是否正确的“校验指标”，类比 Volcker 与 Greenspan 关注金价的做法。</li>
+        <li>金价从 5600+ 跌至 3800+，按两端价格计算回落约 32%；<b>文章没有给出任何黄金买卖建议</b>，不要把它反向解读为看空或看多黄金。</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">5.3 与 Ackman 的交锋：AI 支出会推高通胀吗？</h3>
+    <ul class="points">
+      <li><b>Ackman 的观点</b>：Bill Ackman 曾来过节目，他认为，由于 AI 领域的支出不会放缓，因此这会<b>推高通胀</b>。</li>
+      <li><b>主持人的追问</b>：你的观点基本上恰恰相反——为什么你认为 Bill 的判断不对？你对未来一年通胀和利率走势有什么预测？美联储还会再次加息吗？</li>
+      <li><b>木头姐的回应（先承认现象）</b>：她理解他为什么会这么说——如果看<b>内存价格（硬件价格）</b>，它们最近确实大幅上涨。</li>
+      <li><b>软件价格</b>：软件价格一直处于下降趋势；从同比来看，软件价格的降幅并没有发生变化，仍然是 <b>2% 至 3% 左右</b>。</li>
+      <li><b>关键对比</b>：而 AI 推理成本的降幅可是 <b>99%</b>。</li>
+      <li><b>权重论证</b>：硬件和软件在价格指数中的权重相差并不大；所以如果软件价格能够得到正确的衡量，<b>软件价格的下降就足以抵消硬件价格的上涨</b>。</li>
+      <li><b>她没有直接回答的部分</b>：木头姐没有直接回答“美联储是否还会再次加息”，也没有给出未来一年 CPI / PCE 的具体数值预测，而是用通缩框架回应。阅读时不要把她的“通缩论”等同于“美联储一定降息”。</li>
+    </ul>
+
+    <div class="results" aria-label="Ackman 与 Wood 的通胀之争">
+      <div class="result alt">
+        <small>BILL ACKMAN</small>
+        <strong>AI 支出不会放缓 → 推高通胀</strong>
+        <span>逻辑：AI 领域的资本开支与支出保持强劲，会持续推升价格压力。</span>
+      </div>
+      <div class="result">
+        <small>CATHIE WOOD 的反驳</small>
+        <strong>软件价格下降足以抵消硬件上涨</strong>
+        <span>内存 / 硬件价格最近大幅上涨；软件价格同比仍降 2%–3%；AI 推理成本每年降 99%；软硬件在价格指数中权重相差不大。</span>
+      </div>
+    </div>
+
+    <div class="quote">
+      经济即将进入通缩环境。这个观点我们已经坚持了一段时间，但两场战争一直在阻碍这一进程，能源价格也对此造成了很大的干扰。
+      <span class="src">—— Cathie Wood</span>
+    </div>
+    <div class="quote">
+      最强劲的牛市是什么样的？是在重重忧虑中不断攀升的牛市。
+      <span class="src">—— Cathie Wood</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      若“通缩论”成立，<b>通胀与利率担忧被高估</b>，理论上利于成长股与长久期资产；但这是逆向观点，且她未给出降息时点。可跟踪的验证指标：<b>油价（沙特 / 阿联酋增产、霍尔木兹复航）、生产率 3.6%、单位劳工成本 −0.7%、房租与新房 / 二手房价格、软件价格、金价与 Warsh 表态</b>。
+    </div>
+  </section>
+
+  <!-- ================= 06 ================= -->
+  <section class="sec" id="s6">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <h2 class="sec-title">看好基本面但怕继续跌？木头姐建议“分批买入”</h2>
+    </div>
+    <p class="sec-gist">对“怕跌又不想永远持币”的投资者，她的答案是：这是一次非常健康的市场重置，机会已经来了；如果你看好基本面，现在是不错的时机，“有折扣”。</p>
+
+    <div class="takeaway">
+      <div class="t">本节要义</div>
+      <p>木头姐把当前下跌定义为<b>“非常健康的市场重置”</b>：很多听众一直在等一个合适的买点，而现在机会已经来了。但机会出现时，太多追动量的人会担心“不知道还会跌到多低”。她的条件很清楚：<b>看好基本面、信心随时间增强、有专业人士观点支持</b>——如果你打算直接买个股，现在就是不错的时机。</p>
+    </div>
+
+    <h3 class="sub">6.1 健康的市场重置：机会已经来了</h3>
+    <ul class="points">
+      <li><b>主持人的问题</b>：如果现在有人对市场正在发生的事情感到害怕，或者担心市场崩盘，但又不想永远把钱放在现金里，你建议他们这周应该怎么做？</li>
+      <li><b>木头姐的回答</b>：是的，现在正在发生的是一次<b>非常健康的市场重置</b>。</li>
+      <li><b>等待的人</b>：她相信，很多听众其实一直在等着买入某只股票，只是在等待一个合适的机会；<b>而现在，机会已经来了</b>。</li>
+      <li><b>追动量的人</b>：不过，当市场出现这样的机会时，由于有太多追动量的人，他们往往会说：“哦，不，我不知道股价还会跌到多低。”</li>
+    </ul>
+
+    <h3 class="sub">6.2 买入条件：四个前提与“折扣”</h3>
+    <ul class="points">
+      <li><b>条件一</b>：你<b>看好一家公司的基本面</b>。</li>
+      <li><b>条件二</b>：你自己对这只股票的<b>信心随着时间推移不断增强</b>。</li>
+      <li><b>条件三</b>：同时也得到了<b>其他专业人士的观点支持</b>，进一步强化了你的投资信念。</li>
+      <li><b>条件四</b>：如果你打算<b>直接投资个股</b>（而不是只买基金 / 指数），那么现在就是一个不错的时机。</li>
+      <li><b>“有折扣”</b>：主持人接话“因为现在有折扣”；木头姐确认：“<b>有折扣。</b>”</li>
+      <li><b>标题与正文的口径差异</b>：本节标题被编辑提炼为“建议分批买入”，但正文原话更强调“现在是不错的时机”“有折扣”，<b>没有给出具体仓位、分批比例或价格区间</b>。阅读时不要把标题当成完整的操作指令。</li>
+    </ul>
+
+    <div class="checklist" aria-label="木头姐的买入四问">
+      <div class="check-item"><span class="n">1</span><span>我是否<b>看好这家公司的基本面</b>？</span></div>
+      <div class="check-item"><span class="n">2</span><span>我对这只股票的<b>信心是否随时间推移不断增强</b>？</span></div>
+      <div class="check-item"><span class="n">3</span><span>是否得到了<b>其他专业人士的观点支持</b>，进一步强化了信念？</span></div>
+      <div class="check-item"><span class="n">4</span><span>我是否打算<b>直接投资个股</b>（而不是只买基金 / 指数）？</span></div>
+    </div>
+    <div class="result-banner">
+      <span>四个条件都满足</span><span class="arrow">→</span><span><b>现在是不错的时机</b>；市场在“健康重置”，而且<b>有折扣</b>。</span>
+    </div>
+    <p class="legend">反向提醒：木头姐同时点名了“追动量的人”的心态——机会出现时反而担心“不知道还会跌到多低”。这不是说不会继续跌，而是说不要把“等最低点”当成默认策略。</p>
+
+    <div class="quote">
+      现在正在发生的是一次非常健康的市场重置。我相信，你的很多听众其实一直在等着买入某只股票，只是在等待一个合适的机会。而现在，机会已经来了。
+      <span class="src">—— Cathie Wood</span>
+    </div>
+    <div class="quote">
+      有折扣。
+      <span class="src">—— Cathie Wood，回应主持人“因为现在有折扣”</span>
+    </div>
+
+    <div class="impl">
+      <span class="t">投资含义</span>
+      这是对<b>“持币观望者”</b>的配置建议，不是对所有人的满仓号召。她没有在本文中给出具体标的（除前文披露的 ARK 持仓操作），也没有给出价格、仓位或分批比例；<b>“分批买入”是编辑标题的概括，正文只确认“现在是不错的时机”与“有折扣”</b>。
+    </div>
+  </section>
+
+  <!-- ================= 07 ================= -->
+  <section class="sec" id="s7">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <h2 class="sec-title">投资观点与美股 / ETF 映射：明示、隐含与工具</h2>
+    </div>
+    <p class="sec-gist">先分清三层：文章明示的操作、文章逻辑指向的受益者、以及按观点对应的 ETF 工具。除 ARKVX 外，文章没有点名任何 ETF，也没有给出具体仓位建议。</p>
+
+    <div class="takeaway">
+      <div class="t">一句话结论</div>
+      <p>文章的直接操作是：<b>减 NVDA、加 SpaceX、通过 ARKVX 持 Anthropic、支持 TSLA 与 SpaceX 合并</b>；直接建议是：<b>健康重置、机会已来、有折扣</b>（编辑标题称“分批买入”）。</p>
+    </div>
+
+    <h3 class="sub">7.1 信号总览：谁被减持、谁被增持、谁只是被提及</h3>
+    <div class="signal-grid" aria-label="投资信号总览">
+      <div class="signal-card">
+        <div class="ticker">NVDA<small>英伟达 · 美股</small></div>
+        <span class="act sell">减持 / 信心下降</span>
+        <p>已跌出前十大；重新买入需“新领导层”+ 市场消化中国出货审查。五年 25% CAGR 是压力情景测算，不是买入理由。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">SpaceX<small>私有 · 未上市</small></div>
+        <span class="act buy">增持 / 信心增强</span>
+        <p>Starship 成功回收上半部分，可复用时代开启；长期更大机会，尤其 Frontier Lab；Tesla 合并概率“非常高”。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">Anthropic<small>私有 · 经 ARKVX 持有</small></div>
+        <span class="act buy">持有 / 强烈看多</span>
+        <p>2023 年初 40 亿美元估值买入；传闻 IPO 估值 1.4 万亿美元+；ARR 一年约 10 倍；即使 1.5–2 万亿美元也可接受。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">TSLA<small>特斯拉 · 美股</small></div>
+        <span class="act hold">支持合并 / 事件驱动</span>
+        <p>短期 robotaxi 现金流资助轨道数据中心，利好 SpaceX；长期更大机会在 SpaceX；股东需让渡部分权利。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">GOOGL / AMD / ARM<small>美股</small></div>
+        <span class="act watch">隐含受益 / 未评级</span>
+        <p>TPU、GPU+CPU 的“多供应商”替代逻辑；Rene Haas 被 Wood 看好为 Nvidia CEO 人选。文章未给出仓位或估值观点。</p>
+      </div>
+      <div class="signal-card">
+        <div class="ticker">AAPL / UBER / OpenAI / xAI<small>仅提及</small></div>
+        <span class="act watch">仅类比 / 未持仓</span>
+        <p>Apple、Uber 只用于类比；OpenAI 是网络攻击受益者但文章未提持仓；xAI 仅被提及发现老漏洞。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">7.2 文章明确提及的核心标的</h3>
+    <p class="legend">口径说明：<b>明示</b> = 木头姐直接说的操作 / 观点；<b>隐含</b> = 按文章逻辑对应，不代表她本人推荐；<b>仅提及</b> = 文中出现但无投资观点。信号配色按 A 股习惯：<span class="dot red"></span>红色 = 看多 / 增持，<span class="dot green"></span>绿色 = 看空 / 减持，<span class="dot gray"></span>灰色 = 中性 / 观察。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>标的</th><th>代码 / 属性</th><th>文章中的事实与观点</th><th>信号</th><th>关键条件 / 观察点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>英伟达</b></td>
+            <td><b>NVDA</b><br>美股</td>
+            <td>ARK 在财报公布前一日卖出 <b>8500 万美元</b>，已跌出前十大；上个月才因 SpaceX 轨道数据中心“独家采用 Nvidia 产品”而买入。83%→38% 份额情景下五年股价 CAGR 仍可能 25%；EV/EBITDA 由 30× 下调至 26×，可能降至市场平均。中国及相关绕道销售约占营收 15%。FY27Q3 营收 1158 亿美元、同比 +103%、超预期 1093.3 亿。临时 CEO Colette Kress 的资本支持口径更保守；Wood 看好 Rene Haas 接任；请愿近 20 万签名要 Jensen 回归。</td>
+            <td><span class="badge bear">减持 / 信心下降</span></td>
+            <td>新领导层落定；市场消化中国出货审查；临时 CEO 首场财报电话会；Google TPU / AMD 替代进展。</td>
+          </tr>
+          <tr>
+            <td><b>SpaceX</b></td>
+            <td>私有<br>未上市</td>
+            <td>同一天把 NVDA 换成 SpaceX；Starship 成功接住上半部分，可重复使用时代开启；长期更大机会，尤其 Frontier Lab；Tesla-SpaceX 合并概率“非常高”，ARK 支持；短期 robotaxi 现金流用于资助轨道数据中心，对 SpaceX 更有利，应获溢价。</td>
+            <td><span class="badge bull">增持 / 看多</span></td>
+            <td>合并公告与股东投票；Starship 复用进展；轨道数据中心融资与订单；公开市场载体有限。</td>
+          </tr>
+          <tr>
+            <td><b>Anthropic</b></td>
+            <td>私有<br>ARKVX 持有</td>
+            <td>2023 年初以 <b>40 亿美元估值</b>买入，是 ARKVX 表现最好的股权投资；传闻 IPO 估值 <b>1.4 万亿美元+</b>；即使 1.5–2 万亿美元也可接受，低于 1.4 万亿是“大礼”；ARR 90 亿→810 亿→年底 1100–1200 亿美元；一年增长十倍；网络攻击增多下的最大受益者之一。</td>
+            <td><span class="badge bull">持有 / 强烈看多</span></td>
+            <td>IPO 时间与定价；ARR 能否兑现；增长与利润率能否抵消估值压缩；ARKVX 流动性与准入。</td>
+          </tr>
+          <tr>
+            <td><b>特斯拉</b></td>
+            <td><b>TSLA</b><br>美股</td>
+            <td>与 SpaceX 新年前合并概率“非常高”；Elon 想获得超级多数投票权，而他目前在 Tesla 不拥有；若收购 Tesla，股东将让渡部分权利；ARK 会支持；短期 robotaxi 现金流利好 SpaceX，长期更大机会在 SpaceX；2018 年曾公开反对 Tesla 私有化。</td>
+            <td><span class="badge bull">支持合并 / 事件驱动</span></td>
+            <td>合并换股比例与治理条款；股东投票；robotaxi 现金流；合并后估值。</td>
+          </tr>
+          <tr>
+            <td><b>Arm</b></td>
+            <td><b>ARM</b><br>美股</td>
+            <td>CEO Rene Haas 曾是 Jensen 直接下属；Wood 认为他是 Nvidia 下一任 CEO 的“非常合适人选”，尤其考虑到他曾执掌 Arm，且双方都清楚技术终将融合；Nvidia 曾试图收购 Arm，被反垄断审查叫停。</td>
+            <td><span class="badge watch">间接正面 / 未评级</span></td>
+            <td>仅为继任者评价，不等于看多 ARM 股价；关注是否出现提名。</td>
+          </tr>
+          <tr>
+            <td><b>AMD</b></td>
+            <td><b>AMD</b><br>美股</td>
+            <td>文章称越来越多公司不愿依赖单一芯片供应商，可能更有底气考虑 AMD 的 GPU 和 CPU——AMD 两者都有，Nvidia 现在也一样。</td>
+            <td><span class="badge watch">隐含受益 / 未评级</span></td>
+            <td>仅为竞争格局推断；文章无仓位 / 估值观点。</td>
+          </tr>
+          <tr>
+            <td><b>Alphabet</b></td>
+            <td><b>GOOGL / GOOG</b><br>美股</td>
+            <td>文章称企业可能更有底气考虑 Google 的 TPU；Gemini 也被提及在发现存在 50 年的软件漏洞。</td>
+            <td><span class="badge watch">隐含受益 / 未评级</span></td>
+            <td>TPU 外部采用进展；文章无仓位 / 估值观点。</td>
+          </tr>
+          <tr>
+            <td><b>ARK Venture Fund</b></td>
+            <td><b>ARKVX</b><br>风投基金</td>
+            <td>文章唯一点名的基金：持有 Anthropic；Wood 称其为基金中表现最好的股权投资；2023 年初 40 亿美元估值买入；风投基金回报门槛 20%，公开市场 15%。</td>
+            <td><span class="badge bull">持有 / 看多</span></td>
+            <td>非普通场内 ETF，私募 / 低流动性；仅限特定投资者；文章未披露完整持仓与净值。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.3 仅提及 / 仅类比的标的（无投资建议）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>标的</th><th>属性</th><th>文章中的角色</th><th>信号</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>OpenAI</b></td><td>私有</td>
+            <td>与 Anthropic 并列为网络攻击增多背景下的最大受益者之一；发布前微调侧重网络防御，最先进模型提供给政府、银行、国家安全领域。</td>
+            <td><span class="badge neutral">受益者 / 未提持仓</span></td>
+            <td>文章没有说 ARK 持有 OpenAI，也没有给出估值。</td>
+          </tr>
+          <tr>
+            <td><b>xAI</b></td><td>私有</td>
+            <td>被提及与 OpenAI、Anthropic、可能还有 Gemini 一起发现存在 50 年的软件漏洞。</td>
+            <td><span class="badge neutral">仅提及</span></td>
+            <td>无投资观点。</td>
+          </tr>
+          <tr>
+            <td><b>Apple</b></td><td>AAPL · 美股</td>
+            <td>仅以 Steve Jobs 回归类比 Jensen 对 Nvidia 的意义；Tim Cook 婉拒特朗普的 Nvidia CEO 提议。</td>
+            <td><span class="badge neutral">仅类比</span></td>
+            <td>非投资观点。</td>
+          </tr>
+          <tr>
+            <td><b>Uber</b></td><td>UBER · 美股</td>
+            <td>仅作为“让消费者满意”的案例：Uber 通过纽约市出租车委员会监管。</td>
+            <td><span class="badge neutral">仅案例</span></td>
+            <td>非投资观点。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.4 ARK 系 ETF 映射：与文章操作最接近的一组工具</h3>
+    <p class="legend">文章只点名了 <b>ARKVX</b>，没有推荐任何公开交易的 ETF。下表“ARK 系”是按 ARK 主动管理框架做的工具映射，<b>不是文章原话</b>；持仓、费率、规模请以最新公开文件为准。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ETF / 基金</th><th>代码</th><th>对应文章观点</th><th>匹配度</th><th>关键提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>ARK Innovation ETF</b></td><td>ARKK</td>
+            <td>ARK 的颠覆式创新框架；对应“健康重置、机会来了”；但文章披露的是 ARK 减持 NVDA、增持 SpaceX、经 ARKVX 持 Anthropic，并未点名 ARKK。</td>
+            <td><span class="badge watch">框架对应 / 非明示</span></td>
+            <td>高波动、集中持仓、单一管理人风险；以最新持仓为准。</td>
+          </tr>
+          <tr>
+            <td><b>ARK Autonomous Technology &amp; Robotics ETF</b></td><td>ARKQ</td>
+            <td>AI、自动化、机器人、自动驾驶（TSLA 相关）。</td>
+            <td><span class="badge watch">主题匹配</span></td>
+            <td>不是纯 SpaceX / Anthropic 代理；持仓以最新文件为准。</td>
+          </tr>
+          <tr>
+            <td><b>ARK Next Generation Internet ETF</b></td><td>ARKW</td>
+            <td>AI、云、网络安全、数字平台；对应“AI 应用与网络防御”。</td>
+            <td><span class="badge watch">主题匹配</span></td>
+            <td>非纯 AI 基础设施；持仓会变。</td>
+          </tr>
+          <tr>
+            <td><b>ARK Space Exploration &amp; Innovation ETF</b></td><td>ARKX</td>
+            <td>Starship 可复用、轨道数据中心、太空经济。</td>
+            <td><span class="badge watch">主题匹配</span></td>
+            <td>SpaceX 为私有，ETF 对其暴露通常间接 / 有限；需核实持仓。</td>
+          </tr>
+          <tr>
+            <td><b>ARK Venture Fund</b></td><td>ARKVX</td>
+            <td>文章唯一点名基金：持有 Anthropic；2023 年初 40 亿美元估值买入；风投门槛 20%。</td>
+            <td><span class="badge bull">文章明示</span></td>
+            <td>非普通场内 ETF，私募 / 低流动性、准入受限；文章未披露完整持仓与净值。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.5 主题 / 宏观 ETF 映射：按文章逻辑的推断（非文章推荐）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ETF / 工具</th><th>代码</th><th>对应文章观点</th><th>定位</th><th>关键提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Global X AI &amp; Technology ETF</b></td><td>AIQ</td>
+            <td>AI 基础设施与应用的“picks and shovels”。</td>
+            <td><span class="badge watch">泛 AI 主题</span></td>
+            <td>通常包含 NVDA 等龙头，与“减持 NVDA”观点存在张力；以最新持仓为准。</td>
+          </tr>
+          <tr>
+            <td><b>Global X Robotics &amp; AI ETF</b></td><td>BOTZ</td>
+            <td>AI、机器人、自动化。</td>
+            <td><span class="badge watch">机器人 / AI 主题</span></td>
+            <td>日本工业自动化权重通常较高；非纯美国 AI。</td>
+          </tr>
+          <tr>
+            <td><b>Procure Space ETF</b></td><td>UFO</td>
+            <td>太空经济、卫星与发射产业链。</td>
+            <td><span class="badge watch">太空主题</span></td>
+            <td>SpaceX 暴露通常间接；规模 / 流动性较小。</td>
+          </tr>
+          <tr>
+            <td><b>网络安全 ETF</b></td><td>CIBR / HACK</td>
+            <td>Anthropic / OpenAI 网络防御受益；AI Agent 带来更多攻击与防御需求。</td>
+            <td><span class="badge watch">AI 安全 / 网络防御（推断）</span></td>
+            <td>文章只提模型厂商受益，未提上市安全公司；属推断。</td>
+          </tr>
+          <tr>
+            <td><b>半导体 ETF</b></td><td>SMH / SOXX</td>
+            <td>“单一供应商依赖被打破”，TPU / AMD 可能受益；ARK 减持 NVDA。</td>
+            <td><span class="badge watch">板块内部分化（推断）</span></td>
+            <td>不是纯看空；NVDA 权重通常较高，需注意与文章操作相反的风险。</td>
+          </tr>
+          <tr>
+            <td><b>能源 ETF / 原油基金</b></td><td>XLE / USO</td>
+            <td>增产 + 霍尔木兹复航 → 油价下跌。</td>
+            <td><span class="badge watch">油价偏空（推断）</span></td>
+            <td>文章未建议做空；地缘政治可能令油价反向。</td>
+          </tr>
+          <tr>
+            <td><b>长期美债 ETF</b></td><td>TLT</td>
+            <td>通缩论、通胀 / 利率担忧被高估。</td>
+            <td><span class="badge watch">利率下行受益（推断）</span></td>
+            <td>文章未推荐债券；她未明确回答是否还会加息；久期风险大。</td>
+          </tr>
+          <tr>
+            <td><b>黄金 ETF</b></td><td>GLD</td>
+            <td>金价 5600+ → 3800+ 被视为 Warsh 政策正确的信号。</td>
+            <td><span class="badge neutral">非买入建议 / 仅指标</span></td>
+            <td>文章没有黄金投资建议，勿反向解读为看空或看多。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">7.6 可执行观察清单：把观点变成可跟踪的变量</h3>
+    <div class="checklist" aria-label="可执行观察清单">
+      <div class="check-item"><span class="n">1</span><span><b>NVDA 治理</b>：董事会是否回应近 20 万签名的请愿；Jensen 是否回归；是否提名 Rene Haas；临时 CEO Colette Kress 首场财报电话会的资本支持口径是否更保守。</span></div>
+      <div class="check-item"><span class="n">2</span><span><b>NVDA 监管 / 收入</b>：运往亚洲、绕道进入中国的货物审查；中国及相关销售约占营收 15% 的敞口如何变化。</span></div>
+      <div class="check-item"><span class="n">3</span><span><b>NVDA 竞争</b>：Google TPU 对外供应进展；AMD GPU / CPU 被云厂商采用的情况；客户“多供应商”表态。</span></div>
+      <div class="check-item"><span class="n">4</span><span><b>SpaceX / TSLA</b>：新年前合并是否落地、换股比例与治理条款、股东投票；Starship 复用进度；robotaxi 现金流与轨道数据中心资本开支。</span></div>
+      <div class="check-item"><span class="n">5</span><span><b>Anthropic</b>：IPO 时间表与定价（1.4 万亿 vs 1.5–2 万亿美元）；ARR 是否达到 1100–1200 亿美元；ARKVX 净值 / 持仓披露。</span></div>
+      <div class="check-item"><span class="n">6</span><span><b>通胀 / 通缩</b>：油价（沙特 / 阿联酋增产、霍尔木兹复航）、生产率 3.6%、单位劳工成本 −0.7%、估算租金、新房 / 二手房价格、软件价格与内存价格。</span></div>
+      <div class="check-item"><span class="n">7</span><span><b>美联储 / Warsh</b>：金价在 5600→3800 之后的走势；Warsh 对金价与生产率数据的表态；是否再次加息。</span></div>
+      <div class="check-item"><span class="n">8</span><span><b>市场结构</b>：Ackman 所说的 AI 资本开支是否放缓；AI 推理成本降幅是否维持每年 99%；消费者满意度与企业真实回报。</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 08 ================= -->
+  <section class="sec" id="s8">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <h2 class="sec-title">多空分歧、风险清单与阅读提醒</h2>
+    </div>
+    <p class="sec-gist">木头姐的观点之所以有价值，恰恰因为它站在市场共识的对立面；但逆向观点需要被验证，而不是被信仰。</p>
+
+    <h3 class="sub">8.1 关键分歧一览</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>议题</th><th>木头姐的立场</th><th>对立面 / 市场担忧</th><th>分歧核心</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>通胀路径</b></td>
+            <td>经济即将进入通缩；通胀被高估。</td>
+            <td>Bill Ackman：AI 支出不减速会推高通胀；市场担心通胀与加息。</td>
+            <td>软件价格 / AI 推理成本能否抵消硬件与 AI 资本开支的价格压力。</td>
+          </tr>
+          <tr>
+            <td><b>AI 泡沫</b></td>
+            <td>不会像 2000 年科技电信泡沫那样崩盘。</td>
+            <td>市场担忧 AI 泡沫、资本开支回报存疑。</td>
+            <td>消费者 / 企业满意度与“真实回报”能否持续。</td>
+          </tr>
+          <tr>
+            <td><b>NVDA</b></td>
+            <td>减持、关键人风险；需新领导层才买回。</td>
+            <td>财报营收 1158 亿美元、+103%、超预期；“如日中天”。</td>
+            <td>关键人风险与估值压缩 vs 当期业绩强劲。</td>
+          </tr>
+          <tr>
+            <td><b>Anthropic 估值</b></td>
+            <td>1.5–2 万亿美元也可接受；低于 1.4 万亿是“大礼”。</td>
+            <td>市场对私募高估值、IPO 定价泡沫的怀疑。</td>
+            <td>营收增速与利润率扩张能否抵消估值压缩（20% 门槛）。</td>
+          </tr>
+          <tr>
+            <td><b>TSLA-SPX 合并</b></td>
+            <td>支持；长期更大机会在 SpaceX。</td>
+            <td>股东让渡部分权利；Elon 集中投票权；治理担忧。</td>
+            <td>短期 robotaxi 现金流 vs 长期 SpaceX 期权。</td>
+          </tr>
+          <tr>
+            <td><b>市场方向</b></td>
+            <td>健康重置、机会来了、有折扣。</td>
+            <td>害怕崩盘；追动量者担心“还会跌多低”。</td>
+            <td>这是牛市中的回调，还是周期顶部。</td>
+          </tr>
+          <tr>
+            <td><b>油价</b></td>
+            <td>增产 + 霍尔木兹复航 → 油价跌，利好降通胀。</td>
+            <td>两场战争仍在阻碍通缩；能源价格干扰。</td>
+            <td>地缘政治 vs 产油国增产策略。</td>
+          </tr>
+          <tr>
+            <td><b>利率</b></td>
+            <td>通胀被高估、通缩框架。</td>
+            <td>主持人提到“美联储加息”语境；市场担心利率。</td>
+            <td>她未直接回答是否还会加息，只给出通缩判断。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">8.2 风险清单：文章自己提到的与逻辑推演的</h3>
+    <ul class="points">
+      <li><b>关键人 / 治理风险</b>：Jensen 出走、人才流失；60–61 名直接下属却没有明确继任者；临时 CEO 过渡期可能让公司失去发展势头。</li>
+      <li><b>竞争风险</b>：客户不愿依赖单一芯片供应商；Google TPU、AMD GPU+CPU 可能获得更多采用；轨道数据中心可能成为 Nvidia 的“品类杀手”（Wood 用来解释为何卖出）。</li>
+      <li><b>监管 / 收入风险</b>：运往亚洲的货物绕道进入中国；中国及相关销售约占 Nvidia 营收 15%；即使 Jensen 回归，仍可能面临大量审查。</li>
+      <li><b>资本支持 / 会计风险</b>：Colette Kress 与 Jensen 在“买股权、为债务担保、直接买债”上的分歧；临时 CEO 更保守；需听财报电话会判断。</li>
+      <li><b>估值风险</b>：NVDA 的 EV/EBITDA 30×→26×→可能市场平均；Anthropic 的 1.4–2 万亿美元估值依赖高增长与利润率扩张；私募估值不透明。</li>
+      <li><b>交易 / 治理风险</b>：TSLA-SPX 合并中股东让渡部分权利；Elon 追求超级多数投票权；换股比例与条款未披露。</li>
+      <li><b>宏观风险</b>：两场战争、能源价格、地缘政治；通缩论可能被证伪；美联储是否加息她未明确回答。</li>
+      <li><b>数据 / 测量风险</b>：通胀被高估的判断依赖租金、软件价格、AI 推理成本的质量调整，这些指标本身难衡量。</li>
+      <li><b>市场风险</b>：回调和熊市仍会出现；“忧虑之墙”不等于不会下跌；追动量者的行为风险。</li>
+      <li><b>网络安全风险</b>：AI Agent 带来更多攻击；系统故障可能持续；Anthropic / OpenAI 既是受益者，也暴露在风险中。</li>
+      <li><b>私募流动性风险</b>：ARKVX 不是普通场内 ETF，准入与流动性受限；文章未披露其完整持仓与净值。</li>
+    </ul>
+
+    <h3 class="sub">8.3 阅读提醒</h3>
+    <ul class="points">
+      <li><b>文本性质</b>：本文是对 Z Potentials 编译的 Money Rehab 访谈的二次总结；引号内为原文，其余为概括与结构化整理。</li>
+      <li><b>数据口径</b>：文中所有数据、估值、ARR、GDP 预测均为访谈口径，未独立核验；“25% CAGR”“7%–8% GDP”“1.4 万亿美元 IPO 估值”等均为观点 / 传闻，不是事实或承诺。</li>
+      <li><b>ETF 映射</b>：文章除 ARKVX 外没有点名任何 ETF；ETF 表格是按观点的推断；ETF 持仓会变化，投资前请核对最新招募说明书与持仓。</li>
+      <li><b>操作差异</b>：木头姐“减持 NVDA”是 ARK 的机构操作，不等于个人投资者必须卖出；“现在是不错的时机”是她的观点，不构成投资建议。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 09 ================= -->
+  <section class="sec" id="s9">
+    <div class="sec-head">
+      <div class="sec-num">09</div>
+      <h2 class="sec-title">金句速览与数据说明</h2>
+    </div>
+    <p class="sec-gist">八句原话，快速回顾这场访谈的核心判断。</p>
+
+    <div class="quotes">
+      <div class="qcard">这个市场原本是属于他们的，只有他们自己才可能把它丢掉。<small>—— 谈 Nvidia 的竞争地位</small></div>
+      <div class="qcard">AI 革命根本不可能像当年的科技和电信泡沫那样，最终走向崩盘。<small>—— 谈 AI 与 2000 年泡沫</small></div>
+      <div class="qcard">只要 AI 能让人们感到满意，并真正带来回报，而带来回报这一点至关重要，我就不认为 Nvidia 发生的这些事情会打断这场革命。<small>—— 谈 Nvidia 风波的传染效应</small></div>
+      <div class="qcard">经济即将进入通缩环境。<small>—— 谈宏观主线</small></div>
+      <div class="qcard">目前的通胀水平被高估了。<small>—— 谈通胀与生产率</small></div>
+      <div class="qcard">最强劲的牛市是什么样的？是在重重忧虑中不断攀升的牛市。<small>—— 谈“忧虑之墙”</small></div>
+      <div class="qcard">现在正在发生的是一次非常健康的市场重置……机会已经来了。<small>—— 给投资者的建议</small></div>
+      <div class="qcard">有折扣。<small>—— 回应主持人“因为现在有折扣”</small></div>
+    </div>
+
+    <div class="impl">
+      <span class="t">如何阅读这份报告</span>
+      第一部分是<b>文章内容的完整梳理</b>（第 01–06 节，按原文六章顺序，尽量保留每个观点与数字）；第二部分是<b>投资映射</b>（第 07 节，区分文章明示、隐含受益与 ETF 推断）；第三部分是<b>分歧、风险与提醒</b>（第 08 节）。所有图表均由代码绘制，数据来自文章本身；示意图已明确标注“非真实行情”。
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="footer">
+    <h3>数据与来源说明</h3>
+    <p>本文为 Z Potentials 于 2026 年 12 月 22 日发布的《喝点VC｜木头姐：AI不会以泡沫收场，预计未来五年全球实际GDP增速将升至7%至8%》的深度精读与观点整理。原文为 Money Rehab 主持人 Nicole Lapin 与 Cathie Wood 的对话，编译 David Liu。</p>
+    <p>原文链接：<a href="https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA</a><br>
+    原视频：<a href="https://www.youtube.com/watch?v=A1FJRj_UVhQ" target="_blank" rel="noopener">Why Cathie Wood Made This Move on Nvidia — YouTube</a></p>
+    <p>数据来源：文章本身（访谈口径）。本文未使用实时行情或第三方数据；所有图表均根据文章中的数字与逻辑重绘，示意图已标注。ETF 持仓、费率与规模请以最新公开文件为准。</p>
+    <div class="disc">
+      ⚠️ 以上内容由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。投资有风险，决策需谨慎。
+    </div>
+  </footer>
+
+</main>
+
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script>
+  (function(){
+    var bar = document.getElementById('progress');
+    var btn = document.getElementById('backtop');
+    function onScroll(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      bar.style.width = (p * 100).toFixed(2) + '%';
+      if ((h.scrollTop || document.body.scrollTop) > 600) btn.classList.add('show');
+      else btn.classList.remove('show');
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+    btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  })();
+</script>
+</body>
+</html>

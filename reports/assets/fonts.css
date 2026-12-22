@@ -1,0 +1,14 @@
+/* Unified fonts for research reports: English -> Onest, Chinese -> OPPO Sans. */
+@font-face{font-family:"Onest";src:url("fonts/Onest-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"OPPO Sans";src:url("fonts/OPPO-Sans-Hans-AllReports.woff2") format("woff2");font-style:normal;font-weight:100 700;font-display:swap}
+
+/* Latin glyphs come from Onest; Chinese glyphs fall through to OPPO Sans. */
+html,html body,html body *,html body *::before,html body *::after{
+  font-family:"Onest","OPPO Sans","OPPO Sans Hans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif !important;
+}
+html body{font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Keep code, tickers and other monospace badges readable. */
+html body code,html body kbd,html body samp,html body tt,html body pre,html body .mono,html body .code,html body [style*="monospace"]{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","OPPO Sans",monospace !important;
+}
